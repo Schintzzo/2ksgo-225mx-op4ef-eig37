@@ -239,10 +239,8 @@ main{min-width:0;padding:20px clamp(12px,2vw,28px) 100px}
 .seg button:hover{color:var(--fg)}
 .seg button.on{background:var(--panel);color:var(--fg);box-shadow:0 1px 2px #0002}
 /* En-tête d'un bloc IA : bandeau bien distinct des filtres */
-.aih{display:flex;align-items:center;gap:10px;margin:30px 0 4px;padding:10px 14px;border-radius:12px;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--fg);font-size:18px;font-weight:700;letter-spacing:-.01em;scroll-margin-top:calc(var(--head) + 14px)}
-#feed>.aih:first-child{margin-top:18px}
-.aih .av{width:28px;height:28px;border-radius:8px;background:var(--fg);color:var(--bg);display:grid;place-items:center;font-size:14px}
-.aih .c{margin-left:auto;font-size:12.5px;font-weight:500;color:var(--muted)}
+.aih{margin:34px 0 2px;padding-top:22px;border-top:1px solid var(--line);font-size:22px;font-weight:700;letter-spacing:-.02em;scroll-margin-top:calc(var(--head) + 14px)}
+#feed>.aih:first-child{margin-top:14px;padding-top:0;border-top:0}
 /* Bouton Filtrer */
 .tools{margin-left:auto;display:flex;align-items:center;gap:8px;align-self:center}
 .tools .seg{margin-left:0}
@@ -671,7 +669,7 @@ function render(animate){
     const order = [...groups.entries()].sort((a, b) => pr(a[0]) - pr(b[0]) || b[1].length - a[1].length || a[0].localeCompare(b[0]));
     order.forEach(([k, items], i) => {
       const h = document.createElement('div'); h.className = 'aih'; h.id = 'ai-' + i;
-      h.innerHTML = `<span class="av">${k[0]}</span>${k}`;
+      h.textContent = k;
       feed.appendChild(h);
       // Mini tri par jour à l'intérieur du bloc
       const days = new Map();
