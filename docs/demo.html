@@ -547,7 +547,7 @@ const longDate = iso => new Date(iso).toLocaleDateString('fr-FR', {weekday:'long
 function dayLabel(iso){
   const diff = dayDiff(iso), long = longDate(iso);
   if (diff === 0) return ['Aujourd\'hui', ''];
-  if (diff === 1) return ['Hier', long];
+  if (diff === 1) return ['Hier', ''];
   return [long.charAt(0).toUpperCase() + long.slice(1), ''];
 }
 function when(s){
