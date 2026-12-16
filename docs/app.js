@@ -406,15 +406,17 @@ function fillReader() {
   $("rPrev").disabled = rPos === 0; $("rNext").disabled = rPos === rList.length - 1;
   $("rBody").innerHTML = `
     ${media(s)}
-    <div class="r-info"><span class="sdot ${esc(s.status)}"></span>${STATUS[s.status]} · ${esc(t.label)} · ${when(s)} · ${sources(s)}${s.importance >= 3 ? ' <span class="hot">Majeur</span>' : ""}</div>
+    <div class="r-info"><span class="sdot ${esc(s.status)}"></span>${STATUS[s.status]} · ${esc(t.label)} · ${when(s)} · ${s.srcs.length ? `<button class="srcbtn" id="srcBtn" aria-expanded="false" title="Voir les sources">${sources(s)}<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>` : sources(s)}${s.importance >= 3 ? ' <span class="hot">Majeur</span>' : ""}</div>
+    ${s.srcs.length ? `<div class="r-src" id="rSrc"><div class="links">${s.srcs.map((x) => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}<small>${esc(SRC_TYPE[x.type] ?? "")}</small><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>`).join("")}</div></div>` : ""}
     <div class="ais">${aiPills(s)}</div>
     <h2>${esc(s.title)}</h2>
     <div class="r-sec"><h4><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></i>Ce que ça fait</h4>${lines(s.quoi)}</div>
     <div class="r-sec you"><h4><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></i>Ce que ça change pour toi</h4>${lines(s.change)}</div>
     ${known(s.dispo) || known(s.essayer) ? `<dl class="facts">${known(s.dispo) ? `<div><dt>Pour qui</dt><dd>${esc(s.dispo)}</dd></div>` : ""}${known(s.essayer) ? `<div><dt>L'essayer</dt><dd>${esc(s.essayer)}</dd></div>` : ""}</dl>` : ""}
-    ${s.srcs.length ? `<div class="r-src"><h5>${s.srcs.length > 1 ? `Vu dans ${s.srcs.length} sources` : "Source"}</h5><div class="links">${s.srcs.map((x) => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}<small>${esc(SRC_TYPE[x.type] ?? "")}</small></a>`).join("")}</div></div>` : ""}
     <div class="ask" id="ask"></div>`;
   $("rBody").querySelectorAll(".r-media img").forEach((im) => (im.onerror = () => { if (!im.nextElementSibling) im.parentElement.remove(); }));
+  const sb = $("srcBtn");
+  if (sb) sb.onclick = () => { const open = $("rSrc").classList.toggle("open"); sb.setAttribute("aria-expanded", open); };
   const play = $("rBody").querySelector(".play");
   if (play) play.onclick = () => {
     const f = document.createElement("iframe");

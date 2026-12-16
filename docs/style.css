@@ -409,12 +409,6 @@ header .logo{width:calc(var(--head) * .46);height:calc(var(--head) * .46);font-s
 .facts div{padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card)}
 .facts dt{font-size:11.5px;font-weight:600;color:var(--faint);text-transform:uppercase;letter-spacing:.07em}
 .facts dd{margin:3px 0 0;font-size:14px}
-.r-src{margin-top:16px}
-.r-src h5{margin:0 0 8px;font-size:12px;font-weight:600;color:var(--faint);text-transform:uppercase;letter-spacing:.07em}
-.r-src .links{display:flex;flex-wrap:wrap;gap:6px}
-.r-src a{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 11px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);text-decoration:none;font-size:13px;font-weight:550;transition:background .2s,border-color .2s,color .2s}
-.r-src a:hover{border-color:color-mix(in srgb,var(--accent) 55%,var(--line));color:var(--accent)}
-.r-src a small{color:var(--faint);font-weight:500}
 .foot-note{color:var(--faint);font-size:12px;margin:40px 0 10px;text-align:center}
 .src .bd.err{color:#e5484d;border-color:color-mix(in srgb,#e5484d 45%,var(--line))}
 .src .del,.xs .del{opacity:.0;transition:opacity .2s}
@@ -438,3 +432,14 @@ header .logo{width:calc(var(--head) * .46);height:calc(var(--head) * .46);font-s
 .usage-table td{padding:4px 6px;border-bottom:1px solid var(--line);color:var(--muted)}
 .chk{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);cursor:pointer}
 .chk input{accent-color:var(--accent)}
+.srcbtn{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;margin:-2px 0;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--muted);font-size:11.5px;cursor:pointer;transition:color .2s,border-color .2s,background .2s}
+.srcbtn:hover,.srcbtn[aria-expanded=true]{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 55%,var(--line));background:color-mix(in srgb,var(--accent) 10%,var(--card))}
+.srcbtn svg{transition:transform .2s}
+.srcbtn[aria-expanded=true] svg{transform:rotate(180deg)}
+.r-src{display:none;margin:-6px 0 14px}
+.r-src.open{display:block;animation:pin .2s cubic-bezier(.2,.9,.2,1)}
+.r-src .links{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}
+.r-src a{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 11px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);text-decoration:none;font-size:13px;font-weight:550;transition:background .2s,border-color .2s,color .2s}
+.r-src a:hover{border-color:color-mix(in srgb,var(--accent) 55%,var(--line));color:var(--accent)}
+.r-src a small{color:var(--faint);font-weight:500}
+.r-src a svg{color:var(--faint)}
