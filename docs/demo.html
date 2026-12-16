@@ -80,7 +80,9 @@ main{min-width:0;padding:20px clamp(12px,2vw,28px) 100px}
 .theme{margin-left:auto;display:flex;align-items:center;gap:5px;font-size:11.5px;color:var(--faint);white-space:nowrap}
 .theme .dot{width:6px;height:6px}
 .meta .time{margin-left:auto;font-size:12px;color:var(--faint);white-space:nowrap;font-variant-numeric:tabular-nums}
-.hot{font-size:12px;color:var(--accent);font-weight:650;white-space:nowrap}
+.hot{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;white-space:nowrap;color:#e5484d;background:color-mix(in srgb,#e5484d 13%,transparent);border:1px solid color-mix(in srgb,#e5484d 40%,transparent);padding:1px 7px;border-radius:6px}
+.hot::before{content:"";width:6px;height:6px;border-radius:50%;background:#e5484d}
+.card.major{border-color:color-mix(in srgb,#e5484d 45%,var(--line));box-shadow:inset 0 2px 0 #e5484d}
 .main{display:flex;gap:12px;align-items:flex-start}
 .main .txt{flex:1;min-width:0}
 .card h3{margin:0 0 4px;font-size:14.5px;line-height:1.38;font-weight:600;letter-spacing:-.005em}
@@ -581,12 +583,12 @@ function card(s, i){
   const t = TH[s.theme] || {color:'#888', label:s.theme};
   const isRead = READ.has(s.id) && !FAV.has(s.id), isFav = FAV.has(s.id);
   const c = document.createElement('article');
-  c.className = 'card';
+  c.className = 'card' + (s.importance >= 3 ? ' major' : '');
   c.tabIndex = 0;
   c.style.setProperty('--i', i);
   c.innerHTML = `
     <div class="meta"><div class="ais">${aiPills(s)}</div>
-      ${s.importance >= 3 ? '<span class="hot">Important</span>' : ''}
+      ${s.importance >= 3 ? '<span class="hot" title="Nouveauté majeure">Majeur</span>' : ''}
       ${state.view !== 'feed' || state.theme === 'all' ? `<span class="theme"><span class="dot" style="--c:${t.color}"></span>${t.label}</span>` : ''}</div>
     <div class="main"><div class="txt"><h3>${s.title}</h3><p class="what">${s.quoi}</p></div>
       ${s.img ? `<img class="thumb" loading="lazy" alt="" src="${s.img}" onerror="this.remove()">` : ''}</div>
@@ -801,7 +803,7 @@ function fillReader(){
   $('rPrev').disabled = rPos === 0; $('rNext').disabled = rPos === rList.length - 1;
   $('rBody').innerHTML = `
     ${s.img ? `<img class="r-img" alt="" src="${s.img}" onerror="this.remove()">` : ''}
-    <div class="r-info"><span class="sdot ${s.status}"></span>${STATUS[s.status]} · ${t.label} · ${when(s)} · ${sources(s)}${s.importance >= 3 ? ' · <span class="hot">Important</span>' : ''}</div>
+    <div class="r-info"><span class="sdot ${s.status}"></span>${STATUS[s.status]} · ${t.label} · ${when(s)} · ${sources(s)}${s.importance >= 3 ? ' <span class="hot">Majeur</span>' : ''}</div>
     <div class="ais">${aiPills(s)}</div>
     <h2>${s.title}</h2>
     <div class="r-sec"><h4>Ce que ça fait</h4>${lines(s.quoi)}</div>
