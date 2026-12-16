@@ -51,7 +51,7 @@ aside.side{position:sticky;top:var(--head);align-self:start;height:calc(100vh - 
 .nav-sep{height:1px;background:var(--line);margin:8px 6px 10px}
 .nav .dot{width:8px;height:8px}
 .nav:hover{background:var(--hover);color:var(--fg)}
-.nav.on{background:var(--nav-on);color:var(--nav-on-fg);font-weight:600}
+.nav.on{background:var(--hover);color:var(--fg);font-weight:600}
 .nav .n{margin-left:auto;font-size:12px;color:var(--faint);font-variant-numeric:tabular-nums}
 .dot{width:7px;height:7px;border-radius:50%;background:var(--c,var(--faint));flex:0 0 auto}
 main{min-width:0;padding:20px clamp(12px,2vw,28px) 100px}
@@ -74,7 +74,7 @@ main{min-width:0;padding:20px clamp(12px,2vw,28px) 100px}
 .card:focus-visible{border-color:var(--accent)}
 .meta{display:flex;align-items:center;gap:8px;min-width:0}
 .ais{display:flex;gap:5px;min-width:0;overflow:hidden}
-.ai{font-size:12.5px;font-weight:700;letter-spacing:-.005em;color:var(--ai-fg);background:var(--ai-bg);border:1px solid var(--ai-line);padding:2px 8px;border-radius:6px;white-space:nowrap}
+.ai{font-size:12.5px;font-weight:700;letter-spacing:-.005em;color:var(--fg);background:var(--hover);border:1px solid var(--line);padding:2px 8px;border-radius:6px;white-space:nowrap}
 .theme{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--faint);white-space:nowrap}
 .meta .time{margin-left:auto;font-size:12px;color:var(--faint);white-space:nowrap;font-variant-numeric:tabular-nums}
 .hot{font-size:12px;color:var(--accent);font-weight:650;white-space:nowrap}
@@ -223,38 +223,37 @@ main{min-width:0;padding:20px clamp(12px,2vw,28px) 100px}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 .toast{display:flex;align-items:center;gap:10px}
 .toast button{margin-left:auto;border:0;background:var(--hover);border-radius:7px;padding:4px 10px;font-size:12.5px;font-weight:600;cursor:pointer}
-/* ---------- Palettes de couleurs (essai) ----------
-   « Actuelle » = sobre. Les 3 autres ajoutent un peu de couleur sans changer la mise en page. */
-:root{--accent2:var(--accent);--ai-bg:var(--hover);--ai-fg:var(--fg);--ai-line:var(--line);--nav-on:var(--hover);--nav-on-fg:var(--fg)}
-body[data-pal]:not([data-pal="base"]){
-  --ai-bg:color-mix(in srgb,var(--accent) 13%,var(--card));
-  --ai-fg:color-mix(in srgb,var(--accent) 62%,var(--fg));
-  --ai-line:color-mix(in srgb,var(--accent) 26%,var(--card));
-  --nav-on:color-mix(in srgb,var(--accent) 14%,transparent);
-  --nav-on-fg:color-mix(in srgb,var(--accent) 55%,var(--fg));
-}
-body[data-pal="indigo"]{--bg:#0b0b14;--panel:#11111c;--card:#141420;--hover:#1c1c2b;--line:#262639;--accent:#8b8cf8;--accent2:#c084fc}
-body[data-pal="emeraude"]{--bg:#090e0c;--panel:#0f1613;--card:#121a16;--hover:#18231e;--line:#1f2c26;--accent:#34d399;--accent2:#22d3ee}
-body[data-pal="corail"]{--bg:#100c0a;--panel:#171210;--card:#1b1613;--hover:#241d19;--line:#2e2520;--accent:#fb8a6a;--accent2:#fbbf24}
-@media (prefers-color-scheme: light){
-  body[data-pal="indigo"]{--bg:#f4f5fb;--panel:#fff;--card:#fff;--hover:#eceefa;--line:#e1e3f1;--accent:#5b5ef0;--accent2:#a855f7}
-  body[data-pal="emeraude"]{--bg:#f3f8f5;--panel:#fff;--card:#fff;--hover:#e8f2ec;--line:#dce9e1;--accent:#0e9f6e;--accent2:#0891b2}
-  body[data-pal="corail"]{--bg:#faf6f2;--panel:#fff;--card:#fff;--hover:#f5ece5;--line:#ece2d9;--accent:#e5603e;--accent2:#d97706}
-}
-body[data-pal]:not([data-pal="base"]) .logo{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff}
-body[data-pal]:not([data-pal="base"]) header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--accent) 30%,var(--accent2) 70%,transparent);opacity:.55}
-body[data-pal]:not([data-pal="base"]) .day::before{content:"";width:3px;height:14px;border-radius:3px;background:linear-gradient(var(--accent),var(--accent2));align-self:center;margin-right:-2px}
-body[data-pal]:not([data-pal="base"]) .top h1{background:linear-gradient(90deg,var(--fg) 40%,var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
-body[data-pal]:not([data-pal="base"]) .chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+/* ---------- Vue « Par jour » / « Par IA » ---------- */
+.top{flex-wrap:wrap}
+.seg{margin-left:auto;display:flex;gap:2px;padding:3px;border-radius:9px;background:var(--hover);border:1px solid var(--line);align-self:center}
+.seg button{height:28px;padding:0 12px;border:0;border-radius:7px;background:none;color:var(--muted);font-size:13px;font-weight:550;cursor:pointer}
+.seg button:hover{color:var(--fg)}
+.seg button.on{background:var(--panel);color:var(--fg);box-shadow:0 1px 2px #0002}
+.aindex{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0}
+.aindex button{display:flex;align-items:center;gap:6px;height:30px;padding:0 11px;border-radius:8px;border:1px solid var(--line);background:var(--panel);font-size:13px;font-weight:650;cursor:pointer}
+.aindex button:hover{background:var(--hover)}
+.aindex .n{font-weight:500;color:var(--faint);font-size:12px}
+.day.aih{font-size:18px;scroll-margin-top:calc(var(--head) + 14px)}
+.side-sep{margin:12px 6px}
+@media (min-width:900px){aside.side{display:flex;flex-direction:column}}
+.side-bottom{margin-top:auto;padding-top:12px}
 
-/* Sélecteur de palette (temporaire, pour comparer) */
-.palbar{position:fixed;z-index:30;right:16px;bottom:16px;display:flex;align-items:center;gap:4px;padding:4px;border-radius:12px;background:var(--panel);border:1px solid var(--line);box-shadow:0 10px 30px -12px #0007;font-size:12.5px}
-.palbar b{padding:0 8px 0 6px;color:var(--muted);font-weight:550}
-.palbar button{display:flex;align-items:center;gap:6px;height:28px;padding:0 10px;border:0;border-radius:8px;background:none;color:var(--muted);cursor:pointer;font-weight:550}
-.palbar button:hover{color:var(--fg);background:var(--hover)}
-.palbar button.on{background:var(--hover);color:var(--fg)}
-.palbar i{width:10px;height:10px;border-radius:50%;display:inline-block}
-@media (max-width:759px){.palbar{left:8px;right:8px;bottom:8px;justify-content:space-between}.palbar b{display:none}.palbar button{padding:0 8px}.toasts{bottom:64px}}
+/* ---------- Sources ---------- */
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:16px}
+.how>div{padding:14px;border-radius:var(--r);background:var(--card);border:1px solid var(--line)}
+.how .k{font-size:11.5px;font-weight:600;color:var(--faint);text-transform:uppercase;letter-spacing:.07em}
+.how .v{font-size:16px;font-weight:650;margin:4px 0 2px;letter-spacing:-.01em}
+.how .s{font-size:12.5px;color:var(--muted)}
+.src-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}
+.src{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;background:var(--card);border:1px solid var(--line);min-width:0}
+.src .av{width:30px;height:30px;flex:0 0 auto;border-radius:8px;background:var(--hover);display:grid;place-items:center;font-weight:700;font-size:13px;color:var(--muted)}
+.src .tx{min-width:0;flex:1}
+.src .nm{font-weight:600;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.src .mt{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.src .bd{font-size:11px;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:5px;padding:1px 6px;white-space:nowrap}
+.xs{display:flex;flex-wrap:wrap;gap:6px}
+.xs span{font-size:13px;padding:4px 10px;border-radius:7px;background:var(--card);border:1px solid var(--line)}
+.note{color:var(--muted);font-size:12.5px;margin:-4px 0 10px}
 .toasts{position:fixed;z-index:60;bottom:18px;left:50%;transform:translateX(-50%);display:grid;gap:8px;width:min(340px,92vw)}
 @media (min-width:760px){.toasts{left:24px;transform:none}}
 .open-reader .toasts{bottom:76px}
@@ -288,9 +287,11 @@ body[data-pal]:not([data-pal="base"]) .chip.on{background:var(--accent);border-c
     <div id="themes"></div>
     <h5>Ma lecture</h5>
     <div id="readNav"></div>
+    <div class="side-bottom"><div class="nav-sep side-sep"></div><div id="srcNav"></div></div>
   </aside>
   <main>
-    <div class="top"><h1 id="title">Toutes les news</h1><span class="sum" id="sum"></span></div>
+    <div class="top"><h1 id="title">Toutes les news</h1><span class="sum" id="sum"></span>
+      <div class="seg" id="seg"><button data-g="day">Par jour</button><button data-g="ai">Par IA</button></div></div>
     <div class="chips" id="chips"></div>
     <div id="feed"></div>
   </main>
@@ -347,12 +348,6 @@ body[data-pal]:not([data-pal="base"]) .chip.on{background:var(--accent);border-c
   <div class="r-foot"><button class="btn" id="rMark"></button><button class="btn" id="rNext2">Suivante →</button></div>
 </div>
 
-<div class="palbar" id="palbar"><b>Palette</b>
-  <button data-pal="base"><i style="background:#8b8b96"></i>Actuelle</button>
-  <button data-pal="indigo"><i style="background:linear-gradient(135deg,#8b8cf8,#c084fc)"></i>Indigo</button>
-  <button data-pal="emeraude"><i style="background:linear-gradient(135deg,#34d399,#22d3ee)"></i>Émeraude</button>
-  <button data-pal="corail"><i style="background:linear-gradient(135deg,#fb8a6a,#fbbf24)"></i>Corail</button>
-</div>
 <div class="toasts" id="toasts"></div>
 
 <script>
@@ -365,7 +360,9 @@ const NEWS = DATA.stories.filter(s => ORDER.includes(s.status));
 const ls = {get:(k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, set:(k, v) => localStorage.setItem(k, JSON.stringify(v))};
 const READ = new Set(ls.get('demoRead', []));
 const saveRead = () => ls.set('demoRead', [...READ]);
-const state = {view:'feed', theme:'all', q:''};
+const state = {view:'feed', theme:'all', q:'', group:ls.get('demoGroup', 'day')};
+// Copie de config/sources.json (ce dossier n'est pas publié sur le site).
+const SOURCES = {"rss": [{"name": "OpenAI", "url": "https://openai.com/news/rss.xml", "type": "officiel", "lang": "en", "ai": true}, {"name": "Google – Blog IA", "url": "https://blog.google/technology/ai/rss/", "type": "officiel", "lang": "en", "ai": true}, {"name": "Google – Gemini", "url": "https://blog.google/products/gemini/rss/", "type": "officiel", "lang": "en", "ai": true}, {"name": "Google DeepMind", "url": "https://deepmind.google/blog/rss.xml", "type": "officiel", "lang": "en", "ai": true}, {"name": "Numerama", "url": "https://www.numerama.com/feed/", "type": "media", "lang": "fr", "ai": false}, {"name": "Frandroid", "url": "https://www.frandroid.com/feed", "type": "media", "lang": "fr", "ai": false}, {"name": "Les Numériques", "url": "https://www.lesnumeriques.com/rss.xml", "type": "media", "lang": "fr", "ai": false}, {"name": "BDM (Blog du Modérateur)", "url": "https://www.blogdumoderateur.com/feed/", "type": "media", "lang": "fr", "ai": false}, {"name": "The Verge – IA", "url": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml", "type": "media", "lang": "en", "ai": true}, {"name": "TechCrunch – IA", "url": "https://techcrunch.com/category/artificial-intelligence/feed/", "type": "media", "lang": "en", "ai": true}, {"name": "9to5Mac", "url": "https://9to5mac.com/feed/", "type": "media", "lang": "en", "ai": false}, {"name": "9to5Google", "url": "https://9to5google.com/feed/", "type": "media", "lang": "en", "ai": false}, {"name": "Simon Willison", "url": "https://simonwillison.net/atom/everything/", "type": "media", "lang": "en", "ai": true}], "sites": ["anthropic.com/news", "claude.com/blog", "support.claude.com (notes de version Claude)", "help.openai.com (notes de version ChatGPT)", "mistral.ai/news", "updates.midjourney.com", "x.ai/news", "klingai.com", "runwayml.com/news", "suno.com/blog", "elevenlabs.io/blog", "machinelearning.apple.com / apple.com/newsroom"], "x": ["@OpenAI", "@ChatGPTapp", "@AnthropicAI", "@claudeai", "@GoogleDeepMind", "@GeminiApp", "@GoogleLabs", "@xai", "@MistralAI", "@perplexity_ai", "@midjourney", "@Kling_ai", "@runwayml", "@SunoMusic", "@elevenlabsio", "@testingcatalog", "@btibor91"]};
 let shown = [], rList = [], rPos = -1;
 const $ = id => document.getElementById(id);
 const CHECK = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
@@ -380,8 +377,9 @@ function renderNav(){
   const items = [{id:'all', label:'Toutes les news', n:unread.length},
     ...DATA.themes.map(t => ({id:t.id, label:t.label, color:t.color, n:unread.filter(s => s.theme === t.id).length})).filter(t => t.n)];
   const readItem = {id:'read', label:'Lues', n:READ.size, icon:CHECK};
-  const isOn = it => it.id === 'read' ? state.view === 'read' : state.view === 'feed' && state.theme === it.id;
-  const go = it => { if (it.id === 'read') state.view = 'read'; else { state.view = 'feed'; state.theme = it.id; } renderNav(); render(true); };
+  const srcItem = {id:'sources', label:'Sources', n:SOURCES.rss.length + SOURCES.sites.length + SOURCES.x.length, icon:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg>'};
+  const isOn = it => it.id === 'read' || it.id === 'sources' ? state.view === it.id : state.view === 'feed' && state.theme === it.id;
+  const go = it => { if (it.id === 'read' || it.id === 'sources') state.view = it.id; else { state.view = 'feed'; state.theme = it.id; } renderNav(); render(true); };
   const btn = (it, cls) => {
     const b = document.createElement('button');
     b.className = cls + (isOn(it) ? ' on' : '');
@@ -392,7 +390,8 @@ function renderNav(){
   const side = $('themes'); side.innerHTML = '';
   items.forEach(it => { side.appendChild(btn(it, 'nav')); if (it.id === 'all') { const s = document.createElement('div'); s.className = 'nav-sep'; side.appendChild(s); } });
   $('readNav').replaceChildren(btn(readItem, 'nav'));
-  $('chips').replaceChildren(...items.map(it => btn(it, 'chip')), btn(readItem, 'chip'));
+  $('srcNav').replaceChildren(btn(srcItem, 'nav'));
+  $('chips').replaceChildren(...items.map(it => btn(it, 'chip')), btn(readItem, 'chip'), btn(srcItem, 'chip'));
 }
 
 // ---- Dates et texte ----
@@ -442,7 +441,7 @@ function card(s, i){
     <div class="meta"><div class="ais">${aiPills(s)}</div>
       ${state.view === 'read' || state.theme === 'all' ? `<span class="theme"><span class="dot" style="--c:${t.color}"></span>${t.label}</span>` : ''}
       ${s.importance >= 3 ? '<span class="hot">Important</span>' : ''}
-      ${noTime(s) ? '' : `<span class="time">${fmtTime(new Date(s.date))}</span>`}</div>
+      <span class="time">${shortWhen(s)}</span></div>
     <div class="main"><div class="txt"><h3>${s.title}</h3><p class="what">${s.quoi}</p></div>
       ${s.img ? `<img class="thumb" loading="lazy" alt="" src="${s.img}" onerror="this.remove()">` : ''}</div>
     <div class="foot"><span class="st"><span class="sdot ${s.status}"></span>${STATUS[s.status]}</span><span>${sources(s)}</span>
@@ -458,7 +457,29 @@ function card(s, i){
 }
 
 // ---- Fil : groupé par jour ; dans chaque jour, « Disponible » d'abord puis « En déploiement » ----
+// Regroupe les variantes d'une même IA (ex. Gemini Live → Gemini).
+const FAMILY = {'Gemini Live':'Gemini', 'GPT Image':'ChatGPT', 'Apple Intelligence / Siri':'Apple', 'Veo / Flow':'Google Flow'};
+const family = s => { const n = aiName(s.ais[0], s); return FAMILY[n] || n; };
+function shortWhen(s){
+  const t = noTime(s) ? '' : fmtTime(new Date(s.date));
+  if (state.group === 'day' && state.view !== 'sources') return t;
+  const diff = dayDiff(s.date);
+  if (diff === 0) return t || 'Aujourd\'hui';
+  if (diff === 1) return 'Hier' + (t ? ' ' + t : '');
+  return new Date(s.date).toLocaleDateString('fr-FR', {day:'numeric', month:'short'});
+}
+const byStatusThenDate = (a, b) => ORDER.indexOf(a.status) - ORDER.indexOf(b.status) || new Date(b.date) - new Date(a.date);
+function section(feed, headHTML, items, animate, cls, id){
+  const h = document.createElement('div'); h.className = 'day' + (cls ? ' ' + cls : ''); h.innerHTML = headHTML; if (id) h.id = id;
+  const g = document.createElement('div'); g.className = 'grid';
+  items.forEach(s => { const c = card(s, shown.length); shown.push(s); if (animate) c.classList.add('in'); g.appendChild(c); });
+  feed.append(h, g);
+}
 function render(animate){
+  const feed = $('feed'); feed.innerHTML = ''; shown = [];
+  $('seg').style.display = state.view === 'sources' ? 'none' : '';
+  $('seg').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.g === state.group));
+  if (state.view === 'sources') return renderSources(feed);
   const q = state.q.trim().toLowerCase();
   const reading = state.view === 'read';
   const list = NEWS.filter(s =>
@@ -467,22 +488,63 @@ function render(animate){
     .sort((a, b) => new Date(b.date) - new Date(a.date));
   $('title').textContent = reading ? 'News lues' : state.theme === 'all' ? 'Toutes les news' : TH[state.theme].label;
   $('sum').textContent = list.length + ' news';
-  const feed = $('feed'); feed.innerHTML = ''; shown = [];
   if (!list.length) {
     feed.innerHTML = `<div class="empty">${q ? 'Aucune news ne correspond.' : reading ? 'Aucune news lue pour l\'instant. Clique sur « ✓ Lu » sur une carte.' : 'Tout est lu 🎉'}</div>`;
+    return;
+  }
+  if (state.group === 'ai') {
+    // Un bloc par IA : celle qui a le plus de news en premier.
+    const groups = new Map();
+    list.forEach(s => { const k = family(s); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(s); });
+    const order = [...groups.entries()].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]));
+    const idx = document.createElement('div'); idx.className = 'aindex';
+    order.forEach(([k, items], i) => {
+      const b = document.createElement('button'); b.innerHTML = `${k}<span class="n">${items.length}</span>`;
+      b.onclick = () => $('ai-' + i).scrollIntoView({behavior:'smooth', block:'start'});
+      idx.appendChild(b);
+    });
+    feed.appendChild(idx);
+    order.forEach(([k, items], i) => section(feed, `${k}<span class="c">${items.length} news</span>`, items.sort(byStatusThenDate), animate, 'aih', 'ai-' + i));
     return;
   }
   const days = new Map();
   list.forEach(s => { const k = new Date(s.date).toDateString(); if (!days.has(k)) days.set(k, []); days.get(k).push(s); });
   days.forEach(items => {
-    items.sort((a, b) => ORDER.indexOf(a.status) - ORDER.indexOf(b.status) || new Date(b.date) - new Date(a.date));
     const [l, sub] = dayLabel(items[0].date);
-    const h = document.createElement('div'); h.className = 'day';
-    h.innerHTML = `${l}${sub ? ` <span class="n">${sub}</span>` : ''}<span class="c">${items.length}</span>`;
-    const g = document.createElement('div'); g.className = 'grid';
-    items.forEach(s => { const c = card(s, shown.length); shown.push(s); if (animate) c.classList.add('in'); g.appendChild(c); });
-    feed.append(h, g);
+    section(feed, `${l}${sub ? ` <span class="n">${sub}</span>` : ''}<span class="c">${items.length}</span>`, items.sort(byStatusThenDate), animate);
   });
+}
+$('seg').querySelectorAll('button').forEach(b => b.onclick = () => { state.group = b.dataset.g; ls.set('demoGroup', state.group); render(true); });
+
+// ---- Onglet Sources ----
+function renderSources(feed){
+  const run = runHours(), searchOn = S.autoUpdates && S.autoSearch;
+  const now = new Date().getHours(), next = run.find(h => h > now) ?? run[0];
+  const hl = a => a.map(h => h + ' h').join(', ');
+  $('title').textContent = 'Sources';
+  $('sum').textContent = `${SOURCES.rss.length + SOURCES.sites.length + SOURCES.x.length} sources`;
+  const host = u => new URL(u).hostname.replace(/^www\./, '');
+  feed.innerHTML = `
+    <div class="how">
+      <div><div class="k">Flux RSS</div><div class="v">${S.autoUpdates ? `${run.length} fois par jour` : 'Désactivés'}</div>
+        <div class="s">${S.autoUpdates ? `${$('sEvery').querySelector(`[value="${S.everyHours}"]`)?.text || ''} + heures obligatoires (${hl(S.mandatoryHours)})` : 'Les mises à jour automatiques sont coupées'}</div></div>
+      <div><div class="k">Recherche web par Claude</div><div class="v">${searchOn ? `${S.searchHours.length} fois par jour` : 'Désactivée'}</div>
+        <div class="s">${searchOn ? `À ${hl(S.searchHours)} · sites sans RSS et comptes X` : 'Ne cherche pas sur le web'}</div></div>
+      <div><div class="k">Prochaine vérification</div><div class="v">${run.length ? `${next <= now ? 'Demain à ' : 'À '}${next === 0 ? 'minuit' : next + ' h'}` : '—'}</div>
+        <div class="s">Dernière : ${fmtTime(latest)}${S.quietOn ? ` · pause de nuit de ${S.quietStart} h à ${S.quietEnd} h` : ''}</div></div>
+    </div>
+    <div class="day">Flux RSS <span class="n">lus à chaque mise à jour</span><span class="c">${SOURCES.rss.length}</span></div>
+    <p class="note">« Généraliste » : site qui ne parle pas que d'IA, on ne garde que les articles qui en parlent.</p>
+    <div class="src-grid">${SOURCES.rss.map(r => `
+      <div class="src"><div class="av">${r.name[0]}</div><div class="tx"><div class="nm">${r.name}</div>
+        <div class="mt">${host(r.url)} · ${r.lang.toUpperCase()}</div></div>
+        <span class="bd">${r.type === 'officiel' ? 'Officiel' : r.ai ? 'Média IA' : 'Généraliste'}</span></div>`).join('')}</div>
+    <div class="day">Sites officiels sans RSS <span class="n">vérifiés par la recherche web</span><span class="c">${SOURCES.sites.length}</span></div>
+    <div class="src-grid">${SOURCES.sites.map(u => { const [d, ...rest] = u.split(' '); return `
+      <div class="src"><div class="av">${d[0].toUpperCase()}</div><div class="tx"><div class="nm">${d}</div>
+        <div class="mt">${rest.join(' ').replace(/[()]/g, '') || 'Site officiel'}</div></div></div>`; }).join('')}</div>
+    <div class="day">Comptes X <span class="n">vérifiés par la recherche web</span><span class="c">${SOURCES.x.length}</span></div>
+    <div class="xs">${SOURCES.x.map(a => `<span>${a}</span>`).join('')}</div>`;
 }
 const q = $('q');
 q.oninput = () => { state.q = q.value; $('search').classList.toggle('has', !!q.value); render(false); };
@@ -600,14 +662,6 @@ run.onclick = () => {
   run.classList.add('busy');
   setTimeout(() => { run.classList.remove('busy'); toast('Mise à jour lancée, résultat dans ~8 min'); }, 1600);
 };
-
-// ---- Palette (essai) ----
-function setPal(p){
-  document.body.dataset.pal = p; ls.set('demoPal', p);
-  document.querySelectorAll('#palbar button').forEach(b => b.classList.toggle('on', b.dataset.pal === p));
-}
-document.querySelectorAll('#palbar button').forEach(b => b.onclick = () => setPal(b.dataset.pal));
-setPal(ls.get('demoPal', 'base'));
 
 renderNav();
 render(true);
