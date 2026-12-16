@@ -303,8 +303,10 @@ main{min-width:0;padding:20px clamp(12px,2vw,28px) 100px}
 .note{color:var(--muted);font-size:12.5px;margin:-4px 0 10px}
 /* ---------- Demander plus de détails ---------- */
 .ask{margin-top:18px}
-.ask-btn{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);font-weight:600;font-size:14px;cursor:pointer;transition:background .2s,border-color .2s}
-.ask-btn:hover{background:var(--hover);border-color:color-mix(in srgb,var(--fg) 25%,var(--line))}
+.ask-btn{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);font-weight:600;font-size:14px;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.ask-btn:hover{background:color-mix(in srgb,var(--accent) 14%,var(--panel));border-color:color-mix(in srgb,var(--accent) 55%,var(--line));color:var(--accent)}
+.ask-btn:hover svg{transform:rotate(18deg) scale(1.1)}
+.ask-btn svg{transition:transform .25s}
 .ask-box{display:none;margin-top:4px}
 .ask.open .ask-btn{display:none}
 .ask.open .ask-box{display:block;animation:pin .25s cubic-bezier(.2,.9,.2,1)}
