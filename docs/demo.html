@@ -669,7 +669,7 @@ function render(animate){
     const order = [...groups.entries()].sort((a, b) => pr(a[0]) - pr(b[0]) || b[1].length - a[1].length || a[0].localeCompare(b[0]));
     order.forEach(([k, items], i) => {
       const h = document.createElement('div'); h.className = 'aih'; h.id = 'ai-' + i;
-      h.innerHTML = `<span class="av">${k[0]}</span>${k}<span class="c">${items.length} news</span>`;
+      h.innerHTML = `<span class="av">${k[0]}</span>${k}`;
       feed.appendChild(h);
       // Mini tri par jour à l'intérieur du bloc
       const days = new Map();
@@ -688,7 +688,7 @@ function render(animate){
   list.forEach(s => { const k = new Date(s.date).toDateString(); if (!days.has(k)) days.set(k, []); days.get(k).push(s); });
   days.forEach(items => {
     const [l, sub] = dayLabel(items[0].date);
-    section(feed, `${l}${sub ? ` <span class="n">${sub}</span>` : ''}<span class="c">${items.length}</span>`, items.sort(byStatusThenDate), animate);
+    section(feed, `${l}${sub ? ` <span class="n">${sub}</span>` : ''}`, items.sort(byStatusThenDate), animate);
   });
 }
 $('seg').querySelectorAll('button').forEach(b => b.onclick = () => { state.group = b.dataset.g; ls.set('demoGroup', state.group); render(true); });
@@ -767,19 +767,19 @@ function renderSources(feed){
         <div class="ask-row"><button class="uv" id="srcAdd">Ajouter</button><button class="btn" id="addClose">Annuler</button></div>
       </div>
     </div>
-    <div class="day">Flux RSS <span class="n">lus à chaque mise à jour</span><span class="c">${SOURCES.rss.length}</span></div>
+    <div class="day">Flux RSS <span class="n">lus à chaque mise à jour</span></div>
     <p class="note">« Généraliste » : site qui ne parle pas que d'IA, on ne garde que les articles qui en parlent.</p>
     <div class="src-grid">${SOURCES.rss.map(r => `
       <div class="src"><div class="av">${r.name[0]}</div><div class="tx"><div class="nm">${r.name}</div>
         <div class="mt">${host(r.url)} · ${r.lang.toUpperCase()}</div></div>
         <span class="bd">${r.type === 'officiel' ? 'Officiel' : r.ai ? 'Média IA' : 'Généraliste'}</span></div>`).join('')}</div>
-    <div class="day">Sites web sans RSS <span class="n">vérifiés par la recherche web</span><span class="c">${SOURCES.sites.length + MYSRC.filter(m => m.kind === 'site').length}</span></div>
+    <div class="day">Sites web sans RSS <span class="n">vérifiés par la recherche web</span></div>
     <div class="src-grid">${MYSRC.map((m, i) => m.kind !== 'site' ? '' : `
       <div class="src mine"><div class="av">${(m.name || m.value)[0].toUpperCase()}</div><div class="tx"><div class="nm">${esc(m.name || m.value)}</div>
         <div class="mt">${m.name ? esc(m.value) + ' · ' : ''}Ajoutée par toi</div></div><button class="del" data-i="${i}" title="Retirer cette source">✕</button></div>`).join('')}${SOURCES.sites.map(u => { const [d, ...rest] = u.split(' '); return `
       <div class="src"><div class="av">${d[0].toUpperCase()}</div><div class="tx"><div class="nm">${d}</div>
         <div class="mt">${rest.join(' ').replace(/[()]/g, '') || 'Site officiel'}</div></div></div>`; }).join('')}</div>
-    <div class="day">Comptes X <span class="n">vérifiés par la recherche web</span><span class="c">${SOURCES.x.length + MYSRC.filter(m => m.kind === 'x').length}</span></div>
+    <div class="day">Comptes X <span class="n">vérifiés par la recherche web</span></div>
     <div class="xs">${MYSRC.map((m, i) => m.kind !== 'x' ? '' : `<span class="mine">${esc(m.value)}<button class="del" data-i="${i}" title="Retirer ce compte">✕</button></span>`).join('')}${SOURCES.x.map(a => `<span>${a}</span>`).join('')}</div>`;
   setupAddSource();
 }
