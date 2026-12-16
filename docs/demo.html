@@ -25,10 +25,19 @@ header{position:sticky;top:0;z-index:20;height:var(--head);display:flex;align-it
   background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:9px;font-weight:650;font-size:15px;letter-spacing:-.01em;white-space:nowrap}
 .logo{width:26px;height:26px;border-radius:7px;background:var(--fg);color:var(--bg);display:grid;place-items:center;font-size:13px}
-.search{flex:1;max-width:460px;margin:0 auto;position:relative}
-.search input{width:100%;height:34px;border-radius:9px;border:1px solid var(--line);background:var(--panel);color:var(--fg);padding:0 12px 0 32px;font:inherit;outline:none}
-.search input:focus{border-color:var(--accent)}
-.search svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--faint)}
+.search{flex:1;max-width:340px;margin:0 auto;position:relative;transition:max-width .3s}
+.search:focus-within{max-width:440px}
+.search input{width:100%;height:32px;border-radius:8px;border:1px solid transparent;background:color-mix(in srgb,var(--fg) 6%,transparent);color:var(--fg);padding:0 40px 0 31px;font:inherit;font-size:13px;outline:none;transition:background .2s,border-color .2s}
+.search input::placeholder{color:var(--faint)}
+.search input:hover{background:color-mix(in srgb,var(--fg) 8%,transparent)}
+.search input:focus{background:var(--panel);border-color:var(--line);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent)}
+.search input::-webkit-search-cancel-button{display:none}
+.search svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--faint);pointer-events:none}
+.search kbd{position:absolute;right:8px;top:50%;transform:translateY(-50%);font:500 11px/1 ui-monospace,Menlo,monospace;color:var(--faint);border:1px solid var(--line);border-radius:5px;padding:3px 6px;pointer-events:none}
+.search .clr{position:absolute;right:6px;top:50%;transform:translateY(-50%);display:none;border:0;background:none;color:var(--faint);cursor:pointer;width:22px;height:22px;border-radius:5px}
+.search .clr:hover{color:var(--fg);background:var(--hover)}
+.search.has kbd{display:none}
+.search.has .clr{display:block}
 .updated{color:var(--muted);font-size:12.5px;white-space:nowrap}
 .ib{height:34px;min-width:34px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 10px;border-radius:9px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-size:13px;font-weight:550}
 .ib:hover{background:var(--hover)}
@@ -57,31 +66,45 @@ main{min-width:0;padding:20px clamp(12px,2vw,28px) 100px}
 .empty{color:var(--muted);padding:40px 0;text-align:center}
 
 /* ---------- Carte ---------- */
-.card{position:relative;isolation:isolate;display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);transition:box-shadow .3s,border-color .3s}
-.meta{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted);min-width:0}
-.meta .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.meta .time{margin-left:auto;color:var(--faint);font-variant-numeric:tabular-nums}
-.hot{color:var(--accent);font-weight:600}
+.card{position:relative;isolation:isolate;display:flex;flex-direction:column;gap:9px;padding:14px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);cursor:pointer;outline:none;transition:box-shadow .3s,border-color .3s}
+.card:focus-visible{border-color:var(--accent)}
+.meta{display:flex;align-items:center;gap:8px;min-width:0}
+.ais{display:flex;gap:5px;min-width:0;overflow:hidden}
+.ai{font-size:12.5px;font-weight:700;letter-spacing:-.005em;color:var(--fg);background:var(--hover);border:1px solid var(--line);padding:2px 8px;border-radius:6px;white-space:nowrap}
+.theme{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--faint);white-space:nowrap}
+.meta .time{margin-left:auto;font-size:12px;color:var(--faint);white-space:nowrap;font-variant-numeric:tabular-nums}
+.hot{font-size:12px;color:var(--accent);font-weight:650;white-space:nowrap}
 .main{display:flex;gap:12px;align-items:flex-start}
 .main .txt{flex:1;min-width:0}
 .card h3{margin:0 0 4px;font-size:14.5px;line-height:1.38;font-weight:600;letter-spacing:-.005em}
 .what{margin:0;color:var(--muted);font-size:13px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .thumb{width:96px;height:64px;flex:0 0 auto;object-fit:cover;border-radius:8px;background:var(--line)}
-.more{display:none;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:8px}
-.more p{margin:0 0 6px}
-.more b{color:var(--fg);font-weight:600}
-.card.open .more{display:block}
-.card.open .what{-webkit-line-clamp:unset}
 .foot{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--faint);margin-top:auto}
-.st{display:inline-flex;align-items:center;gap:5px;color:var(--muted)}
-.st::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--faint)}
-.st.disponible::before{background:var(--ok)}
-.exp{margin-left:auto;border:0;background:none;padding:2px 0;color:var(--muted);font-size:12px;cursor:pointer}
-.exp:hover{color:var(--fg)}
-.foot>span,.exp{white-space:nowrap}
-.exp .s{display:none}
-.exp i{display:inline-block;font-style:normal;transition:transform .2s}
-.card.open .exp i{transform:rotate(180deg)}
+.foot .read{margin-left:auto;color:var(--muted);transition:color .2s}
+.card:hover .read{color:var(--fg)}
+.sdot{width:7px;height:7px;border-radius:50%;background:var(--faint);flex:0 0 auto}
+.sdot.disponible{background:var(--ok)}
+.day .n{color:var(--faint);font-weight:500}
+
+/* ---------- Lecture d'une news (même principe que le panneau Sheet) ---------- */
+.reader{position:fixed;z-index:41;background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .4s cubic-bezier(.2,.9,.2,1)}
+@media (min-width:760px){.reader{top:0;right:0;bottom:0;width:min(600px,100vw);border-radius:16px 0 0 16px;transform:translateX(105%)}}
+@media (max-width:759px){.reader{left:0;right:0;bottom:0;top:5vh;border-radius:18px 18px 0 0;transform:translateY(105%)}}
+.open-reader .reader{transform:none}
+.open-reader .scrim{opacity:1;pointer-events:auto}
+.open-reader,.open-sheet{overflow:hidden}
+.r-head{display:flex;align-items:center;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.r-head .pos{color:var(--faint);font-size:12.5px;margin-right:auto;font-variant-numeric:tabular-nums}
+.ib:disabled{opacity:.35;cursor:default}
+.r-body{flex:1;overflow:auto;padding:22px 26px 40px}
+.r-img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;background:var(--line);margin-bottom:18px}
+.r-body .ai{font-size:14px;padding:4px 11px;border-radius:7px}
+.r-body h2{margin:14px 0 8px;font-size:21px;line-height:1.3;font-weight:680;letter-spacing:-.02em}
+.r-info{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--muted);font-size:12.5px}
+.r-sec{margin-top:24px}
+.r-sec h4{margin:0 0 10px;font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--faint)}
+.r-sec p{margin:0 0 10px;font-size:15px;line-height:1.6}
+@media (max-width:759px){.r-body{padding:18px 18px 40px}.r-body h2{font-size:19px}}
 
 /* Glowing Effect (Aceternity) — le bord s'éclaire sous la souris */
 .card::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;z-index:-1;pointer-events:none;
@@ -106,11 +129,10 @@ main{min-width:0;padding:20px clamp(12px,2vw,28px) 100px}
 }
 @media (max-width:759px){
   .grid{grid-template-columns:1fr}
-  .search{max-width:none}
+  .search,.search:focus-within{max-width:none}
+  .search kbd{display:none}
   .brand b{display:none}
   .thumb{width:80px;height:56px}
-  .exp .l{display:none}.exp .s{display:inline}
-  .off{display:none}
 }
 
 /* ---------- Sheet + Switch (shadcn) ---------- */
@@ -156,10 +178,11 @@ main{min-width:0;padding:20px clamp(12px,2vw,28px) 100px}
 
 <header>
   <div class="brand"><div class="logo">✦</div><b>Veille IA</b></div>
-  <label class="search">
+  <div class="search" id="search">
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-    <input id="q" type="search" placeholder="Rechercher une IA, un sujet…" autocomplete="off">
-  </label>
+    <input id="q" type="search" placeholder="Rechercher…" autocomplete="off">
+    <kbd>/</kbd><button class="clr" id="qClr" type="button" title="Effacer">✕</button>
+  </div>
   <span class="updated" id="updated"></span>
   <button class="ib" id="refresh" title="Actualiser">
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>
@@ -173,8 +196,6 @@ main{min-width:0;padding:20px clamp(12px,2vw,28px) 100px}
   <aside class="side">
     <h5>Thèmes</h5>
     <div id="themes"></div>
-    <h5>Statut</h5>
-    <div id="statuses"></div>
   </aside>
   <main>
     <div class="top"><h1 id="title">Toutes les news</h1><span class="sum" id="sum"></span></div>
@@ -197,70 +218,81 @@ main{min-width:0;padding:20px clamp(12px,2vw,28px) 100px}
   </div>
 </div>
 
+<div class="reader" id="reader" role="dialog" aria-label="News">
+  <div class="r-head">
+    <span class="pos" id="rPos"></span>
+    <button class="ib" id="rPrev" title="Précédente (←)">←</button>
+    <button class="ib" id="rNext" title="Suivante (→)">→</button>
+    <button class="ib" id="rClose" title="Fermer (Échap)">✕</button>
+  </div>
+  <div class="r-body" id="rBody"></div>
+</div>
+
 <div class="toasts" id="toasts"></div>
 
 <script>
 const DATA = {"themes": [{"id": "assistants", "label": "Assistants", "emoji": "💬", "color": "#6366f1"}, {"id": "images", "label": "Images", "emoji": "🎨", "color": "#ec4899"}, {"id": "video", "label": "Vidéo", "emoji": "🎬", "color": "#f97316"}, {"id": "musique", "label": "Musique", "emoji": "🎵", "color": "#14b8a6"}, {"id": "voix", "label": "Voix", "emoji": "🎙️", "color": "#eab308"}, {"id": "quotidien", "label": "Quotidien", "emoji": "🧰", "color": "#22c55e"}], "stories": [{"id": "403b79ce7ae0", "title": "Gemini pour la maison : réponses plus courtes et affichages plus visuels sur Nest Hub", "theme": "assistants", "ais": ["Gemini"], "status": "en_deploiement", "importance": 2, "quoi": "Gemini for Home, l'assistant de Google pour la maison, reçoit des réponses plus concises et des réponses plus visuelles sur les écrans Nest Hub. Le texte mentionne aussi une fonction « Santa » sans la détailler. Côté application Gemini, un nouveau mode de discussion continue, appelé « Gemini agent », peut t'écrire de lui-même, sans que tu lances la conversation.", "change": "Si ces changements se confirment, les réponses devraient être plus rapides à lire ou à écouter, et les écrans Nest Hub devraient afficher davantage d'informations utiles en un coup d'œil. L'article ne donne ni exemple concret ni chiffre, donc la différence réelle reste à vérifier. Le « Gemini agent » peut être utile si tu veux des rappels ou des suivis sans devoir penser à relancer la conversation.", "date": "2026-12-16T20:12:00.000Z", "img": "https://9to5google.com/wp-content/uploads/sites/4/2025/12/Gemini-for-Home-Nest-Display-1.jpg?quality=82&strip=all&w=1600", "n": 1, "off": false}, {"id": "057414f2b5dc", "title": "Gemini Live devient plus naturel sur mobile, et un modèle peut voir et parler à la fois", "theme": "voix", "ais": ["Gemini", "Gemini Live"], "status": "en_deploiement", "importance": 3, "quoi": "Google annonce deux nouveaux modèles de conversation vocale. Gemini Live Duplex 1 peut voir, écouter et parler en même temps : tu peux réfléchir à voix haute, montrer ce que tu regardes et l'interrompre, sans attendre ton tour. Gemini Live 1 est la version mise à jour de Gemini Live dans l'application : voix plus chaleureuse, et capacité à finir une tâche même après que tu as raccroché.", "change": "Avant, il fallait attendre que l'IA finisse de parler, et si tu la coupais, elle s'arrêtait brusquement. Avec Duplex, tu peux dire « oui » ou « attends » sans la couper net, et elle peut te reprendre en plein raisonnement. Au quotidien, tu peux par exemple faire un brainstorming à voix haute ou montrer un croquis ou un écran pour avoir un retour en direct. Duplex est surtout optimisé pour l'anglais.", "date": "2026-12-16T20:00:00.000Z", "img": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini-live-duplex-1-and-gemini-live-1-bundle.width-1300_xoCI79j.png", "n": 3, "off": true}, {"id": "5e3329be4c56", "title": "Muse, l'agent IA de Meta, arrive sur les lunettes Meta en bêta aux États-Unis", "theme": "assistants", "ais": ["Meta AI"], "status": "en_test", "importance": 2, "quoi": "Muse, l'agent IA de Meta, arrive sur les lunettes connectées de Meta. Tu lui parles à voix haute, et tu l'actives avec le nom que tu lui as donné (c'est le « mot de réveil »). Il peut utiliser la caméra et le micro des lunettes, et travailler en tâche de fond avant de revenir vers toi une fois le travail terminé.", "change": "Avant, les lunettes Meta proposaient déjà une aide IA, mais Muse ajoute une personnalisation plus poussée, la continuité de tes conversations entre tes appareils, et la connexion à des services tiers. Tu n'as plus besoin de sortir ton téléphone pour lui parler ou lui montrer ce que tu regardes. Meta cite comme exemples un suivi d'entraînement, l'enregistrement de tes repas, la prise de rendez-vous ou l'achat d'un produit que tu regardes ; pour les infos sensibles, il faut quand même déverrouiller ton téléphone.", "date": "2026-12-16T18:30:00.000Z", "img": "https://techcrunch.com/wp-content/uploads/2026/09/mark-zuckerberg-ray-bans.png?resize=1200,653", "n": 3, "off": false}, {"id": "25b9ac3f1302", "title": "Gemini Notebook ajoute des résumés audio avec musique et jusqu'à 10 voix", "theme": "assistants", "ais": ["Gemini"], "status": "en_deploiement", "importance": 2, "quoi": "Gemini Notebook reçoit une nouvelle version de ses « Audio Overviews », ces résumés audio générés à partir de tes contenus. Ils peuvent maintenant inclure de la musique et faire parler jusqu'à 10 intervenants. L'article ne détaille pas davantage le fonctionnement.", "change": "L'article ne précise pas la différence avec la version précédente. Tu peux l'écouter comme une discussion audio plutôt que de lire tes documents. Son utilité concrète dépendra de ce que tu fais avec tes notes ou sources.", "date": "2026-12-16T18:06:43.000Z", "img": "https://9to5google.com/wp-content/uploads/sites/4/2026/12/Gemini-Notebook-Immersive-Audio-Overviews.jpg?quality=82&strip=all&w=1600", "n": 1, "off": false}, {"id": "eac79efaf805", "title": "Claude propose une nouvelle façon de réduire tes connexions à retenir", "theme": "assistants", "ais": ["Claude"], "status": "en_test", "importance": 1, "quoi": "Selon le seul titre de la source, Claude aurait une nouvelle méthode pour te demander moins de mots de passe ou de connexions à retenir. Le texte ne détaille pas comment cela fonctionne. Non précisé.", "change": "Si la nouveauté se confirme, tu aurais moins de connexions à gérer quand tu utilises Claude. Le texte ne dit pas de combien ni dans quelles situations. Non précisé.", "date": "2026-12-16T16:59:25.000Z", "img": "https://9to5mac.com/wp-content/uploads/sites/6/2026/12/sign-in-with-claude-plugins.png?w=1600", "n": 1, "off": false}, {"id": "25e43b5a4896", "title": "Photoshop et Lightroom peuvent désormais couper l'IA générative", "theme": "images", "ais": ["Autre"], "status": "disponible", "importance": 2, "quoi": "Adobe ajoute un réglage qui désactive toutes les fonctions d'IA générative dans Photoshop et Lightroom. Concrètement, Remplissage génératif (Generative Fill), Expansion générative (Generative Expand) et Suppression générative (Generative Remove, dans Lightroom) ne sont plus utilisables. Les outils d'IA qui ne génèrent rien, comme Sélection du sujet (Select Subject) ou Masquage, restent disponibles.", "change": "Avant, ces fonctions étaient toujours là, et certains photographes évitaient même les nouvelles versions du logiciel. Maintenant, tu choisis de les couper, et tu gardes les outils classiques de retouche. Dans Photoshop, les fonctions coupées restent visibles mais grisées, ce qui permet de voir lesquelles utilisent l'IA. Adobe prévient que ce n'est qu'une première étape : il promet de pouvoir désactiver les fonctions une par une plus tard.", "date": "2026-12-16T14:00:00.000Z", "img": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/GenAI_Setting_Hero.png?quality=90&strip=all&crop=0,0,100,100", "n": 2, "off": false}, {"id": "6ed63faabc21", "title": "ChatGPT Skydive : tu dictes et il fait les clics à ta place sur ton Mac", "theme": "assistants", "ais": ["ChatGPT"], "status": "disponible", "importance": 2, "quoi": "Skydive est un mode de contrôle vocal de l'application de bureau ChatGPT. Il regarde ton écran, bouge son propre curseur et fait les actions à ta place, comme remplir un tableur ou trouver un réglage système. Il te répond avec de courtes bulles à l'écran, et tu peux l'arrêter à tout moment.", "change": "Au lieu de cliquer partout, tu décris ce que tu veux à voix haute et Skydive s'en charge sans te parler. Dans le test du Verge, il a saisi des dépenses ligne par ligne pendant que le journaliste lisait son relevé de carte, plus vite qu'à la main. Attention : il consomme beaucoup de calcul, et quelques heures de tableur ont épuisé 75 % du quota hebdomadaire de l'abonnement Pro, donc mieux vaut le garder pour des tâches précises.", "date": "2026-12-15T23:54:49.000Z", "img": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/DSC04473_processed.jpg?quality=90&strip=all&crop=0,0,100,100", "n": 2, "off": false}, {"id": "69595733d577", "title": "Gemini peut faire des tâches à ta place sur ton Mac, sans abonnement", "theme": "assistants", "ais": ["Gemini"], "status": "disponible", "importance": 2, "quoi": "Gemini peut exécuter des tâches répétitives sur ton ordinateur Mac, comme remplir des formulaires web à partir d'un PDF, retoucher des photos en lot ou vérifier des prix. Il travaille dans une fenêtre en arrière-plan, et tu peux suivre l'avancée dans ton chat grâce à un aperçu en direct.", "change": "Cette fonction était réservée aux abonnés payants (AI Plus, Pro, Ultra) à son lancement le mois dernier ; elle est maintenant gratuite, mais seulement en anglais et pour les comptes Google personnels. Au quotidien, elle peut te faire gagner du temps sur les tâches répétitives, par exemple comparer des frais d'envoi ou préparer des annonces de revente à partir d'un dossier de photos.", "date": "2026-12-15T21:45:14.000Z", "img": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/04/Gemini-for-MacOS.webp?quality=90&strip=all&crop=0,0,100,100", "n": 1, "off": false}, {"id": "823df5f7f001", "title": "iOS 27.3 donne à l'app Notes d'Apple une nouvelle fonction sur iPhone", "theme": "quotidien", "ais": ["Autre"], "status": "disponible", "importance": 1, "quoi": "Avec la version iOS 27.3, Apple a ajouté à l'application Notes ce que 9to5Mac présente comme un « nouvel atout puissant ». L'article fourni ne dit pas en quoi consiste cet atout : Non précisé.", "change": "Non précisé. Les éléments fournis ne décrivent pas la fonction ni ce qu'elle apporte par rapport à avant. Le titre seul ne permet pas de savoir si elle sert au quotidien.", "date": "2026-12-15T20:52:43.000Z", "img": "https://9to5mac.com/wp-content/uploads/sites/6/2026/06/apple-calendar-app-icon-ios-27.jpg?quality=82&strip=all&w=1600", "n": 2, "off": false}, {"id": "040068d22eec", "title": "Claude : Anthropic lance Explore pour partager tes créations", "theme": "assistants", "ais": ["Claude"], "status": "disponible", "importance": 1, "quoi": "Anthropic, la société qui fait Claude, a lancé un espace appelé Explore, où l'on peut partager les créations faites avec Claude. Le titre indique aussi qu'on peut réserver son nom d'utilisateur (username). Le texte reçu ne détaille pas le fonctionnement.", "change": "Non précisé. L'article reçu parle surtout d'autre chose (iOS 27.4 bêta), donc je n'ai pas de détail sur ce que ça change concrètement pour toi.", "date": "2026-12-15T20:23:05.000Z", "img": "https://9to5mac.com/wp-content/uploads/sites/6/2026/07/claude.webp?w=1600", "n": 1, "off": false}, {"id": "8ea303fd2d60", "title": "Apple teste une recherche par IA dans Apple Music et l'App Store", "theme": "quotidien", "ais": ["Apple Intelligence / Siri"], "status": "en_test", "importance": 1, "quoi": "Apple testerait une nouvelle façon de chercher par IA dans Apple Music (la musique) et dans l'App Store (les applications). L'info vient du titre de l'article et d'un court extrait : le texte ne détaille pas comment la recherche fonctionne.", "change": "Non précisé : le texte ne dit pas ce que cette recherche apporte de plus que la recherche actuelle. Si Apple la garde, tu pourrais peut-être trouver plus vite un morceau ou une appli, mais rien n'est confirmé.", "date": "2026-12-15T20:14:07.000Z", "img": "https://9to5mac.com/wp-content/uploads/sites/6/2026/12/ios-27-4-ask-music-app-store-ai.jpg?quality=82&strip=all&w=1600", "n": 1, "off": false}, {"id": "ae32fbd774cb", "title": "Lyria 4 : Google crée une chanson à partir de tes enregistrements et la retouche", "theme": "musique", "ais": ["Lyria", "Gemini"], "status": "en_deploiement", "importance": 2, "quoi": "Lyria 4 est le nouveau modèle de musique de Google. Tu peux partir de tes propres enregistrements (un rythme de batterie, un riff de guitare, un air fredonné) et il construit un morceau autour, après avoir préparé un plan de la chanson (intro, couplet, refrain, pont, outro). Tu peux ensuite réécrire un passage, remplacer un instrument ou changer le style sans tout recommencer.", "change": "Avant, il fallait retaper une consigne et repartir de zéro si un détail ne te plaisait pas ; là, tu ne retouches que le passage qui gêne, et le reste ne bouge pas. Les morceaux peuvent durer jusqu'à 5 minutes, et les paroles peuvent être traduites (français compris) en gardant la voix et le rythme. Les petites retouches dans un mix très chargé et les réglages fins de mixage sont encore en cours d'amélioration.", "date": "2026-12-15T18:01:30.000Z", "img": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/lyria_blog_social-share_16-9.width-1300.png", "n": 1, "off": true}, {"id": "116f61e384ea", "title": "Google Flow peut maintenant créer une vidéo de 60 secondes dans un seul chat", "theme": "video", "ais": ["Veo / Flow", "Lyria"], "status": "en_test", "importance": 2, "quoi": "Le nouvel agent de Google Flow t'aide à construire une vidéo en plusieurs plans, jusqu'à 60 secondes. Tu décris ton idée en langage courant, et il propose la liste des plans, crée les images, ajoute la voix off et synchronise une musique de fond (générée avec Lyria) sur chaque coupe. Tout se passe dans une seule conversation.", "change": "Tu peux corriger un seul plan, changer le texte d'un titre ou ajuster le timing de la voix off sans tout refaire depuis le début. Tu peux aussi envoyer ton logo ou tes visuels dans le chat pour qu'ils apparaissent tels quels dans la vidéo. Pour un petit clip de présentation de produit ou de campagne, cela peut te faire gagner beaucoup de temps.", "date": "2026-12-15T18:00:00.000Z", "img": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/GoogleFlowAgent_BlogHero_FINAL_.max-600x600.format-webp.webp", "n": 1, "off": true}, {"id": "596894ac2d3e", "title": "ChatGPT s'invite dans « NORAD Tracks Santa » avec 3 activités de Noël en famille", "theme": "assistants", "ais": ["ChatGPT"], "status": "disponible", "importance": 1, "quoi": "OpenAI et NORAD (l'organisme américain qui suit la tournée du Père Noël chaque année) ont ajouté trois activités créatives utilisant ChatGPT. Tu peux habiller un lutin et en faire un coloriage à imprimer, personnaliser un jouet et voir à quoi il pourrait ressembler, ou compléter un conte connu (comme Casse-Noisette ou Un chant de Noël) puis demander à ChatGPT de continuer l'histoire à lire à voix haute.", "change": "Tu as désormais une activité prête à l'emploi pour occuper les enfants pendant les fêtes, sans rien préparer toi-même. Le coloriage à imprimer et l'histoire à lire ensemble sont des idées concrètes pour des moments en famille. Les textes ne précisent pas les limites d'utilisation de ces activités ni si elles sont gratuites.", "date": "2026-12-14T20:00:00.000Z", "img": "https://images.ctfassets.net/kftzwdyauwt9/3qAK7ydYzWLqLz2V7SA735/25c75cfd76c2c2ea4ace4556296e4e97/norad-tracks-santa-2026-social.jpg?w=1600&h=900&fit=fill", "n": 1, "off": true}, {"id": "250fe17bbcbb", "title": "ChatGPT peut maintenant piloter ton Mac à la voix ou au texte (abonnés Pro)", "theme": "assistants", "ais": ["ChatGPT"], "status": "en_deploiement", "importance": 2, "quoi": "Skydive est une nouvelle façon d'utiliser ton ordinateur avec ChatGPT : tu dis ou tu tapes ce que tu veux, et l'IA le fait à l'écran en direct. Elle voit ton écran, clique, tape et navigue dans tes applications, et tu peux suivre ce qu'elle fait, lui donner des consignes ou changer de direction en cours de route. Elle peut aussi afficher des indications par-dessus l'écran, par exemple te montrer où cliquer.", "change": "OpenAI annonce une vitesse plus de 10 fois supérieure à l'ancienne fonction d'utilisation de l'ordinateur de ChatGPT. Sur un test de tâches dans des logiciels de bureau, elle met environ 2 minutes par tâche contre 11 minutes avant, avec une précision similaire. Au quotidien, elle peut t'apprendre une manipulation dans un logiciel de retouche photo, ou gérer à ta place les étapes que tu connais déjà, et elle attend quelques secondes avant d'envoyer un message ou de supprimer des fichiers définitivement.", "date": "2026-12-14T18:00:00.000Z", "img": "https://images.ctfassets.net/kftzwdyauwt9/6y5aYY5EyCijGgcWMLBTyH/741474c664d176a852c575a1244b08ef/meet-skydive-open-graph.png?w=1600&h=900&fit=fill", "n": 1, "off": true}, {"id": "b787bb1601ee", "title": "Gemini Live continue tes tâches pendant que tu parles, même après avoir raccroché", "theme": "voix", "ais": ["Gemini Live"], "status": "en_deploiement", "importance": 2, "quoi": "Gemini Live, la conversation vocale de Gemini, peut traiter plusieurs demandes en même temps pendant que tu parles. Tu peux montrer ce que filme ta caméra ou ton écran, et Gemini range les informations dans Google Docs ou Google Sheets. Une fois la tâche finie, il t'envoie une notification, même si tu as raccroché ou verrouillé ton téléphone.", "change": "Avant, Gemini restait silencieux le temps qu'une étape se termine, puis répondait. Maintenant tu peux enchaîner plusieurs demandes à la voix, les mains libres, par exemple en cuisinant ou en te préparant le matin. Ça peut servir à trier des objets photographiés dans un tableur, comparer des vols sur ton écran ou préparer un week-end en parlant.", "date": "2026-12-14T17:00:00.000Z", "img": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/thumbnail_2784x1566_gemini-4-ac.max-600x600.format-webp.webp", "n": 2, "off": true}, {"id": "cb6abc3bd12f", "title": "Commander un cadeau avec une image créée dans ChatGPT (États-Unis uniquement)", "theme": "images", "ais": ["GPT Image"], "status": "en_deploiement", "importance": 1, "quoi": "Tu crées une image dans ChatGPT, puis tu la fais imprimer sur un produit personnalisé, comme un cadeau. L'impression et l'envoi sont assurés par le partenaire Fourthwall. Tu vois la date de livraison estimée au moment du paiement.", "change": "Tu n'as pas besoin de transférer ton image vers un autre site d'impression : tout se fait depuis ChatGPT. Pour l'instant, la commande n'est ouverte qu'aux États-Unis, donc elle n'est pas accessible depuis la France d'après le texte.", "date": "2026-12-14T00:00:00.000Z", "img": "/og-image.png", "n": 1, "off": true}, {"id": "c9f9f4414357", "title": "Claude : connexion aux plug-ins avec ton compte Claude (bêta)", "theme": "assistants", "ais": ["Claude"], "status": "en_test", "importance": 1, "quoi": "Tu peux maintenant t'inscrire ou te connecter aux plug-ins compatibles (des modules complémentaires qui ajoutent des fonctions à Claude) directement avec ton compte Claude. La fonction est en bêta, c'est-à-dire en phase de test. Le titre de l'annonce parle aussi de widgets sur l'écran d'accueil sur iPhone, iPad et Android, mais le texte ne les décrit pas.", "change": "Tu n'as plus besoin de gérer une connexion séparée pour chaque plug-in : ton compte Claude suffit, ce qui fait une connexion de moins à gérer. Le texte ne précise pas quels plug-ins sont concernés, ni ce que font les widgets annoncés dans le titre (Non précisé). Pour l'instant, retiens surtout la simplification du compte.", "date": "2026-12-14T00:00:00.000Z", "img": "https://assets.claude.com/f66071070c4701ea2c37fc01b3c0f83623cf29d3.jpg?w=2400&h=1260&fit=crop", "n": 1, "off": true}, {"id": "2f202235d039", "title": "Kling 4.5 Preview crée des vidéos de 45 secondes d'un seul tenant", "theme": "video", "ais": ["Kling"], "status": "disponible", "importance": 2, "quoi": "Kling 4.5 Preview est une version d'essai (préversion) du nouveau modèle de Kling, un générateur de vidéos par IA. Il peut créer jusqu'à 45 secondes de vidéo en une seule fois, en suivant des consignes détaillées sur l'ordre des plans, les actions et le rythme, avec un texte pouvant aller jusqu'à 16 000 tokens (unité de texte utilisée par l'IA). Il gère aussi mieux les mouvements de caméra, les dialogues dans plusieurs langues et la musique.", "change": "Le texte ne donne pas les durées ni la qualité des versions précédentes, donc la comparaison n'est pas possible. Le nouveau mode Brouillon (Draft Mode) permet de tester une idée en 480p, à moindre coût, puis de générer la version finale en 1080p. Tu peux t'en servir pour une petite scène, un clip ou une courte histoire avec dialogues, et le français fait partie des 18 nouvelles langues prises en charge.", "date": "2026-12-14T00:00:00.000Z", "img": "https://static-44.klingai-cdn-aws.com/kling-blog/file/c9b0714088d7dcb8b5c2d0881f403940d8d250b4752b3e1d4b0c0446d6138850.png", "n": 1, "off": true}, {"id": "f36ccc7c2cf3", "title": "Siri AI (bêta) : elle peut trier tes mails, photos et agenda si tu le lui demandes", "theme": "assistants", "ais": ["Apple Intelligence / Siri"], "status": "en_test", "importance": 2, "quoi": "Siri AI est la version plus poussée de Siri, basée sur Apple Intelligence (l'ensemble des fonctions IA d'Apple). Avec les mises à jour 27.3, elle peut agir dans tes apps : ranger ta boîte mail (jusqu'à 1 000 messages à la fois), classer des photos, déplacer un rendez-vous en conflit, trier ou fermer des onglets Safari, retrouver des infos dans tes messages vocaux ou tes anciennes conversations avec Siri. Elle peut aussi répondre à des questions sur ce qui est affiché à l'écran.", "change": "Au lieu de faire toi-même chaque tri ou chaque recherche, tu peux le demander à Siri, ce qui peut faire gagner du temps sur les tâches répétitives. Par exemple, elle peut retrouver le restaurant recommandé la semaine dernière ou donner l'horaire mis à jour d'un rendez-vous médical à partir d'un message vocal. Limites à connaître : certaines fonctions tournent sur les serveurs d'Apple et sont soumises à une limite d'usage quotidienne ; un accès élargi est réservé à certains forfaits iCloud+.", "date": "2026-12-14T00:00:00.000Z", "img": "https://www.apple.com/newsroom/images/2026/12/things-to-try-with-siri-ai/tile/Apple-Siri-prompts-hero-lp.jpg.og.jpg?202612161415", "n": 1, "off": true}]};
 const TH = Object.fromEntries(DATA.themes.map(t => [t.id, t]));
-const STATUS = {disponible:"Disponible", en_deploiement:"En déploiement", en_test:"En test", annonce:"Annoncé"};
-const state = {theme:'all', status:'all', q:''};
+const STATUS = {disponible:"Disponible", en_deploiement:"En déploiement", annonce:"Annoncé"};
+const ORDER = Object.keys(STATUS);
+// Les news « en test » ne sont pas affichées.
+const NEWS = DATA.stories.filter(s => ORDER.includes(s.status));
+const state = {theme:'all', q:''};
+let shown = [], pos = -1;
 const $ = id => document.getElementById(id);
 const fmtTime = d => d.toLocaleTimeString('fr-FR', {hour:'2-digit', minute:'2-digit'});
 
 // ---- Filtres (barre latérale + pastilles mobile) ----
-const count = (key, val) => DATA.stories.filter(s => s[key] === val).length;
-const themes = [{id:'all', label:'Toutes les news', n:DATA.stories.length},
-  ...DATA.themes.map(t => ({id:t.id, label:t.label, color:t.color, n:count('theme', t.id)})).filter(t => t.n)];
-const statuses = [{id:'all', label:'Tous', n:DATA.stories.length},
-  ...Object.keys(STATUS).map(k => ({id:k, label:STATUS[k], n:count('status', k)})).filter(s => s.n)];
-
-function navButtons(box, items, key, cls){
+const themes = [{id:'all', label:'Toutes les news', n:NEWS.length},
+  ...DATA.themes.map(t => ({id:t.id, label:t.label, color:t.color, n:NEWS.filter(s => s.theme === t.id).length})).filter(t => t.n)];
+function navButtons(box, items, cls){
   box.innerHTML = '';
   items.forEach(it => {
     const b = document.createElement('button');
-    b.className = cls + (state[key] === it.id ? ' on' : '');
-    b.innerHTML = (it.color ? `<span class="dot" style="--c:${it.color}"></span>` : '') + `${it.label}` + (cls === 'nav' ? `<span class="n">${it.n}</span>` : '');
-    b.onclick = () => { state[key] = it.id; renderNav(); render(true); };
+    b.className = cls + (state.theme === it.id ? ' on' : '');
+    b.innerHTML = (it.color ? `<span class="dot" style="--c:${it.color}"></span>` : '') + it.label + (cls === 'nav' ? `<span class="n">${it.n}</span>` : '');
+    b.onclick = () => { state.theme = it.id; renderNav(); render(true); };
     box.appendChild(b);
   });
 }
 function renderNav(){
-  navButtons($('themes'), themes, 'theme', 'nav');
-  navButtons($('statuses'), statuses, 'status', 'nav');
-  navButtons($('chips'), themes.map(t => t.id === 'all' ? {...t, label:'Tout'} : t), 'theme', 'chip');
+  navButtons($('themes'), themes, 'nav');
+  navButtons($('chips'), themes.map(t => t.id === 'all' ? {...t, label:'Tout'} : t), 'chip');
 }
 
-// ---- Fil d'actu groupé par jour ----
-const latest = new Date(Math.max(...DATA.stories.map(s => +new Date(s.date))));
+// ---- Dates et texte ----
+const latest = new Date(Math.max(...NEWS.map(s => +new Date(s.date))));
 $('updated').textContent = 'Mis à jour à ' + fmtTime(latest);
-function dayLabel(d){
-  const a = new Date(latest); a.setHours(0,0,0,0);
-  const b = new Date(d); b.setHours(0,0,0,0);
+function when(iso, long){
+  const d = new Date(iso), a = new Date(latest), b = new Date(d);
+  a.setHours(0,0,0,0); b.setHours(0,0,0,0);
   const diff = Math.round((a - b) / 864e5);
-  const long = d.toLocaleDateString('fr-FR', {weekday:'long', day:'numeric', month:'long'});
-  if (diff === 0) return ['Aujourd\'hui', long];
-  if (diff === 1) return ['Hier', long];
-  return [long.charAt(0).toUpperCase() + long.slice(1), ''];
+  if (diff === 0) return (long ? 'Aujourd\'hui à ' : '') + fmtTime(d);
+  if (diff === 1) return 'Hier' + (long ? ' à ' : ' ') + fmtTime(d);
+  return d.toLocaleDateString('fr-FR', long ? {weekday:'long', day:'numeric', month:'long'} : {day:'numeric', month:'short'});
 }
+// Une ligne par phrase.
+const lines = txt => txt.split(/(?<=[.!?…])\s+(?=[A-ZÀ-ÖØ-Þ«"(0-9])/).map(p => `<p>${p}</p>`).join('');
+const aiPills = s => s.ais.map(a => `<span class="ai">${a}</span>`).join('');
+const sources = s => `${s.n} source${s.n > 1 ? 's' : ''}${s.off ? ' · officielle' : ''}`;
 
+// ---- Cartes ----
 function card(s, i){
   const t = TH[s.theme] || {color:'#888', label:s.theme};
   const c = document.createElement('article');
   c.className = 'card';
+  c.tabIndex = 0;
   c.style.setProperty('--i', i);
   c.innerHTML = `
-    <div class="meta"><span class="dot" style="--c:${t.color}"></span>
-      <span class="t">${t.label} · ${s.ais.join(', ')}</span>
+    <div class="meta"><div class="ais">${aiPills(s)}</div>
+      ${state.theme === 'all' ? `<span class="theme"><span class="dot" style="--c:${t.color}"></span>${t.label}</span>` : ''}
       ${s.importance >= 3 ? '<span class="hot">Important</span>' : ''}
-      <span class="time">${fmtTime(new Date(s.date))}</span></div>
+      <span class="time">${when(s.date)}</span></div>
     <div class="main"><div class="txt"><h3>${s.title}</h3><p class="what">${s.quoi}</p></div>
       ${s.img ? `<img class="thumb" loading="lazy" alt="" src="${s.img}" onerror="this.remove()">` : ''}</div>
-    <div class="more"><p><b>Ce que ça change :</b> ${s.change}</p></div>
-    <div class="foot"><span class="st ${s.status}">${STATUS[s.status] || s.status}</span>
-      <span>${s.n} source${s.n > 1 ? 's' : ''}${s.off ? '<span class="off"> · officielle</span>' : ''}</span>
-      <button class="exp"><span class="l">Ce que ça change</span><span class="s">Détails</span> <i>▾</i></button></div>`;
-  const exp = c.querySelector('.exp');
-  exp.onclick = () => c.classList.toggle('open');
+    <div class="foot"><span>${sources(s)}</span><span class="read">Lire →</span></div>`;
+  c.onclick = () => openReader(i);
+  c.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openReader(i); } };
   c.addEventListener('pointermove', e => {
     const r = c.getBoundingClientRect();
     c.style.setProperty('--x', (e.clientX - r.left) + 'px'); c.style.setProperty('--y', (e.clientY - r.top) + 'px');
@@ -268,35 +300,64 @@ function card(s, i){
   return c;
 }
 
+// ---- Fil : d'abord « Disponible », puis « En déploiement » ----
 function render(animate){
   const q = state.q.trim().toLowerCase();
-  const list = DATA.stories.filter(s =>
+  const list = NEWS.filter(s =>
     (state.theme === 'all' || s.theme === state.theme) &&
-    (state.status === 'all' || s.status === state.status) &&
     (!q || (s.title + ' ' + s.quoi + ' ' + s.ais.join(' ')).toLowerCase().includes(q)));
   $('title').textContent = state.theme === 'all' ? 'Toutes les news' : TH[state.theme].label;
   $('sum').textContent = list.length + ' news';
-  const feed = $('feed'); feed.innerHTML = '';
+  const feed = $('feed'); feed.innerHTML = ''; shown = [];
   if (!list.length) { feed.innerHTML = '<div class="empty">Aucune news ne correspond.</div>'; return; }
-  const groups = new Map();
-  list.forEach(s => { const k = new Date(s.date).toDateString(); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(s); });
-  let i = 0;
-  groups.forEach(items => {
-    const [l, sub] = dayLabel(new Date(items[0].date));
+  ORDER.forEach(st => {
+    const items = list.filter(s => s.status === st).sort((a, b) => new Date(b.date) - new Date(a.date));
+    if (!items.length) return;
     const h = document.createElement('div'); h.className = 'day';
-    h.innerHTML = `${l}${sub ? ` <span>${sub}</span>` : ''}`;
+    h.innerHTML = `<span class="sdot ${st}"></span>${STATUS[st]} <span class="n">${items.length}</span>`;
     const g = document.createElement('div'); g.className = 'grid';
-    items.forEach(s => { const c = card(s, i++); if (animate) c.classList.add('in'); g.appendChild(c); });
+    items.forEach(s => { const c = card(s, shown.length); shown.push(s); if (animate) c.classList.add('in'); g.appendChild(c); });
     feed.append(h, g);
   });
 }
-$('q').oninput = e => { state.q = e.target.value; render(false); };
+const q = $('q');
+q.oninput = () => { state.q = q.value; $('search').classList.toggle('has', !!q.value); render(false); };
+$('qClr').onclick = () => { q.value = ''; q.oninput(); q.focus(); };
+addEventListener('keydown', e => {
+  if (e.key === '/' && document.activeElement !== q) { e.preventDefault(); q.focus(); }
+  if (e.key === 'Escape' && document.activeElement === q) { q.value ? $('qClr').click() : q.blur(); }
+});
+
+// ---- Lecture d'une news ----
+function openReader(i){
+  pos = i; const s = shown[i], t = TH[s.theme] || {color:'#888', label:s.theme};
+  $('rPos').textContent = `${i + 1} / ${shown.length}`;
+  $('rPrev').disabled = i === 0; $('rNext').disabled = i === shown.length - 1;
+  $('rBody').innerHTML = `
+    ${s.img ? `<img class="r-img" alt="" src="${s.img}" onerror="this.remove()">` : ''}
+    <div class="ais">${aiPills(s)}</div>
+    <h2>${s.title}</h2>
+    <div class="r-info"><span class="sdot ${s.status}"></span>${STATUS[s.status]} · ${t.label} · ${when(s.date, true)} · ${sources(s)}${s.importance >= 3 ? ' · <span class="hot">Important</span>' : ''}</div>
+    <div class="r-sec"><h4>Ce que ça fait</h4>${lines(s.quoi)}</div>
+    <div class="r-sec"><h4>Ce que ça change pour toi</h4>${lines(s.change)}</div>`;
+  $('rBody').scrollTop = 0;
+  document.body.classList.add('open-reader');
+}
+const closeAll = () => document.body.classList.remove('open-reader', 'open-sheet');
+$('rPrev').onclick = () => pos > 0 && openReader(pos - 1);
+$('rNext').onclick = () => pos < shown.length - 1 && openReader(pos + 1);
+$('rClose').onclick = closeAll;
 
 // ---- Paramètres ----
-const sheet = v => document.body.classList.toggle('open-sheet', v);
-$('openSettings').onclick = () => sheet(true);
-$('close').onclick = $('scrim').onclick = () => sheet(false);
-addEventListener('keydown', e => { if (e.key === 'Escape') sheet(false); });
+$('openSettings').onclick = () => document.body.classList.add('open-sheet');
+$('close').onclick = $('scrim').onclick = closeAll;
+addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeAll();
+  if (document.body.classList.contains('open-reader')) {
+    if (e.key === 'ArrowLeft') $('rPrev').click();
+    if (e.key === 'ArrowRight') $('rNext').click();
+  }
+});
 
 // ---- Toasts ----
 function toast(msg){
@@ -305,7 +366,7 @@ function toast(msg){
   setTimeout(() => { t.classList.add('out'); setTimeout(() => t.remove(), 300); }, 2400);
 }
 $('save').onclick = () => toast('✓ Paramètres enregistrés');
-$('refresh').onclick = () => { render(true); toast('↻ Actualisé · ' + DATA.stories.length + ' news'); };
+$('refresh').onclick = () => { render(true); toast('↻ Actualisé · ' + NEWS.length + ' news'); };
 const run = $('run');
 run.onclick = () => {
   run.classList.add('busy');
