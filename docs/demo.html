@@ -190,6 +190,9 @@ main{min-width:0;padding:20px clamp(12px,2vw,28px) 100px}
 .r-foot{display:flex;gap:8px;padding:12px 14px;border-top:1px solid var(--line)}
 .r-foot .btn{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .r-foot .btn.done{color:var(--ok)}
+.r-foot .btn{white-space:nowrap}
+.r-foot .s{display:none}
+@media (max-width:759px){.r-foot .l{display:none}.r-foot .s{display:inline}}
 
 /* ---------- Réglages du panneau Paramètres ---------- */
 .s-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -254,6 +257,32 @@ main{min-width:0;padding:20px clamp(12px,2vw,28px) 100px}
 .xs{display:flex;flex-wrap:wrap;gap:6px}
 .xs span{font-size:13px;padding:4px 10px;border-radius:7px;background:var(--card);border:1px solid var(--line)}
 .note{color:var(--muted);font-size:12.5px;margin:-4px 0 10px}
+/* ---------- Demander plus de détails ---------- */
+.ask{margin-top:26px;padding-top:18px;border-top:1px solid var(--line)}
+.ask-btn{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);font-weight:600;font-size:14px;cursor:pointer;transition:background .2s,border-color .2s}
+.ask-btn:hover{background:var(--hover);border-color:color-mix(in srgb,var(--fg) 25%,var(--line))}
+.ask-box{display:none;margin-top:4px}
+.ask.open .ask-btn{display:none}
+.ask.open .ask-box{display:block;animation:pin .25s cubic-bezier(.2,.9,.2,1)}
+.ask h4{margin:0 0 4px;font-size:14px;font-weight:650}
+.ask .hint{margin:0 0 12px}
+.topics{display:flex;flex-wrap:wrap;gap:6px}
+.topic{height:32px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:none;color:var(--muted);font-size:13px;cursor:pointer}
+.topic:hover{color:var(--fg)}
+.topic[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg);font-weight:600}
+.ask textarea{display:block;width:100%;margin-top:10px;min-height:64px;resize:vertical;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--fg);padding:10px 12px;font:inherit;font-size:14px;outline:none}
+.ask textarea:focus{border-color:var(--accent)}
+.ask-row{display:flex;gap:8px;margin-top:10px;align-items:center}
+.ask-row .uv{height:36px}
+.ask-ans{margin-top:4px;padding:14px 16px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
+.ask-ans .t{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-weight:650;margin-bottom:8px}
+.ask-ans .t .when{white-space:nowrap;margin-left:auto;font-weight:400;font-size:12px;color:var(--faint)}
+.ask-ans p{margin:0 0 6px;font-size:14px;color:var(--muted)}
+.ask-ans b{color:var(--fg);font-weight:600}
+.pending{white-space:nowrap;display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--muted)}
+.pending::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.25}}
+.skel{height:12px;border-radius:6px;background:var(--hover);margin:8px 0;animation:pulse 1.2s ease-in-out infinite}
 .toasts{position:fixed;z-index:60;bottom:18px;left:50%;transform:translateX(-50%);display:grid;gap:8px;width:min(340px,92vw)}
 @media (min-width:760px){.toasts{left:24px;transform:none}}
 .open-reader .toasts{bottom:76px}
@@ -567,11 +596,55 @@ function fillReader(){
     <h2>${s.title}</h2>
     <div class="r-info"><span class="sdot ${s.status}"></span>${STATUS[s.status]} · ${t.label} · ${when(s)} · ${sources(s)}${s.importance >= 3 ? ' · <span class="hot">Important</span>' : ''}</div>
     <div class="r-sec"><h4>Ce que ça fait</h4>${lines(s.quoi)}</div>
-    <div class="r-sec"><h4>Ce que ça change pour toi</h4>${lines(s.change)}</div>`;
+    <div class="r-sec"><h4>Ce que ça change pour toi</h4>${lines(s.change)}</div>
+    <div class="ask" id="ask"></div>`;
+  renderAsk(s);
   const m = $('rMark');
-  m.innerHTML = isRead ? UNDO + 'Marquer comme non lue' : CHECK + 'Marquer comme lue';
+  m.innerHTML = isRead ? UNDO + '<span class="l">Marquer comme non lue</span><span class="s">Non lu</span>' : CHECK + '<span class="l">Marquer comme lue</span><span class="s">Lu</span>';
   m.onclick = () => setRead(s, !isRead);
   $('rNext2').disabled = rPos === rList.length - 1;
+}
+// ---- Demander plus de détails ----
+// Dans la vraie app, la demande lance Claude (comme « Lancer maintenant ») : il relit les sources de la news
+// et ajoute la réponse ici. Dans la démo, on montre le parcours sans inventer de réponse.
+const TOPICS = ['Disponible en France ?', 'Prix / abonnement', 'Comment l\'essayer', 'Comparer avec les autres IA', 'Plus de contexte'];
+const ASKED = ls.get('demoAsked', {});
+const SPARK = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 17v4M17 19h4"/></svg>';
+function renderAsk(s){
+  const box = $('ask'), a = ASKED[s.id];
+  if (a) {
+    const t = new Date(a.at);
+    box.innerHTML = `<div class="ask-ans">
+      <div class="t">${SPARK} Plus de détails <span class="pending">Claude cherche…</span><span class="when">demandé à ${fmtTime(t)}</span></div>
+      ${a.topics.length ? `<p><b>Tu as demandé :</b> ${a.topics.join(' · ')}</p>` : ''}
+      ${a.q ? `<p><b>Ta question :</b> ${a.q.replace(/</g, '&lt;')}</p>` : ''}
+      <p>Claude relit ${s.n > 1 ? `les ${s.n} sources` : 'la source'} de cette news et cherche des infos récentes.</p>
+      <p>La réponse s'affichera ici dans quelques minutes, une phrase par ligne.</p>
+      <p style="color:var(--faint);font-size:12.5px">Démo : aucune demande n'est vraiment envoyée.</p>
+      <div class="ask-row"><button class="btn" id="askCancel">Annuler la demande</button></div></div>`;
+    $('askCancel').onclick = () => { delete ASKED[s.id]; ls.set('demoAsked', ASKED); renderAsk(s); };
+    return;
+  }
+  box.innerHTML = `<button class="ask-btn" id="askBtn">${SPARK} Demander plus de détails</button>
+    <div class="ask-box"><h4>${SPARK} Demander plus de détails</h4>
+      <p class="hint">Choisis ce qui t'intéresse, ou pose ta propre question.</p>
+      <div class="topics">${TOPICS.map(t => `<button class="topic" aria-pressed="false">${t}</button>`).join('')}</div>
+      <textarea id="askQ" placeholder="Ta question (facultatif) : « Est-ce que ça marche sur Android ? »"></textarea>
+      <div class="ask-row"><button class="uv" id="askSend"><span class="ld"></span>Envoyer à Claude</button><button class="btn" id="askClose">Annuler</button></div>
+    </div>`;
+  $('askBtn').onclick = () => { box.classList.add('open'); box.scrollIntoView({behavior:'smooth', block:'nearest'}); };
+  $('askClose').onclick = () => box.classList.remove('open');
+  box.querySelectorAll('.topic').forEach(b => b.onclick = () => b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'));
+  $('askSend').onclick = () => {
+    const topics = [...box.querySelectorAll('.topic[aria-pressed=true]')].map(b => b.textContent), q = $('askQ').value.trim();
+    if (!topics.length && !q) { toast('Choisis un sujet ou écris ta question'); return; }
+    const btn = $('askSend'); btn.classList.add('busy');
+    setTimeout(() => {
+      ASKED[s.id] = {topics, q, at:Date.now()}; ls.set('demoAsked', ASKED);
+      box.classList.remove('open'); renderAsk(s);
+      toast('Demande envoyée à Claude, réponse dans quelques minutes');
+    }, 1200);
+  };
 }
 const go = d => { const n = rPos + d; if (n >= 0 && n < rList.length) { rPos = n; fillReader(); $('rBody').scrollTop = 0; } };
 const closeAll = () => document.body.classList.remove('open-reader', 'open-sheet');
