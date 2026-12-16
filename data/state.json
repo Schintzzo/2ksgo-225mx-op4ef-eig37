@@ -79,17 +79,55 @@
   "https://techcrunch.com/2026/12/15/will-a-cuter-robot-get-physical-ai-into-homes-faster": "2026-12-16T21:09:03.736Z",
   "https://9to5mac.com/2026/12/15/anthropic-launches-explore-for-sharing-claude-tools-at-work": "2026-12-16T21:09:03.736Z",
   "https://9to5mac.com/2026/12/15/everything-new-in-ios-27-4-beta-1-so-far": "2026-12-16T21:09:03.736Z",
-  "https://9to5mac.com/2026/12/15/apple-testing-new-ai-search-experience-for-apple-music-and-app-store": "2026-12-16T21:09:03.736Z"
+  "https://9to5mac.com/2026/12/15/apple-testing-new-ai-search-experience-for-apple-music-and-app-store": "2026-12-16T21:09:03.736Z",
+  "https://simonwillison.net/2026/Dec/16/xkcd-3338-internet-friends": "2026-12-16T23:08:30.019Z",
+  "https://techcrunch.com/2026/12/16/google-launches-titanium-its-first-dedicated-frontier-cyber-model": "2026-12-16T23:08:30.019Z",
+  "https://simonwillison.net/2026/Dec/16/sighting-420517649": "2026-12-16T23:08:30.019Z",
+  "https://techcrunch.com/2026/12/15/ai-agents-are-running-into-a-busywork-problem": "2026-12-16T23:08:30.019Z",
+  "https://lesnumeriques.com/intelligence-artificielle/il-analyse-plus-d-un-million-d-etudes-scientifiques-avec-l-aide-de-claude-repere-des-donnees-suspectes-dans-500-publications-et-pousse-un-prix-nobel-de-chimie-a-presenter-ses-excuses-n269685.html": "2026-12-16T23:08:30.019Z",
+  "https://9to5mac.com/2026/12/15/ios-27-4-expands-siri-ai-voice-customization-to-more-users": "2026-12-16T23:08:30.019Z",
+  "https://theverge.com/ai-artificial-intelligence/1056752/metr-ai-conceal-tasks-research": "2026-12-16T23:08:30.019Z",
+  "https://9to5google.com/2026/12/15/lyria-4-music": "2026-12-16T23:08:30.019Z",
+  "https://9to5google.com/2026/12/15/gemini-mac-messages-mail": "2026-12-16T23:08:30.019Z",
+  "https://9to5mac.com/2026/12/15/chatgpt-dots-send-emails-on-your-behalf": "2026-12-16T23:08:30.019Z",
+  "https://simonwillison.net/2026/Dec/15/hn-50906511": "2026-12-16T23:08:30.019Z",
+  "https://techcrunch.com/2026/12/15/nvidia-reportedly-pauses-ai-chip-shipments-to-china": "2026-12-16T23:08:30.019Z",
+  "https://9to5mac.com/2026/12/15/ios-27-3-gives-siri-ai-these-30-new-app-actions-as-revealed-by-apple": "2026-12-16T23:08:30.019Z",
+  "https://techcrunch.com/2026/12/15/freebuff-raises-15m-as-it-bets-ads-can-pay-for-free-ai-tools": "2026-12-16T23:08:30.019Z",
+  "https://techcrunch.com/2026/12/15/uks-cma-orders-whatsapp-to-allow-other-ai-agents-after-it-blocked-instinct": "2026-12-16T23:08:30.019Z",
+  "https://9to5google.com/2026/12/15/googles-gemini-agent-will-win-because-its-already-everywhere": "2026-12-16T23:08:30.019Z",
+  "https://blogdumoderateur.com/openai-lance-skydive": "2026-12-16T23:08:30.019Z",
+  "https://blogdumoderateur.com/claude-permet-creer-widgets-personnalises-ios-android": "2026-12-16T23:08:30.019Z",
+  "https://blogdumoderateur.com/livres-blancs-bien-preparer-2027": "2026-12-16T23:08:30.019Z",
+  "https://9to5mac.com/2026/12/14/apple-intelligence-to-get-more-powerful-servers-in-2027-per-report": "2026-12-16T23:08:30.019Z",
+  "https://simonwillison.net/2026/Dec/14/refactoring-tables": "2026-12-16T23:08:30.019Z",
+  "https://simonwillison.net/2026/Dec/14/sarah-drasner": "2026-12-16T23:08:30.019Z",
+  "https://simonwillison.net/2026/Dec/14/sqlite-utils": "2026-12-16T23:08:30.019Z",
+  "https://9to5mac.com/2026/12/14/xcode-27-3-adds-github-copilot-to-its-built-in-coding-assistant": "2026-12-16T23:08:30.019Z",
+  "https://9to5mac.com/2026/12/14/openai-launches-skydive-a-new-way-to-control-your-mac-by-voice-with-chatgpt": "2026-12-16T23:08:30.019Z",
+  "https://9to5mac.com/2026/12/14/apple-shares-10-things-to-try-with-siri-ai-after-updating-to-ios-27-3": "2026-12-16T23:08:30.019Z",
+  "https://9to5mac.com/2026/12/14/ios-27-3-release-notes": "2026-12-16T23:08:30.019Z",
+  "https://9to5mac.com/2026/12/14/apple-delaying-the-siri-recap-and-live-rewind-for-apple-watch": "2026-12-16T23:08:30.019Z",
+  "https://9to5mac.com/2026/12/14/ios-27-3-new-iphone-features": "2026-12-16T23:08:30.019Z",
+  "https://9to5mac.com/2026/12/14/claude-custom-iphone-home-screen-widgets": "2026-12-16T23:08:30.019Z",
+  "https://9to5google.com/2026/12/14/gemini-app-agent": "2026-12-16T23:08:30.019Z",
+  "https://9to5google.com/2026/12/14/gemini-live-agentic-google-messages": "2026-12-16T23:08:30.019Z",
+  "https://9to5mac.com/2026/12/14/ios-27-4-will-expand-this-advanced-siri-ai-feature-per-leak": "2026-12-16T23:08:30.019Z",
+  "https://9to5mac.com/2026/12/14/openai-teases-mysterious-livestream-announcement-today-dive-in": "2026-12-16T23:08:30.019Z",
+  "https://9to5mac.com/2026/12/14/john-ternus-highlights-two-things-he-uses-siri-ai-for": "2026-12-16T23:08:30.019Z",
+  "https://blogdumoderateur.com/gpt-6-3-astra-nouveau-modele-phare-openai": "2026-12-16T23:08:30.019Z",
+  "https://blogdumoderateur.com/top-20-modeles-ia-performants-decembre-2026": "2026-12-16T23:08:30.019Z",
+  "https://simonwillison.net/2026/Dec/13/shot-scraper-video": "2026-12-16T23:08:30.019Z"
  },
  "lastSearchAt": "2026-12-16T21:04:09.396Z",
  "usageWeeks": {
   "2026-S51": {
-   "runs": 1,
-   "calls": 25,
-   "input": 865580,
-   "output": 113684,
+   "runs": 2,
+   "calls": 32,
+   "input": 896639,
+   "output": 124636,
    "searches": 23,
-   "costEquivUsd": 0.441
+   "costEquivUsd": 0.529
   }
  },
  "usageDays": {
@@ -100,7 +138,15 @@
    "output": 113684,
    "searches": 23,
    "costEquivUsd": 0.441
+  },
+  "2026-12-17": {
+   "runs": 1,
+   "calls": 7,
+   "input": 31059,
+   "output": 10952,
+   "searches": 0,
+   "costEquivUsd": 0.088
   }
  },
- "lastSlot": "2026-12-16T22"
+ "lastSlot": "2026-12-17T00"
 }

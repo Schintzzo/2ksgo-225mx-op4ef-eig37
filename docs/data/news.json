@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-16T21:09:03.737Z",
+ "generatedAt": "2026-12-16T23:08:32.186Z",
  "themes": [
   {
    "id": "assistants",
@@ -290,11 +290,6 @@
    "kept": 3
   },
   {
-   "name": "Midjourney",
-   "ok": false,
-   "error": "Format de flux inconnu"
-  },
-  {
    "name": "Numerama",
    "ok": true,
    "items": 15,
@@ -310,7 +305,7 @@
    "name": "Simon Willison",
    "ok": true,
    "items": 30,
-   "kept": 11
+   "kept": 12
   },
   {
    "name": "TechCrunch – IA",
@@ -328,23 +323,23 @@
  "lastSearchAt": "2026-12-16T21:04:09.396Z",
  "usageThisWeek": {
   "week": "2026-S51",
-  "runs": 1,
-  "calls": 25,
-  "input": 865580,
-  "output": 113684,
+  "runs": 2,
+  "calls": 32,
+  "input": 896639,
+  "output": 124636,
   "searches": 23,
-  "costEquivUsd": 0.441,
+  "costEquivUsd": 0.529,
   "capUsd": 12
  },
  "usage": {
   "weeks": {
    "2026-S51": {
-    "runs": 1,
-    "calls": 25,
-    "input": 865580,
-    "output": 113684,
+    "runs": 2,
+    "calls": 32,
+    "input": 896639,
+    "output": 124636,
     "searches": 23,
-    "costEquivUsd": 0.441
+    "costEquivUsd": 0.529
    }
   },
   "days": {
@@ -355,6 +350,14 @@
     "output": 113684,
     "searches": 23,
     "costEquivUsd": 0.441
+   },
+   "2026-12-17": {
+    "runs": 1,
+    "calls": 7,
+    "input": 31059,
+    "output": 10952,
+    "searches": 0,
+    "costEquivUsd": 0.088
    }
   },
   "capUsd": 12
@@ -407,7 +410,8 @@
      "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-16T21:07:51.151Z"
+   "updatedAt": "2026-12-16T21:07:51.151Z",
+   "checked": true
   },
   {
    "id": "057414f2b5dc",
@@ -449,7 +453,8 @@
      "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-16T21:04:41.792Z"
+   "updatedAt": "2026-12-16T21:04:41.792Z",
+   "checked": true
   },
   {
    "id": "5e3329be4c56",
@@ -490,7 +495,8 @@
      "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-16T21:07:43.643Z"
+   "updatedAt": "2026-12-16T21:07:43.643Z",
+   "checked": true
   },
   {
    "id": "25b9ac3f1302",
@@ -519,7 +525,8 @@
      "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-16T21:08:02.140Z"
+   "updatedAt": "2026-12-16T21:08:02.140Z",
+   "checked": true
   },
   {
    "id": "eac79efaf805",
@@ -548,7 +555,8 @@
      "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-16T21:08:07.988Z"
+   "updatedAt": "2026-12-16T21:08:07.988Z",
+   "checked": true
   },
   {
    "id": "25e43b5a4896",
@@ -583,42 +591,8 @@
      "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-16T21:08:29.591Z"
-  },
-  {
-   "id": "6ed63faabc21",
-   "title": "ChatGPT Skydive : tu dictes et il fait les clics à ta place sur ton Mac",
-   "theme": "assistants",
-   "ais": [
-    "chatgpt"
-   ],
-   "status": "disponible",
-   "importance": 2,
-   "summary": {
-    "quoi": "Skydive est un mode de contrôle vocal de l'application de bureau ChatGPT. Il regarde ton écran, bouge son propre curseur et fait les actions à ta place, comme remplir un tableur ou trouver un réglage système. Il te répond avec de courtes bulles à l'écran, et tu peux l'arrêter à tout moment.",
-    "change": "Au lieu de cliquer partout, tu décris ce que tu veux à voix haute et Skydive s'en charge sans te parler. Dans le test du Verge, il a saisi des dépenses ligne par ligne pendant que le journaliste lisait son relevé de carte, plus vite qu'à la main. Attention : il consomme beaucoup de calcul, et quelques heures de tableur ont épuisé 75 % du quota hebdomadaire de l'abonnement Pro, donc mieux vaut le garder pour des tâches précises.",
-    "dispo": "Réservé à l'abonnement ChatGPT Pro (100 $ par mois) ou plus, sur Mac uniquement, dans l'application de bureau ChatGPT. Disponibilité en France et en Europe : non précisé. Il faut autoriser l'enregistrement de l'audio et de l'écran ainsi que l'accès au micro ; OpenAI dit ne pas garder les images ni les vidéos de l'écran.",
-    "essayer": "Non précisé"
-   },
-   "date": "2026-12-15T23:54:49.000Z",
-   "addedAt": "2026-12-16T21:08:39.374Z",
-   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/DSC04473_processed.jpg?quality=90&strip=all&crop=0,0,100,100",
-   "video": null,
-   "sources": [
-    {
-     "name": "The Verge – IA",
-     "url": "https://www.theverge.com/ai-artificial-intelligence/1056919/chatgpt-skydive-voice-control-hands-on",
-     "type": "media",
-     "origin": "rss"
-    },
-    {
-     "name": "9to5Mac",
-     "url": "https://9to5mac.com/2026/12/15/this-clever-workaround-lets-chatgpts-skydive-interact-with-your-iphone/",
-     "type": "media",
-     "origin": "rss"
-    }
-   ],
-   "updatedAt": "2026-12-16T21:08:39.374Z"
+   "updatedAt": "2026-12-16T21:08:29.591Z",
+   "checked": true
   },
   {
    "id": "69595733d577",
@@ -645,9 +619,16 @@
      "url": "https://www.theverge.com/ai-artificial-intelligence/1057060/google-gemini-mac-computer-use-free",
      "type": "media",
      "origin": "rss"
+    },
+    {
+     "name": "9to5Mac",
+     "url": "https://9to5google.com/2026/12/15/gemini-mac-messages-mail/",
+     "type": "media",
+     "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-16T21:08:49.885Z"
+   "updatedAt": "2026-12-16T23:07:44.347Z",
+   "checked": true
   },
   {
    "id": "823df5f7f001",
@@ -680,9 +661,28 @@
      "url": "https://9to5mac.com/2026/12/15/apple-notes-adds-a-powerful-new-advantage-in-ios-27-3/",
      "type": "media",
      "origin": "rss"
+    },
+    {
+     "name": "9to5Mac",
+     "url": "https://9to5mac.com/2026/12/15/ios-27-3-gives-siri-ai-these-30-new-app-actions-as-revealed-by-apple/",
+     "type": "media",
+     "origin": "rss"
+    },
+    {
+     "name": "9to5Mac",
+     "url": "https://9to5mac.com/2026/12/14/ios-27-3-release-notes/",
+     "type": "media",
+     "origin": "rss"
+    },
+    {
+     "name": "9to5Mac",
+     "url": "https://9to5mac.com/2026/12/14/ios-27-3-new-iphone-features/",
+     "type": "media",
+     "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-16T21:08:16.866Z"
+   "updatedAt": "2026-12-16T23:07:44.348Z",
+   "checked": true
   },
   {
    "id": "040068d22eec",
@@ -711,7 +711,8 @@
      "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-16T21:08:56.409Z"
+   "updatedAt": "2026-12-16T21:08:56.409Z",
+   "checked": true
   },
   {
    "id": "8ea303fd2d60",
@@ -740,7 +741,8 @@
      "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-16T21:09:03.736Z"
+   "updatedAt": "2026-12-16T21:09:03.736Z",
+   "checked": true
   },
   {
    "id": "ae32fbd774cb",
@@ -768,9 +770,16 @@
      "url": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/",
      "type": "officiel",
      "origin": "rss"
+    },
+    {
+     "name": "9to5Google",
+     "url": "https://9to5google.com/2026/12/15/lyria-4-music/",
+     "type": "media",
+     "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-16T21:04:54.027Z"
+   "updatedAt": "2026-12-16T23:07:44.347Z",
+   "checked": true
   },
   {
    "id": "116f61e384ea",
@@ -800,7 +809,38 @@
      "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-16T21:05:01.969Z"
+   "updatedAt": "2026-12-16T21:05:01.969Z",
+   "checked": true
+  },
+  {
+   "id": "0a5db8de925e",
+   "title": "ChatGPT Dots pourra envoyer des e-mails à ta place, selon OpenAI",
+   "theme": "assistants",
+   "ais": [
+    "chatgpt"
+   ],
+   "status": "bientot",
+   "importance": 2,
+   "summary": {
+    "quoi": "Selon 9to5Mac, OpenAI a mis à jour Dotmail pour que ChatGPT Dots puisse envoyer des e-mails à d'autres personnes à ta place. L'extrait ne décrit pas comment fonctionnent Dotmail ni ChatGPT Dots. Il s'agit donc d'une annonce dont les détails restent à confirmer.",
+    "change": "Au lieu de rédiger et d'envoyer tes e-mails toi-même, tu pourrais confier cette tâche à ChatGPT Dots. Le texte ne précise ni les limites, ni la qualité des messages, ni les cas d'usage concrets.",
+    "dispo": "Non précisé (ni offre, ni plateforme, ni pays indiqués dans le texte).",
+    "essayer": "Non précisé."
+   },
+   "date": "2026-12-15T16:46:53.000Z",
+   "addedAt": "2026-12-16T23:08:02.758Z",
+   "image": "https://9to5mac.com/wp-content/uploads/sites/6/2026/12/chatgpt-mail.webp?w=1600",
+   "video": null,
+   "sources": [
+    {
+     "name": "9to5Mac",
+     "url": "https://9to5mac.com/2026/12/15/chatgpt-dots-send-emails-on-your-behalf/",
+     "type": "media",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2026-12-16T23:08:02.758Z",
+   "checked": true
   },
   {
    "id": "596894ac2d3e",
@@ -829,7 +869,8 @@
      "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-16T21:05:11.737Z"
+   "updatedAt": "2026-12-16T21:05:11.737Z",
+   "checked": true
   },
   {
    "id": "250fe17bbcbb",
@@ -856,9 +897,109 @@
      "url": "https://openai.com/index/meet-skydive",
      "type": "officiel",
      "origin": "rss"
+    },
+    {
+     "name": "The Verge – IA",
+     "url": "https://www.theverge.com/ai-artificial-intelligence/1056919/chatgpt-skydive-voice-control-hands-on",
+     "type": "media",
+     "origin": "rss"
+    },
+    {
+     "name": "9to5Mac",
+     "url": "https://9to5mac.com/2026/12/15/this-clever-workaround-lets-chatgpts-skydive-interact-with-your-iphone/",
+     "type": "media",
+     "origin": "rss"
+    },
+    {
+     "name": "BDM (Blog du Modérateur)",
+     "url": "https://www.blogdumoderateur.com/openai-lance-skydive/",
+     "type": "media",
+     "origin": "rss"
+    },
+    {
+     "name": "9to5Mac",
+     "url": "https://9to5mac.com/2026/12/14/openai-launches-skydive-a-new-way-to-control-your-mac-by-voice-with-chatgpt/",
+     "type": "media",
+     "origin": "rss"
+    },
+    {
+     "name": "9to5Mac",
+     "url": "https://9to5mac.com/2026/12/14/openai-teases-mysterious-livestream-announcement-today-dive-in/",
+     "type": "media",
+     "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-16T21:05:24.746Z"
+   "updatedAt": "2026-12-16T23:08:32.102Z",
+   "checked": true
+  },
+  {
+   "id": "2708bda62f84",
+   "title": "Claude peut créer des widgets personnalisés pour ton écran d'accueil",
+   "theme": "assistants",
+   "ais": [
+    "claude"
+   ],
+   "status": "en_test",
+   "importance": 2,
+   "summary": {
+    "quoi": "Tu décris à Claude ce que tu veux voir, par exemple les notes de ta prochaine réunion ou un tableau de scores, et il crée une mini-application qui s'affiche directement sur l'écran d'accueil de ton iPhone, iPad ou téléphone Android. Le widget peut récupérer des informations depuis une application ou un site que tu as préalablement autorisés, et il se met à jour tout seul, généralement toutes les 15 à 60 minutes.",
+    "change": "Avant, il fallait ouvrir la conversation avec Claude pour avoir une information. Là, elle apparaît directement sur ton écran d'accueil, sans ouvrir l'application. Par exemple, tu peux avoir un widget de préparation de réunion qui résume l'essentiel avec un bouton pour rejoindre la visioconférence. Attention : si tu n'ouvres pas l'application pendant sept jours, les mises à jour sont suspendues, et la création comme le fonctionnement du widget comptent dans tes limites d'utilisation.",
+    "dispo": "Abonnés aux forfaits Pro, Max et Ultra de Claude. Plateformes : iPhone ou iPad sous iOS 26.4 ou plus récent, et téléphones Android 12 ou plus récent. Fonction en bêta. Pays : Non précisé.",
+    "essayer": "Mets à jour l'application Claude, ouvre une nouvelle conversation et décris le widget voulu, puis ajoute-le depuis l'écran d'accueil (appui prolongé puis Widgets sur Android, ou Modifier puis Ajouter un widget sur iOS)."
+   },
+   "date": "2026-12-14T17:58:12.000Z",
+   "addedAt": "2026-12-16T23:08:11.857Z",
+   "image": "https://f.hellowork.com/blogdumoderateur/2026/12/claude-widgets-personnalises-294x165.jpeg",
+   "video": {
+    "type": "x",
+    "url": "https://x.com/claudeai/status/2132534213522149429"
+   },
+   "sources": [
+    {
+     "name": "BDM (Blog du Modérateur)",
+     "url": "https://www.blogdumoderateur.com/claude-permet-creer-widgets-personnalises-ios-android/",
+     "type": "media",
+     "origin": "rss"
+    },
+    {
+     "name": "9to5Mac",
+     "url": "https://9to5mac.com/2026/12/14/claude-custom-iphone-home-screen-widgets/",
+     "type": "media",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2026-12-16T23:08:11.857Z",
+   "checked": true
+  },
+  {
+   "id": "a80b73a18b06",
+   "title": "Gemini app : un nouveau chat continu qui t'écrit de lui-même",
+   "theme": "assistants",
+   "ais": [
+    "gemini"
+   ],
+   "status": "disponible",
+   "importance": 2,
+   "summary": {
+    "quoi": "Dans l'application Gemini, un « agent Gemini » est une nouvelle conversation continue : c'est un seul fil de discussion qui ne se coupe pas. Il peut aussi t'envoyer des messages de sa propre initiative, sans que tu le sollicites. Le texte que j'ai reçu ne contient que ce titre, donc je ne connais pas les détails de fonctionnement.",
+    "change": "Jusqu'ici, c'est toi qui lances chaque échange avec Gemini. Avec cette nouveauté, l'assistant prend aussi l'initiative de te écrire, ce qui change la façon de l'utiliser au quotidien. Je ne sais pas encore à quoi il servira précisément ni quelles sont ses limites, car l'article fourni ne le détaille pas.",
+    "dispo": "Non précisé",
+    "essayer": "Non précisé"
+   },
+   "date": "2026-12-14T17:01:44.000Z",
+   "addedAt": "2026-12-16T23:08:19.729Z",
+   "image": "https://9to5mac.com/wp-content/uploads/sites/6/2026/12/Gemini-agent-cover-1.jpg?quality=82&strip=all&w=1600",
+   "video": null,
+   "sources": [
+    {
+     "name": "9to5Mac",
+     "url": "https://9to5google.com/2026/12/14/gemini-app-agent/",
+     "type": "media",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2026-12-16T23:08:19.730Z",
+   "checked": true
   },
   {
    "id": "b787bb1601ee",
@@ -891,9 +1032,86 @@
      "url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-live-agent/",
      "type": "officiel",
      "origin": "rss"
+    },
+    {
+     "name": "9to5Google",
+     "url": "https://9to5google.com/2026/12/14/gemini-live-agentic-google-messages/",
+     "type": "media",
+     "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-16T21:05:42.398Z"
+   "updatedAt": "2026-12-16T23:07:44.348Z",
+   "checked": true
+  },
+  {
+   "id": "87e40fc47eca",
+   "title": "iOS 27.4 (bêta) élargit la personnalisation de la voix de Siri à plus d'utilisateurs",
+   "theme": "voix",
+   "ais": [
+    "appleintelligence"
+   ],
+   "status": "en_test",
+   "importance": 1,
+   "summary": {
+    "quoi": "Dans la bêta 1 d'iOS 27.4, Apple étend à davantage d'utilisateurs une fonction de personnalisation de la voix de Siri basée sur l'IA. Une fuite (leak) annonçait déjà cette extension, selon 9to5Mac. Les textes ne détaillent pas les réglages exacts de cette personnalisation.",
+    "change": "Si la fonction arrive sur ton iPhone, tu pourras modifier la voix de Siri selon tes préférences, alors qu'elle était jusqu'ici réservée à un groupe plus restreint. Les sources ne précisent ni les options de voix proposées, ni la qualité du rendu, ni si ça change quoi que ce soit pour ton usage courant. Non précisé.",
+    "dispo": "Offre : non précisé. Plateforme : iPhone (iOS 27.4, actuellement en version bêta d'après les sources). Pays : non précisé.",
+    "essayer": "Non précisé."
+   },
+   "date": "2026-12-14T16:34:59.000Z",
+   "addedAt": "2026-12-16T23:07:53.375Z",
+   "image": "https://9to5mac.com/wp-content/uploads/sites/6/2026/09/siri-27-dark.jpg?quality=82&strip=all&w=1600",
+   "video": null,
+   "sources": [
+    {
+     "name": "9to5Mac",
+     "url": "https://9to5mac.com/2026/12/15/ios-27-4-expands-siri-ai-voice-customization-to-more-users/",
+     "type": "media",
+     "origin": "rss"
+    },
+    {
+     "name": "9to5Mac",
+     "url": "https://9to5mac.com/2026/12/14/ios-27-4-will-expand-this-advanced-siri-ai-feature-per-leak/",
+     "type": "media",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2026-12-16T23:07:53.375Z",
+   "checked": true
+  },
+  {
+   "id": "4a88cefae4dc",
+   "title": "OpenAI lance GPT-6.3 Astra, qui comprend directement le son et la vidéo",
+   "theme": "assistants",
+   "ais": [
+    "chatgpt"
+   ],
+   "status": "en_deploiement",
+   "importance": 3,
+   "summary": {
+    "quoi": "OpenAI sort GPT-6.3 Astra, la nouvelle version de son modèle le plus puissant. Il peut analyser le son et le mouvement directement, sans les transformer d'abord en texte. Il propose aussi un « mode persistant » qui lui laisse travailler seul pendant des heures sur une même demande.",
+    "change": "Par rapport à GPT-6.2 Astra, les limites d'utilisation sont trois fois plus élevées pour les offres Plus, Pro et Business, et l'API traite les demandes 25 % plus vite. Le prix API ne change pas : 8 $ par million de tokens en entrée et 40 $ en sortie (un token est un petit morceau de texte ou de données). Au quotidien, tu peux par exemple lui faire analyser un extrait vidéo ou audio ; les chiffres de performance viennent uniquement d'OpenAI.",
+    "dispo": "Abonnés payants : Plus, Pro, Business, Edu et Enterprise, dans ChatGPT et Codex. Pas d'offre gratuite mentionnée. Plateformes (iPhone, Android, web) : Non précisé. Pays : Non précisé.",
+    "essayer": "Non précisé"
+   },
+   "date": "2026-12-14T10:24:23.000Z",
+   "addedAt": "2026-12-16T23:08:30.019Z",
+   "image": "https://f.hellowork.com/blogdumoderateur/2026/12/openai-gpt-6-3-astra-294x166.jpg",
+   "video": {
+    "type": "youtube",
+    "id": "DqJv5m-Tr6s",
+    "url": "https://www.youtube.com/watch?v=DqJv5m-Tr6s"
+   },
+   "sources": [
+    {
+     "name": "BDM (Blog du Modérateur)",
+     "url": "https://www.blogdumoderateur.com/gpt-6-3-astra-nouveau-modele-phare-openai/",
+     "type": "media",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2026-12-16T23:08:30.019Z",
+   "checked": true
   },
   {
    "id": "cb6abc3bd12f",
@@ -925,7 +1143,8 @@
      "origin": "recherche"
     }
    ],
-   "updatedAt": "2026-12-16T21:06:56.594Z"
+   "updatedAt": "2026-12-16T21:06:56.594Z",
+   "checked": true
   },
   {
    "id": "c9f9f4414357",
@@ -954,7 +1173,8 @@
      "origin": "recherche"
     }
    ],
-   "updatedAt": "2026-12-16T21:07:06.049Z"
+   "updatedAt": "2026-12-16T21:07:06.049Z",
+   "checked": true
   },
   {
    "id": "2f202235d039",
@@ -983,7 +1203,8 @@
      "origin": "recherche"
     }
    ],
-   "updatedAt": "2026-12-16T21:07:19.614Z"
+   "updatedAt": "2026-12-16T21:07:19.614Z",
+   "checked": true
   },
   {
    "id": "f36ccc7c2cf3",
@@ -1013,9 +1234,16 @@
      "url": "https://www.apple.com/newsroom/2026/12/things-to-try-with-siri-ai/",
      "type": "officiel",
      "origin": "recherche"
+    },
+    {
+     "name": "9to5Mac",
+     "url": "https://9to5mac.com/2026/12/14/apple-shares-10-things-to-try-with-siri-ai-after-updating-to-ios-27-3/",
+     "type": "media",
+     "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-16T21:07:35.052Z"
+   "updatedAt": "2026-12-16T23:07:44.348Z",
+   "checked": true
   }
  ]
 }
