@@ -1,22 +1,97 @@
 {
   "_info": "Sources lues automatiquement. 'rss' = flux lus toutes les heures. 'aiFocused: false' = site généraliste : on ne garde que les articles qui citent une IA du catalogue. 'search' = sources sans flux RSS (comptes X, sites officiels) : Claude les vérifie lui-même par recherche web, 2 fois par jour.",
   "rss": [
-    { "name": "OpenAI", "url": "https://openai.com/news/rss.xml", "type": "officiel", "lang": "en", "aiFocused": true },
-    { "name": "Google – Blog IA", "url": "https://blog.google/technology/ai/rss/", "type": "officiel", "lang": "en", "aiFocused": true },
-    { "name": "Google – Gemini", "url": "https://blog.google/products/gemini/rss/", "type": "officiel", "lang": "en", "aiFocused": true },
-    { "name": "Google DeepMind", "url": "https://deepmind.google/blog/rss.xml", "type": "officiel", "lang": "en", "aiFocused": true },
-    { "name": "Midjourney", "url": "https://updates.midjourney.com/rss/", "type": "officiel", "lang": "en", "aiFocused": true },
-
-    { "name": "Numerama", "url": "https://www.numerama.com/feed/", "type": "media", "lang": "fr", "aiFocused": false },
-    { "name": "Frandroid", "url": "https://www.frandroid.com/feed", "type": "media", "lang": "fr", "aiFocused": false },
-    { "name": "Les Numériques", "url": "https://www.lesnumeriques.com/rss.xml", "type": "media", "lang": "fr", "aiFocused": false },
-    { "name": "BDM (Blog du Modérateur)", "url": "https://www.blogdumoderateur.com/feed/", "type": "media", "lang": "fr", "aiFocused": false },
-
-    { "name": "The Verge – IA", "url": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml", "type": "media", "lang": "en", "aiFocused": true },
-    { "name": "TechCrunch – IA", "url": "https://techcrunch.com/category/artificial-intelligence/feed/", "type": "media", "lang": "en", "aiFocused": true },
-    { "name": "9to5Mac", "url": "https://9to5mac.com/feed/", "type": "media", "lang": "en", "aiFocused": false },
-    { "name": "9to5Google", "url": "https://9to5google.com/feed/", "type": "media", "lang": "en", "aiFocused": false },
-    { "name": "Simon Willison", "url": "https://simonwillison.net/atom/everything/", "type": "media", "lang": "en", "aiFocused": true }
+    {
+      "name": "OpenAI",
+      "url": "https://openai.com/news/rss.xml",
+      "type": "officiel",
+      "lang": "en",
+      "aiFocused": true
+    },
+    {
+      "name": "Google – Blog IA",
+      "url": "https://blog.google/technology/ai/rss/",
+      "type": "officiel",
+      "lang": "en",
+      "aiFocused": true
+    },
+    {
+      "name": "Google – Gemini",
+      "url": "https://blog.google/products/gemini/rss/",
+      "type": "officiel",
+      "lang": "en",
+      "aiFocused": true
+    },
+    {
+      "name": "Google DeepMind",
+      "url": "https://deepmind.google/blog/rss.xml",
+      "type": "officiel",
+      "lang": "en",
+      "aiFocused": true
+    },
+    {
+      "name": "Numerama",
+      "url": "https://www.numerama.com/feed/",
+      "type": "media",
+      "lang": "fr",
+      "aiFocused": false
+    },
+    {
+      "name": "Frandroid",
+      "url": "https://www.frandroid.com/feed",
+      "type": "media",
+      "lang": "fr",
+      "aiFocused": false
+    },
+    {
+      "name": "Les Numériques",
+      "url": "https://www.lesnumeriques.com/rss.xml",
+      "type": "media",
+      "lang": "fr",
+      "aiFocused": false
+    },
+    {
+      "name": "BDM (Blog du Modérateur)",
+      "url": "https://www.blogdumoderateur.com/feed/",
+      "type": "media",
+      "lang": "fr",
+      "aiFocused": false
+    },
+    {
+      "name": "The Verge – IA",
+      "url": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
+      "type": "media",
+      "lang": "en",
+      "aiFocused": true
+    },
+    {
+      "name": "TechCrunch – IA",
+      "url": "https://techcrunch.com/category/artificial-intelligence/feed/",
+      "type": "media",
+      "lang": "en",
+      "aiFocused": true
+    },
+    {
+      "name": "9to5Mac",
+      "url": "https://9to5mac.com/feed/",
+      "type": "media",
+      "lang": "en",
+      "aiFocused": false
+    },
+    {
+      "name": "9to5Google",
+      "url": "https://9to5google.com/feed/",
+      "type": "media",
+      "lang": "en",
+      "aiFocused": false
+    },
+    {
+      "name": "Simon Willison",
+      "url": "https://simonwillison.net/atom/everything/",
+      "type": "media",
+      "lang": "en",
+      "aiFocused": true
+    }
   ],
   "search": {
     "officialSitesWithoutRss": [
@@ -25,6 +100,7 @@
       "support.claude.com (notes de version Claude)",
       "help.openai.com (notes de version ChatGPT)",
       "mistral.ai/news",
+      "updates.midjourney.com",
       "x.ai/news",
       "klingai.com",
       "runwayml.com/news",
@@ -33,9 +109,23 @@
       "machinelearning.apple.com / apple.com/newsroom"
     ],
     "xAccounts": [
-      "@OpenAI", "@ChatGPTapp", "@AnthropicAI", "@claudeai", "@GoogleDeepMind", "@GeminiApp",
-      "@GoogleLabs", "@xai", "@MistralAI", "@perplexity_ai", "@midjourney", "@Kling_ai",
-      "@runwayml", "@SunoMusic", "@elevenlabsio", "@testingcatalog", "@btibor91"
+      "@OpenAI",
+      "@ChatGPTapp",
+      "@AnthropicAI",
+      "@claudeai",
+      "@GoogleDeepMind",
+      "@GeminiApp",
+      "@GoogleLabs",
+      "@xai",
+      "@MistralAI",
+      "@perplexity_ai",
+      "@midjourney",
+      "@Kling_ai",
+      "@runwayml",
+      "@SunoMusic",
+      "@elevenlabsio",
+      "@testingcatalog",
+      "@btibor91"
     ]
   }
 }

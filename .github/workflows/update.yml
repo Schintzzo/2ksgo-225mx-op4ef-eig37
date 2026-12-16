@@ -26,7 +26,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Est-ce l'heure d'un créneau ?
         id: when
@@ -37,7 +37,7 @@ jobs:
           SEARCH_HOURS: ${{ vars.SEARCH_HOURS }}
         run: node scripts/schedule.mjs
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         if: steps.when.outputs.run == 'true'
         with:
           node-version: 22

@@ -40,6 +40,29 @@ export const triageSchema = {
   additionalProperties: false,
 };
 
+export const CONSOLIDATE_SYSTEM = `Tu fais le contrôle final anti-doublon d'une application de veille IA.
+On te donne des fiches "à vérifier" et toutes les fiches récentes. Repère chaque fiche à vérifier qui décrit la MÊME annonce qu'une autre fiche (même produit + même fonction ou version), même si le titre est formulé autrement.
+Pour chaque doublon, donne "duplicateId" (la fiche à retirer) et "keepId" (celle à garder : la plus ancienne ou la plus complète).
+Deux annonces différentes d'un même produit (ex. deux fonctions distinctes de Gemini) ne sont PAS des doublons.
+S'il n'y a aucun doublon, renvoie une liste vide.`;
+
+export const consolidateSchema = {
+  type: "object",
+  properties: {
+    duplicates: {
+      type: "array",
+      items: {
+        type: "object",
+        properties: { duplicateId: { type: "string" }, keepId: { type: "string" }, reason: { type: "string" } },
+        required: ["duplicateId", "keepId", "reason"],
+        additionalProperties: false,
+      },
+    },
+  },
+  required: ["duplicates"],
+  additionalProperties: false,
+};
+
 export const SUMMARY_SYSTEM = `Tu rédiges les fiches d'une application de veille IA pour un particulier français. Tu le tutoies.
 Écris en français simple, concret, sans jargon (explique un terme technique s'il est indispensable). Pas de superlatifs marketing.
 N'invente RIEN : appuie-toi uniquement sur les textes fournis. Si une info manque, écris "Non précisé".

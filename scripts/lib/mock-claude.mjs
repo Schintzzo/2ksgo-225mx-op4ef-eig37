@@ -6,6 +6,7 @@ export const estimateCost = () => 0;
 
 export async function callJSON({ user, schema }) {
   usage.calls++;
+  if (schema.properties.duplicates) return { duplicates: [] };
   if (schema.properties.decisions) {
     const blocks = [...user.matchAll(/### (\d+)\nTitre : (.*)/g)].map((m) => ({ i: Number(m[1]), t: tokens(m[2]) }));
     const existing = [...user.matchAll(/- \[(\w+)\] [^·]+· [^·]+· (.*)/g)].map((m) => ({ id: m[1], t: tokens(m[2]) }));

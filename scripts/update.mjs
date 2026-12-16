@@ -11,7 +11,7 @@ import { loadSettings } from "./schedule.mjs";
 import { runHours, searchHoursActive } from "../docs/schedule-core.js";
 
 const SETTINGS = loadSettings();
-import { TRIAGE_SYSTEM, triageSchema, SUMMARY_SYSTEM, summarySchema, SEARCH_SYSTEM, searchSchema, searchPrompt } from "./lib/prompts.mjs";
+import { CONSOLIDATE_SYSTEM, consolidateSchema, TRIAGE_SYSTEM, triageSchema, SUMMARY_SYSTEM, summarySchema, SEARCH_SYSTEM, searchSchema, searchPrompt } from "./lib/prompts.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const P = {
@@ -250,6 +250,7 @@ async function main() {
   return finish();
 
   async function finish() {
+    await consolidate(stories);
     const cutoff = daysAgo(CFG.retentionDays).toISOString();
     for (const [u, t] of Object.entries(state.seenUrls)) if (t < cutoff) delete state.seenUrls[u];
     const kept = stories.filter((s) => s.date >= cutoff).sort((a, b) => b.date.localeCompare(a.date));
@@ -286,6 +287,38 @@ async function main() {
     const u = ai.usage;
     log(`✅ ${kept.length} news dans l'appli · appels Claude : ${u.calls}, recherches : ${u.searches}, tokens lus : ${u.input}, écrits : ${u.output} (≈ ${ai.estimateCost().toFixed(3)} $ en tarif API, payé ici par l'abonnement)`);
   }
+}
+
+// ---------- Anti-doublons, étape 4 : contrôle final ----------
+// Une fois les fiches écrites, Claude relit les nouvelles fiches à côté des news récentes
+// et fusionne celles qui parlent de la même annonce (ex. deux articles écrits différemment).
+async function consolidate(stories) {
+  const fresh = stories.filter((s) => !s.checked);
+  if (!fresh.length) return;
+  const recent = stories.filter((s) => new Date(s.date) >= daysAgo(14));
+  const line = (s) => `- [${s.id}] ${s.date.slice(0, 10)} · ${s.ais.join(", ")} · ${s.title} — ${s.summary.quoi.split(". ")[0]}`;
+  const user = `## Fiches à vérifier\n${fresh.map(line).join("\n")}\n\n## Toutes les fiches récentes\n${recent.map(line).join("\n")}`;
+  let out;
+  try {
+    out = await ai.callJSON({ system: CONSOLIDATE_SYSTEM, user, schema: consolidateSchema, effort: "low" });
+  } catch (e) {
+    log(`⚠️  Contrôle final impossible : ${e.message}`);
+    return;
+  }
+  const byId = new Map(stories.map((s) => [s.id, s]));
+  let merged = 0;
+  for (const { duplicateId, keepId } of out.duplicates) {
+    const dup = byId.get(duplicateId), keep = byId.get(keepId);
+    if (!dup || !keep || dup === keep || !stories.includes(dup)) continue;
+    dup.sources.forEach((src) => addSource(keep, { url: src.url, sourceName: src.name, sourceType: src.type, origin: src.origin }));
+    keep.video ??= dup.video;
+    keep.image ||= dup.image;
+    if (dup.date < keep.date) keep.date = dup.date;
+    stories.splice(stories.indexOf(dup), 1);
+    merged++;
+  }
+  fresh.forEach((s) => (s.checked = true));
+  log(`Contrôle final : ${merged} doublon(s) fusionné(s)`);
 }
 
 function isoWeek(d) {
