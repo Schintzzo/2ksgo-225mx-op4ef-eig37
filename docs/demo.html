@@ -300,6 +300,22 @@ body.resizing .sheet,body.resizing .reader,body.resizing .layout{transition:none
 @media (max-width:759px){.rz-panel{display:none}}
 .subday{display:flex;align-items:baseline;gap:6px;margin:14px 0 8px;font-size:12.5px;font-weight:600;color:var(--muted)}
 .subday span{color:var(--faint);font-weight:500}
+/* ---------- Favoris ---------- */
+.fav{margin-left:auto;width:28px;height:26px;display:inline-grid;place-items:center;border-radius:7px;border:1px solid var(--line);background:none;color:var(--muted);cursor:pointer;transition:color .2s,background .2s,border-color .2s,transform .15s}
+.fav+.mark{margin-left:0}
+.fav:hover{color:#e0a100;background:color-mix(in srgb,#f5b301 14%,transparent);border-color:color-mix(in srgb,#f5b301 50%,transparent)}
+.fav:hover svg{animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
+.fav:active{transform:scale(.9)}
+.fav.on{color:#e0a100}
+.r-foot #rFav.on{color:#e0a100}
+.r-foot #rFav{flex:0 1 auto;padding:0 14px}
+/* Barre du haut : bord du bas à glisser */
+.rz-head{position:fixed;left:0;right:0;top:calc(var(--head) - 4px);height:8px;width:auto;bottom:auto;cursor:row-resize;z-index:21}
+.rz-head::after{top:50%;bottom:auto;left:0;right:0;width:auto;height:2px;transform:translateY(-50%)}
+body.resizing-y{cursor:row-resize;user-select:none}
+header .logo{width:calc(var(--head) * .46);height:calc(var(--head) * .46);font-size:calc(var(--head) * .23)}
+.brand{font-size:clamp(15px,calc(var(--head) * .27),22px)}
+@media (max-width:759px){.rz-head{display:none}}
 .toasts{position:fixed;z-index:60;bottom:18px;left:50%;transform:translateX(-50%);display:grid;gap:8px;width:min(340px,92vw)}
 @media (min-width:760px){.toasts{left:24px;transform:none}}
 .open-reader .toasts{bottom:76px}
@@ -330,6 +346,7 @@ body.resizing .sheet,body.resizing .reader,body.resizing .layout{transition:none
   </button>
 </header>
 
+<div class="rz rz-head" id="headRz" title="Glisser pour agrandir la barre · double-clic pour revenir"></div>
 <div class="rz rz-side" id="sideRz" title="Glisser pour élargir · double-clic pour revenir"></div>
 <div class="layout">
   <aside class="side">
@@ -397,7 +414,7 @@ body.resizing .sheet,body.resizing .reader,body.resizing .layout{transition:none
     <button class="ib" id="rClose" title="Fermer (Échap)">✕</button>
   </div>
   <div class="r-body" id="rBody"></div>
-  <div class="r-foot"><button class="btn" id="rMark"></button><button class="btn" id="rNext2">Suivante →</button></div>
+  <div class="r-foot"><button class="btn" id="rFav"></button><button class="btn" id="rMark"></button><button class="btn" id="rNext2">Suivante →</button></div>
 </div>
 
 <div class="toasts" id="toasts"></div>
@@ -412,11 +429,15 @@ const NEWS = DATA.stories.filter(s => ORDER.includes(s.status));
 const ls = {get:(k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, set:(k, v) => localStorage.setItem(k, JSON.stringify(v))};
 const READ = new Set(ls.get('demoRead', []));
 const saveRead = () => ls.set('demoRead', [...READ]);
+const FAV = new Set(ls.get('demoFav', []));
+const saveFav = () => ls.set('demoFav', [...FAV]);
 const state = {view:'feed', theme:'all', q:'', group:ls.get('demoGroup', 'day')};
 // Copie de config/sources.json (ce dossier n'est pas publié sur le site).
 const SOURCES = {"rss": [{"name": "OpenAI", "url": "https://openai.com/news/rss.xml", "type": "officiel", "lang": "en", "ai": true}, {"name": "Google – Blog IA", "url": "https://blog.google/technology/ai/rss/", "type": "officiel", "lang": "en", "ai": true}, {"name": "Google – Gemini", "url": "https://blog.google/products/gemini/rss/", "type": "officiel", "lang": "en", "ai": true}, {"name": "Google DeepMind", "url": "https://deepmind.google/blog/rss.xml", "type": "officiel", "lang": "en", "ai": true}, {"name": "Numerama", "url": "https://www.numerama.com/feed/", "type": "media", "lang": "fr", "ai": false}, {"name": "Frandroid", "url": "https://www.frandroid.com/feed", "type": "media", "lang": "fr", "ai": false}, {"name": "Les Numériques", "url": "https://www.lesnumeriques.com/rss.xml", "type": "media", "lang": "fr", "ai": false}, {"name": "BDM (Blog du Modérateur)", "url": "https://www.blogdumoderateur.com/feed/", "type": "media", "lang": "fr", "ai": false}, {"name": "The Verge – IA", "url": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml", "type": "media", "lang": "en", "ai": true}, {"name": "TechCrunch – IA", "url": "https://techcrunch.com/category/artificial-intelligence/feed/", "type": "media", "lang": "en", "ai": true}, {"name": "9to5Mac", "url": "https://9to5mac.com/feed/", "type": "media", "lang": "en", "ai": false}, {"name": "9to5Google", "url": "https://9to5google.com/feed/", "type": "media", "lang": "en", "ai": false}, {"name": "Simon Willison", "url": "https://simonwillison.net/atom/everything/", "type": "media", "lang": "en", "ai": true}], "sites": ["anthropic.com/news", "claude.com/blog", "support.claude.com (notes de version Claude)", "help.openai.com (notes de version ChatGPT)", "mistral.ai/news", "updates.midjourney.com", "x.ai/news", "klingai.com", "runwayml.com/news", "suno.com/blog", "elevenlabs.io/blog", "machinelearning.apple.com / apple.com/newsroom"], "x": ["@OpenAI", "@ChatGPTapp", "@AnthropicAI", "@claudeai", "@GoogleDeepMind", "@GeminiApp", "@GoogleLabs", "@xai", "@MistralAI", "@perplexity_ai", "@midjourney", "@Kling_ai", "@runwayml", "@SunoMusic", "@elevenlabsio", "@testingcatalog", "@btibor91"]};
 let shown = [], rList = [], rPos = -1;
 const $ = id => document.getElementById(id);
+const STAR = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg>';
+const STAR_ON = STAR.replace('fill="none"', 'fill="currentColor"');
 const CHECK = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
 const UNDO = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-15-6.7L3 13"/></svg>';
 // Certaines sources ne donnent que la date (minuit UTC) : on n'affiche pas d'heure.
@@ -425,13 +446,14 @@ const fmtTime = d => d.toLocaleTimeString('fr-FR', {hour:'2-digit', minute:'2-di
 
 // ---- Barre latérale + pastilles mobile ----
 function renderNav(){
-  const unread = NEWS.filter(s => !READ.has(s.id));
+  const unread = NEWS.filter(s => !READ.has(s.id) && !FAV.has(s.id));
   const items = [{id:'all', label:'Toutes les news', n:unread.length},
     ...DATA.themes.map(t => ({id:t.id, label:t.label, color:t.color, n:unread.filter(s => s.theme === t.id).length})).filter(t => t.n)];
-  const readItem = {id:'read', label:'Lues', n:READ.size, icon:CHECK};
+  const readItem = {id:'read', label:'Lues', n:[...READ].filter(id => !FAV.has(id)).length, icon:CHECK};
+  const favItem = {id:'fav', label:'Favoris', n:FAV.size, icon:STAR};
   const srcItem = {id:'sources', label:'Sources', n:SOURCES.rss.length + SOURCES.sites.length + SOURCES.x.length, icon:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg>'};
-  const isOn = it => it.id === 'read' || it.id === 'sources' ? state.view === it.id : state.view === 'feed' && state.theme === it.id;
-  const go = it => { if (it.id === 'read' || it.id === 'sources') state.view = it.id; else { state.view = 'feed'; state.theme = it.id; } renderNav(); render(true); };
+  const isOn = it => ['read', 'sources', 'fav'].includes(it.id) ? state.view === it.id : state.view === 'feed' && state.theme === it.id;
+  const go = it => { if (['read', 'sources', 'fav'].includes(it.id)) state.view = it.id; else { state.view = 'feed'; state.theme = it.id; } renderNav(); render(true); };
   const btn = (it, cls) => {
     const b = document.createElement('button');
     b.className = cls + (isOn(it) ? ' on' : '');
@@ -441,9 +463,9 @@ function renderNav(){
   };
   const side = $('themes'); side.innerHTML = '';
   items.forEach(it => { side.appendChild(btn(it, 'nav')); if (it.id === 'all') { const s = document.createElement('div'); s.className = 'nav-sep'; side.appendChild(s); } });
-  $('readNav').replaceChildren(btn(readItem, 'nav'));
+  $('readNav').replaceChildren(btn(favItem, 'nav'), btn(readItem, 'nav'));
   $('srcNav').replaceChildren(btn(srcItem, 'nav'));
-  $('chips').replaceChildren(...items.map(it => btn(it, 'chip')), btn(readItem, 'chip'), btn(srcItem, 'chip'));
+  $('chips').replaceChildren(...items.map(it => btn(it, 'chip')), btn(favItem, 'chip'), btn(readItem, 'chip'), btn(srcItem, 'chip'));
 }
 
 // ---- Dates et texte ----
@@ -474,17 +496,26 @@ const aiPills = s => [...new Set(s.ais.map(a => aiName(a, s)))].map(a => `<span 
 const sources = s => `${s.n} source${s.n > 1 ? 's' : ''}${s.off ? ' · officielle' : ''}`;
 
 // ---- Lu / Non lu ----
-function setRead(s, val, card){
-  val ? READ.add(s.id) : READ.delete(s.id); saveRead();
+// Une news est « à lire », « lue » ou « en favori » (favori = comme lue, mais gardée à part pour plus tard).
+function moveNews(s, to, card){
+  const prev = {r:READ.has(s.id), f:FAV.has(s.id)};
+  READ.delete(s.id); FAV.delete(s.id);
+  if (to === 'read') READ.add(s.id);
+  if (to === 'fav') FAV.add(s.id);
+  saveRead(); saveFav();
   const done = () => { renderNav(); render(false); if (document.body.classList.contains('open-reader')) fillReader(); };
   if (card) { card.classList.add('leaving'); setTimeout(done, 250); } else done();
-  toast(val ? 'Ajoutée aux news lues' : 'Remise dans les news à lire', {label:'Annuler', fn:() => setRead(s, !val)});
+  const msg = {read:'Ajoutée aux news lues', fav:'Ajoutée aux favoris', feed:'Remise dans les news à lire'}[to];
+  toast(msg, {label:'Annuler', fn:() => {
+    READ.delete(s.id); FAV.delete(s.id); if (prev.r) READ.add(s.id); if (prev.f) FAV.add(s.id);
+    saveRead(); saveFav(); renderNav(); render(false); if (document.body.classList.contains('open-reader')) fillReader();
+  }});
 }
 
 // ---- Cartes ----
 function card(s, i){
   const t = TH[s.theme] || {color:'#888', label:s.theme};
-  const isRead = READ.has(s.id);
+  const isRead = READ.has(s.id) && !FAV.has(s.id), isFav = FAV.has(s.id);
   const c = document.createElement('article');
   c.className = 'card';
   c.tabIndex = 0;
@@ -492,12 +523,14 @@ function card(s, i){
   c.innerHTML = `
     <div class="meta"><div class="ais">${aiPills(s)}</div>
       ${s.importance >= 3 ? '<span class="hot">Important</span>' : ''}
-      ${state.view === 'read' || state.theme === 'all' ? `<span class="theme"><span class="dot" style="--c:${t.color}"></span>${t.label}</span>` : ''}</div>
+      ${state.view !== 'feed' || state.theme === 'all' ? `<span class="theme"><span class="dot" style="--c:${t.color}"></span>${t.label}</span>` : ''}</div>
     <div class="main"><div class="txt"><h3>${s.title}</h3><p class="what">${s.quoi}</p></div>
       ${s.img ? `<img class="thumb" loading="lazy" alt="" src="${s.img}" onerror="this.remove()">` : ''}</div>
     <div class="foot"><span class="st"><span class="sdot ${s.status}"></span>${STATUS[s.status]}</span><span>${sources(s)}</span>
-      <button class="mark ${isRead ? 'undo' : 'do'}" title="${isRead ? 'Remettre dans les news à lire' : 'Marquer comme lue'}">${isRead ? UNDO + 'Non lu' : CHECK + 'Lu'}</button></div>`;
-  c.querySelector('.mark').onclick = e => { e.stopPropagation(); setRead(s, !isRead, c); };
+      <button class="fav${isFav ? ' on' : ''}" title="${isFav ? 'Retirer des favoris' : 'Mettre en favori (à revoir plus tard)'}">${isFav ? STAR_ON : STAR}</button>
+      <button class="mark ${isRead || isFav ? 'undo' : 'do'}" title="${isRead ? 'Remettre dans les news à lire' : 'Marquer comme lue'}">${isRead ? UNDO + 'Non lu' : CHECK + 'Lu'}</button></div>`;
+  c.querySelector('.fav').onclick = e => { e.stopPropagation(); moveNews(s, isFav ? 'feed' : 'fav', c); };
+  c.querySelector('.mark').onclick = e => { e.stopPropagation(); moveNews(s, isRead ? 'feed' : 'read', c); };
   c.onclick = () => openReader(i);
   c.onkeydown = e => { if (e.target === c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openReader(i); } };
   c.addEventListener('pointermove', e => {
@@ -524,15 +557,15 @@ function render(animate){
   $('seg').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.g === state.group));
   if (state.view === 'sources') return renderSources(feed);
   const q = state.q.trim().toLowerCase();
-  const reading = state.view === 'read';
+  const reading = state.view === 'read', favs = state.view === 'fav';
   const list = NEWS.filter(s =>
-    (reading ? READ.has(s.id) : !READ.has(s.id) && (state.theme === 'all' || s.theme === state.theme)) &&
+    (favs ? FAV.has(s.id) : reading ? READ.has(s.id) && !FAV.has(s.id) : !READ.has(s.id) && !FAV.has(s.id) && (state.theme === 'all' || s.theme === state.theme)) &&
     (!q || (s.title + ' ' + s.quoi + ' ' + s.ais.join(' ')).toLowerCase().includes(q)))
     .sort((a, b) => new Date(b.date) - new Date(a.date));
-  $('title').textContent = reading ? 'News lues' : state.theme === 'all' ? 'Toutes les news' : TH[state.theme].label;
+  $('title').textContent = favs ? 'Favoris' : reading ? 'News lues' : state.theme === 'all' ? 'Toutes les news' : TH[state.theme].label;
   $('sum').textContent = list.length + ' news';
   if (!list.length) {
-    feed.innerHTML = `<div class="empty">${q ? 'Aucune news ne correspond.' : reading ? 'Aucune news lue pour l\'instant. Clique sur « ✓ Lu » sur une carte.' : 'Tout est lu 🎉'}</div>`;
+    feed.innerHTML = `<div class="empty">${q ? 'Aucune news ne correspond.' : favs ? 'Aucun favori pour l\'instant. Clique sur ☆ sur une carte pour la garder ici et la revoir plus tard.' : reading ? 'Aucune news lue pour l\'instant. Clique sur « ✓ Lu » sur une carte.' : 'Tout est lu 🎉'}</div>`;
     return;
   }
   if (state.group === 'ai') {
@@ -616,7 +649,7 @@ addEventListener('keydown', e => {
 function openReader(i){ rList = shown.slice(); rPos = i; fillReader(); $('rBody').scrollTop = 0; document.body.classList.add('open-reader'); }
 function fillReader(){
   const s = rList[rPos]; if (!s) return;
-  const t = TH[s.theme] || {color:'#888', label:s.theme}, isRead = READ.has(s.id);
+  const t = TH[s.theme] || {color:'#888', label:s.theme}, isRead = READ.has(s.id) && !FAV.has(s.id);
   $('rPos').textContent = `${rPos + 1} / ${rList.length}`;
   $('rPrev').disabled = rPos === 0; $('rNext').disabled = rPos === rList.length - 1;
   $('rBody').innerHTML = `
@@ -630,7 +663,11 @@ function fillReader(){
   renderAsk(s);
   const m = $('rMark');
   m.innerHTML = isRead ? UNDO + '<span class="l">Marquer comme non lue</span><span class="s">Non lu</span>' : CHECK + '<span class="l">Marquer comme lue</span><span class="s">Lu</span>';
-  m.onclick = () => setRead(s, !isRead);
+  m.onclick = () => moveNews(s, isRead ? 'feed' : 'read');
+  const f = $('rFav'), isFav = FAV.has(s.id);
+  f.classList.toggle('on', isFav);
+  f.innerHTML = isFav ? STAR_ON + '<span class="l">En favori</span><span class="s">Favori</span>' : STAR + '<span class="l">Mettre en favori</span><span class="s">Favori</span>';
+  f.onclick = () => moveNews(s, isFav ? 'feed' : 'fav');
   $('rNext2').disabled = rPos === rList.length - 1;
 }
 // ---- Demander plus de détails ----
@@ -769,19 +806,20 @@ $('sideTg').onclick = () => setSide(!document.body.classList.contains('side-off'
 setSide(ls.get('demoSideOff', false));
 
 // ---- Bords à glisser pour élargir (menu, Paramètres, lecture) ; double-clic = taille d'origine ----
-function resizer(el, cssVar, key, def, min, max, fromRight){
+function resizer(el, cssVar, key, def, min, max, fromRight, vertical){
   const apply = w => root.setProperty(cssVar, w + 'px');
   const saved = ls.get(key, null); if (saved) apply(saved);
   el.onpointerdown = e => {
-    e.preventDefault(); el.setPointerCapture(e.pointerId); el.classList.add('drag'); document.body.classList.add('resizing');
+    e.preventDefault(); el.setPointerCapture(e.pointerId); el.classList.add('drag'); document.body.classList.add(vertical ? 'resizing-y' : 'resizing');
     let w = null;
-    el.onpointermove = ev => { w = Math.round(Math.min(max(), Math.max(min, fromRight ? innerWidth - ev.clientX : ev.clientX))); apply(w); };
-    el.onpointerup = () => { el.onpointermove = el.onpointerup = null; el.classList.remove('drag'); document.body.classList.remove('resizing'); if (w) ls.set(key, w); };
+    el.onpointermove = ev => { w = Math.round(Math.min(max(), Math.max(min, vertical ? ev.clientY : fromRight ? innerWidth - ev.clientX : ev.clientX))); apply(w); };
+    el.onpointerup = () => { el.onpointermove = el.onpointerup = null; el.classList.remove('drag'); document.body.classList.remove('resizing', 'resizing-y'); if (w) ls.set(key, w); };
   };
   el.ondblclick = () => { apply(def); ls.set(key, null); };
 }
 resizer($('sideRz'), '--side', 'demoSideW', 228, 180, () => 420, false);
 resizer($('sheetRz'), '--sheet-w', 'demoSheetW', 380, 340, () => Math.min(760, innerWidth - 120), true);
+resizer($('headRz'), '--head', 'demoHeadH', 56, 44, () => 96, false, true);
 resizer($('readerRz'), '--reader-w', 'demoReaderW', 600, 420, () => innerWidth - 120, true);
 
 renderNav();
