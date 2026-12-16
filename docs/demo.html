@@ -51,7 +51,7 @@ aside.side{position:sticky;top:var(--head);align-self:start;height:calc(100vh - 
 .nav-sep{height:1px;background:var(--line);margin:8px 6px 10px}
 .nav .dot{width:8px;height:8px}
 .nav:hover{background:var(--hover);color:var(--fg)}
-.nav.on{background:var(--hover);color:var(--fg);font-weight:600}
+.nav.on{background:var(--nav-on);color:var(--nav-on-fg);font-weight:600}
 .nav .n{margin-left:auto;font-size:12px;color:var(--faint);font-variant-numeric:tabular-nums}
 .dot{width:7px;height:7px;border-radius:50%;background:var(--c,var(--faint));flex:0 0 auto}
 main{min-width:0;padding:20px clamp(12px,2vw,28px) 100px}
@@ -74,7 +74,7 @@ main{min-width:0;padding:20px clamp(12px,2vw,28px) 100px}
 .card:focus-visible{border-color:var(--accent)}
 .meta{display:flex;align-items:center;gap:8px;min-width:0}
 .ais{display:flex;gap:5px;min-width:0;overflow:hidden}
-.ai{font-size:12.5px;font-weight:700;letter-spacing:-.005em;color:var(--fg);background:var(--hover);border:1px solid var(--line);padding:2px 8px;border-radius:6px;white-space:nowrap}
+.ai{font-size:12.5px;font-weight:700;letter-spacing:-.005em;color:var(--ai-fg);background:var(--ai-bg);border:1px solid var(--ai-line);padding:2px 8px;border-radius:6px;white-space:nowrap}
 .theme{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--faint);white-space:nowrap}
 .meta .time{margin-left:auto;font-size:12px;color:var(--faint);white-space:nowrap;font-variant-numeric:tabular-nums}
 .hot{font-size:12px;color:var(--accent);font-weight:650;white-space:nowrap}
@@ -177,6 +177,15 @@ main{min-width:0;padding:20px clamp(12px,2vw,28px) 100px}
 /* ---------- Bouton Lu / Non lu ---------- */
 .mark{margin-left:auto;display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 9px;border-radius:7px;border:1px solid var(--line);background:none;color:var(--muted);font-size:12px;font-weight:550;cursor:pointer;white-space:nowrap}
 .mark:hover{color:var(--fg);background:var(--hover)}
+/* Survol de « Lu » : ça passe au vert, la coche se redessine */
+.mark.do{transition:color .2s,background .2s,border-color .2s,transform .15s}
+.mark.do:hover{color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent);border-color:color-mix(in srgb,var(--ok) 50%,transparent)}
+.mark.do:active{transform:scale(.94)}
+.mark.do svg path{stroke-dasharray:24;stroke-dashoffset:0}
+.mark.do:hover svg{animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
+.mark.do:hover svg path{animation:draw .4s ease-out}
+@keyframes draw{from{stroke-dashoffset:24}}
+@keyframes pop{0%{transform:scale(.6)}100%{transform:scale(1)}}
 .card.leaving{opacity:0;transform:scale(.97);filter:blur(4px);transition:opacity .25s,transform .25s,filter .25s}
 .r-foot{display:flex;gap:8px;padding:12px 14px;border-top:1px solid var(--line)}
 .r-foot .btn{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px}
@@ -214,6 +223,38 @@ main{min-width:0;padding:20px clamp(12px,2vw,28px) 100px}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 .toast{display:flex;align-items:center;gap:10px}
 .toast button{margin-left:auto;border:0;background:var(--hover);border-radius:7px;padding:4px 10px;font-size:12.5px;font-weight:600;cursor:pointer}
+/* ---------- Palettes de couleurs (essai) ----------
+   « Actuelle » = sobre. Les 3 autres ajoutent un peu de couleur sans changer la mise en page. */
+:root{--accent2:var(--accent);--ai-bg:var(--hover);--ai-fg:var(--fg);--ai-line:var(--line);--nav-on:var(--hover);--nav-on-fg:var(--fg)}
+body[data-pal]:not([data-pal="base"]){
+  --ai-bg:color-mix(in srgb,var(--accent) 13%,var(--card));
+  --ai-fg:color-mix(in srgb,var(--accent) 62%,var(--fg));
+  --ai-line:color-mix(in srgb,var(--accent) 26%,var(--card));
+  --nav-on:color-mix(in srgb,var(--accent) 14%,transparent);
+  --nav-on-fg:color-mix(in srgb,var(--accent) 55%,var(--fg));
+}
+body[data-pal="indigo"]{--bg:#0b0b14;--panel:#11111c;--card:#141420;--hover:#1c1c2b;--line:#262639;--accent:#8b8cf8;--accent2:#c084fc}
+body[data-pal="emeraude"]{--bg:#090e0c;--panel:#0f1613;--card:#121a16;--hover:#18231e;--line:#1f2c26;--accent:#34d399;--accent2:#22d3ee}
+body[data-pal="corail"]{--bg:#100c0a;--panel:#171210;--card:#1b1613;--hover:#241d19;--line:#2e2520;--accent:#fb8a6a;--accent2:#fbbf24}
+@media (prefers-color-scheme: light){
+  body[data-pal="indigo"]{--bg:#f4f5fb;--panel:#fff;--card:#fff;--hover:#eceefa;--line:#e1e3f1;--accent:#5b5ef0;--accent2:#a855f7}
+  body[data-pal="emeraude"]{--bg:#f3f8f5;--panel:#fff;--card:#fff;--hover:#e8f2ec;--line:#dce9e1;--accent:#0e9f6e;--accent2:#0891b2}
+  body[data-pal="corail"]{--bg:#faf6f2;--panel:#fff;--card:#fff;--hover:#f5ece5;--line:#ece2d9;--accent:#e5603e;--accent2:#d97706}
+}
+body[data-pal]:not([data-pal="base"]) .logo{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff}
+body[data-pal]:not([data-pal="base"]) header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--accent) 30%,var(--accent2) 70%,transparent);opacity:.55}
+body[data-pal]:not([data-pal="base"]) .day::before{content:"";width:3px;height:14px;border-radius:3px;background:linear-gradient(var(--accent),var(--accent2));align-self:center;margin-right:-2px}
+body[data-pal]:not([data-pal="base"]) .top h1{background:linear-gradient(90deg,var(--fg) 40%,var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+body[data-pal]:not([data-pal="base"]) .chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+
+/* Sélecteur de palette (temporaire, pour comparer) */
+.palbar{position:fixed;z-index:30;right:16px;bottom:16px;display:flex;align-items:center;gap:4px;padding:4px;border-radius:12px;background:var(--panel);border:1px solid var(--line);box-shadow:0 10px 30px -12px #0007;font-size:12.5px}
+.palbar b{padding:0 8px 0 6px;color:var(--muted);font-weight:550}
+.palbar button{display:flex;align-items:center;gap:6px;height:28px;padding:0 10px;border:0;border-radius:8px;background:none;color:var(--muted);cursor:pointer;font-weight:550}
+.palbar button:hover{color:var(--fg);background:var(--hover)}
+.palbar button.on{background:var(--hover);color:var(--fg)}
+.palbar i{width:10px;height:10px;border-radius:50%;display:inline-block}
+@media (max-width:759px){.palbar{left:8px;right:8px;bottom:8px;justify-content:space-between}.palbar b{display:none}.palbar button{padding:0 8px}.toasts{bottom:64px}}
 .toasts{position:fixed;z-index:60;bottom:18px;left:50%;transform:translateX(-50%);display:grid;gap:8px;width:min(340px,92vw)}
 @media (min-width:760px){.toasts{left:24px;transform:none}}
 .open-reader .toasts{bottom:76px}
@@ -306,6 +347,12 @@ main{min-width:0;padding:20px clamp(12px,2vw,28px) 100px}
   <div class="r-foot"><button class="btn" id="rMark"></button><button class="btn" id="rNext2">Suivante →</button></div>
 </div>
 
+<div class="palbar" id="palbar"><b>Palette</b>
+  <button data-pal="base"><i style="background:#8b8b96"></i>Actuelle</button>
+  <button data-pal="indigo"><i style="background:linear-gradient(135deg,#8b8cf8,#c084fc)"></i>Indigo</button>
+  <button data-pal="emeraude"><i style="background:linear-gradient(135deg,#34d399,#22d3ee)"></i>Émeraude</button>
+  <button data-pal="corail"><i style="background:linear-gradient(135deg,#fb8a6a,#fbbf24)"></i>Corail</button>
+</div>
 <div class="toasts" id="toasts"></div>
 
 <script>
@@ -399,7 +446,7 @@ function card(s, i){
     <div class="main"><div class="txt"><h3>${s.title}</h3><p class="what">${s.quoi}</p></div>
       ${s.img ? `<img class="thumb" loading="lazy" alt="" src="${s.img}" onerror="this.remove()">` : ''}</div>
     <div class="foot"><span class="st"><span class="sdot ${s.status}"></span>${STATUS[s.status]}</span><span>${sources(s)}</span>
-      <button class="mark" title="${isRead ? 'Remettre dans les news à lire' : 'Marquer comme lue'}">${isRead ? UNDO + 'Non lu' : CHECK + 'Lu'}</button></div>`;
+      <button class="mark ${isRead ? 'undo' : 'do'}" title="${isRead ? 'Remettre dans les news à lire' : 'Marquer comme lue'}">${isRead ? UNDO + 'Non lu' : CHECK + 'Lu'}</button></div>`;
   c.querySelector('.mark').onclick = e => { e.stopPropagation(); setRead(s, !isRead, c); };
   c.onclick = () => openReader(i);
   c.onkeydown = e => { if (e.target === c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openReader(i); } };
@@ -553,6 +600,14 @@ run.onclick = () => {
   run.classList.add('busy');
   setTimeout(() => { run.classList.remove('busy'); toast('Mise à jour lancée, résultat dans ~8 min'); }, 1600);
 };
+
+// ---- Palette (essai) ----
+function setPal(p){
+  document.body.dataset.pal = p; ls.set('demoPal', p);
+  document.querySelectorAll('#palbar button').forEach(b => b.classList.toggle('on', b.dataset.pal === p));
+}
+document.querySelectorAll('#palbar button').forEach(b => b.onclick = () => setPal(b.dataset.pal));
+setPal(ls.get('demoPal', 'base'));
 
 renderNav();
 render(true);
