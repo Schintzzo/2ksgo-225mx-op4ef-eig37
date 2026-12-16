@@ -412,7 +412,7 @@ function fillReader() {
     <h2>${esc(s.title)}</h2>
     <div class="r-sec"><h4><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></i>Ce que ça fait</h4>${lines(s.quoi)}</div>
     <div class="r-sec you"><h4><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></i>Ce que ça change pour toi</h4>${lines(s.change)}</div>
-    ${known(s.dispo) || known(s.essayer) ? `<dl class="facts">${known(s.dispo) ? `<div><dt>Pour qui</dt><dd>${esc(s.dispo)}</dd></div>` : ""}${known(s.essayer) ? `<div><dt>L'essayer</dt><dd>${esc(s.essayer)}</dd></div>` : ""}</dl>` : ""}
+    ${known(s.dispo) || known(s.essayer) ? `<dl class="facts">${known(s.dispo) ? `<div><dt>Pour qui</dt><dd>${lines(s.dispo)}</dd></div>` : ""}${known(s.essayer) ? `<div><dt>L'essayer</dt><dd>${lines(s.essayer)}</dd></div>` : ""}</dl>` : ""}
     <div class="ask" id="ask"></div>`;
   $("rBody").querySelectorAll(".r-media img").forEach((im) => (im.onerror = () => { if (!im.nextElementSibling) im.parentElement.remove(); }));
   const sb = $("srcBtn");

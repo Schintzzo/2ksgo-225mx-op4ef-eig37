@@ -24,8 +24,8 @@ button{font:inherit;color:inherit}
 header{position:sticky;top:0;z-index:20;height:var(--head);display:flex;align-items:center;gap:12px;padding:0 clamp(12px,2vw,28px);
   background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:9px;font-weight:650;font-size:15px;letter-spacing:-.01em;white-space:nowrap}
-.logo{width:26px;height:26px;border-radius:8px;background:var(--fg);color:var(--bg);display:grid;place-items:center}
-.logo svg{width:62%;height:62%}
+.logo{width:26px;height:26px;border-radius:7px;overflow:hidden;flex:0 0 auto}
+.logo img{width:100%;height:100%;display:block}
 .brand .ia{margin-left:5px;padding:1px 5px;border-radius:5px;border:1.5px solid currentColor;font-size:.62em;font-weight:750;letter-spacing:.04em;vertical-align:.18em;opacity:.75}
 .search{flex:1;max-width:340px;margin:0 auto;position:relative;transition:max-width .3s}
 .search:focus-within{max-width:440px}
@@ -443,3 +443,5 @@ header .logo{width:calc(var(--head) * .46);height:calc(var(--head) * .46);font-s
 .r-src a:hover{border-color:color-mix(in srgb,var(--accent) 55%,var(--line));color:var(--accent)}
 .r-src a small{color:var(--faint);font-weight:500}
 .r-src a svg{color:var(--faint)}
+.facts dd p{margin:0 0 6px}
+.facts dd p:last-child{margin:0}
