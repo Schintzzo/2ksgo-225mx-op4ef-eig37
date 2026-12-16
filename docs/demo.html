@@ -5,8 +5,6 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Démo design · Veille IA</title>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/Flip.min.js"></script>
 <style>
 @property --ang { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
 :root{
@@ -131,6 +129,7 @@ body:not(.fx-sheet) .sheet{transition:none}
 @keyframes tout{to{opacity:0;transform:translateY(10px) scale(.95)}}
 
 /* ---------- Panneau de choix ---------- */
+.picker[hidden]{display:none}
 .picker{position:fixed;z-index:30;right:16px;bottom:16px;width:310px;max-height:calc(100vh - 32px);overflow:auto;background:var(--card);border:2px solid #fde047;border-radius:18px;padding:14px 16px;box-shadow:0 20px 50px -15px #000a;font-size:13.5px}
 .picker.min{width:auto;padding:10px 14px}
 .picker.min .body{display:none}
@@ -145,24 +144,24 @@ body:not(.fx-sheet) .sheet{transition:none}
 .intro{margin:18px 2px 0;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,#fde047 14%,transparent);border:1px solid color-mix(in srgb,#fde047 40%,transparent);font-size:14px}
 </style>
 </head>
-<body class="fx-aurora fx-shimmer fx-tabs fx-blur fx-glow fx-beam fx-flip fx-sheet fx-toast fx-uv">
+<body class="fx-blur fx-glow fx-sheet fx-toast fx-uv notags">
 
 <header>
-  <div class="aurora"></div>
+  
   <div class="head">
     <span class="tag" style="left:16px;top:2px">① Aurora Background · Aceternity</span>
     <div class="brand"><div class="logo">✦</div>Veille IA</div>
     <div class="sp"></div>
     <div style="position:relative">
       <span class="tag" style="right:0;top:-12px">② Shimmer Button · Magic UI</span>
-      <button class="btn shimmer" id="refresh">↻ Actualiser</button>
+      <button class="btn" id="refresh">↻ Actualiser</button>
     </div>
     <button class="btn icon" id="openSettings" title="Paramètres">⚙︎</button>
   </div>
 </header>
 
 <div class="wrap">
-  <div class="intro">👋 <b>Page de démonstration</b>, en pleine largeur avec des cartes plus compactes (3 à 5 colonnes selon ton écran), avec tes vraies news. Les étiquettes jaunes indiquent d'où vient chaque effet. Dans le panneau en bas à droite, décoche un effet pour voir la différence, puis envoie-moi la liste de ce que tu gardes.</div>
+  <div class="intro">🛠️ <b>Version de travail du design</b>. On la peaufine ici, puis on l'applique à la vraie app. Effets gardés : apparition des cartes, bord lumineux au survol, panneau Paramètres, bouton dégradé, petites notifications.</div>
 
   <div style="position:relative">
     <span class="tag" style="left:6px;top:-8px">③ Tabs · shadcn + Number Ticker · Magic UI</span>
@@ -194,7 +193,7 @@ body:not(.fx-sheet) .sheet{transition:none}
 
 <div class="toasts" id="toasts"></div>
 
-<div class="picker" id="picker">
+<div class="picker" id="picker" hidden>
   <h4 id="pickTitle">🎨 Ce que tu gardes <span id="pickToggle">▾</span></h4>
   <div class="body">
     <label><input type="checkbox" data-fx="aurora" checked><div>① Fond aurore animé<span class="lib">Aceternity</span><em>Dégradé lent et flou derrière le titre</em></div></label>
