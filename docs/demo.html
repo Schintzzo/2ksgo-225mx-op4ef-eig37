@@ -273,7 +273,14 @@ function when(iso, long){
 }
 // Une ligne par phrase.
 const lines = txt => txt.split(/(?<=[.!?…])\s+(?=[A-ZÀ-ÖØ-Þ«"(0-9])/).map(p => `<p>${p}</p>`).join('');
-const aiPills = s => s.ais.map(a => `<span class="ai">${a}</span>`).join('');
+// Quand l'IA est « Autre », on retrouve le vrai nom (marque) dans le titre ou le texte.
+const BRANDS = [
+  ['Adobe', /adobe|photoshop|lightroom|firefly|premiere/i], ['Apple', /apple|iphone|ipad|ios \d|macos|siri/i],
+  ['Microsoft', /microsoft|copilot|windows|bing/i], ['Google', /google|android|youtube/i], ['Meta', /\bmeta\b|instagram|whatsapp/i],
+  ['Amazon', /amazon|alexa/i], ['Samsung', /samsung|galaxy/i], ['Canva', /canva/i], ['Spotify', /spotify/i],
+  ['Midjourney', /midjourney/i], ['Runway', /runway/i], ['ElevenLabs', /elevenlabs/i], ['Suno', /suno/i], ['Mistral', /mistral|le chat/i]];
+const aiName = (a, s) => a !== 'Autre' ? a : ((BRANDS.find(([, re]) => re.test(s.title)) || BRANDS.find(([, re]) => re.test(s.quoi)) || ['Autre'])[0]);
+const aiPills = s => [...new Set(s.ais.map(a => aiName(a, s)))].map(a => `<span class="ai">${a}</span>`).join('');
 const sources = s => `${s.n} source${s.n > 1 ? 's' : ''}${s.off ? ' · officielle' : ''}`;
 
 // ---- Cartes ----
