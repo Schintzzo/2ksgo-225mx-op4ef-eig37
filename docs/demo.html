@@ -6,351 +6,314 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Démo design · Veille IA</title>
 <style>
-@property --ang { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
 :root{
-  --bg:#0b0b10; --fg:#ececf1; --muted:#9a9aab; --card:#14141c; --line:#26263a; --accent:#6366f1;
-  --r:16px;
+  --bg:#0c0c0f; --panel:#121216; --card:#16161b; --hover:#1c1c22;
+  --fg:#ededf0; --muted:#8b8b96; --faint:#5c5c66; --line:#24242b;
+  --accent:#7c7ff5; --ok:#3fb27f;
+  --r:12px; --side:228px; --head:56px;
 }
 @media (prefers-color-scheme: light){
-  :root{--bg:#f6f6f9;--fg:#15151d;--muted:#666677;--card:#ffffff;--line:#e4e4ee}
+  :root{--bg:#f7f7f8;--panel:#ffffff;--card:#ffffff;--hover:#f1f1f4;--fg:#18181b;--muted:#6b6b76;--faint:#a1a1aa;--line:#e6e6ea;--accent:#5b5ef0;--ok:#1f9d63}
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
-.wrap{max-width:none;margin:0;padding:0 clamp(14px,2.5vw,40px) 120px}
+html,body{margin:0}
+body{background:var(--bg);color:var(--fg);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
 
-/* ---------- Étiquettes de démo ---------- */
-.tag{position:absolute;z-index:5;font:600 10px/1 ui-monospace,Menlo,monospace;letter-spacing:.02em;background:#fde047;color:#111;padding:3px 6px;border-radius:6px;pointer-events:none;white-space:nowrap;box-shadow:0 2px 6px #0004}
-body.notags .tag{display:none}
+/* ---------- En-tête ---------- */
+header{position:sticky;top:0;z-index:20;height:var(--head);display:flex;align-items:center;gap:12px;padding:0 clamp(12px,2vw,28px);
+  background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:9px;font-weight:650;font-size:15px;letter-spacing:-.01em;white-space:nowrap}
+.logo{width:26px;height:26px;border-radius:7px;background:var(--fg);color:var(--bg);display:grid;place-items:center;font-size:13px}
+.search{flex:1;max-width:460px;margin:0 auto;position:relative}
+.search input{width:100%;height:34px;border-radius:9px;border:1px solid var(--line);background:var(--panel);color:var(--fg);padding:0 12px 0 32px;font:inherit;outline:none}
+.search input:focus{border-color:var(--accent)}
+.search svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--faint)}
+.updated{color:var(--muted);font-size:12.5px;white-space:nowrap}
+.ib{height:34px;min-width:34px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 10px;border-radius:9px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-size:13px;font-weight:550}
+.ib:hover{background:var(--hover)}
 
-/* ---------- 1. Aurora (Aceternity) ---------- */
-header{position:sticky;top:0;z-index:20;overflow:hidden;border-bottom:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 75%,transparent)}
-.aurora{position:absolute;inset:-40%;z-index:-1;opacity:.55;filter:blur(40px);
-  background:
-   radial-gradient(30% 40% at 20% 50%,#6366f1 0,transparent 70%),
-   radial-gradient(25% 35% at 60% 40%,#ec4899 0,transparent 70%),
-   radial-gradient(30% 40% at 85% 60%,#14b8a6 0,transparent 70%);
-  animation:aur 18s ease-in-out infinite alternate}
-@keyframes aur{0%{transform:translate(-6%,0) rotate(0)}50%{transform:translate(4%,-4%) rotate(8deg)}100%{transform:translate(8%,3%) rotate(-6deg)}}
-body:not(.fx-aurora) .aurora{display:none}
-.head{position:relative;display:flex;align-items:center;gap:12px;padding:12px clamp(14px,2.5vw,40px)}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;letter-spacing:-.01em}
-.logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#6366f1,#ec4899);display:grid;place-items:center;color:#fff;font-size:18px}
-.sp{flex:1}
+/* ---------- Mise en page ---------- */
+.layout{display:grid;grid-template-columns:var(--side) 1fr;min-height:calc(100vh - var(--head))}
+aside.side{position:sticky;top:var(--head);align-self:start;height:calc(100vh - var(--head));overflow:auto;padding:18px 12px;border-right:1px solid var(--line)}
+.side h5{margin:14px 10px 6px;font-size:11px;font-weight:600;color:var(--faint);text-transform:uppercase;letter-spacing:.07em}
+.side h5:first-child{margin-top:0}
+.nav{display:flex;align-items:center;gap:10px;width:100%;padding:6px 10px;border:0;background:none;border-radius:8px;cursor:pointer;color:var(--muted);text-align:left;font-size:13.5px}
+.nav:hover{background:var(--hover);color:var(--fg)}
+.nav.on{background:var(--hover);color:var(--fg);font-weight:600}
+.nav .n{margin-left:auto;font-size:12px;color:var(--faint);font-variant-numeric:tabular-nums}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--c,var(--faint));flex:0 0 auto}
+main{min-width:0;padding:20px clamp(12px,2vw,28px) 100px}
+.top{display:flex;align-items:baseline;gap:10px;margin-bottom:4px}
+.top h1{margin:0;font-size:20px;font-weight:650;letter-spacing:-.02em}
+.top .sum{color:var(--muted);font-size:13px}
+.chips{display:none}
 
-/* ---------- 2. Shimmer Button (Magic UI) ---------- */
-.btn{position:relative;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:12px;padding:9px 14px;font:inherit;font-weight:600;cursor:pointer;overflow:hidden}
-.btn.shimmer{background:#111118;color:#fff;border-color:#ffffff22}
-body.fx-shimmer .btn.shimmer::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,#ffffff55 50%,transparent 70%);transform:translateX(-120%);animation:shim 2.6s ease-in-out infinite}
-@keyframes shim{60%,100%{transform:translateX(120%)}}
-.btn.icon{padding:9px 12px}
+/* ---------- Jours + grille ---------- */
+.day{display:flex;align-items:center;gap:10px;margin:22px 0 10px;font-size:12px;font-weight:600;color:var(--muted)}
+.day::after{content:"";flex:1;height:1px;background:var(--line)}
+.day span{color:var(--faint);font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:12px}
+.empty{color:var(--muted);padding:40px 0;text-align:center}
 
-/* ---------- 3. Tabs (shadcn) + Number Ticker ---------- */
-.tabs{position:relative;display:flex;gap:4px;padding:4px;margin:16px 0 8px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow-x:auto;scrollbar-width:none}
-.tabs::-webkit-scrollbar{display:none}
-.tab{position:relative;z-index:1;flex:0 0 auto;border:0;background:none;color:var(--muted);font:inherit;font-weight:600;padding:8px 12px;border-radius:10px;cursor:pointer;display:flex;gap:6px;align-items:center;transition:color .2s}
-.tab.on{color:var(--fg)}
-.tab .n{font-size:12px;font-variant-numeric:tabular-nums;background:var(--line);padding:1px 7px;border-radius:99px}
-.pill{position:absolute;z-index:0;top:4px;bottom:4px;border-radius:10px;background:var(--bg);box-shadow:0 1px 3px #0003;transition:left .35s cubic-bezier(.3,1.3,.5,1),width .35s cubic-bezier(.3,1.3,.5,1)}
-body:not(.fx-tabs) .pill{display:none}
-body:not(.fx-tabs) .tab.on{background:var(--bg)}
+/* ---------- Carte ---------- */
+.card{position:relative;isolation:isolate;display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);transition:box-shadow .3s,border-color .3s}
+.meta{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted);min-width:0}
+.meta .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta .time{margin-left:auto;color:var(--faint);font-variant-numeric:tabular-nums}
+.hot{color:var(--accent);font-weight:600}
+.main{display:flex;gap:12px;align-items:flex-start}
+.main .txt{flex:1;min-width:0}
+.card h3{margin:0 0 4px;font-size:14.5px;line-height:1.38;font-weight:600;letter-spacing:-.005em}
+.what{margin:0;color:var(--muted);font-size:13px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.thumb{width:96px;height:64px;flex:0 0 auto;object-fit:cover;border-radius:8px;background:var(--line)}
+.more{display:none;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:8px}
+.more p{margin:0 0 6px}
+.more b{color:var(--fg);font-weight:600}
+.card.open .more{display:block}
+.card.open .what{-webkit-line-clamp:unset}
+.foot{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--faint);margin-top:auto}
+.st{display:inline-flex;align-items:center;gap:5px;color:var(--muted)}
+.st::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--faint)}
+.st.disponible::before{background:var(--ok)}
+.exp{margin-left:auto;border:0;background:none;padding:2px 0;color:var(--muted);font-size:12px;cursor:pointer}
+.exp:hover{color:var(--fg)}
+.foot>span,.exp{white-space:nowrap}
+.exp .s{display:none}
+.exp i{display:inline-block;font-style:normal;transition:transform .2s}
+.card.open .exp i{transform:rotate(180deg)}
 
-/* ---------- Cartes ---------- */
-.day{margin:22px 2px 10px;font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px}
-.thumb{width:100%;aspect-ratio:16/8;object-fit:cover;border-radius:10px;margin:2px 0 10px;background:var(--line);display:block}
-@media (max-width:759px){.grid{grid-template-columns:1fr}}
-.card{position:relative;border-radius:var(--r);background:var(--card);border:1px solid var(--line);padding:16px 16px 14px;--c:#6366f1;isolation:isolate}
-.card .top{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
-.chip{font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:99px;background:color-mix(in srgb,var(--c) 18%,transparent);color:color-mix(in srgb,var(--c) 80%,var(--fg))}
-.status{font-size:11.5px;color:var(--muted)}
-.new{font-size:11px;font-weight:800;color:#fff;background:#ef4444;padding:2px 8px;border-radius:99px}
-.card h3{margin:0 0 8px;font-size:15.5px;line-height:1.35;letter-spacing:-.01em}
-.card p{margin:0 0 6px;color:var(--muted);font-size:13.5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.card p b{color:var(--fg)}
-.card .foot{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:10px}
-.card::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:3px;background:var(--c)}
-
-/* 4b. Glowing Effect (Aceternity) — le bord s'éclaire sous la souris */
-body.fx-glow .card::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;z-index:-1;
-  background:radial-gradient(220px circle at var(--x,-500px) var(--y,-500px),var(--c),transparent 60%);
+/* Glowing Effect (Aceternity) — le bord s'éclaire sous la souris */
+.card::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;z-index:-1;pointer-events:none;
+  background:radial-gradient(200px circle at var(--x,-500px) var(--y,-500px),var(--accent),transparent 60%);
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .3s}
-body.fx-glow .card:hover::after{opacity:1}
-body.fx-glow .card:hover{box-shadow:0 10px 40px -12px color-mix(in srgb,var(--c) 55%,transparent)}
-.card{transition:box-shadow .3s,transform .3s}
+.card:hover::after{opacity:1}
+.card:hover{box-shadow:0 8px 30px -14px color-mix(in srgb,var(--accent) 45%,transparent)}
 
-/* 4c. Border Beam (Magic UI) — sur les news importantes */
-.beam{display:none}
-body.fx-beam .card.hot .beam{display:block;position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;pointer-events:none;
-  background:conic-gradient(from var(--ang),transparent 0 75%,var(--c) 85%,#fff 90%,transparent 95%);
-  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
-  animation:beam 4s linear infinite}
-@keyframes beam{to{--ang:360deg}}
+/* Blur Fade (Magic UI) */
+.card.in{animation:bf .55s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*45ms)}
+@keyframes bf{from{opacity:0;filter:blur(8px);transform:translateY(8px)}}
 
-/* 4a. Blur Fade (Magic UI) */
-body.fx-blur .card.in{animation:bf .6s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*70ms)}
-@keyframes bf{from{opacity:0;filter:blur(8px);transform:translateY(10px)}}
+/* ---------- Mobile ---------- */
+@media (max-width:899px){
+  .layout{grid-template-columns:1fr}
+  aside.side{display:none}
+  .updated{display:none}
+  .chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:12px -12px 0;padding:0 12px}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 auto;display:flex;align-items:center;gap:6px;height:30px;padding:0 11px;border-radius:99px;border:1px solid var(--line);background:var(--panel);color:var(--muted);font-size:13px;cursor:pointer}
+  .chip.on{color:var(--bg);background:var(--fg);border-color:var(--fg)}
+}
+@media (max-width:759px){
+  .grid{grid-template-columns:1fr}
+  .search{max-width:none}
+  .brand b{display:none}
+  .thumb{width:80px;height:56px}
+  .exp .l{display:none}.exp .s{display:inline}
+  .off{display:none}
+}
 
-/* ---------- 6. Sheet + Switch (shadcn) ---------- */
+/* ---------- Sheet + Switch (shadcn) ---------- */
 .scrim{position:fixed;inset:0;background:#0007;opacity:0;pointer-events:none;transition:opacity .3s;z-index:40}
-.sheet{position:fixed;z-index:41;background:var(--card);border:1px solid var(--line);padding:20px;overflow:auto;transition:transform .4s cubic-bezier(.2,.9,.2,1)}
-@media (min-width:760px){.sheet{top:0;right:0;bottom:0;width:400px;border-radius:20px 0 0 20px;transform:translateX(105%)}}
-@media (max-width:759px){.sheet{left:0;right:0;bottom:0;max-height:85vh;border-radius:22px 22px 0 0;transform:translateY(105%)}
-  .sheet::before{content:"";display:block;width:40px;height:5px;border-radius:5px;background:var(--line);margin:-8px auto 14px}}
-.open .scrim{opacity:1;pointer-events:auto}
-.open .sheet{transform:none}
-body:not(.fx-sheet) .sheet{transition:none}
-.sheet h2{margin:0 0 4px;font-size:20px}
-.sheet .sub{color:var(--muted);font-size:13px;margin:0 0 18px}
+.sheet{position:fixed;z-index:41;background:var(--panel);border:1px solid var(--line);padding:20px;overflow:auto;transition:transform .4s cubic-bezier(.2,.9,.2,1)}
+@media (min-width:760px){.sheet{top:0;right:0;bottom:0;width:380px;border-radius:16px 0 0 16px;transform:translateX(105%)}}
+@media (max-width:759px){.sheet{left:0;right:0;bottom:0;max-height:85vh;border-radius:18px 18px 0 0;transform:translateY(105%)}
+  .sheet::before{content:"";display:block;width:36px;height:4px;border-radius:4px;background:var(--line);margin:-8px auto 14px}}
+.open-sheet .scrim{opacity:1;pointer-events:auto}
+.open-sheet .sheet{transform:none}
+.sheet h2{margin:0 0 2px;font-size:17px;font-weight:650}
+.sheet .sub{color:var(--muted);font-size:13px;margin:0 0 14px}
 .row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
 .row small{display:block;color:var(--muted);font-size:12.5px}
-.sw{position:relative;width:46px;height:27px;flex:0 0 auto}
+.sw{position:relative;width:40px;height:23px;flex:0 0 auto}
 .sw input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer;z-index:1}
 .sw span{position:absolute;inset:0;border-radius:99px;background:var(--line);transition:background .25s}
-.sw span::after{content:"";position:absolute;top:3px;left:3px;width:21px;height:21px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0005;transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
+.sw span::after{content:"";position:absolute;top:2px;left:2px;width:19px;height:19px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0005;transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
 .sw input:checked+span{background:var(--accent)}
-.sw input:checked+span::after{transform:translateX(19px)}
-.actions{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
-.primary{background:var(--accent);color:#fff;border-color:transparent}
+.sw input:checked+span::after{transform:translateX(17px)}
+.actions{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap;align-items:center}
+.btn{height:36px;padding:0 14px;border-radius:9px;border:1px solid var(--line);background:var(--panel);font-weight:600;cursor:pointer}
+.btn:hover{background:var(--hover)}
 
-/* ---------- 7. Bouton Uiverse avec loader ---------- */
-.uv{position:relative;display:inline-flex;align-items:center;gap:10px;padding:11px 18px;border-radius:12px;border:0;font:inherit;font-weight:700;color:#fff;cursor:pointer;
-  background:linear-gradient(135deg,#6366f1,#8b5cf6 50%,#ec4899);background-size:200% 200%;box-shadow:0 6px 20px -6px #8b5cf6aa;transition:background-position .5s,transform .15s}
+/* Bouton dégradé + loader (Uiverse) */
+.uv{position:relative;display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 16px;border-radius:9px;border:0;font-weight:650;color:#fff;cursor:pointer;
+  background:linear-gradient(135deg,#6366f1,#8b5cf6 50%,#ec4899);background-size:200% 200%;box-shadow:0 6px 18px -8px #8b5cf6aa;transition:background-position .5s,transform .15s}
 .uv:hover{background-position:100% 0}
 .uv:active{transform:scale(.97)}
-.uv .ld{display:none;width:16px;height:16px;border-radius:50%;border:2.5px solid #fff5;border-top-color:#fff;animation:spin .7s linear infinite}
+.uv .ld{display:none;width:14px;height:14px;border-radius:50%;border:2px solid #fff5;border-top-color:#fff;animation:spin .7s linear infinite}
 .uv.busy .ld{display:block}
 @keyframes spin{to{transform:rotate(360deg)}}
 
-/* ---------- 8. Toast Sonner (shadcn) ---------- */
-.toasts{position:fixed;z-index:60;bottom:18px;left:50%;transform:translateX(-50%);display:grid;gap:8px;width:min(360px,92vw)}
-.toast{background:var(--card);border:1px solid var(--line);color:var(--fg);border-radius:14px;padding:12px 14px;box-shadow:0 10px 30px -10px #0008;font-weight:600;font-size:14px;display:flex;gap:10px;align-items:center;animation:tin .4s cubic-bezier(.2,1.2,.4,1) both}
+/* ---------- Toast Sonner (shadcn) ---------- */
+.toasts{position:fixed;z-index:60;bottom:18px;left:50%;transform:translateX(-50%);display:grid;gap:8px;width:min(340px,92vw)}
+.toast{background:var(--panel);border:1px solid var(--line);color:var(--fg);border-radius:11px;padding:11px 14px;box-shadow:0 10px 30px -10px #0008;font-weight:550;font-size:13.5px;animation:tin .4s cubic-bezier(.2,1.2,.4,1) both}
 .toast.out{animation:tout .3s ease both}
 @keyframes tin{from{opacity:0;transform:translateY(16px) scale(.95)}}
 @keyframes tout{to{opacity:0;transform:translateY(10px) scale(.95)}}
-
-/* ---------- Panneau de choix ---------- */
-.picker[hidden]{display:none}
-.picker{position:fixed;z-index:30;right:16px;bottom:16px;width:310px;max-height:calc(100vh - 32px);overflow:auto;background:var(--card);border:2px solid #fde047;border-radius:18px;padding:14px 16px;box-shadow:0 20px 50px -15px #000a;font-size:13.5px}
-.picker.min{width:auto;padding:10px 14px}
-.picker.min .body{display:none}
-.picker h4{margin:0;font-size:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer}
-.picker label{display:flex;gap:9px;align-items:flex-start;padding:7px 0;border-bottom:1px dashed var(--line);cursor:pointer}
-.picker label:last-of-type{border:0}
-.picker label input{margin-top:3px;accent-color:var(--accent)}
-.picker em{display:block;font-style:normal;font-size:11.5px;color:var(--muted)}
-.picker .lib{font:700 10px ui-monospace,Menlo,monospace;background:#fde047;color:#111;padding:1px 5px;border-radius:5px;margin-left:4px}
-.picker textarea{width:100%;margin-top:8px;font:12px ui-monospace,Menlo,monospace;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:8px;height:84px;resize:none}
-@media (max-width:759px){.picker{left:10px;right:10px;width:auto;bottom:10px;max-height:55vh}}
-.intro{margin:18px 2px 0;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,#fde047 14%,transparent);border:1px solid color-mix(in srgb,#fde047 40%,transparent);font-size:14px}
 </style>
 </head>
-<body class="fx-blur fx-glow fx-sheet fx-toast fx-uv notags">
+<body>
 
 <header>
-  
-  <div class="head">
-    <span class="tag" style="left:16px;top:2px">① Aurora Background · Aceternity</span>
-    <div class="brand"><div class="logo">✦</div>Veille IA</div>
-    <div class="sp"></div>
-    <div style="position:relative">
-      <span class="tag" style="right:0;top:-12px">② Shimmer Button · Magic UI</span>
-      <button class="btn" id="refresh">↻ Actualiser</button>
-    </div>
-    <button class="btn icon" id="openSettings" title="Paramètres">⚙︎</button>
-  </div>
+  <div class="brand"><div class="logo">✦</div><b>Veille IA</b></div>
+  <label class="search">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="Rechercher une IA, un sujet…" autocomplete="off">
+  </label>
+  <span class="updated" id="updated"></span>
+  <button class="ib" id="refresh" title="Actualiser">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>
+  </button>
+  <button class="ib" id="openSettings" title="Paramètres">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+  </button>
 </header>
 
-<div class="wrap">
-  <div class="intro">🛠️ <b>Version de travail du design</b>. On la peaufine ici, puis on l'applique à la vraie app. Effets gardés : apparition des cartes, bord lumineux au survol, panneau Paramètres, bouton dégradé, petites notifications.</div>
-
-  <div style="position:relative">
-    <span class="tag" style="left:6px;top:-8px">③ Tabs · shadcn + Number Ticker · Magic UI</span>
-    <div class="tabs" id="tabs"><div class="pill" id="pill"></div></div>
-  </div>
-
-  <div style="position:relative">
-    <span class="tag" style="right:4px;top:14px">④ Blur Fade · Glowing Effect · Border Beam &nbsp;|&nbsp; ⑤ GSAP Flip</span>
-    <div class="day">Aujourd'hui</div>
-    <div class="grid" id="grid"></div>
-  </div>
+<div class="layout">
+  <aside class="side">
+    <h5>Thèmes</h5>
+    <div id="themes"></div>
+    <h5>Statut</h5>
+    <div id="statuses"></div>
+  </aside>
+  <main>
+    <div class="top"><h1 id="title">Toutes les news</h1><span class="sum" id="sum"></span></div>
+    <div class="chips" id="chips"></div>
+    <div id="feed"></div>
+  </main>
 </div>
 
 <div class="scrim" id="scrim"></div>
-<aside class="sheet" id="sheet">
-  <span class="tag" style="left:20px;top:4px">⑥ Sheet + Switch · shadcn</span>
+<div class="sheet" id="sheet">
   <h2>Paramètres</h2>
   <p class="sub">Aperçu du panneau, rien n'est enregistré.</p>
   <div class="row"><div>Mises à jour automatiques<small>Toutes les 2 h + heures obligatoires</small></div><label class="sw"><input type="checkbox" checked><span></span></label></div>
   <div class="row"><div>Recherche web par Claude<small>À 8 h, 12 h et 18 h</small></div><label class="sw"><input type="checkbox" checked><span></span></label></div>
   <div class="row"><div>Pause de nuit<small>De 1 h à 8 h</small></div><label class="sw"><input type="checkbox" checked><span></span></label></div>
-  <div class="actions" style="position:relative">
-    <button class="btn primary" id="save">Enregistrer</button>
-    <button class="uv" id="run"><span class="ld"></span>▶ Lancer maintenant</button>
-    <span class="tag" style="right:0;bottom:-18px">⑦ Bouton + loader · Uiverse &nbsp; ⑧ Toast · Sonner (shadcn)</span>
-  </div>
-  <div class="actions"><button class="btn" id="close">Fermer</button></div>
-</aside>
-
-<div class="toasts" id="toasts"></div>
-
-<div class="picker" id="picker" hidden>
-  <h4 id="pickTitle">🎨 Ce que tu gardes <span id="pickToggle">▾</span></h4>
-  <div class="body">
-    <label><input type="checkbox" data-fx="aurora" checked><div>① Fond aurore animé<span class="lib">Aceternity</span><em>Dégradé lent et flou derrière le titre</em></div></label>
-    <label><input type="checkbox" data-fx="shimmer" checked><div>② Reflet sur le bouton<span class="lib">Magic UI</span><em>Shimmer Button sur ↻ Actualiser</em></div></label>
-    <label><input type="checkbox" data-fx="tabs" checked><div>③ Onglets avec pastille qui glisse<span class="lib">shadcn</span><em>+ compteurs qui défilent (Number Ticker, Magic UI)</em></div></label>
-    <label><input type="checkbox" data-fx="blur" checked><div>④a Apparition des cartes<span class="lib">Magic UI</span><em>Blur Fade, une par une</em></div></label>
-    <label><input type="checkbox" data-fx="glow" checked><div>④b Bord lumineux au survol<span class="lib">Aceternity</span><em>Glowing Effect, suit la souris (PC)</em></div></label>
-    <label><input type="checkbox" data-fx="beam" checked><div>④c Lumière qui tourne sur les news 🔥<span class="lib">Magic UI</span><em>Border Beam, seulement sur les importantes</em></div></label>
-    <label><input type="checkbox" data-fx="flip" checked><div>⑤ Cartes qui glissent au filtre<span class="lib">GSAP</span><em>Flip : change d'onglet pour voir</em></div></label>
-    <label><input type="checkbox" data-fx="sheet" checked><div>⑥ Panneau Paramètres<span class="lib">shadcn</span><em>Sheet + interrupteurs (ouvre ⚙︎)</em></div></label>
-    <label><input type="checkbox" data-fx="uv" checked><div>⑦ Bouton dégradé + loader<span class="lib">Uiverse</span><em>« Lancer maintenant » dans ⚙︎</em></div></label>
-    <label><input type="checkbox" data-fx="toast" checked><div>⑧ Petites notifications<span class="lib">shadcn</span><em>Sonner : « ✓ Enregistré »</em></div></label>
-    <label style="border-top:1px solid var(--line);margin-top:4px"><input type="checkbox" id="tagsToggle" checked><div>Afficher les étiquettes jaunes</div></label>
-    <textarea id="out" readonly></textarea>
-    <button class="btn" id="copy" style="width:100%;margin-top:6px">📋 Copier ma sélection</button>
+  <div class="actions">
+    <button class="uv" id="run"><span class="ld"></span>Lancer maintenant</button>
+    <button class="btn" id="save">Enregistrer</button>
+    <button class="btn" id="close" style="margin-left:auto">Fermer</button>
   </div>
 </div>
+
+<div class="toasts" id="toasts"></div>
 
 <script>
 const DATA = {"themes": [{"id": "assistants", "label": "Assistants", "emoji": "💬", "color": "#6366f1"}, {"id": "images", "label": "Images", "emoji": "🎨", "color": "#ec4899"}, {"id": "video", "label": "Vidéo", "emoji": "🎬", "color": "#f97316"}, {"id": "musique", "label": "Musique", "emoji": "🎵", "color": "#14b8a6"}, {"id": "voix", "label": "Voix", "emoji": "🎙️", "color": "#eab308"}, {"id": "quotidien", "label": "Quotidien", "emoji": "🧰", "color": "#22c55e"}], "stories": [{"id": "403b79ce7ae0", "title": "Gemini pour la maison : réponses plus courtes et affichages plus visuels sur Nest Hub", "theme": "assistants", "ais": ["Gemini"], "status": "en_deploiement", "importance": 2, "quoi": "Gemini for Home, l'assistant de Google pour la maison, reçoit des réponses plus concises et des réponses plus visuelles sur les écrans Nest Hub. Le texte mentionne aussi une fonction « Santa » sans la détailler. Côté application Gemini, un nouveau mode de discussion continue, appelé « Gemini agent », peut t'écrire de lui-même, sans que tu lances la conversation.", "change": "Si ces changements se confirment, les réponses devraient être plus rapides à lire ou à écouter, et les écrans Nest Hub devraient afficher davantage d'informations utiles en un coup d'œil. L'article ne donne ni exemple concret ni chiffre, donc la différence réelle reste à vérifier. Le « Gemini agent » peut être utile si tu veux des rappels ou des suivis sans devoir penser à relancer la conversation.", "date": "2026-12-16T20:12:00.000Z", "img": "https://9to5google.com/wp-content/uploads/sites/4/2025/12/Gemini-for-Home-Nest-Display-1.jpg?quality=82&strip=all&w=1600", "n": 1, "off": false}, {"id": "057414f2b5dc", "title": "Gemini Live devient plus naturel sur mobile, et un modèle peut voir et parler à la fois", "theme": "voix", "ais": ["Gemini", "Gemini Live"], "status": "en_deploiement", "importance": 3, "quoi": "Google annonce deux nouveaux modèles de conversation vocale. Gemini Live Duplex 1 peut voir, écouter et parler en même temps : tu peux réfléchir à voix haute, montrer ce que tu regardes et l'interrompre, sans attendre ton tour. Gemini Live 1 est la version mise à jour de Gemini Live dans l'application : voix plus chaleureuse, et capacité à finir une tâche même après que tu as raccroché.", "change": "Avant, il fallait attendre que l'IA finisse de parler, et si tu la coupais, elle s'arrêtait brusquement. Avec Duplex, tu peux dire « oui » ou « attends » sans la couper net, et elle peut te reprendre en plein raisonnement. Au quotidien, tu peux par exemple faire un brainstorming à voix haute ou montrer un croquis ou un écran pour avoir un retour en direct. Duplex est surtout optimisé pour l'anglais.", "date": "2026-12-16T20:00:00.000Z", "img": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini-live-duplex-1-and-gemini-live-1-bundle.width-1300_xoCI79j.png", "n": 3, "off": true}, {"id": "5e3329be4c56", "title": "Muse, l'agent IA de Meta, arrive sur les lunettes Meta en bêta aux États-Unis", "theme": "assistants", "ais": ["Meta AI"], "status": "en_test", "importance": 2, "quoi": "Muse, l'agent IA de Meta, arrive sur les lunettes connectées de Meta. Tu lui parles à voix haute, et tu l'actives avec le nom que tu lui as donné (c'est le « mot de réveil »). Il peut utiliser la caméra et le micro des lunettes, et travailler en tâche de fond avant de revenir vers toi une fois le travail terminé.", "change": "Avant, les lunettes Meta proposaient déjà une aide IA, mais Muse ajoute une personnalisation plus poussée, la continuité de tes conversations entre tes appareils, et la connexion à des services tiers. Tu n'as plus besoin de sortir ton téléphone pour lui parler ou lui montrer ce que tu regardes. Meta cite comme exemples un suivi d'entraînement, l'enregistrement de tes repas, la prise de rendez-vous ou l'achat d'un produit que tu regardes ; pour les infos sensibles, il faut quand même déverrouiller ton téléphone.", "date": "2026-12-16T18:30:00.000Z", "img": "https://techcrunch.com/wp-content/uploads/2026/09/mark-zuckerberg-ray-bans.png?resize=1200,653", "n": 3, "off": false}, {"id": "25b9ac3f1302", "title": "Gemini Notebook ajoute des résumés audio avec musique et jusqu'à 10 voix", "theme": "assistants", "ais": ["Gemini"], "status": "en_deploiement", "importance": 2, "quoi": "Gemini Notebook reçoit une nouvelle version de ses « Audio Overviews », ces résumés audio générés à partir de tes contenus. Ils peuvent maintenant inclure de la musique et faire parler jusqu'à 10 intervenants. L'article ne détaille pas davantage le fonctionnement.", "change": "L'article ne précise pas la différence avec la version précédente. Tu peux l'écouter comme une discussion audio plutôt que de lire tes documents. Son utilité concrète dépendra de ce que tu fais avec tes notes ou sources.", "date": "2026-12-16T18:06:43.000Z", "img": "https://9to5google.com/wp-content/uploads/sites/4/2026/12/Gemini-Notebook-Immersive-Audio-Overviews.jpg?quality=82&strip=all&w=1600", "n": 1, "off": false}, {"id": "eac79efaf805", "title": "Claude propose une nouvelle façon de réduire tes connexions à retenir", "theme": "assistants", "ais": ["Claude"], "status": "en_test", "importance": 1, "quoi": "Selon le seul titre de la source, Claude aurait une nouvelle méthode pour te demander moins de mots de passe ou de connexions à retenir. Le texte ne détaille pas comment cela fonctionne. Non précisé.", "change": "Si la nouveauté se confirme, tu aurais moins de connexions à gérer quand tu utilises Claude. Le texte ne dit pas de combien ni dans quelles situations. Non précisé.", "date": "2026-12-16T16:59:25.000Z", "img": "https://9to5mac.com/wp-content/uploads/sites/6/2026/12/sign-in-with-claude-plugins.png?w=1600", "n": 1, "off": false}, {"id": "25e43b5a4896", "title": "Photoshop et Lightroom peuvent désormais couper l'IA générative", "theme": "images", "ais": ["Autre"], "status": "disponible", "importance": 2, "quoi": "Adobe ajoute un réglage qui désactive toutes les fonctions d'IA générative dans Photoshop et Lightroom. Concrètement, Remplissage génératif (Generative Fill), Expansion générative (Generative Expand) et Suppression générative (Generative Remove, dans Lightroom) ne sont plus utilisables. Les outils d'IA qui ne génèrent rien, comme Sélection du sujet (Select Subject) ou Masquage, restent disponibles.", "change": "Avant, ces fonctions étaient toujours là, et certains photographes évitaient même les nouvelles versions du logiciel. Maintenant, tu choisis de les couper, et tu gardes les outils classiques de retouche. Dans Photoshop, les fonctions coupées restent visibles mais grisées, ce qui permet de voir lesquelles utilisent l'IA. Adobe prévient que ce n'est qu'une première étape : il promet de pouvoir désactiver les fonctions une par une plus tard.", "date": "2026-12-16T14:00:00.000Z", "img": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/GenAI_Setting_Hero.png?quality=90&strip=all&crop=0,0,100,100", "n": 2, "off": false}, {"id": "6ed63faabc21", "title": "ChatGPT Skydive : tu dictes et il fait les clics à ta place sur ton Mac", "theme": "assistants", "ais": ["ChatGPT"], "status": "disponible", "importance": 2, "quoi": "Skydive est un mode de contrôle vocal de l'application de bureau ChatGPT. Il regarde ton écran, bouge son propre curseur et fait les actions à ta place, comme remplir un tableur ou trouver un réglage système. Il te répond avec de courtes bulles à l'écran, et tu peux l'arrêter à tout moment.", "change": "Au lieu de cliquer partout, tu décris ce que tu veux à voix haute et Skydive s'en charge sans te parler. Dans le test du Verge, il a saisi des dépenses ligne par ligne pendant que le journaliste lisait son relevé de carte, plus vite qu'à la main. Attention : il consomme beaucoup de calcul, et quelques heures de tableur ont épuisé 75 % du quota hebdomadaire de l'abonnement Pro, donc mieux vaut le garder pour des tâches précises.", "date": "2026-12-15T23:54:49.000Z", "img": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/DSC04473_processed.jpg?quality=90&strip=all&crop=0,0,100,100", "n": 2, "off": false}, {"id": "69595733d577", "title": "Gemini peut faire des tâches à ta place sur ton Mac, sans abonnement", "theme": "assistants", "ais": ["Gemini"], "status": "disponible", "importance": 2, "quoi": "Gemini peut exécuter des tâches répétitives sur ton ordinateur Mac, comme remplir des formulaires web à partir d'un PDF, retoucher des photos en lot ou vérifier des prix. Il travaille dans une fenêtre en arrière-plan, et tu peux suivre l'avancée dans ton chat grâce à un aperçu en direct.", "change": "Cette fonction était réservée aux abonnés payants (AI Plus, Pro, Ultra) à son lancement le mois dernier ; elle est maintenant gratuite, mais seulement en anglais et pour les comptes Google personnels. Au quotidien, elle peut te faire gagner du temps sur les tâches répétitives, par exemple comparer des frais d'envoi ou préparer des annonces de revente à partir d'un dossier de photos.", "date": "2026-12-15T21:45:14.000Z", "img": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/04/Gemini-for-MacOS.webp?quality=90&strip=all&crop=0,0,100,100", "n": 1, "off": false}, {"id": "823df5f7f001", "title": "iOS 27.3 donne à l'app Notes d'Apple une nouvelle fonction sur iPhone", "theme": "quotidien", "ais": ["Autre"], "status": "disponible", "importance": 1, "quoi": "Avec la version iOS 27.3, Apple a ajouté à l'application Notes ce que 9to5Mac présente comme un « nouvel atout puissant ». L'article fourni ne dit pas en quoi consiste cet atout : Non précisé.", "change": "Non précisé. Les éléments fournis ne décrivent pas la fonction ni ce qu'elle apporte par rapport à avant. Le titre seul ne permet pas de savoir si elle sert au quotidien.", "date": "2026-12-15T20:52:43.000Z", "img": "https://9to5mac.com/wp-content/uploads/sites/6/2026/06/apple-calendar-app-icon-ios-27.jpg?quality=82&strip=all&w=1600", "n": 2, "off": false}, {"id": "040068d22eec", "title": "Claude : Anthropic lance Explore pour partager tes créations", "theme": "assistants", "ais": ["Claude"], "status": "disponible", "importance": 1, "quoi": "Anthropic, la société qui fait Claude, a lancé un espace appelé Explore, où l'on peut partager les créations faites avec Claude. Le titre indique aussi qu'on peut réserver son nom d'utilisateur (username). Le texte reçu ne détaille pas le fonctionnement.", "change": "Non précisé. L'article reçu parle surtout d'autre chose (iOS 27.4 bêta), donc je n'ai pas de détail sur ce que ça change concrètement pour toi.", "date": "2026-12-15T20:23:05.000Z", "img": "https://9to5mac.com/wp-content/uploads/sites/6/2026/07/claude.webp?w=1600", "n": 1, "off": false}, {"id": "8ea303fd2d60", "title": "Apple teste une recherche par IA dans Apple Music et l'App Store", "theme": "quotidien", "ais": ["Apple Intelligence / Siri"], "status": "en_test", "importance": 1, "quoi": "Apple testerait une nouvelle façon de chercher par IA dans Apple Music (la musique) et dans l'App Store (les applications). L'info vient du titre de l'article et d'un court extrait : le texte ne détaille pas comment la recherche fonctionne.", "change": "Non précisé : le texte ne dit pas ce que cette recherche apporte de plus que la recherche actuelle. Si Apple la garde, tu pourrais peut-être trouver plus vite un morceau ou une appli, mais rien n'est confirmé.", "date": "2026-12-15T20:14:07.000Z", "img": "https://9to5mac.com/wp-content/uploads/sites/6/2026/12/ios-27-4-ask-music-app-store-ai.jpg?quality=82&strip=all&w=1600", "n": 1, "off": false}, {"id": "ae32fbd774cb", "title": "Lyria 4 : Google crée une chanson à partir de tes enregistrements et la retouche", "theme": "musique", "ais": ["Lyria", "Gemini"], "status": "en_deploiement", "importance": 2, "quoi": "Lyria 4 est le nouveau modèle de musique de Google. Tu peux partir de tes propres enregistrements (un rythme de batterie, un riff de guitare, un air fredonné) et il construit un morceau autour, après avoir préparé un plan de la chanson (intro, couplet, refrain, pont, outro). Tu peux ensuite réécrire un passage, remplacer un instrument ou changer le style sans tout recommencer.", "change": "Avant, il fallait retaper une consigne et repartir de zéro si un détail ne te plaisait pas ; là, tu ne retouches que le passage qui gêne, et le reste ne bouge pas. Les morceaux peuvent durer jusqu'à 5 minutes, et les paroles peuvent être traduites (français compris) en gardant la voix et le rythme. Les petites retouches dans un mix très chargé et les réglages fins de mixage sont encore en cours d'amélioration.", "date": "2026-12-15T18:01:30.000Z", "img": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/lyria_blog_social-share_16-9.width-1300.png", "n": 1, "off": true}, {"id": "116f61e384ea", "title": "Google Flow peut maintenant créer une vidéo de 60 secondes dans un seul chat", "theme": "video", "ais": ["Veo / Flow", "Lyria"], "status": "en_test", "importance": 2, "quoi": "Le nouvel agent de Google Flow t'aide à construire une vidéo en plusieurs plans, jusqu'à 60 secondes. Tu décris ton idée en langage courant, et il propose la liste des plans, crée les images, ajoute la voix off et synchronise une musique de fond (générée avec Lyria) sur chaque coupe. Tout se passe dans une seule conversation.", "change": "Tu peux corriger un seul plan, changer le texte d'un titre ou ajuster le timing de la voix off sans tout refaire depuis le début. Tu peux aussi envoyer ton logo ou tes visuels dans le chat pour qu'ils apparaissent tels quels dans la vidéo. Pour un petit clip de présentation de produit ou de campagne, cela peut te faire gagner beaucoup de temps.", "date": "2026-12-15T18:00:00.000Z", "img": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/GoogleFlowAgent_BlogHero_FINAL_.max-600x600.format-webp.webp", "n": 1, "off": true}, {"id": "596894ac2d3e", "title": "ChatGPT s'invite dans « NORAD Tracks Santa » avec 3 activités de Noël en famille", "theme": "assistants", "ais": ["ChatGPT"], "status": "disponible", "importance": 1, "quoi": "OpenAI et NORAD (l'organisme américain qui suit la tournée du Père Noël chaque année) ont ajouté trois activités créatives utilisant ChatGPT. Tu peux habiller un lutin et en faire un coloriage à imprimer, personnaliser un jouet et voir à quoi il pourrait ressembler, ou compléter un conte connu (comme Casse-Noisette ou Un chant de Noël) puis demander à ChatGPT de continuer l'histoire à lire à voix haute.", "change": "Tu as désormais une activité prête à l'emploi pour occuper les enfants pendant les fêtes, sans rien préparer toi-même. Le coloriage à imprimer et l'histoire à lire ensemble sont des idées concrètes pour des moments en famille. Les textes ne précisent pas les limites d'utilisation de ces activités ni si elles sont gratuites.", "date": "2026-12-14T20:00:00.000Z", "img": "https://images.ctfassets.net/kftzwdyauwt9/3qAK7ydYzWLqLz2V7SA735/25c75cfd76c2c2ea4ace4556296e4e97/norad-tracks-santa-2026-social.jpg?w=1600&h=900&fit=fill", "n": 1, "off": true}, {"id": "250fe17bbcbb", "title": "ChatGPT peut maintenant piloter ton Mac à la voix ou au texte (abonnés Pro)", "theme": "assistants", "ais": ["ChatGPT"], "status": "en_deploiement", "importance": 2, "quoi": "Skydive est une nouvelle façon d'utiliser ton ordinateur avec ChatGPT : tu dis ou tu tapes ce que tu veux, et l'IA le fait à l'écran en direct. Elle voit ton écran, clique, tape et navigue dans tes applications, et tu peux suivre ce qu'elle fait, lui donner des consignes ou changer de direction en cours de route. Elle peut aussi afficher des indications par-dessus l'écran, par exemple te montrer où cliquer.", "change": "OpenAI annonce une vitesse plus de 10 fois supérieure à l'ancienne fonction d'utilisation de l'ordinateur de ChatGPT. Sur un test de tâches dans des logiciels de bureau, elle met environ 2 minutes par tâche contre 11 minutes avant, avec une précision similaire. Au quotidien, elle peut t'apprendre une manipulation dans un logiciel de retouche photo, ou gérer à ta place les étapes que tu connais déjà, et elle attend quelques secondes avant d'envoyer un message ou de supprimer des fichiers définitivement.", "date": "2026-12-14T18:00:00.000Z", "img": "https://images.ctfassets.net/kftzwdyauwt9/6y5aYY5EyCijGgcWMLBTyH/741474c664d176a852c575a1244b08ef/meet-skydive-open-graph.png?w=1600&h=900&fit=fill", "n": 1, "off": true}, {"id": "b787bb1601ee", "title": "Gemini Live continue tes tâches pendant que tu parles, même après avoir raccroché", "theme": "voix", "ais": ["Gemini Live"], "status": "en_deploiement", "importance": 2, "quoi": "Gemini Live, la conversation vocale de Gemini, peut traiter plusieurs demandes en même temps pendant que tu parles. Tu peux montrer ce que filme ta caméra ou ton écran, et Gemini range les informations dans Google Docs ou Google Sheets. Une fois la tâche finie, il t'envoie une notification, même si tu as raccroché ou verrouillé ton téléphone.", "change": "Avant, Gemini restait silencieux le temps qu'une étape se termine, puis répondait. Maintenant tu peux enchaîner plusieurs demandes à la voix, les mains libres, par exemple en cuisinant ou en te préparant le matin. Ça peut servir à trier des objets photographiés dans un tableur, comparer des vols sur ton écran ou préparer un week-end en parlant.", "date": "2026-12-14T17:00:00.000Z", "img": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/thumbnail_2784x1566_gemini-4-ac.max-600x600.format-webp.webp", "n": 2, "off": true}, {"id": "cb6abc3bd12f", "title": "Commander un cadeau avec une image créée dans ChatGPT (États-Unis uniquement)", "theme": "images", "ais": ["GPT Image"], "status": "en_deploiement", "importance": 1, "quoi": "Tu crées une image dans ChatGPT, puis tu la fais imprimer sur un produit personnalisé, comme un cadeau. L'impression et l'envoi sont assurés par le partenaire Fourthwall. Tu vois la date de livraison estimée au moment du paiement.", "change": "Tu n'as pas besoin de transférer ton image vers un autre site d'impression : tout se fait depuis ChatGPT. Pour l'instant, la commande n'est ouverte qu'aux États-Unis, donc elle n'est pas accessible depuis la France d'après le texte.", "date": "2026-12-14T00:00:00.000Z", "img": "/og-image.png", "n": 1, "off": true}, {"id": "c9f9f4414357", "title": "Claude : connexion aux plug-ins avec ton compte Claude (bêta)", "theme": "assistants", "ais": ["Claude"], "status": "en_test", "importance": 1, "quoi": "Tu peux maintenant t'inscrire ou te connecter aux plug-ins compatibles (des modules complémentaires qui ajoutent des fonctions à Claude) directement avec ton compte Claude. La fonction est en bêta, c'est-à-dire en phase de test. Le titre de l'annonce parle aussi de widgets sur l'écran d'accueil sur iPhone, iPad et Android, mais le texte ne les décrit pas.", "change": "Tu n'as plus besoin de gérer une connexion séparée pour chaque plug-in : ton compte Claude suffit, ce qui fait une connexion de moins à gérer. Le texte ne précise pas quels plug-ins sont concernés, ni ce que font les widgets annoncés dans le titre (Non précisé). Pour l'instant, retiens surtout la simplification du compte.", "date": "2026-12-14T00:00:00.000Z", "img": "https://assets.claude.com/f66071070c4701ea2c37fc01b3c0f83623cf29d3.jpg?w=2400&h=1260&fit=crop", "n": 1, "off": true}, {"id": "2f202235d039", "title": "Kling 4.5 Preview crée des vidéos de 45 secondes d'un seul tenant", "theme": "video", "ais": ["Kling"], "status": "disponible", "importance": 2, "quoi": "Kling 4.5 Preview est une version d'essai (préversion) du nouveau modèle de Kling, un générateur de vidéos par IA. Il peut créer jusqu'à 45 secondes de vidéo en une seule fois, en suivant des consignes détaillées sur l'ordre des plans, les actions et le rythme, avec un texte pouvant aller jusqu'à 16 000 tokens (unité de texte utilisée par l'IA). Il gère aussi mieux les mouvements de caméra, les dialogues dans plusieurs langues et la musique.", "change": "Le texte ne donne pas les durées ni la qualité des versions précédentes, donc la comparaison n'est pas possible. Le nouveau mode Brouillon (Draft Mode) permet de tester une idée en 480p, à moindre coût, puis de générer la version finale en 1080p. Tu peux t'en servir pour une petite scène, un clip ou une courte histoire avec dialogues, et le français fait partie des 18 nouvelles langues prises en charge.", "date": "2026-12-14T00:00:00.000Z", "img": "https://static-44.klingai-cdn-aws.com/kling-blog/file/c9b0714088d7dcb8b5c2d0881f403940d8d250b4752b3e1d4b0c0446d6138850.png", "n": 1, "off": true}, {"id": "f36ccc7c2cf3", "title": "Siri AI (bêta) : elle peut trier tes mails, photos et agenda si tu le lui demandes", "theme": "assistants", "ais": ["Apple Intelligence / Siri"], "status": "en_test", "importance": 2, "quoi": "Siri AI est la version plus poussée de Siri, basée sur Apple Intelligence (l'ensemble des fonctions IA d'Apple). Avec les mises à jour 27.3, elle peut agir dans tes apps : ranger ta boîte mail (jusqu'à 1 000 messages à la fois), classer des photos, déplacer un rendez-vous en conflit, trier ou fermer des onglets Safari, retrouver des infos dans tes messages vocaux ou tes anciennes conversations avec Siri. Elle peut aussi répondre à des questions sur ce qui est affiché à l'écran.", "change": "Au lieu de faire toi-même chaque tri ou chaque recherche, tu peux le demander à Siri, ce qui peut faire gagner du temps sur les tâches répétitives. Par exemple, elle peut retrouver le restaurant recommandé la semaine dernière ou donner l'horaire mis à jour d'un rendez-vous médical à partir d'un message vocal. Limites à connaître : certaines fonctions tournent sur les serveurs d'Apple et sont soumises à une limite d'usage quotidienne ; un accès élargi est réservé à certains forfaits iCloud+.", "date": "2026-12-14T00:00:00.000Z", "img": "https://www.apple.com/newsroom/images/2026/12/things-to-try-with-siri-ai/tile/Apple-Siri-prompts-hero-lp.jpg.og.jpg?202612161415", "n": 1, "off": true}]};
 const TH = Object.fromEntries(DATA.themes.map(t => [t.id, t]));
-const STATUS = {disponible:"✅ Disponible", en_deploiement:"🚀 En déploiement", en_test:"🧪 En test", annonce:"📣 Annoncé"};
-const has = fx => document.body.classList.contains('fx-' + fx);
-let current = 'all';
+const STATUS = {disponible:"Disponible", en_deploiement:"En déploiement", en_test:"En test", annonce:"Annoncé"};
+const state = {theme:'all', status:'all', q:''};
+const $ = id => document.getElementById(id);
+const fmtTime = d => d.toLocaleTimeString('fr-FR', {hour:'2-digit', minute:'2-digit'});
 
-// ---- Onglets ----
-const tabs = document.getElementById('tabs'), pill = document.getElementById('pill');
-const counts = {all: DATA.stories.length};
-DATA.stories.forEach(s => counts[s.theme] = (counts[s.theme] || 0) + 1);
-const list = [{id:'all', label:'Tout', emoji:'✨'}, ...DATA.themes.filter(t => counts[t.id])];
-list.forEach(t => {
-  const b = document.createElement('button');
-  b.className = 'tab' + (t.id === 'all' ? ' on' : '');
-  b.dataset.id = t.id;
-  b.innerHTML = `${t.emoji} ${t.label} <span class="n" data-to="${counts[t.id]}">0</span>`;
-  b.onclick = () => select(t.id);
-  tabs.appendChild(b);
-});
-function movePill(){
-  const on = tabs.querySelector('.tab.on');
-  pill.style.left = on.offsetLeft + 'px'; pill.style.width = on.offsetWidth + 'px';
-}
-function ticker(){
-  tabs.querySelectorAll('.n').forEach(n => {
-    const to = +n.dataset.to;
-    if (!has('tabs')) { n.textContent = to; return; }
-    const t0 = performance.now(), d = 900;
-    const step = t => { const p = Math.min(1, (t - t0) / d); n.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); };
-    requestAnimationFrame(step);
+// ---- Filtres (barre latérale + pastilles mobile) ----
+const count = (key, val) => DATA.stories.filter(s => s[key] === val).length;
+const themes = [{id:'all', label:'Toutes les news', n:DATA.stories.length},
+  ...DATA.themes.map(t => ({id:t.id, label:t.label, color:t.color, n:count('theme', t.id)})).filter(t => t.n)];
+const statuses = [{id:'all', label:'Tous', n:DATA.stories.length},
+  ...Object.keys(STATUS).map(k => ({id:k, label:STATUS[k], n:count('status', k)})).filter(s => s.n)];
+
+function navButtons(box, items, key, cls){
+  box.innerHTML = '';
+  items.forEach(it => {
+    const b = document.createElement('button');
+    b.className = cls + (state[key] === it.id ? ' on' : '');
+    b.innerHTML = (it.color ? `<span class="dot" style="--c:${it.color}"></span>` : '') + `${it.label}` + (cls === 'nav' ? `<span class="n">${it.n}</span>` : '');
+    b.onclick = () => { state[key] = it.id; renderNav(); render(true); };
+    box.appendChild(b);
   });
 }
+function renderNav(){
+  navButtons($('themes'), themes, 'theme', 'nav');
+  navButtons($('statuses'), statuses, 'status', 'nav');
+  navButtons($('chips'), themes.map(t => t.id === 'all' ? {...t, label:'Tout'} : t), 'theme', 'chip');
+}
 
-// ---- Cartes ----
-const grid = document.getElementById('grid');
-DATA.stories.forEach((s, i) => {
-  const t = TH[s.theme] || {color:'#888', emoji:'•', label:s.theme};
+// ---- Fil d'actu groupé par jour ----
+const latest = new Date(Math.max(...DATA.stories.map(s => +new Date(s.date))));
+$('updated').textContent = 'Mis à jour à ' + fmtTime(latest);
+function dayLabel(d){
+  const a = new Date(latest); a.setHours(0,0,0,0);
+  const b = new Date(d); b.setHours(0,0,0,0);
+  const diff = Math.round((a - b) / 864e5);
+  const long = d.toLocaleDateString('fr-FR', {weekday:'long', day:'numeric', month:'long'});
+  if (diff === 0) return ['Aujourd\'hui', long];
+  if (diff === 1) return ['Hier', long];
+  return [long.charAt(0).toUpperCase() + long.slice(1), ''];
+}
+
+function card(s, i){
+  const t = TH[s.theme] || {color:'#888', label:s.theme};
   const c = document.createElement('article');
-  c.className = 'card' + (s.importance >= 3 ? ' hot' : '');
-  c.dataset.theme = s.theme;
-  c.dataset.flipId = s.id;
-  c.style.setProperty('--c', t.color);
+  c.className = 'card';
   c.style.setProperty('--i', i);
-  c.innerHTML = `<div class="beam"></div>
-    <div class="top">${s.importance >= 3 ? '<span class="new">🔥 Important</span>' : ''}
-      <span class="chip">${t.emoji} ${t.label}</span>${s.ais.map(a => `<span class="chip">${a}</span>`).join('')}
-      <span class="status">${STATUS[s.status] || s.status}</span></div>
-    <h3>${s.title}</h3>${s.img ? `<img class="thumb" loading="lazy" src="${s.img}" onerror="this.remove()">` : ''}
-    <p><b>Ce que ça fait :</b> ${s.quoi}</p>
-    <p><b>Ce que ça change :</b> ${s.change}</p>
-    <div class="foot"><span>Vu dans ${s.n} source${s.n > 1 ? 's' : ''}${s.off ? ' ✓ officielle' : ''}</span>
-      <span>${new Date(s.date).toLocaleTimeString('fr-FR', {hour:'2-digit', minute:'2-digit'})}</span></div>`;
+  c.innerHTML = `
+    <div class="meta"><span class="dot" style="--c:${t.color}"></span>
+      <span class="t">${t.label} · ${s.ais.join(', ')}</span>
+      ${s.importance >= 3 ? '<span class="hot">Important</span>' : ''}
+      <span class="time">${fmtTime(new Date(s.date))}</span></div>
+    <div class="main"><div class="txt"><h3>${s.title}</h3><p class="what">${s.quoi}</p></div>
+      ${s.img ? `<img class="thumb" loading="lazy" alt="" src="${s.img}" onerror="this.remove()">` : ''}</div>
+    <div class="more"><p><b>Ce que ça change :</b> ${s.change}</p></div>
+    <div class="foot"><span class="st ${s.status}">${STATUS[s.status] || s.status}</span>
+      <span>${s.n} source${s.n > 1 ? 's' : ''}${s.off ? '<span class="off"> · officielle</span>' : ''}</span>
+      <button class="exp"><span class="l">Ce que ça change</span><span class="s">Détails</span> <i>▾</i></button></div>`;
+  const exp = c.querySelector('.exp');
+  exp.onclick = () => c.classList.toggle('open');
   c.addEventListener('pointermove', e => {
     const r = c.getBoundingClientRect();
     c.style.setProperty('--x', (e.clientX - r.left) + 'px'); c.style.setProperty('--y', (e.clientY - r.top) + 'px');
   });
-  grid.appendChild(c);
-});
-function replayIn(){
-  grid.querySelectorAll('.card').forEach(c => { c.classList.remove('in'); void c.offsetWidth; c.classList.add('in'); });
+  return c;
 }
 
-// ---- Filtre + Flip ----
-function applyFilter(id){
-  grid.querySelectorAll('.card').forEach(c => c.style.display = (id === 'all' || c.dataset.theme === id) ? '' : 'none');
+function render(animate){
+  const q = state.q.trim().toLowerCase();
+  const list = DATA.stories.filter(s =>
+    (state.theme === 'all' || s.theme === state.theme) &&
+    (state.status === 'all' || s.status === state.status) &&
+    (!q || (s.title + ' ' + s.quoi + ' ' + s.ais.join(' ')).toLowerCase().includes(q)));
+  $('title').textContent = state.theme === 'all' ? 'Toutes les news' : TH[state.theme].label;
+  $('sum').textContent = list.length + ' news';
+  const feed = $('feed'); feed.innerHTML = '';
+  if (!list.length) { feed.innerHTML = '<div class="empty">Aucune news ne correspond.</div>'; return; }
+  const groups = new Map();
+  list.forEach(s => { const k = new Date(s.date).toDateString(); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(s); });
+  let i = 0;
+  groups.forEach(items => {
+    const [l, sub] = dayLabel(new Date(items[0].date));
+    const h = document.createElement('div'); h.className = 'day';
+    h.innerHTML = `${l}${sub ? ` <span>${sub}</span>` : ''}`;
+    const g = document.createElement('div'); g.className = 'grid';
+    items.forEach(s => { const c = card(s, i++); if (animate) c.classList.add('in'); g.appendChild(c); });
+    feed.append(h, g);
+  });
 }
-function select(id){
-  if (id === current) return;
-  current = id;
-  tabs.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.id === id));
-  movePill();
-  const cards = grid.querySelectorAll('.card');
-  if (has('flip') && window.Flip) {
-    gsap.registerPlugin(Flip);
-    const state = Flip.getState(cards);
-    applyFilter(id);
-    Flip.from(state, {duration:.55, ease:'power3.inOut', absolute:true, scale:true,
-      onEnter: els => gsap.fromTo(els, {opacity:0, scale:.9}, {opacity:1, scale:1, duration:.45}),
-      onLeave: els => gsap.to(els, {opacity:0, scale:.9, duration:.3})});
-  } else if (has('flip')) {
-    // Repli sans GSAP (technique FLIP manuelle)
-    const before = new Map([...cards].map(c => [c, c.getBoundingClientRect()]));
-    applyFilter(id);
-    cards.forEach(c => {
-      if (c.style.display === 'none') return;
-      const a = before.get(c), b = c.getBoundingClientRect();
-      if (!a.width) { c.animate([{opacity:0, transform:'scale(.9)'}, {opacity:1, transform:'none'}], {duration:400}); return; }
-      c.animate([{transform:`translate(${a.left - b.left}px,${a.top - b.top}px)`}, {transform:'none'}], {duration:500, easing:'cubic-bezier(.6,0,.2,1)'});
-    });
-  } else {
-    applyFilter(id);
-    if (has('blur')) replayIn();
-  }
-}
+$('q').oninput = e => { state.q = e.target.value; render(false); };
 
 // ---- Paramètres ----
-const open = v => document.body.classList.toggle('open', v);
-document.getElementById('openSettings').onclick = () => open(true);
-document.getElementById('close').onclick = document.getElementById('scrim').onclick = () => open(false);
+const sheet = v => document.body.classList.toggle('open-sheet', v);
+$('openSettings').onclick = () => sheet(true);
+$('close').onclick = $('scrim').onclick = () => sheet(false);
+addEventListener('keydown', e => { if (e.key === 'Escape') sheet(false); });
 
 // ---- Toasts ----
 function toast(msg){
-  if (!has('toast')) { alert(msg); return; }
   const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg;
-  document.getElementById('toasts').appendChild(t);
+  $('toasts').appendChild(t);
   setTimeout(() => { t.classList.add('out'); setTimeout(() => t.remove(), 300); }, 2400);
 }
-document.getElementById('save').onclick = () => toast('✓ Paramètres enregistrés');
-document.getElementById('refresh').onclick = () => { replayIn(); toast('↻ Actualisé · 20 news'); };
-const run = document.getElementById('run');
+$('save').onclick = () => toast('✓ Paramètres enregistrés');
+$('refresh').onclick = () => { render(true); toast('↻ Actualisé · ' + DATA.stories.length + ' news'); };
+const run = $('run');
 run.onclick = () => {
   run.classList.add('busy');
-  setTimeout(() => { run.classList.remove('busy'); toast('🚀 Mise à jour lancée, résultat dans ~8 min'); }, 1600);
+  setTimeout(() => { run.classList.remove('busy'); toast('Mise à jour lancée, résultat dans ~8 min'); }, 1600);
 };
 
-// ---- Panneau de choix ----
-const picker = document.getElementById('picker'), out = document.getElementById('out');
-function summary(){
-  const keep = [], drop = [];
-  picker.querySelectorAll('[data-fx]').forEach(i => (i.checked ? keep : drop).push(i.parentElement.querySelector('div').firstChild.textContent.trim()));
-  out.value = 'Je garde : ' + (keep.join(', ') || 'rien') + '\nJe retire : ' + (drop.join(', ') || 'rien');
-}
-picker.querySelectorAll('[data-fx]').forEach(i => i.onchange = () => {
-  document.body.classList.toggle('fx-' + i.dataset.fx, i.checked);
-  if (i.dataset.fx === 'uv') run.className = i.checked ? 'uv' : 'btn';
-  if (i.dataset.fx === 'tabs') ticker();
-  if (i.dataset.fx === 'blur' && i.checked) replayIn();
-  summary();
-});
-document.getElementById('tagsToggle').onchange = e => document.body.classList.toggle('notags', !e.target.checked);
-document.getElementById('pickTitle').onclick = () => { picker.classList.toggle('min'); document.getElementById('pickToggle').textContent = picker.classList.contains('min') ? '▸' : '▾'; };
-document.getElementById('copy').onclick = () => { out.select(); navigator.clipboard?.writeText(out.value); toast('📋 Copié, colle-le-moi dans le chat'); };
-if (matchMedia('(max-width:759px)').matches) { picker.classList.add('min'); document.getElementById('pickToggle').textContent = '▸'; }
-
-// ---- Démarrage ----
-summary();
-requestAnimationFrame(() => { movePill(); ticker(); replayIn(); });
-addEventListener('resize', movePill);
+renderNav();
+render(true);
 </script>
 </body>
 </html>
