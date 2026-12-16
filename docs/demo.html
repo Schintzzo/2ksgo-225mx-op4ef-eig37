@@ -45,9 +45,11 @@ header{position:sticky;top:0;z-index:20;height:var(--head);display:flex;align-it
 /* ---------- Mise en page ---------- */
 .layout{display:grid;grid-template-columns:var(--side) 1fr;min-height:calc(100vh - var(--head))}
 aside.side{position:sticky;top:var(--head);align-self:start;height:calc(100vh - var(--head));overflow:auto;padding:18px 12px;border-right:1px solid var(--line)}
-.side h5{margin:14px 10px 6px;font-size:11px;font-weight:600;color:var(--faint);text-transform:uppercase;letter-spacing:.07em}
+.side h5{margin:14px 12px 8px;font-size:11px;font-weight:600;color:var(--faint);text-transform:uppercase;letter-spacing:.07em}
 .side h5:first-child{margin-top:0}
-.nav{display:flex;align-items:center;gap:10px;width:100%;padding:6px 10px;border:0;background:none;border-radius:8px;cursor:pointer;color:var(--muted);text-align:left;font-size:13.5px}
+.nav{display:flex;align-items:center;gap:11px;width:100%;min-height:38px;padding:8px 12px;margin-bottom:2px;border:0;background:none;border-radius:9px;cursor:pointer;color:var(--muted);text-align:left;font-size:14.5px}
+.nav-sep{height:1px;background:var(--line);margin:8px 6px 10px}
+.nav .dot{width:8px;height:8px}
 .nav:hover{background:var(--hover);color:var(--fg)}
 .nav.on{background:var(--hover);color:var(--fg);font-weight:600}
 .nav .n{margin-left:auto;font-size:12px;color:var(--faint);font-variant-numeric:tabular-nums}
@@ -256,7 +258,9 @@ function navButtons(box, items, cls){
     b.className = cls + (state.theme === it.id ? ' on' : '');
     b.innerHTML = (it.color ? `<span class="dot" style="--c:${it.color}"></span>` : '') + it.label + (cls === 'nav' ? `<span class="n">${it.n}</span>` : '');
     b.onclick = () => { state.theme = it.id; renderNav(); render(true); };
+    if (it.id === 'all' && cls === 'nav') b.classList.add('all');
     box.appendChild(b);
+    if (it.id === 'all' && cls === 'nav') { const sep = document.createElement('div'); sep.className = 'nav-sep'; box.appendChild(sep); }
   });
 }
 function renderNav(){
