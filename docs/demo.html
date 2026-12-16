@@ -80,6 +80,8 @@ main{min-width:0;padding:20px clamp(12px,2vw,28px) 100px}
 .what{margin:0;color:var(--muted);font-size:13px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .thumb{width:96px;height:64px;flex:0 0 auto;object-fit:cover;border-radius:8px;background:var(--line)}
 .foot{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--faint);margin-top:auto}
+.foot .st{display:inline-flex;align-items:center;gap:6px;color:var(--muted);white-space:nowrap}
+.foot>span{white-space:nowrap}
 .foot .read{margin-left:auto;color:var(--muted);transition:color .2s}
 .card:hover .read{color:var(--fg)}
 .sdot{width:7px;height:7px;border-radius:50%;background:var(--faint);flex:0 0 auto}
@@ -240,6 +242,8 @@ const NEWS = DATA.stories.filter(s => ORDER.includes(s.status));
 const state = {theme:'all', q:''};
 let shown = [], pos = -1;
 const $ = id => document.getElementById(id);
+// Certaines sources ne donnent que la date (minuit UTC) : on n'affiche pas d'heure.
+const noTime = s => /T00:00:00(\.000)?Z$/.test(s.date);
 const fmtTime = d => d.toLocaleTimeString('fr-FR', {hour:'2-digit', minute:'2-digit'});
 
 // ---- Filtres (barre latérale + pastilles mobile) ----
@@ -267,6 +271,7 @@ function when(iso, long){
   const d = new Date(iso), a = new Date(latest), b = new Date(d);
   a.setHours(0,0,0,0); b.setHours(0,0,0,0);
   const diff = Math.round((a - b) / 864e5);
+  if (/T00:00:00(\.000)?Z$/.test(iso)) return diff === 0 ? 'Aujourd\'hui' : diff === 1 ? 'Hier' : d.toLocaleDateString('fr-FR', {weekday:'long', day:'numeric', month:'long'});
   if (diff === 0) return (long ? 'Aujourd\'hui à ' : '') + fmtTime(d);
   if (diff === 1) return 'Hier' + (long ? ' à ' : ' ') + fmtTime(d);
   return d.toLocaleDateString('fr-FR', long ? {weekday:'long', day:'numeric', month:'long'} : {day:'numeric', month:'short'});
@@ -294,10 +299,10 @@ function card(s, i){
     <div class="meta"><div class="ais">${aiPills(s)}</div>
       ${state.theme === 'all' ? `<span class="theme"><span class="dot" style="--c:${t.color}"></span>${t.label}</span>` : ''}
       ${s.importance >= 3 ? '<span class="hot">Important</span>' : ''}
-      <span class="time">${when(s.date)}</span></div>
+      ${noTime(s) ? '' : `<span class="time">${fmtTime(new Date(s.date))}</span>`}</div>
     <div class="main"><div class="txt"><h3>${s.title}</h3><p class="what">${s.quoi}</p></div>
       ${s.img ? `<img class="thumb" loading="lazy" alt="" src="${s.img}" onerror="this.remove()">` : ''}</div>
-    <div class="foot"><span>${sources(s)}</span><span class="read">Lire →</span></div>`;
+    <div class="foot"><span class="st"><span class="sdot ${s.status}"></span>${STATUS[s.status]}</span><span>${sources(s)}</span><span class="read">Lire →</span></div>`;
   c.onclick = () => openReader(i);
   c.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openReader(i); } };
   c.addEventListener('pointermove', e => {
@@ -307,21 +312,33 @@ function card(s, i){
   return c;
 }
 
-// ---- Fil : d'abord « Disponible », puis « En déploiement » ----
+// ---- Fil : groupé par jour ; dans chaque jour, « Disponible » d'abord puis « En déploiement » ----
+function dayLabel(iso){
+  const d = new Date(iso), a = new Date(latest), b = new Date(d);
+  a.setHours(0,0,0,0); b.setHours(0,0,0,0);
+  const diff = Math.round((a - b) / 864e5);
+  const long = d.toLocaleDateString('fr-FR', {weekday:'long', day:'numeric', month:'long'});
+  if (diff === 0) return ['Aujourd\'hui', long];
+  if (diff === 1) return ['Hier', long];
+  return [long.charAt(0).toUpperCase() + long.slice(1), ''];
+}
 function render(animate){
   const q = state.q.trim().toLowerCase();
   const list = NEWS.filter(s =>
     (state.theme === 'all' || s.theme === state.theme) &&
-    (!q || (s.title + ' ' + s.quoi + ' ' + s.ais.join(' ')).toLowerCase().includes(q)));
+    (!q || (s.title + ' ' + s.quoi + ' ' + s.ais.join(' ')).toLowerCase().includes(q)))
+    .sort((a, b) => new Date(b.date) - new Date(a.date));
   $('title').textContent = state.theme === 'all' ? 'Toutes les news' : TH[state.theme].label;
   $('sum').textContent = list.length + ' news';
   const feed = $('feed'); feed.innerHTML = ''; shown = [];
   if (!list.length) { feed.innerHTML = '<div class="empty">Aucune news ne correspond.</div>'; return; }
-  ORDER.forEach(st => {
-    const items = list.filter(s => s.status === st).sort((a, b) => new Date(b.date) - new Date(a.date));
-    if (!items.length) return;
+  const days = new Map();
+  list.forEach(s => { const k = new Date(s.date).toDateString(); if (!days.has(k)) days.set(k, []); days.get(k).push(s); });
+  days.forEach(items => {
+    items.sort((a, b) => ORDER.indexOf(a.status) - ORDER.indexOf(b.status) || new Date(b.date) - new Date(a.date));
+    const [l, sub] = dayLabel(items[0].date);
     const h = document.createElement('div'); h.className = 'day';
-    h.innerHTML = `<span class="sdot ${st}"></span>${STATUS[st]} <span class="n">${items.length}</span>`;
+    h.innerHTML = `${l}${sub ? ` <span class="n">${sub}</span>` : ''}`;
     const g = document.createElement('div'); g.className = 'grid';
     items.forEach(s => { const c = card(s, shown.length); shown.push(s); if (animate) c.classList.add('in'); g.appendChild(c); });
     feed.append(h, g);
