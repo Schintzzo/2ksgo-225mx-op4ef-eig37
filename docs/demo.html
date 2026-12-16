@@ -82,7 +82,7 @@ main{min-width:0;padding:20px clamp(12px,2vw,28px) 100px}
 /* ---------- Carte ---------- */
 .card{position:relative;isolation:isolate;display:flex;flex-direction:column;gap:9px;padding:14px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);cursor:pointer;outline:none;transition:box-shadow .3s,border-color .3s}
 .card:focus-visible{border-color:var(--accent)}
-.meta{display:flex;align-items:center;gap:8px;min-width:0;padding-bottom:9px;border-bottom:1px dashed color-mix(in srgb,var(--fg) 20%,transparent)}
+.meta{display:flex;align-items:center;gap:8px;min-width:0;padding-bottom:2px}
 .ais{display:flex;gap:5px;min-width:0;overflow:hidden}
 .ai{font-size:12.5px;font-weight:700;letter-spacing:-.005em;color:var(--fg);background:var(--hover);border:1px solid var(--line);padding:2px 8px;border-radius:6px;white-space:nowrap}
 .theme{margin-left:auto;display:flex;align-items:center;gap:5px;font-size:11.5px;color:var(--faint);white-space:nowrap}
@@ -96,7 +96,7 @@ main{min-width:0;padding:20px clamp(12px,2vw,28px) 100px}
 .card h3{margin:0 0 4px;font-size:14.5px;line-height:1.38;font-weight:600;letter-spacing:-.005em}
 .what{margin:0;color:var(--muted);font-size:13px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .thumb{width:96px;height:64px;flex:0 0 auto;align-self:center;margin:4px 0;object-fit:cover;border-radius:8px;background:var(--line)}
-.foot{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--faint);margin-top:auto;padding-top:10px;border-top:1px dashed color-mix(in srgb,var(--fg) 20%,transparent)}
+.foot{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--faint);margin:auto -14px -14px;padding:8px 10px 8px 14px;border-top:1px solid var(--line);background:color-mix(in srgb,var(--fg) 3%,transparent);border-radius:0 0 calc(var(--r) - 1px) calc(var(--r) - 1px)}
 .foot .st{display:inline-flex;align-items:center;gap:6px;color:var(--muted);white-space:nowrap}
 .foot>span{white-space:nowrap}
 .foot .read{margin-left:auto;color:var(--muted);transition:color .2s}
@@ -121,9 +121,16 @@ main{min-width:0;padding:20px clamp(12px,2vw,28px) 100px}
 .r-body .ai{font-size:14px;padding:4px 11px;border-radius:7px}
 .r-body h2{margin:14px 0 8px;font-size:21px;line-height:1.3;font-weight:680;letter-spacing:-.02em}
 .r-info{display:flex;align-items:center;justify-content:flex-end;gap:6px;flex-wrap:wrap;color:var(--faint);font-size:11.5px;margin:-8px 0 14px}
-.r-sec{margin-top:22px;padding-top:18px;border-top:1px dashed color-mix(in srgb,var(--fg) 22%,transparent)}
-.r-sec h4{margin:0 0 10px;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--fg)}
-.r-sec p{margin:0 0 10px;font-size:15px;line-height:1.6}
+.r-sec{margin-top:16px;padding:16px 18px 6px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.r-sec+.r-sec{margin-top:12px}
+.r-sec h4{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:15px;font-weight:650;letter-spacing:-.01em;color:var(--fg)}
+.r-sec h4 i{display:grid;place-items:center;width:26px;height:26px;border-radius:7px;background:var(--hover);border:1px solid var(--line);color:var(--fg);flex:0 0 auto}
+.r-sec h4 i svg{width:14px;height:14px}
+.r-sec.you{background:color-mix(in srgb,var(--accent) 6%,var(--card));border-color:color-mix(in srgb,var(--accent) 28%,var(--line))}
+.r-sec.you h4 i{background:color-mix(in srgb,var(--accent) 16%,transparent);border-color:color-mix(in srgb,var(--accent) 35%,transparent);color:var(--accent)}
+.r-sec p{position:relative;margin:0 0 10px;padding-left:18px;font-size:15px;line-height:1.6}
+.r-sec p::before{content:"";position:absolute;left:3px;top:.68em;width:5px;height:5px;border-radius:50%;background:color-mix(in srgb,var(--fg) 35%,transparent)}
+.r-sec.you p::before{background:color-mix(in srgb,var(--accent) 70%,transparent)}
 @media (max-width:759px){.r-body{padding:18px 18px 40px}.r-body h2{font-size:19px}}
 
 /* Glowing Effect (Aceternity) — le bord s'éclaire sous la souris */
@@ -295,7 +302,7 @@ main{min-width:0;padding:20px clamp(12px,2vw,28px) 100px}
 .xs span{font-size:13px;padding:4px 10px;border-radius:7px;background:var(--card);border:1px solid var(--line)}
 .note{color:var(--muted);font-size:12.5px;margin:-4px 0 10px}
 /* ---------- Demander plus de détails ---------- */
-.ask{margin-top:22px;padding-top:18px;border-top:1px dashed color-mix(in srgb,var(--fg) 22%,transparent)}
+.ask{margin-top:18px}
 .ask-btn{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);font-weight:600;font-size:14px;cursor:pointer;transition:background .2s,border-color .2s}
 .ask-btn:hover{background:var(--hover);border-color:color-mix(in srgb,var(--fg) 25%,var(--line))}
 .ask-box{display:none;margin-top:4px}
@@ -811,8 +818,8 @@ function fillReader(){
     <div class="r-info"><span class="sdot ${s.status}"></span>${STATUS[s.status]} · ${t.label} · ${when(s)} · ${sources(s)}${s.importance >= 3 ? ' <span class="hot">Majeur</span>' : ''}</div>
     <div class="ais">${aiPills(s)}</div>
     <h2>${s.title}</h2>
-    <div class="r-sec"><h4>Ce que ça fait</h4>${lines(s.quoi)}</div>
-    <div class="r-sec"><h4>Ce que ça change pour toi</h4>${lines(s.change)}</div>
+    <div class="r-sec"><h4><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></i>Ce que ça fait</h4>${lines(s.quoi)}</div>
+    <div class="r-sec you"><h4><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></i>Ce que ça change pour toi</h4>${lines(s.change)}</div>
     <div class="ask" id="ask"></div>`;
   renderAsk(s);
   const m = $('rMark');
