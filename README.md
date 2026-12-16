@@ -1,4 +1,4 @@
-# ✨ Veille IA
+# q7-lumen-x29
 
 Les nouveautés IA grand public (ChatGPT, Claude, Gemini, images, vidéo, musique, voix, outils du quotidien) **triées par thème, sans doublon et résumées en français** : « ce que ça fait » et « ce que ça change pour toi », avec la vidéo de démo quand elle existe.
 
@@ -37,7 +37,7 @@ Un passage sans nouvel article ne consomme rien. Un garde-fou suspend la recherc
 
 ## Mise en ligne (une seule fois)
 
-1. Dépôt GitHub `Schintzzo/RSS-IA` (le passer en **public** pour profiter gratuitement de GitHub Pages et des mises à jour automatiques).
+1. Dépôt GitHub `Schintzzo/q7-lumen-x29` (le passer en **public** pour profiter gratuitement de GitHub Pages et des mises à jour automatiques).
 2. **Jeton d'abonnement Claude** (une seule fois, valable 1 an) : sur ton PC, installe Claude Code
    (Windows, dans PowerShell : `irm https://claude.ai/install.ps1 | iex`), puis tape `claude setup-token`.
    Connecte-toi avec ton compte Claude : un jeton s'affiche (il commence par `sk-ant-oat`). Garde-le secret.
@@ -45,11 +45,11 @@ Un passage sans nouvel article ne consomme rien. Un garde-fou suspend la recherc
    nom `CLAUDE_CODE_OAUTH_TOKEN`, valeur = le jeton.
 4. *Settings → Pages* → Source « Deploy from a branch », branche `main`, dossier `/docs`.
 5. *Actions* → « Mise à jour de la veille IA » → *Run workflow* (coche « Lancer aussi la recherche web »).
-6. L'appli est en ligne sur `https://schintzzo.github.io/RSS-IA/`.
+6. L'appli est en ligne sur `https://schintzzo.github.io/q7-lumen-x29/`.
 
 ### Connecter l'appli à GitHub (pour l'écran ⚙︎ Paramètres)
 Sur github.com : photo de profil → *Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token*.
-Nom : `rss-ia-app` · Expiration : 1 an · *Repository access* : **Only select repositories** → `RSS-IA`
+Nom : `lumen-app` · Expiration : 1 an · *Repository access* : **Only select repositories** → `q7-lumen-x29`
 · *Permissions* : **Contents : Read and write** et **Actions : Read and write**. Copie le jeton (`github_pat_…`),
 puis dans l'appli : ⚙︎ → Connexion GitHub → colle-le → « Vérifier la connexion ». À refaire sur chaque appareil.
 

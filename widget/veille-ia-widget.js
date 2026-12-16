@@ -4,7 +4,7 @@
 // 3. Sur l'écran d'accueil : ajoute un widget Scriptable (moyen ou grand), choisis ce script.
 //    Facultatif : dans « Parameter », mets un thème (assistants, images, video, musique, voix, quotidien).
 
-const APP_URL = "https://schintzzo.github.io/RSS-IA/";
+const APP_URL = "https://schintzzo.github.io/q7-lumen-x29/";
 
 const family = config.widgetFamily ?? "large";
 const themeFilter = (args.widgetParameter ?? "").trim().toLowerCase();
