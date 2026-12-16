@@ -184,7 +184,16 @@ main{min-width:0;padding:20px clamp(12px,2vw,28px) 100px}
 
 /* ---------- Réglages du panneau Paramètres ---------- */
 .s-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.set{padding:14px 0;border-bottom:1px solid var(--line);transition:opacity .2s}
+.set-t{flex:1;min-width:0;display:flex;align-items:center;gap:10px;border:0;background:none;padding:4px 0;text-align:left;cursor:pointer;font-size:14px}
+.set-t>span{flex:1;min-width:0}
+.set-t small{display:block;color:var(--muted);font-size:12.5px;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chev{font-style:normal;color:var(--faint);font-size:18px;line-height:1;transition:transform .25s;margin-right:6px}
+.set.open .chev{transform:rotate(90deg)}
+.panel{display:none;padding-bottom:4px}
+.set.open .panel{display:block;animation:pin .25s cubic-bezier(.2,.9,.2,1)}
+@keyframes pin{from{opacity:0;transform:translateY(-4px)}}
+.hint{margin:10px 0 0;color:var(--muted);font-size:12.5px}
+.set{padding:10px 0;border-bottom:1px solid var(--line);transition:opacity .2s}
 .set .row{padding:0;border:0}
 .set-h{font-weight:500}
 .set-h small{display:block;color:var(--muted);font-size:12.5px;font-weight:400}
@@ -252,30 +261,32 @@ main{min-width:0;padding:20px clamp(12px,2vw,28px) 100px}
   <p class="sub">Aperçu : tes choix restent sur cet appareil, rien n'est envoyé.</p>
 
   <section class="set">
-    <div class="row"><div>Mises à jour automatiques<small>Récupère les news et les résume</small></div><label class="sw"><input type="checkbox" id="sAuto"><span></span></label></div>
-    <div class="sub-row" data-dep="sAuto"><span>Fréquence</span><select id="sEvery"></select></div>
+    <div class="row"><button class="set-t" data-open="pAuto"><span>Mises à jour automatiques<small id="sumAuto"></small></span><i class="chev">›</i></button><label class="sw"><input type="checkbox" id="sAuto"><span></span></label></div>
+    <div class="panel" id="pAuto"><p class="hint">Récupère les news et les résume.</p><div class="sub-row"><span>Fréquence</span><select id="sEvery"></select></div></div>
   </section>
 
   <section class="set" data-dep="sAuto">
-    <div class="set-h">Heures obligatoires<small>Toujours faites, même pendant la pause de nuit</small></div>
-    <div class="hours" id="sMandatory"></div>
+    <div class="row"><button class="set-t" data-open="pMand"><span>Heures obligatoires<small id="sumMand"></small></span><i class="chev">›</i></button></div>
+    <div class="panel" id="pMand"><p class="hint">Toujours faites, même pendant la pause de nuit.</p><div class="hours" id="sMandatory"></div></div>
   </section>
 
   <section class="set" data-dep="sAuto">
-    <div class="row"><div>Pause de nuit<small>Pas de mise à jour, sauf aux heures obligatoires</small></div><label class="sw"><input type="checkbox" id="sQuiet"><span></span></label></div>
-    <div class="sub-row" data-dep="sQuiet"><span>De</span><select id="sQs"></select><span>à</span><select id="sQe"></select></div>
+    <div class="row"><button class="set-t" data-open="pQuiet"><span>Pause de nuit<small id="sumQuiet"></small></span><i class="chev">›</i></button><label class="sw"><input type="checkbox" id="sQuiet"><span></span></label></div>
+    <div class="panel" id="pQuiet"><p class="hint">Pas de mise à jour, sauf aux heures obligatoires.</p><div class="sub-row"><span>De</span><select id="sQs"></select><span>à</span><select id="sQe"></select></div></div>
   </section>
 
   <section class="set" data-dep="sAuto">
-    <div class="row"><div>Recherche web par Claude<small>Comptes X et sites sans flux RSS, aux heures choisies</small></div><label class="sw"><input type="checkbox" id="sSearch"><span></span></label></div>
-    <div class="hours" id="sSearchH" data-dep="sSearch"></div>
+    <div class="row"><button class="set-t" data-open="pSearch"><span>Recherche web par Claude<small id="sumSearch"></small></span><i class="chev">›</i></button><label class="sw"><input type="checkbox" id="sSearch"><span></span></label></div>
+    <div class="panel" id="pSearch"><p class="hint">Comptes X et sites sans flux RSS, aux heures choisies.</p><div class="hours" id="sSearchH"></div></div>
   </section>
 
   <section class="set">
-    <div class="set-h">Ta journée<small id="sCount"></small></div>
-    <div class="tl" id="sTl"></div>
-    <div class="tl-l"><span>0 h</span><span>6 h</span><span>12 h</span><span>18 h</span><span>23 h</span></div>
-    <div class="legend"><span><i style="background:color-mix(in srgb,var(--accent) 45%,transparent)"></i>Mise à jour</span><span><i style="background:var(--accent)"></i>+ recherche web</span><span><i style="background:repeating-linear-gradient(45deg,var(--line) 0 3px,transparent 3px 6px)"></i>Pause de nuit</span></div>
+    <div class="row"><button class="set-t" data-open="pDay"><span>Ta journée<small id="sCount"></small></span><i class="chev">›</i></button></div>
+    <div class="panel" id="pDay">
+      <div class="tl" id="sTl"></div>
+      <div class="tl-l"><span>0 h</span><span>6 h</span><span>12 h</span><span>18 h</span><span>23 h</span></div>
+      <div class="legend"><span><i style="background:color-mix(in srgb,var(--accent) 45%,transparent)"></i>Mise à jour</span><span><i style="background:var(--accent)"></i>+ recherche web</span><span><i style="background:repeating-linear-gradient(45deg,var(--line) 0 3px,transparent 3px 6px)"></i>Pause de nuit</span></div>
+    </div>
   </section>
 
   <div class="actions">
@@ -491,6 +502,11 @@ function preview(){
   }));
   $('sCount').textContent = run.length ? `${run.length} mises à jour par jour, dont ${search.length} avec recherche web` : 'Aucune mise à jour automatique';
   document.querySelectorAll('#sheet [data-dep]').forEach(el => el.classList.toggle('dis', !$(el.dataset.dep).checked));
+  const hl = a => a.length ? a.map(h => h + ' h').join(', ') : 'Aucune';
+  $('sumAuto').textContent = S.autoUpdates ? $('sEvery').selectedOptions[0].text : 'Désactivées';
+  $('sumMand').textContent = hl(S.mandatoryHours);
+  $('sumQuiet').textContent = S.quietOn ? `De ${S.quietStart} h à ${S.quietEnd} h` : 'Désactivée';
+  $('sumSearch').textContent = S.autoSearch ? hl(S.searchHours) : 'Désactivée';
 }
 function fillSettings(){
   $('sAuto').checked = S.autoUpdates; $('sEvery').value = S.everyHours;
@@ -499,13 +515,18 @@ function fillSettings(){
   hourGrid($('sMandatory'), 'mandatoryHours'); hourGrid($('sSearchH'), 'searchHours');
   preview();
 }
+document.querySelectorAll('#sheet .set-t').forEach(b => b.onclick = () => {
+  const set = b.closest('.set'), open = !set.classList.contains('open');
+  document.querySelectorAll('#sheet .set.open').forEach(x => x.classList.remove('open'));
+  set.classList.toggle('open', open);
+});
 $('sAuto').onchange = e => { S.autoUpdates = e.target.checked; preview(); };
 $('sSearch').onchange = e => { S.autoSearch = e.target.checked; preview(); };
 $('sQuiet').onchange = e => { S.quietOn = e.target.checked; preview(); };
 $('sEvery').onchange = e => { S.everyHours = +e.target.value; preview(); };
 $('sQs').onchange = e => { S.quietStart = +e.target.value; preview(); };
 $('sQe').onchange = e => { S.quietEnd = +e.target.value; preview(); };
-$('openSettings').onclick = () => { S = {...DEFAULTS, ...ls.get('demoSettings', {})}; fillSettings(); document.body.classList.add('open-sheet'); };
+$('openSettings').onclick = () => { S = {...DEFAULTS, ...ls.get('demoSettings', {})}; fillSettings(); document.querySelectorAll('#sheet .set.open').forEach(x => x.classList.remove('open')); document.body.classList.add('open-sheet'); };
 $('close').onclick = $('scrim').onclick = closeAll;
 $('save').onclick = () => { ls.set('demoSettings', S); toast('✓ Paramètres enregistrés'); };
 addEventListener('keydown', e => {
