@@ -24,7 +24,9 @@ button{font:inherit;color:inherit}
 header{position:sticky;top:0;z-index:20;height:var(--head);display:flex;align-items:center;gap:12px;padding:0 clamp(12px,2vw,28px);
   background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:9px;font-weight:650;font-size:15px;letter-spacing:-.01em;white-space:nowrap}
-.logo{width:26px;height:26px;border-radius:7px;background:var(--fg);color:var(--bg);display:grid;place-items:center;font-size:13px}
+.logo{width:26px;height:26px;border-radius:8px;background:var(--fg);color:var(--bg);display:grid;place-items:center}
+.logo svg{width:62%;height:62%}
+.brand .ia{margin-left:5px;padding:1px 5px;border-radius:5px;border:1.5px solid currentColor;font-size:.62em;font-weight:750;letter-spacing:.04em;vertical-align:.18em;opacity:.75}
 .search{flex:1;max-width:340px;margin:0 auto;position:relative;transition:max-width .3s}
 .search:focus-within{max-width:440px}
 .search input{width:100%;height:32px;border-radius:8px;border:1px solid transparent;background:color-mix(in srgb,var(--fg) 6%,transparent);color:var(--fg);padding:0 40px 0 31px;font:inherit;font-size:13px;outline:none;transition:background .2s,border-color .2s}
@@ -233,11 +235,36 @@ main{min-width:0;padding:20px clamp(12px,2vw,28px) 100px}
 .seg button{height:28px;padding:0 12px;border:0;border-radius:7px;background:none;color:var(--muted);font-size:13px;font-weight:550;cursor:pointer}
 .seg button:hover{color:var(--fg)}
 .seg button.on{background:var(--panel);color:var(--fg);box-shadow:0 1px 2px #0002}
-.aindex{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0}
-.aindex button{display:flex;align-items:center;gap:6px;height:30px;padding:0 11px;border-radius:8px;border:1px solid var(--line);background:var(--panel);font-size:13px;font-weight:650;cursor:pointer}
-.aindex button:hover{background:var(--hover)}
-.aindex .n{font-weight:500;color:var(--faint);font-size:12px}
-.day.aih{font-size:18px;scroll-margin-top:calc(var(--head) + 14px)}
+/* En-tête d'un bloc IA : bandeau bien distinct des filtres */
+.aih{display:flex;align-items:center;gap:10px;margin:30px 0 4px;padding:10px 14px;border-radius:12px;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--fg);font-size:18px;font-weight:700;letter-spacing:-.01em;scroll-margin-top:calc(var(--head) + 14px)}
+#feed>.aih:first-child{margin-top:18px}
+.aih .av{width:28px;height:28px;border-radius:8px;background:var(--fg);color:var(--bg);display:grid;place-items:center;font-size:14px}
+.aih .c{margin-left:auto;font-size:12.5px;font-weight:500;color:var(--muted)}
+/* Bouton Filtrer */
+.tools{margin-left:auto;display:flex;align-items:center;gap:8px;align-self:center}
+.tools .seg{margin-left:0}
+.filt{position:relative}
+.fbtn{display:flex;align-items:center;gap:7px;height:36px;padding:0 12px;border-radius:9px;border:1px solid var(--line);background:var(--panel);font-size:13px;font-weight:550;cursor:pointer}
+.fbtn:hover{background:var(--hover)}
+.fbtn.on{border-color:var(--fg)}
+.fcount:not(:empty){min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--fg);color:var(--bg);font-size:11px;font-weight:700;display:grid;place-items:center}
+.fpop{display:none;position:absolute;right:0;top:calc(100% + 6px);z-index:25;width:250px;padding:6px;border-radius:12px;background:var(--panel);border:1px solid var(--line);box-shadow:0 16px 40px -14px #0008}
+.filt.open .fpop{display:block;animation:pin .2s cubic-bezier(.2,.9,.2,1)}
+.fhead{display:flex;align-items:center;justify-content:space-between;padding:6px 8px 8px;font-size:12px;font-weight:600;color:var(--faint);text-transform:uppercase;letter-spacing:.06em}
+.fhead button{border:0;background:none;color:var(--muted);font-size:12px;cursor:pointer;text-transform:none;letter-spacing:0}
+.fhead button:hover{color:var(--fg)}
+.fopt{display:flex;align-items:center;gap:10px;width:100%;padding:8px;border:0;border-radius:8px;background:none;font-size:14px;font-weight:550;cursor:pointer;text-align:left}
+.fopt:hover{background:var(--hover)}
+.fopt .n{margin-left:auto;color:var(--faint);font-size:12px;font-weight:500}
+.fopt .box{width:18px;height:18px;border-radius:5px;border:1.5px solid var(--faint);display:grid;place-items:center;color:transparent;transition:background .15s,border-color .15s}
+.fopt[aria-pressed=true] .box{background:var(--fg);border-color:var(--fg);color:var(--bg)}
+/* Titre : tiret + nouvelles en couleur, info semaine */
+.top .dash{color:var(--faint);margin-right:8px}
+.fresh{color:var(--accent);font-weight:650}
+.weekinfo{color:var(--faint);font-size:12.5px;margin-top:2px}
+.weekinfo:empty{display:none}
+.linkbtn{border:0;background:none;padding:0;color:var(--fg);font-size:12.5px;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.star-ic{color:#e0a100}
 .side-sep{margin:12px 6px}
 @media (min-width:900px){aside.side{display:flex;flex-direction:column}}
 .side-bottom{margin-top:auto;padding-top:12px}
@@ -285,7 +312,12 @@ main{min-width:0;padding:20px clamp(12px,2vw,28px) 100px}
 @keyframes pulse{50%{opacity:.25}}
 .skel{height:12px;border-radius:6px;background:var(--hover);margin:8px 0;animation:pulse 1.2s ease-in-out infinite}
 /* ---------- Menu repliable + bords à glisser pour élargir ---------- */
-.side-tg{margin-right:2px}
+.side-tg{display:flex;align-items:center;gap:8px;width:100%;margin:0 0 10px;padding:6px 10px;border:0;border-radius:8px;background:none;color:var(--faint);font-size:12.5px;cursor:pointer;text-align:left}
+.side-tg:hover{background:var(--hover);color:var(--fg)}
+.side-open{display:none;position:fixed;z-index:16;left:10px;top:calc(var(--head) + 14px);width:34px;height:34px;place-items:center;border-radius:9px;border:1px solid var(--line);background:var(--panel);color:var(--muted);cursor:pointer;box-shadow:0 4px 14px -8px #0006}
+.side-open:hover{color:var(--fg);background:var(--hover)}
+body.side-off .side-open{display:grid}
+body.side-off main{padding-left:56px}
 body.side-off .layout{grid-template-columns:0 1fr}
 body.side-off aside.side{visibility:hidden;padding:0;border:0;overflow:hidden}
 .rz{position:absolute;top:0;bottom:0;width:8px;cursor:col-resize;z-index:5;touch-action:none}
@@ -296,7 +328,7 @@ body.side-off aside.side{visibility:hidden;padding:0;border:0;overflow:hidden}
 body.side-off .rz-side{display:none}
 body.resizing{cursor:col-resize;user-select:none}
 body.resizing .sheet,body.resizing .reader,body.resizing .layout{transition:none}
-@media (max-width:899px){.side-tg,.rz-side{display:none}}
+@media (max-width:899px){.side-open,.rz-side{display:none!important}body.side-off main{padding-left:12px}}
 @media (max-width:759px){.rz-panel{display:none}}
 .subday{display:flex;align-items:baseline;gap:6px;margin:14px 0 8px;font-size:12.5px;font-weight:600;color:var(--muted)}
 .subday span{color:var(--faint);font-weight:500}
@@ -316,6 +348,28 @@ body.resizing-y{cursor:row-resize;user-select:none}
 header .logo{width:calc(var(--head) * .46);height:calc(var(--head) * .46);font-size:calc(var(--head) * .23)}
 .brand{font-size:clamp(15px,calc(var(--head) * .27),22px)}
 @media (max-width:759px){.rz-head{display:none}}
+/* ---------- Ajouter une source ---------- */
+.addsrc{margin-top:16px}
+.addbox{display:none;padding:16px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);max-width:560px}
+.addsrc.open #addOpen{display:none}
+.addsrc.open .addbox{display:block;animation:pin .25s cubic-bezier(.2,.9,.2,1)}
+.addbox h4{margin:0 0 12px;font-size:14px;font-weight:650}
+.kind{display:flex;gap:8px;flex-wrap:wrap}
+.kind label{display:flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:9px;border:1px solid var(--line);cursor:pointer;font-size:14px;font-weight:550}
+.kind input{position:absolute;opacity:0;pointer-events:none}
+.kind .rd{width:16px;height:16px;border-radius:50%;border:1.5px solid var(--faint);display:grid;place-items:center}
+.kind .rd::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--fg);transform:scale(0);transition:transform .15s}
+.kind label:has(input:checked){border-color:var(--fg)}
+.kind input:checked+.rd{border-color:var(--fg)}
+.kind input:checked+.rd::after{transform:scale(1)}
+.addf{display:grid;gap:8px;margin-top:12px}
+.addf input{height:38px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--fg);padding:0 12px;font:inherit;font-size:14px;outline:none}
+.addf input:focus{border-color:var(--accent)}
+.src.mine{border-style:dashed;border-color:color-mix(in srgb,var(--fg) 30%,var(--line))}
+.del{border:0;background:none;color:var(--faint);cursor:pointer;width:24px;height:24px;border-radius:6px;font-size:12px}
+.del:hover{color:var(--fg);background:var(--hover)}
+.xs span.mine{display:inline-flex;align-items:center;gap:4px;padding-right:4px;border-style:dashed;border-color:color-mix(in srgb,var(--fg) 30%,var(--line))}
+@media (max-width:759px){.fpop{left:0;right:auto}}
 .toasts{position:fixed;z-index:60;bottom:18px;left:50%;transform:translateX(-50%);display:grid;gap:8px;width:min(340px,92vw)}
 @media (min-width:760px){.toasts{left:24px;transform:none}}
 .open-reader .toasts{bottom:76px}
@@ -328,10 +382,7 @@ header .logo{width:calc(var(--head) * .46);height:calc(var(--head) * .46);font-s
 <body>
 
 <header>
-  <button class="ib side-tg" id="sideTg" title="Afficher / masquer le menu">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg>
-  </button>
-  <div class="brand"><div class="logo">✦</div><b>Veille IA</b></div>
+  <div class="brand"><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="7" cy="17" r="2.2" fill="currentColor" stroke="none"/><path d="M7 10.5a6.5 6.5 0 0 1 6.5 6.5"/><path d="M7 5a12 12 0 0 1 12 12"/></svg></div><b>Veille<span class="ia">IA</span></b></div>
   <div class="search" id="search">
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
     <input id="q" type="search" placeholder="Rechercher…" autocomplete="off">
@@ -347,18 +398,24 @@ header .logo{width:calc(var(--head) * .46);height:calc(var(--head) * .46);font-s
 </header>
 
 <div class="rz rz-head" id="headRz" title="Glisser pour agrandir la barre · double-clic pour revenir"></div>
+<button class="side-open" id="sideOpen" title="Afficher le menu"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/><path d="m14 10 2 2-2 2"/></svg></button>
 <div class="rz rz-side" id="sideRz" title="Glisser pour élargir · double-clic pour revenir"></div>
 <div class="layout">
   <aside class="side">
-    <h5>Thèmes</h5>
+    <button class="side-tg" id="sideTg" title="Masquer le menu"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/><path d="m16 10-2 2 2 2"/></svg><span>Masquer le menu</span></button>
     <div id="themes"></div>
+    <div class="nav-sep side-sep"></div>
     <h5>Ma lecture</h5>
     <div id="readNav"></div>
     <div class="side-bottom"><div class="nav-sep side-sep"></div><div id="srcNav"></div></div>
   </aside>
   <main>
     <div class="top"><h1 id="title">Toutes les news</h1><span class="sum" id="sum"></span>
-      <div class="seg" id="seg"><button data-g="day">Par jour</button><button data-g="ai">Par IA</button></div></div>
+      <div class="tools">
+      <div class="filt" id="filt"><button class="fbtn" id="fBtn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg>Filtrer<span class="fcount" id="fCount"></span></button>
+        <div class="fpop" id="fPop"><div class="fhead">Filtrer par IA<button id="fClear">Tout effacer</button></div><div id="fList"></div></div></div>
+      <div class="seg" id="seg"><button data-g="day">Par jour</button><button data-g="ai">Par IA</button></div></div></div>
+    <div class="weekinfo" id="weekinfo"></div>
     <div class="chips" id="chips"></div>
     <div id="feed"></div>
   </main>
@@ -431,7 +488,7 @@ const READ = new Set(ls.get('demoRead', []));
 const saveRead = () => ls.set('demoRead', [...READ]);
 const FAV = new Set(ls.get('demoFav', []));
 const saveFav = () => ls.set('demoFav', [...FAV]);
-const state = {view:'feed', theme:'all', q:'', group:ls.get('demoGroup', 'day')};
+const state = {view:'feed', theme:'all', q:'', group:ls.get('demoGroup', 'day'), ais:new Set(), showOld:false};
 // Copie de config/sources.json (ce dossier n'est pas publié sur le site).
 const SOURCES = {"rss": [{"name": "OpenAI", "url": "https://openai.com/news/rss.xml", "type": "officiel", "lang": "en", "ai": true}, {"name": "Google – Blog IA", "url": "https://blog.google/technology/ai/rss/", "type": "officiel", "lang": "en", "ai": true}, {"name": "Google – Gemini", "url": "https://blog.google/products/gemini/rss/", "type": "officiel", "lang": "en", "ai": true}, {"name": "Google DeepMind", "url": "https://deepmind.google/blog/rss.xml", "type": "officiel", "lang": "en", "ai": true}, {"name": "Numerama", "url": "https://www.numerama.com/feed/", "type": "media", "lang": "fr", "ai": false}, {"name": "Frandroid", "url": "https://www.frandroid.com/feed", "type": "media", "lang": "fr", "ai": false}, {"name": "Les Numériques", "url": "https://www.lesnumeriques.com/rss.xml", "type": "media", "lang": "fr", "ai": false}, {"name": "BDM (Blog du Modérateur)", "url": "https://www.blogdumoderateur.com/feed/", "type": "media", "lang": "fr", "ai": false}, {"name": "The Verge – IA", "url": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml", "type": "media", "lang": "en", "ai": true}, {"name": "TechCrunch – IA", "url": "https://techcrunch.com/category/artificial-intelligence/feed/", "type": "media", "lang": "en", "ai": true}, {"name": "9to5Mac", "url": "https://9to5mac.com/feed/", "type": "media", "lang": "en", "ai": false}, {"name": "9to5Google", "url": "https://9to5google.com/feed/", "type": "media", "lang": "en", "ai": false}, {"name": "Simon Willison", "url": "https://simonwillison.net/atom/everything/", "type": "media", "lang": "en", "ai": true}], "sites": ["anthropic.com/news", "claude.com/blog", "support.claude.com (notes de version Claude)", "help.openai.com (notes de version ChatGPT)", "mistral.ai/news", "updates.midjourney.com", "x.ai/news", "klingai.com", "runwayml.com/news", "suno.com/blog", "elevenlabs.io/blog", "machinelearning.apple.com / apple.com/newsroom"], "x": ["@OpenAI", "@ChatGPTapp", "@AnthropicAI", "@claudeai", "@GoogleDeepMind", "@GeminiApp", "@GoogleLabs", "@xai", "@MistralAI", "@perplexity_ai", "@midjourney", "@Kling_ai", "@runwayml", "@SunoMusic", "@elevenlabsio", "@testingcatalog", "@btibor91"]};
 let shown = [], rList = [], rPos = -1;
@@ -450,8 +507,8 @@ function renderNav(){
   const items = [{id:'all', label:'Toutes les news', n:unread.length},
     ...DATA.themes.map(t => ({id:t.id, label:t.label, color:t.color, n:unread.filter(s => s.theme === t.id).length})).filter(t => t.n)];
   const readItem = {id:'read', label:'Lues', n:[...READ].filter(id => !FAV.has(id)).length, icon:CHECK};
-  const favItem = {id:'fav', label:'Favoris', n:FAV.size, icon:STAR};
-  const srcItem = {id:'sources', label:'Sources', n:SOURCES.rss.length + SOURCES.sites.length + SOURCES.x.length, icon:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg>'};
+  const favItem = {id:'fav', label:'Favoris', n:FAV.size, icon:STAR_ON.replace('<svg', '<svg class="star-ic"')};
+  const srcItem = {id:'sources', label:'Sources', n:srcTotal(), icon:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg>'};
   const isOn = it => ['read', 'sources', 'fav'].includes(it.id) ? state.view === it.id : state.view === 'feed' && state.theme === it.id;
   const go = it => { if (['read', 'sources', 'fav'].includes(it.id)) state.view = it.id; else { state.view = 'feed'; state.theme = it.id; } renderNav(); render(true); };
   const btn = (it, cls) => {
@@ -470,21 +527,27 @@ function renderNav(){
 
 // ---- Dates et texte ----
 const latest = new Date(Math.max(...NEWS.map(s => +new Date(s.date))));
+// Semaine en cours : du lundi 0 h au lundi suivant (dans la démo, calculée à partir de la dernière news).
+const WEEK_START = (() => { const d = new Date(latest); d.setHours(0,0,0,0); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return d; })();
+const inWeek = s => new Date(s.date) >= WEEK_START;
+// « Nouvelle » = publiée aujourd'hui.
+const isNew = s => dayDiff(s.date) === 0;
 $('updated').textContent = 'Mis à jour à ' + fmtTime(latest);
 function dayDiff(iso){ const a = new Date(latest), b = new Date(iso); a.setHours(0,0,0,0); b.setHours(0,0,0,0); return Math.round((a - b) / 864e5); }
 const longDate = iso => new Date(iso).toLocaleDateString('fr-FR', {weekday:'long', day:'numeric', month:'long'});
 function dayLabel(iso){
   const diff = dayDiff(iso), long = longDate(iso);
-  if (diff === 0) return ['Aujourd\'hui', long];
+  if (diff === 0) return ['Aujourd\'hui', ''];
   if (diff === 1) return ['Hier', long];
   return [long.charAt(0).toUpperCase() + long.slice(1), ''];
 }
 function when(s){
   const diff = dayDiff(s.date), t = noTime(s) ? '' : ' à ' + fmtTime(new Date(s.date));
-  return (diff === 0 ? 'Aujourd\'hui' : diff === 1 ? 'Hier' : longDate(s.date)) + t;
+  if (diff === 0) return t ? t.slice(3) : 'Aujourd\'hui';
+  return (diff === 1 ? 'Hier' : longDate(s.date)) + t;
 }
 // Une ligne par phrase.
-const lines = txt => txt.split(/(?<=[.!?…])\s+(?=[A-ZÀ-ÖØ-Þ«"(0-9])/).map(p => `<p>${p}</p>`).join('');
+const lines = txt => txt.split(/(?<=[.!?…])\s+(?=[A-ZÀ-ÖØ-Þ«"(0-9])/).map(p => `<p>${p.replace(/\s:\s+/g, ' :<br>')}</p>`).join('');
 // Quand l'IA est « Autre », on retrouve le vrai nom (marque) dans le titre ou le texte.
 const BRANDS = [
   ['Adobe', /adobe|photoshop|lightroom|firefly|premiere/i], ['Apple', /apple|iphone|ipad|ios \d|macos|siri/i],
@@ -544,6 +607,26 @@ function card(s, i){
 // Regroupe les variantes d'une même IA (ex. Gemini Live → Gemini).
 const FAMILY = {'Gemini Live':'Gemini', 'GPT Image':'ChatGPT', 'Apple Intelligence / Siri':'Apple', 'Veo / Flow':'Google Flow'};
 const family = s => { const n = aiName(s.ais[0], s); return FAMILY[n] || n; };
+const fams = s => [...new Set(s.ais.map(a => { const n = aiName(a, s); return FAMILY[n] || n; }))];
+// ---- Bouton Filtrer : choix de plusieurs IA ----
+function renderFilter(){
+  const PRIO = ['Claude', 'ChatGPT', 'Gemini'], pr = k => PRIO.includes(k) ? PRIO.indexOf(k) : 99;
+  const counts = new Map();
+  NEWS.forEach(s => fams(s).forEach(f => counts.set(f, (counts.get(f) || 0) + 1)));
+  const names = [...counts.keys()].sort((a, b) => pr(a) - pr(b) || a.localeCompare(b));
+  $('fList').replaceChildren(...names.map(n => {
+    const b = document.createElement('button'); b.className = 'fopt'; b.setAttribute('aria-pressed', state.ais.has(n));
+    b.innerHTML = `<span class="box">${CHECK}</span>${n}<span class="n">${counts.get(n)}</span>`;
+    b.onclick = e => { e.stopPropagation(); state.ais.has(n) ? state.ais.delete(n) : state.ais.add(n); render(true); };
+    return b;
+  }));
+  $('fCount').textContent = state.ais.size || '';
+  $('fBtn').classList.toggle('on', state.ais.size > 0);
+  $('filt').style.display = state.view === 'sources' ? 'none' : '';
+}
+$('fBtn').onclick = e => { e.stopPropagation(); $('filt').classList.toggle('open'); };
+$('fClear').onclick = e => { e.stopPropagation(); state.ais.clear(); render(true); };
+document.addEventListener('click', e => { if (!$('filt').contains(e.target)) $('filt').classList.remove('open'); });
 const byStatusThenDate = (a, b) => ORDER.indexOf(a.status) - ORDER.indexOf(b.status) || new Date(b.date) - new Date(a.date);
 function section(feed, headHTML, items, animate, cls, id){
   const h = document.createElement('div'); h.className = 'day' + (cls ? ' ' + cls : ''); h.innerHTML = headHTML; if (id) h.id = id;
@@ -555,15 +638,25 @@ function render(animate){
   const feed = $('feed'); feed.innerHTML = ''; shown = [];
   $('seg').style.display = state.view === 'sources' ? 'none' : '';
   $('seg').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.g === state.group));
-  if (state.view === 'sources') return renderSources(feed);
+  if (state.view === 'sources') { $('weekinfo').innerHTML = ''; renderFilter(); return renderSources(feed); }
   const q = state.q.trim().toLowerCase();
   const reading = state.view === 'read', favs = state.view === 'fav';
+  renderFilter();
+  // Fil et « Lues » : seulement la semaine en cours (lundi → lundi). Favoris : sans limite.
+  const old = reading ? NEWS.filter(s => READ.has(s.id) && !FAV.has(s.id) && !inWeek(s)) : [];
   const list = NEWS.filter(s =>
-    (favs ? FAV.has(s.id) : reading ? READ.has(s.id) && !FAV.has(s.id) : !READ.has(s.id) && !FAV.has(s.id) && (state.theme === 'all' || s.theme === state.theme)) &&
+    (favs ? FAV.has(s.id) : reading ? READ.has(s.id) && !FAV.has(s.id) && (inWeek(s) || state.showOld) : !READ.has(s.id) && !FAV.has(s.id) && inWeek(s) && (state.theme === 'all' || s.theme === state.theme)) &&
+    (!state.ais.size || fams(s).some(f => state.ais.has(f))) &&
     (!q || (s.title + ' ' + s.quoi + ' ' + s.ais.join(' ')).toLowerCase().includes(q)))
     .sort((a, b) => new Date(b.date) - new Date(a.date));
   $('title').textContent = favs ? 'Favoris' : reading ? 'News lues' : state.theme === 'all' ? 'Toutes les news' : TH[state.theme].label;
-  $('sum').textContent = list.length + ' news';
+  const fresh = favs || reading ? 0 : list.filter(isNew).length;
+  $('sum').innerHTML = `<span class="dash">—</span>${list.length} news${fresh ? ` · <b class="fresh">${fresh} nouvelle${fresh > 1 ? 's' : ''}</b>` : ''}`;
+  const wk = WEEK_START.toLocaleDateString('fr-FR', {weekday:'long', day:'numeric', month:'long'});
+  $('weekinfo').innerHTML = favs ? 'Tes favoris restent ici sans limite de temps, jusqu\'à ce que tu les retires.'
+    : reading ? `News lues cette semaine (depuis ${wk}).${old.length ? ` <button class="linkbtn" id="oldBtn">${state.showOld ? 'Masquer' : 'Afficher'} les plus anciennes (${old.length})</button>` : ' Les plus anciennes seront archivées ici.'}`
+    : `Semaine du ${wk}. Les news restent jusqu\'à lundi prochain.`;
+  if ($('oldBtn')) $('oldBtn').onclick = () => { state.showOld = !state.showOld; render(true); };
   if (!list.length) {
     feed.innerHTML = `<div class="empty">${q ? 'Aucune news ne correspond.' : favs ? 'Aucun favori pour l\'instant. Clique sur ☆ sur une carte pour la garder ici et la revoir plus tard.' : reading ? 'Aucune news lue pour l\'instant. Clique sur « ✓ Lu » sur une carte.' : 'Tout est lu 🎉'}</div>`;
     return;
@@ -574,16 +667,9 @@ function render(animate){
     const groups = new Map();
     list.forEach(s => { const k = family(s); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(s); });
     const order = [...groups.entries()].sort((a, b) => pr(a[0]) - pr(b[0]) || b[1].length - a[1].length || a[0].localeCompare(b[0]));
-    const idx = document.createElement('div'); idx.className = 'aindex';
     order.forEach(([k, items], i) => {
-      const b = document.createElement('button'); b.innerHTML = `${k}<span class="n">${items.length}</span>`;
-      b.onclick = () => $('ai-' + i).scrollIntoView({behavior:'smooth', block:'start'});
-      idx.appendChild(b);
-    });
-    feed.appendChild(idx);
-    order.forEach(([k, items], i) => {
-      const h = document.createElement('div'); h.className = 'day aih'; h.id = 'ai-' + i;
-      h.innerHTML = `${k}<span class="c">${items.length} news</span>`;
+      const h = document.createElement('div'); h.className = 'aih'; h.id = 'ai-' + i;
+      h.innerHTML = `<span class="av">${k[0]}</span>${k}<span class="c">${items.length} news</span>`;
       feed.appendChild(h);
       // Mini tri par jour à l'intérieur du bloc
       const days = new Map();
@@ -608,12 +694,53 @@ function render(animate){
 $('seg').querySelectorAll('button').forEach(b => b.onclick = () => { state.group = b.dataset.g; ls.set('demoGroup', state.group); render(true); });
 
 // ---- Onglet Sources ----
+// ---- Sources ajoutées à la main (gardées sur cet appareil dans la démo) ----
+const MYSRC = ls.get('demoMySources', []);
+const srcTotal = () => SOURCES.rss.length + SOURCES.sites.length + SOURCES.x.length + MYSRC.length;
+const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
+function setupAddSource(){
+  const box = $('addsrc');
+  const kind = () => box.querySelector('input[name=kind]:checked').value;
+  const sync = () => {
+    const x = kind() === 'x';
+    $('srcVal').placeholder = x ? '@compte ou lien x.com/compte' : 'Adresse du site : exemple.com/blog';
+    $('srcName').style.display = x ? 'none' : '';
+    $('srcHint').textContent = x ? 'Claude regardera les derniers messages de ce compte X lors de la recherche web.' : 'Claude vérifiera ce site lors de la recherche web, aux heures choisies dans les Paramètres.';
+  };
+  box.querySelectorAll('input[name=kind]').forEach(r => r.onchange = () => { sync(); $('srcVal').focus(); });
+  sync();
+  $('addOpen').onclick = () => { box.classList.add('open'); $('srcVal').focus(); };
+  $('addClose').onclick = () => box.classList.remove('open');
+  $('srcVal').onkeydown = $('srcName').onkeydown = e => { if (e.key === 'Enter') $('srcAdd').click(); };
+  $('srcAdd').onclick = () => {
+    const raw = $('srcVal').value.trim();
+    let value;
+    if (kind() === 'x') {
+      // @compte, compte, x.com/compte ou twitter.com/compte → @compte
+      const m = raw.replace(/^https?:\/\//, '').replace(/^(www\.)?(x|twitter)\.com\//i, '').replace(/^@/, '').split(/[/?#]/)[0];
+      if (!/^[A-Za-z0-9_]{1,15}$/.test(m)) { toast('Compte X invalide : écris par exemple @perplexity_ai'); return; }
+      value = '@' + m;
+    } else {
+      value = raw.replace(/^https?:\/\//i, '').replace(/^www\./i, '').replace(/\/+$/, '');
+      if (!/^[a-z0-9-]+(\.[a-z0-9-]+)+(\/\S*)?$/i.test(value)) { toast('Adresse invalide : écris par exemple exemple.com/blog'); return; }
+    }
+    const all = [...SOURCES.sites.map(u => u.split(' ')[0]), ...SOURCES.x, ...SOURCES.rss.map(r => r.url.replace(/^https?:\/\/(www\.)?/, '')), ...MYSRC.map(m => m.value)];
+    if (all.some(a => a.toLowerCase() === value.toLowerCase())) { toast('Cette source est déjà dans la liste'); return; }
+    MYSRC.unshift({kind:kind(), value, name:kind() === 'site' ? $('srcName').value.trim() : ''});
+    ls.set('demoMySources', MYSRC); renderNav(); render(false);
+    toast(`✓ ${value} ajouté${kind() === 'x' ? '' : 'e'} aux sources`);
+  };
+  $('feed').querySelectorAll('.del').forEach(b => b.onclick = () => {
+    const [m] = MYSRC.splice(+b.dataset.i, 1); ls.set('demoMySources', MYSRC); renderNav(); render(false);
+    toast(`${m.value} retiré des sources`, {label:'Annuler', fn:() => { MYSRC.splice(+b.dataset.i, 0, m); ls.set('demoMySources', MYSRC); renderNav(); render(false); }});
+  });
+}
 function renderSources(feed){
   const run = runHours(), searchOn = S.autoUpdates && S.autoSearch;
   const now = new Date().getHours(), next = run.find(h => h > now) ?? run[0];
   const hl = a => a.map(h => h + ' h').join(', ');
   $('title').textContent = 'Sources';
-  $('sum').textContent = `${SOURCES.rss.length + SOURCES.sites.length + SOURCES.x.length} sources`;
+  $('sum').innerHTML = `<span class="dash">—</span>${srcTotal()} sources`;
   const host = u => new URL(u).hostname.replace(/^www\./, '');
   feed.innerHTML = `
     <div class="how">
@@ -624,18 +751,37 @@ function renderSources(feed){
       <div><div class="k">Prochaine vérification</div><div class="v">${run.length ? `${next <= now ? 'Demain à ' : 'À '}${next === 0 ? 'minuit' : next + ' h'}` : '—'}</div>
         <div class="s">Dernière : ${fmtTime(latest)}${S.quietOn ? ` · pause de nuit de ${S.quietStart} h à ${S.quietEnd} h` : ''}</div></div>
     </div>
+    <div class="addsrc" id="addsrc">
+      <button class="btn" id="addOpen">+ Ajouter une source</button>
+      <div class="addbox">
+        <h4>Ajouter une source</h4>
+        <div class="kind" role="radiogroup">
+          <label><input type="radio" name="kind" value="site" checked><span class="rd"></span>Site web</label>
+          <label><input type="radio" name="kind" value="x"><span class="rd"></span>Compte X</label>
+        </div>
+        <div class="addf">
+          <input id="srcVal" autocomplete="off">
+          <input id="srcName" placeholder="Nom (facultatif) : « Blog de Perplexity »" autocomplete="off">
+        </div>
+        <p class="hint" id="srcHint"></p>
+        <div class="ask-row"><button class="uv" id="srcAdd">Ajouter</button><button class="btn" id="addClose">Annuler</button></div>
+      </div>
+    </div>
     <div class="day">Flux RSS <span class="n">lus à chaque mise à jour</span><span class="c">${SOURCES.rss.length}</span></div>
     <p class="note">« Généraliste » : site qui ne parle pas que d'IA, on ne garde que les articles qui en parlent.</p>
     <div class="src-grid">${SOURCES.rss.map(r => `
       <div class="src"><div class="av">${r.name[0]}</div><div class="tx"><div class="nm">${r.name}</div>
         <div class="mt">${host(r.url)} · ${r.lang.toUpperCase()}</div></div>
         <span class="bd">${r.type === 'officiel' ? 'Officiel' : r.ai ? 'Média IA' : 'Généraliste'}</span></div>`).join('')}</div>
-    <div class="day">Sites officiels sans RSS <span class="n">vérifiés par la recherche web</span><span class="c">${SOURCES.sites.length}</span></div>
-    <div class="src-grid">${SOURCES.sites.map(u => { const [d, ...rest] = u.split(' '); return `
+    <div class="day">Sites web sans RSS <span class="n">vérifiés par la recherche web</span><span class="c">${SOURCES.sites.length + MYSRC.filter(m => m.kind === 'site').length}</span></div>
+    <div class="src-grid">${MYSRC.map((m, i) => m.kind !== 'site' ? '' : `
+      <div class="src mine"><div class="av">${(m.name || m.value)[0].toUpperCase()}</div><div class="tx"><div class="nm">${esc(m.name || m.value)}</div>
+        <div class="mt">${m.name ? esc(m.value) + ' · ' : ''}Ajoutée par toi</div></div><button class="del" data-i="${i}" title="Retirer cette source">✕</button></div>`).join('')}${SOURCES.sites.map(u => { const [d, ...rest] = u.split(' '); return `
       <div class="src"><div class="av">${d[0].toUpperCase()}</div><div class="tx"><div class="nm">${d}</div>
         <div class="mt">${rest.join(' ').replace(/[()]/g, '') || 'Site officiel'}</div></div></div>`; }).join('')}</div>
-    <div class="day">Comptes X <span class="n">vérifiés par la recherche web</span><span class="c">${SOURCES.x.length}</span></div>
-    <div class="xs">${SOURCES.x.map(a => `<span>${a}</span>`).join('')}</div>`;
+    <div class="day">Comptes X <span class="n">vérifiés par la recherche web</span><span class="c">${SOURCES.x.length + MYSRC.filter(m => m.kind === 'x').length}</span></div>
+    <div class="xs">${MYSRC.map((m, i) => m.kind !== 'x' ? '' : `<span class="mine">${esc(m.value)}<button class="del" data-i="${i}" title="Retirer ce compte">✕</button></span>`).join('')}${SOURCES.x.map(a => `<span>${a}</span>`).join('')}</div>`;
+  setupAddSource();
 }
 const q = $('q');
 q.oninput = () => { state.q = q.value; $('search').classList.toggle('has', !!q.value); render(false); };
@@ -666,7 +812,8 @@ function fillReader(){
   m.onclick = () => moveNews(s, isRead ? 'feed' : 'read');
   const f = $('rFav'), isFav = FAV.has(s.id);
   f.classList.toggle('on', isFav);
-  f.innerHTML = isFav ? STAR_ON + '<span class="l">En favori</span><span class="s">Favori</span>' : STAR + '<span class="l">Mettre en favori</span><span class="s">Favori</span>';
+  f.innerHTML = isFav ? STAR_ON + '<span class="l">En favori</span><span class="s">Favori</span>' : STAR + '<span class="l">Garder en favori</span><span class="s">Favori</span>';
+  f.title = isFav ? 'Retirer des favoris' : 'Garder cette news dans Favoris, sans limite de temps';
   f.onclick = () => moveNews(s, isFav ? 'feed' : 'fav');
   $('rNext2').disabled = rPos === rList.length - 1;
 }
@@ -775,7 +922,7 @@ $('openSettings').onclick = () => { S = {...DEFAULTS, ...ls.get('demoSettings', 
 $('close').onclick = $('scrim').onclick = closeAll;
 $('save').onclick = () => { ls.set('demoSettings', S); toast('✓ Paramètres enregistrés'); };
 addEventListener('keydown', e => {
-  if (e.key === 'Escape') closeAll();
+  if (e.key === 'Escape') { closeAll(); $('filt').classList.remove('open'); }
   if (document.body.classList.contains('open-reader')) {
     if (e.key === 'ArrowLeft') go(-1);
     if (e.key === 'ArrowRight') go(1);
@@ -802,7 +949,8 @@ run.onclick = () => {
 // ---- Menu de gauche : ouvrir / fermer ----
 const root = document.documentElement.style;
 function setSide(off){ document.body.classList.toggle('side-off', off); ls.set('demoSideOff', off); }
-$('sideTg').onclick = () => setSide(!document.body.classList.contains('side-off'));
+$('sideTg').onclick = () => setSide(true);
+$('sideOpen').onclick = () => setSide(false);
 setSide(ls.get('demoSideOff', false));
 
 // ---- Bords à glisser pour élargir (menu, Paramètres, lecture) ; double-clic = taille d'origine ----
