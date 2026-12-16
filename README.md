@@ -1,1 +1,71 @@
-# RSS-IA
+# ✨ Veille IA
+
+Les nouveautés IA grand public (ChatGPT, Claude, Gemini, images, vidéo, musique, voix, outils du quotidien) **triées par thème, sans doublon et résumées en français** : « ce que ça fait » et « ce que ça change pour toi », avec la vidéo de démo quand elle existe.
+
+- **Appli** : web app installable sur Mac/PC et sur l'écran d'accueil de l'iPhone (dossier `docs/`)
+- **Widget iPhone** : via l'app gratuite Scriptable (`widget/veille-ia-widget.js`)
+- **Mise à jour automatique** : GitHub Actions, toutes les 2 h + 8 h, 12 h, 17 h, 18 h, 19 h (`.github/workflows/update.yml`)
+
+## Comment ça marche
+
+```
+Créneaux (heure de Paris) : toutes les 2 h + 8 h, 12 h, 17 h, 18 h, 19 h obligatoires
+ ├─ 1. Lecture des 14 flux RSS (sites officiels, presse FR et EN)      → config/sources.json
+ ├─ 2. À 8 h, 12 h et 18 h : Claude cherche lui-même sur le web
+ │     (comptes X, Anthropic, Mistral, Kling… qui n'ont pas de RSS)
+ ├─ 3. Contrôle anti-doublons en 3 étages
+ │     a. URL déjà vue (nettoyée des paramètres de suivi) → écartée sans rien consommer
+ │     b. Titres quasi identiques repérés et signalés
+ │     c. Claude compare chaque article aux news déjà publiées (14 jours),
+ │        toutes langues confondues : nouvelle annonce / même annonce (fusion) / hors sujet
+ ├─ 4. Résumé en français de chaque nouvelle annonce + vidéo de démo (YouTube, mp4, X)
+ └─ 5. Écriture de docs/data/news.json → lu par l'appli et le widget
+```
+
+Claude est appelé via **Claude Code** avec **ton abonnement Claude** (Pro ou Max) : pas de clé API, rien à payer en plus.
+Un passage sans nouvel article ne consomme rien. Un garde-fou suspend la recherche web si la consommation de la semaine dépasse un repère (`WEEKLY_CAP_USD`, 12 par défaut).
+
+## Personnaliser
+
+| Quoi | Où |
+|---|---|
+| IA suivies, thèmes, mots-clés | `config/catalog.json` |
+| Flux RSS, comptes X, sites sans RSS | `config/sources.json` |
+| Ton et critères des résumés / du tri | `scripts/lib/prompts.mjs` |
+| Modèles | variables GitHub `MODEL_TRIAGE` (défaut `sonnet`), `MODEL_SUMMARY` et `MODEL_SEARCH` (défaut `haiku`), ou `CLAUDE_MODEL` pour tout |
+| Heures, fréquence, pause de nuit, arrêt des recherches, garde-fou | dans l'appli : ⚙︎ Paramètres (enregistré dans `docs/data/settings.json`) |
+
+## Mise en ligne (une seule fois)
+
+1. Dépôt GitHub `Schintzzo/RSS-IA` (le passer en **public** pour profiter gratuitement de GitHub Pages et des mises à jour automatiques).
+2. **Jeton d'abonnement Claude** (une seule fois, valable 1 an) : sur ton PC, installe Claude Code
+   (Windows, dans PowerShell : `irm https://claude.ai/install.ps1 | iex`), puis tape `claude setup-token`.
+   Connecte-toi avec ton compte Claude : un jeton s'affiche (il commence par `sk-ant-oat`). Garde-le secret.
+3. Dans le dépôt : *Settings → Secrets and variables → Actions* → *New repository secret*
+   nom `CLAUDE_CODE_OAUTH_TOKEN`, valeur = le jeton.
+4. *Settings → Pages* → Source « Deploy from a branch », branche `main`, dossier `/docs`.
+5. *Actions* → « Mise à jour de la veille IA » → *Run workflow* (coche « Lancer aussi la recherche web »).
+6. L'appli est en ligne sur `https://schintzzo.github.io/RSS-IA/`.
+
+### Connecter l'appli à GitHub (pour l'écran ⚙︎ Paramètres)
+Sur github.com : photo de profil → *Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token*.
+Nom : `rss-ia-app` · Expiration : 1 an · *Repository access* : **Only select repositories** → `RSS-IA`
+· *Permissions* : **Contents : Read and write** et **Actions : Read and write**. Copie le jeton (`github_pat_…`),
+puis dans l'appli : ⚙︎ → Connexion GitHub → colle-le → « Vérifier la connexion ». À refaire sur chaque appareil.
+
+### Installer l'appli
+- **iPhone** : ouvre l'adresse dans Safari → bouton Partager → « Sur l'écran d'accueil ».
+- **Mac / PC** : ouvre l'adresse dans Chrome ou Edge → icône « Installer » dans la barre d'adresse.
+
+### Installer le widget iPhone
+1. Installe **Scriptable** (App Store, gratuit).
+2. Nouveau script → colle `widget/veille-ia-widget.js` (l'adresse de l'appli y est déjà).
+3. Écran d'accueil → appui long → « + » → Scriptable → taille moyenne ou grande → choisis le script.
+4. Facultatif : dans *Parameter*, mets `video`, `images`… pour un widget dédié à un thème.
+
+## Tester sans Claude
+
+```bash
+npm install
+npm run test:mock
+```

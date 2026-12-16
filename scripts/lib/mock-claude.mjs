@@ -1,0 +1,45 @@
+// Faux Claude pour tester le pipeline sans clé API (MOCK_CLAUDE=1). Aucune intelligence : simple et déterministe.
+import { tokens, jaccard } from "./util.mjs";
+
+export const usage = { input: 0, output: 0, searches: 0, calls: 0, costEquivUsd: 0 };
+export const estimateCost = () => 0;
+
+export async function callJSON({ user, schema }) {
+  usage.calls++;
+  if (schema.properties.decisions) {
+    const blocks = [...user.matchAll(/### (\d+)\nTitre : (.*)/g)].map((m) => ({ i: Number(m[1]), t: tokens(m[2]) }));
+    const existing = [...user.matchAll(/- \[(\w+)\] [^·]+· [^·]+· (.*)/g)].map((m) => ({ id: m[1], t: tokens(m[2]) }));
+    const groupOf = [];
+    return {
+      decisions: blocks.map((b, k) => {
+        const hit = existing.find((e) => jaccard(e.t, b.t) >= 0.4);
+        if (hit) return { candidate: b.i, action: "merge", group: "", storyId: hit.id, reason: "même annonce" };
+        const prev = blocks.slice(0, k).find((p) => jaccard(p.t, b.t) >= 0.4);
+        const group = prev ? groupOf[prev.i] : `g${b.i}`;
+        groupOf[b.i] = group;
+        return { candidate: b.i, action: "new", group, storyId: "", reason: "nouveau" };
+      }),
+    };
+  }
+  const title = user.match(/Titre : (.*)/)?.[1] ?? "Nouveauté";
+  const body = user.split(/Titre : .*\n\n/)[1]?.slice(0, 260) ?? "";
+  const ids = schema.properties.ais.items.enum;
+  const low = user.toLowerCase();
+  const ai = ids.find((id) => id !== "autre" && low.includes(id)) ?? "autre";
+  return {
+    title,
+    quoi: body || "Non précisé",
+    change: "Résumé de test (mode MOCK) : le vrai texte sera écrit par Claude.",
+    dispo: "Non précisé",
+    essayer: "Non précisé",
+    theme: schema.properties.theme.enum[0],
+    ais: [ai],
+    status: "disponible",
+    importance: 2,
+  };
+}
+
+export async function webSearchJSON() {
+  usage.calls++;
+  return { items: [] };
+}

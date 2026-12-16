@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Veille IA</title>
+  <meta name="description" content="Les nouveautés IA grand public, triées, sans doublon et résumées en français.">
+  <meta name="theme-color" content="#0f1117" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Veille IA">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="top-row">
+      <div class="brand">
+        <img src="icons/icon.svg" alt="" width="30" height="30">
+        <div>
+          <h1>Veille IA</h1>
+          <p id="updated" class="muted">Chargement…</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="refresh" class="icon-btn" title="Actualiser" aria-label="Actualiser">↻</button>
+        <button id="openSettings" class="icon-btn" title="Paramètres" aria-label="Paramètres">⚙︎</button>
+      </div>
+    </div>
+    <nav id="themes" class="themes" aria-label="Thèmes"></nav>
+    <div class="filters">
+      <input id="search" type="search" placeholder="Rechercher…" aria-label="Rechercher">
+      <select id="aiFilter" aria-label="Filtrer par IA"></select>
+      <button id="favToggle" class="chip-btn" aria-pressed="false" title="Favoris">★</button>
+    </div>
+  </header>
+
+  <main id="feed" aria-live="polite"></main>
+
+  <footer class="bottom">
+    <details>
+      <summary>Sources et état de la veille</summary>
+      <div id="sourcesInfo"></div>
+    </details>
+    <p class="muted small">Les résumés sont écrits automatiquement par Claude à partir des sources citées. En cas de doute, ouvre la source officielle.</p>
+  </footer>
+
+  <dialog id="settings" class="sheet" aria-labelledby="settingsTitle">
+    <form method="dialog" class="sheet-head">
+      <h2 id="settingsTitle">Paramètres</h2>
+      <button class="icon-btn" aria-label="Fermer">✕</button>
+    </form>
+
+    <section class="set">
+      <h3>Consommation de ton abonnement Claude</h3>
+      <div id="usageBox"></div>
+      <label class="row small">
+        <span>% affiché par claude.ai cette semaine <span class="muted">(Paramètres → Utilisation)</span></span>
+        <input id="quotaNote" type="number" min="0" max="100" step="1" inputmode="numeric" placeholder="%">
+      </label>
+    </section>
+
+    <section class="set">
+      <h3>Automatismes</h3>
+      <button id="toggleSearch" type="button" class="big-btn"></button>
+      <p class="hint">La recherche web (comptes X, sites sans RSS) est ce qui consomme le plus. Les flux RSS continuent même quand elle est arrêtée.</p>
+      <label class="row"><span>Mises à jour automatiques</span><input id="autoUpdates" type="checkbox" class="switch"></label>
+    </section>
+
+    <section class="set">
+      <h3>Calendrier <span class="muted small">(heure de Paris)</span></h3>
+      <label class="row"><span>Fréquence</span>
+        <select id="everyHours">
+          <option value="1">toutes les heures</option><option value="2">toutes les 2 h</option><option value="3">toutes les 3 h</option>
+          <option value="4">toutes les 4 h</option><option value="6">toutes les 6 h</option><option value="12">toutes les 12 h</option>
+        </select>
+      </label>
+      <div class="row"><span>Pause la nuit</span>
+        <span class="inline">de <select id="quietStart"></select> à <select id="quietEnd"></select></span>
+      </div>
+      <p class="hint">Mêmes heures = pas de pause. Les heures obligatoires sont faites même pendant la pause.</p>
+      <p class="label">Heures obligatoires</p>
+      <div id="mandatoryHours" class="hours"></div>
+      <p class="label">Heures avec recherche web</p>
+      <div id="searchHours" class="hours"></div>
+      <label class="row"><span>Garde-fou hebdo <span class="muted small">(repère de consommation)</span></span><input id="weeklyCapUsd" type="number" min="1" max="200" step="1" inputmode="numeric"></label>
+      <div id="preview" class="preview"></div>
+    </section>
+
+    <div class="sheet-actions">
+      <button id="saveSettings" type="button" class="primary">Enregistrer</button>
+      <p id="saveMsg" class="small" role="status"></p>
+    </div>
+
+    <section class="set">
+      <h3>Mise à jour immédiate</h3>
+      <label class="row"><span>Avec recherche web</span><input id="runWithSearch" type="checkbox" class="switch"></label>
+      <button id="runNow" type="button" class="big-btn">▶︎ Lancer une mise à jour maintenant</button>
+      <p class="hint">Les news arrivent 3 à 5 minutes après.</p>
+    </section>
+
+    <details class="set" id="ghBox">
+      <summary><h3>Connexion GitHub</h3></summary>
+      <p class="hint">Nécessaire pour enregistrer les paramètres et lancer une mise à jour depuis l'appli. Le jeton reste uniquement sur cet appareil.</p>
+      <label class="row"><span>Dépôt</span><input id="ghRepo" type="text" placeholder="pseudo/veille-ia" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
+      <label class="row"><span>Jeton GitHub</span><input id="ghToken" type="password" placeholder="github_pat_…" autocomplete="off"></label>
+      <button id="ghTest" type="button" class="big-btn">Vérifier la connexion</button>
+      <p id="ghMsg" class="small" role="status"></p>
+    </details>
+  </dialog>
+
+  <template id="cardTpl">
+    <article class="card">
+      <div class="meta">
+        <span class="theme-badge"></span>
+        <span class="ais"></span>
+        <span class="status"></span>
+        <span class="new-badge" hidden>Nouveau</span>
+        <button class="fav" aria-label="Ajouter aux favoris">☆</button>
+      </div>
+      <h2 class="title"></h2>
+      <div class="media"></div>
+      <section class="block">
+        <h3>Ce que ça fait</h3>
+        <p class="quoi"></p>
+      </section>
+      <section class="block highlight">
+        <h3>Ce que ça change pour toi</h3>
+        <p class="change"></p>
+      </section>
+      <dl class="facts">
+        <div><dt>Pour qui</dt><dd class="dispo"></dd></div>
+        <div><dt>L'essayer</dt><dd class="essayer"></dd></div>
+      </dl>
+      <div class="sources"></div>
+    </article>
+  </template>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>

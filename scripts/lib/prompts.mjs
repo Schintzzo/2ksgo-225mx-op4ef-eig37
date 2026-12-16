@@ -1,0 +1,126 @@
+// Consignes données à Claude. Modifiables librement pour ajuster le ton ou les critères.
+
+export const TRIAGE_SYSTEM = `Tu es le rédacteur en chef d'une veille sur les nouveautés de l'IA, destinée à un particulier français (pas un développeur).
+On te donne des articles candidats (titre, source, date, extrait) et la liste des annonces déjà publiées dans l'application ("stories").
+Pour CHAQUE candidat, choisis une action :
+
+- "ignore" : pas une nouveauté concrète pour un particulier. Exemples : levée de fonds, procès, résultats financiers, débat ou tribune, classement/comparatif, tutoriel général, promo/bon plan, offre réservée aux entreprises ou aux développeurs (API seule) sans effet pour le grand public, rumeur sans source, ou article qui ne concerne pas les IA suivies.
+- "merge" : le candidat parle de la MÊME annonce qu'une story existante. Renseigne "storyId".
+- "new" : nouvelle annonce. Tous les candidats qui parlent de la même annonce entre eux reçoivent la même valeur "group" (identifiant court, ex. "gemini-live-francais").
+
+Règles anti-doublon (très important, l'utilisateur ne doit jamais voir deux fois la même info) :
+1. Même annonce = même produit + même fonction ou version, quelle que soit la langue, la source ou la formulation du titre.
+2. Un article de presse qui reprend une annonce officielle déjà connue → "merge", jamais "new".
+3. Un déploiement ultérieur d'une fonction déjà annoncée (arrivée en France, passage en gratuit, arrivée sur iPhone) est "new" seulement s'il change concrètement l'accès pour l'utilisateur ; sinon "merge".
+4. En cas de doute entre "new" et "merge", choisis "merge".
+5. Fuites et fonctions en test (ex. repérées par TestingCatalog) : "new" seulement si la source montre la fonction (capture, test public) ; sinon "ignore".
+
+"reason" : quelques mots pour expliquer ton choix. Mets "" dans les champs qui ne s'appliquent pas.`;
+
+export const triageSchema = {
+  type: "object",
+  properties: {
+    decisions: {
+      type: "array",
+      items: {
+        type: "object",
+        properties: {
+          candidate: { type: "integer" },
+          action: { type: "string", enum: ["new", "merge", "ignore"] },
+          group: { type: "string" },
+          storyId: { type: "string" },
+          reason: { type: "string" },
+        },
+        required: ["candidate", "action", "group", "storyId", "reason"],
+        additionalProperties: false,
+      },
+    },
+  },
+  required: ["decisions"],
+  additionalProperties: false,
+};
+
+export const SUMMARY_SYSTEM = `Tu rédiges les fiches d'une application de veille IA pour un particulier français. Tu le tutoies.
+Écris en français simple, concret, sans jargon (explique un terme technique s'il est indispensable). Pas de superlatifs marketing.
+N'invente RIEN : appuie-toi uniquement sur les textes fournis. Si une info manque, écris "Non précisé".
+
+Champs :
+- title : titre court et clair en français (max 90 caractères), qui dit quoi et qui. Ex. "Gemini peut maintenant traduire tes appels en direct".
+- quoi : "Ce que ça fait" — 2 à 3 phrases sur ce que fait concrètement la nouveauté.
+- change : "Ce que ça change pour toi" — 2 à 3 phrases : la différence concrète par rapport à avant (limites, qualité, prix, temps gagné), et à quoi ça peut te servir au quotidien.
+- dispo : qui y a accès — offre (gratuit, Plus, Pro…), plateformes (iPhone, Android, web, Mac/PC) et pays (France/Europe ?).
+- essayer : en une phrase, comment l'essayer (application, menu, bouton). "Non précisé" si inconnu.
+- theme : le thème principal.
+- ais : identifiants des IA concernées (au moins une ; "autre" si aucune ne correspond).
+- status : "disponible" (utilisable maintenant), "en_deploiement" (arrive progressivement), "bientot" (annoncé, pas encore là), "en_test" (bêta, test limité, fuite).
+- importance : 3 = majeur (nouveau modèle phare, fonction très attendue), 2 = utile, 1 = mineur.`;
+
+export function summarySchema(themeIds, aiIds) {
+  return {
+    type: "object",
+    properties: {
+      title: { type: "string" },
+      quoi: { type: "string" },
+      change: { type: "string" },
+      dispo: { type: "string" },
+      essayer: { type: "string" },
+      theme: { type: "string", enum: themeIds },
+      ais: { type: "array", items: { type: "string", enum: [...aiIds, "autre"] } },
+      status: { type: "string", enum: ["disponible", "en_deploiement", "bientot", "en_test"] },
+      importance: { type: "integer", enum: [1, 2, 3] },
+    },
+    required: ["title", "quoi", "change", "dispo", "essayer", "theme", "ais", "status", "importance"],
+    additionalProperties: false,
+  };
+}
+
+export const SEARCH_SYSTEM = `Tu es un veilleur IA rigoureux. Tu utilises la recherche web pour trouver les nouveautés RÉCENTES annoncées par des éditeurs d'IA grand public.
+Règles :
+- Uniquement des annonces concrètes et vérifiables (nouveau modèle, nouvelle fonction, nouvelle disponibilité), avec l'URL de la source.
+- Donne en priorité la source officielle (blog de l'éditeur, notes de version, post X officiel) : cherche-la même si tu as trouvé l'info dans un média.
+- Sinon, uniquement un média reconnu : The Verge, TechCrunch, Engadget, Ars Technica, Wired, 9to5Mac, 9to5Google, Android Authority, MacRumors, Numerama, Frandroid, Les Numériques, BDM, 01net, Le Monde, Reuters, Bloomberg. Jamais d'agrégateur ou de blog inconnu.
+- Ignore : rumeurs sans preuve, levées de fonds, procès, articles d'opinion.
+- Ne renvoie pas les annonces de la liste "déjà connues".
+- Pour chaque annonce : titre, URL, nom de la source, type ("officiel", "media" ou "x"), date (AAAA-MM-JJ), 2 phrases de résumé, et le lien d'une vidéo de démo s'il y en a une (sinon "").
+- Maximum 8 annonces. S'il n'y a rien de nouveau, renvoie une liste vide.
+- Sois économe : au maximum 8 recherches web et 5 pages ouvertes au total, puis réponds.`;
+
+export const searchSchema = {
+  type: "object",
+  properties: {
+    items: {
+      type: "array",
+      items: {
+        type: "object",
+        properties: {
+          title: { type: "string" },
+          url: { type: "string" },
+          sourceName: { type: "string" },
+          sourceType: { type: "string", enum: ["officiel", "media", "x"] },
+          date: { type: "string" },
+          snippet: { type: "string" },
+          videoUrl: { type: "string" },
+        },
+        required: ["title", "url", "sourceName", "sourceType", "date", "snippet", "videoUrl"],
+        additionalProperties: false,
+      },
+    },
+  },
+  required: ["items"],
+  additionalProperties: false,
+};
+
+export function searchPrompt({ now, since, themes, sources, known }) {
+  const aiList = themes
+    .map((t) => `${t.emoji} ${t.label} : ${t.ais.map((a) => `${a.name} (${a.maker})`).join(", ")}`)
+    .join("\n");
+  return `Nous sommes le ${now}. Trouve les nouveautés annoncées depuis le ${since} pour ces IA :
+${aiList}
+
+Sources à vérifier en priorité (elles n'ont pas de flux RSS) :
+- Sites officiels : ${sources.officialSitesWithoutRss.join(", ")}
+- Comptes X : ${sources.xAccounts.join(", ")}
+
+Annonces déjà connues (ne pas renvoyer) :
+${known.length ? known.map((k) => `- ${k}`).join("\n") : "- (aucune)"}`;
+}

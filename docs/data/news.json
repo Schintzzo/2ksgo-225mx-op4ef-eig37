@@ -1,0 +1,246 @@
+{
+ "generatedAt": "2026-12-16T20:01:38.707Z",
+ "themes": [
+  {
+   "id": "assistants",
+   "label": "Assistants",
+   "emoji": "💬",
+   "color": "#6366f1",
+   "ais": [
+    {
+     "id": "chatgpt",
+     "name": "ChatGPT",
+     "maker": "OpenAI"
+    },
+    {
+     "id": "claude",
+     "name": "Claude",
+     "maker": "Anthropic"
+    },
+    {
+     "id": "gemini",
+     "name": "Gemini",
+     "maker": "Google"
+    },
+    {
+     "id": "grok",
+     "name": "Grok",
+     "maker": "xAI"
+    },
+    {
+     "id": "lechat",
+     "name": "Le Chat",
+     "maker": "Mistral AI"
+    },
+    {
+     "id": "copilot",
+     "name": "Copilot",
+     "maker": "Microsoft"
+    },
+    {
+     "id": "perplexity",
+     "name": "Perplexity",
+     "maker": "Perplexity"
+    },
+    {
+     "id": "metaai",
+     "name": "Meta AI",
+     "maker": "Meta"
+    },
+    {
+     "id": "deepseek",
+     "name": "DeepSeek",
+     "maker": "DeepSeek"
+    }
+   ]
+  },
+  {
+   "id": "images",
+   "label": "Images",
+   "emoji": "🎨",
+   "color": "#ec4899",
+   "ais": [
+    {
+     "id": "gptimage",
+     "name": "GPT Image",
+     "maker": "OpenAI"
+    },
+    {
+     "id": "nanobanana",
+     "name": "Nano Banana",
+     "maker": "Google"
+    },
+    {
+     "id": "midjourney",
+     "name": "Midjourney",
+     "maker": "Midjourney"
+    },
+    {
+     "id": "firefly",
+     "name": "Adobe Firefly",
+     "maker": "Adobe"
+    },
+    {
+     "id": "ideogram",
+     "name": "Ideogram",
+     "maker": "Ideogram"
+    },
+    {
+     "id": "flux",
+     "name": "Flux",
+     "maker": "Black Forest Labs"
+    }
+   ]
+  },
+  {
+   "id": "video",
+   "label": "Vidéo",
+   "emoji": "🎬",
+   "color": "#f97316",
+   "ais": [
+    {
+     "id": "veo",
+     "name": "Veo / Flow",
+     "maker": "Google"
+    },
+    {
+     "id": "kling",
+     "name": "Kling",
+     "maker": "Kuaishou"
+    },
+    {
+     "id": "seedance",
+     "name": "Seedance",
+     "maker": "ByteDance"
+    },
+    {
+     "id": "happywan",
+     "name": "HappyWan",
+     "maker": "Alibaba"
+    },
+    {
+     "id": "runway",
+     "name": "Runway",
+     "maker": "Runway"
+    },
+    {
+     "id": "sora",
+     "name": "Sora",
+     "maker": "OpenAI"
+    },
+    {
+     "id": "hailuo",
+     "name": "Hailuo",
+     "maker": "MiniMax"
+    },
+    {
+     "id": "luma",
+     "name": "Luma",
+     "maker": "Luma AI"
+    }
+   ]
+  },
+  {
+   "id": "musique",
+   "label": "Musique",
+   "emoji": "🎵",
+   "color": "#14b8a6",
+   "ais": [
+    {
+     "id": "suno",
+     "name": "Suno",
+     "maker": "Suno"
+    },
+    {
+     "id": "udio",
+     "name": "Udio",
+     "maker": "Udio"
+    },
+    {
+     "id": "lyria",
+     "name": "Lyria",
+     "maker": "Google"
+    },
+    {
+     "id": "elevenmusic",
+     "name": "Eleven Music",
+     "maker": "ElevenLabs"
+    }
+   ]
+  },
+  {
+   "id": "voix",
+   "label": "Voix",
+   "emoji": "🎙️",
+   "color": "#eab308",
+   "ais": [
+    {
+     "id": "elevenlabs",
+     "name": "ElevenLabs",
+     "maker": "ElevenLabs"
+    },
+    {
+     "id": "chatgptvoice",
+     "name": "ChatGPT Voice",
+     "maker": "OpenAI"
+    },
+    {
+     "id": "geminilive",
+     "name": "Gemini Live",
+     "maker": "Google"
+    },
+    {
+     "id": "voxtral",
+     "name": "Voxtral",
+     "maker": "Mistral AI"
+    }
+   ]
+  },
+  {
+   "id": "quotidien",
+   "label": "Quotidien",
+   "emoji": "🧰",
+   "color": "#22c55e",
+   "ais": [
+    {
+     "id": "appleintelligence",
+     "name": "Apple Intelligence / Siri",
+     "maker": "Apple"
+    },
+    {
+     "id": "galaxyai",
+     "name": "Galaxy AI",
+     "maker": "Samsung"
+    },
+    {
+     "id": "googleapps",
+     "name": "IA dans Google (Gmail, Lens, Chrome…)",
+     "maker": "Google"
+    },
+    {
+     "id": "navigateurs",
+     "name": "Navigateurs IA (Atlas, Comet…)",
+     "maker": "Divers"
+    },
+    {
+     "id": "deepl",
+     "name": "DeepL",
+     "maker": "DeepL"
+    },
+    {
+     "id": "canva",
+     "name": "Canva IA",
+     "maker": "Canva"
+    },
+    {
+     "id": "notion",
+     "name": "Notion AI",
+     "maker": "Notion"
+    }
+   ]
+  }
+ ],
+ "feeds": [],
+ "lastSearchAt": null,
+ "stories": []
+}

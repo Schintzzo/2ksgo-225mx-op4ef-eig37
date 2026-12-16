@@ -1,0 +1,20 @@
+{
+  "autoUpdates": true,
+  "autoSearch": true,
+  "everyHours": 2,
+  "quietStart": 1,
+  "quietEnd": 8,
+  "mandatoryHours": [
+    8,
+    12,
+    17,
+    18,
+    19
+  ],
+  "searchHours": [
+    8,
+    12,
+    18
+  ],
+  "weeklyCapUsd": 12
+}

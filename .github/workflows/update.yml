@@ -1,0 +1,72 @@
+name: Mise à jour de la veille IA
+
+# Les heures sont gérées à l'heure de Paris par scripts/schedule.mjs :
+# toutes les 2 h + obligatoirement 8 h, 12 h, 17 h, 18 h, 19 h ; recherche web à 8 h, 12 h, 18 h.
+# GitHub se réveille 2 fois par heure (:35 pour préparer l'heure pile, :55 en rattrapage) ;
+# hors créneau, le passage s'arrête en quelques secondes sans rien consommer.
+on:
+  schedule:
+    - cron: "35,55 * * * *"
+  workflow_dispatch:
+    inputs:
+      force_search:
+        description: "Lancer aussi la recherche web (comptes X, sites sans RSS)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: veille-ia
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Est-ce l'heure d'un créneau ?
+        id: when
+        env:
+          MANUAL: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}
+          FORCE_SEARCH: ${{ inputs.force_search && '1' || '0' }}
+          RUN_HOURS: ${{ vars.RUN_HOURS }}
+          SEARCH_HOURS: ${{ vars.SEARCH_HOURS }}
+        run: node scripts/schedule.mjs
+
+      - uses: actions/setup-node@v4
+        if: steps.when.outputs.run == 'true'
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Installer les dépendances et Claude Code
+        if: steps.when.outputs.run == 'true'
+        run: |
+          npm ci
+          npm install -g @anthropic-ai/claude-code
+
+      - name: Lire les sources, trier, résumer (avec l'abonnement Claude)
+        if: steps.when.outputs.run == 'true'
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          DO_SEARCH: ${{ steps.when.outputs.search == 'true' && '1' || '0' }}
+          SLOT: ${{ steps.when.outputs.slot }}
+          RUN_HOURS: ${{ vars.RUN_HOURS }}
+          SEARCH_HOURS: ${{ vars.SEARCH_HOURS }}
+          CLAUDE_MODEL: ${{ vars.CLAUDE_MODEL }}
+          WEEKLY_CAP_USD: ${{ vars.WEEKLY_CAP_USD || '12' }}
+        run: node scripts/update.mjs
+
+      - name: Publier les nouvelles news
+        if: steps.when.outputs.run == 'true'
+        run: |
+          git config user.name "veille-ia-bot"
+          git config user.email "veille-ia-bot@users.noreply.github.com"
+          git add docs/data/news.json data/state.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Veille IA : créneau ${{ steps.when.outputs.slot }}"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done

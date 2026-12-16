@@ -1,0 +1,91 @@
+{
+  "_info": "Catalogue des IA suivies, rangées par thème. 'keywords' sert au premier tri (gratuit) des flux RSS généralistes : une news n'est gardée que si elle cite un de ces mots. Ajoute ou retire librement des IA ici.",
+  "themes": [
+    {
+      "id": "assistants",
+      "label": "Assistants",
+      "emoji": "💬",
+      "color": "#6366f1",
+      "ais": [
+        { "id": "chatgpt", "name": "ChatGPT", "maker": "OpenAI", "keywords": ["chatgpt", "openai", "gpt-5", "gpt-6", "gpt 5", "gpt 6"] },
+        { "id": "claude", "name": "Claude", "maker": "Anthropic", "keywords": ["claude", "anthropic"] },
+        { "id": "gemini", "name": "Gemini", "maker": "Google", "keywords": ["gemini", "google ai", "deepmind"] },
+        { "id": "grok", "name": "Grok", "maker": "xAI", "keywords": ["grok", "xai"] },
+        { "id": "lechat", "name": "Le Chat", "maker": "Mistral AI", "keywords": ["mistral", "le chat"] },
+        { "id": "copilot", "name": "Copilot", "maker": "Microsoft", "keywords": ["copilot"] },
+        { "id": "perplexity", "name": "Perplexity", "maker": "Perplexity", "keywords": ["perplexity"] },
+        { "id": "metaai", "name": "Meta AI", "maker": "Meta", "keywords": ["meta ai", "llama"] },
+        { "id": "deepseek", "name": "DeepSeek", "maker": "DeepSeek", "keywords": ["deepseek"] }
+      ]
+    },
+    {
+      "id": "images",
+      "label": "Images",
+      "emoji": "🎨",
+      "color": "#ec4899",
+      "ais": [
+        { "id": "gptimage", "name": "GPT Image", "maker": "OpenAI", "keywords": ["gpt image", "gpt-image", "dall-e", "dall·e"] },
+        { "id": "nanobanana", "name": "Nano Banana", "maker": "Google", "keywords": ["nano banana", "imagen"] },
+        { "id": "midjourney", "name": "Midjourney", "maker": "Midjourney", "keywords": ["midjourney"] },
+        { "id": "firefly", "name": "Adobe Firefly", "maker": "Adobe", "keywords": ["firefly"] },
+        { "id": "ideogram", "name": "Ideogram", "maker": "Ideogram", "keywords": ["ideogram"] },
+        { "id": "flux", "name": "Flux", "maker": "Black Forest Labs", "keywords": ["black forest labs", "flux.2", "flux 2", "flux kontext"] }
+      ]
+    },
+    {
+      "id": "video",
+      "label": "Vidéo",
+      "emoji": "🎬",
+      "color": "#f97316",
+      "ais": [
+        { "id": "veo", "name": "Veo / Flow", "maker": "Google", "keywords": ["veo", "google flow"] },
+        { "id": "kling", "name": "Kling", "maker": "Kuaishou", "keywords": ["kling"] },
+        { "id": "seedance", "name": "Seedance", "maker": "ByteDance", "keywords": ["seedance", "dreamina"] },
+        { "id": "happywan", "name": "HappyWan", "maker": "Alibaba", "keywords": ["happywan", "happy horse", "wan 2", "wan 3"] },
+        { "id": "runway", "name": "Runway", "maker": "Runway", "keywords": ["runway"] },
+        { "id": "sora", "name": "Sora", "maker": "OpenAI", "keywords": ["sora"] },
+        { "id": "hailuo", "name": "Hailuo", "maker": "MiniMax", "keywords": ["hailuo", "minimax"] },
+        { "id": "luma", "name": "Luma", "maker": "Luma AI", "keywords": ["luma ai", "dream machine", "luma ray"] }
+      ]
+    },
+    {
+      "id": "musique",
+      "label": "Musique",
+      "emoji": "🎵",
+      "color": "#14b8a6",
+      "ais": [
+        { "id": "suno", "name": "Suno", "maker": "Suno", "keywords": ["suno"] },
+        { "id": "udio", "name": "Udio", "maker": "Udio", "keywords": ["udio"] },
+        { "id": "lyria", "name": "Lyria", "maker": "Google", "keywords": ["lyria"] },
+        { "id": "elevenmusic", "name": "Eleven Music", "maker": "ElevenLabs", "keywords": ["eleven music"] }
+      ]
+    },
+    {
+      "id": "voix",
+      "label": "Voix",
+      "emoji": "🎙️",
+      "color": "#eab308",
+      "ais": [
+        { "id": "elevenlabs", "name": "ElevenLabs", "maker": "ElevenLabs", "keywords": ["elevenlabs", "eleven labs"] },
+        { "id": "chatgptvoice", "name": "ChatGPT Voice", "maker": "OpenAI", "keywords": ["mode vocal", "advanced voice", "chatgpt voice"] },
+        { "id": "geminilive", "name": "Gemini Live", "maker": "Google", "keywords": ["gemini live"] },
+        { "id": "voxtral", "name": "Voxtral", "maker": "Mistral AI", "keywords": ["voxtral"] }
+      ]
+    },
+    {
+      "id": "quotidien",
+      "label": "Quotidien",
+      "emoji": "🧰",
+      "color": "#22c55e",
+      "ais": [
+        { "id": "appleintelligence", "name": "Apple Intelligence / Siri", "maker": "Apple", "keywords": ["apple intelligence", "siri"] },
+        { "id": "galaxyai", "name": "Galaxy AI", "maker": "Samsung", "keywords": ["galaxy ai"] },
+        { "id": "googleapps", "name": "IA dans Google (Gmail, Lens, Chrome…)", "maker": "Google", "keywords": ["circle to search", "entourer pour chercher", "google lens", "ai mode", "mode ia"] },
+        { "id": "navigateurs", "name": "Navigateurs IA (Atlas, Comet…)", "maker": "Divers", "keywords": ["chatgpt atlas", "comet", "navigateur ia", "ai browser"] },
+        { "id": "deepl", "name": "DeepL", "maker": "DeepL", "keywords": ["deepl"] },
+        { "id": "canva", "name": "Canva IA", "maker": "Canva", "keywords": ["canva"] },
+        { "id": "notion", "name": "Notion AI", "maker": "Notion", "keywords": ["notion ai"] }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "veille-ia",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "update": "node scripts/update.mjs",
+    "test:mock": "MOCK_CLAUDE=1 node scripts/update.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.22.0",
+    "fast-xml-parser": "^5.12.1"
+  }
+}

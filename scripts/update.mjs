@@ -1,0 +1,309 @@
+// Pipeline de mise à jour de la veille IA.
+// 1. Lecture des flux RSS  2. Recherche web autonome (2x/jour)  3. Contrôle anti-doublons
+// 4. Résumés en français + vidéo de démo  5. Écriture de docs/data/news.json (lu par l'appli et le widget)
+import fs from "node:fs/promises";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { fetchFeed } from "./lib/rss.mjs";
+import { fetchArticle, videoFromUrl } from "./lib/article.mjs";
+import { canonicalUrl, hash, tokens, jaccard, escapeRegex, daysAgo, log } from "./lib/util.mjs";
+import { loadSettings } from "./schedule.mjs";
+import { runHours, searchHoursActive } from "../docs/schedule-core.js";
+
+const SETTINGS = loadSettings();
+import { TRIAGE_SYSTEM, triageSchema, SUMMARY_SYSTEM, summarySchema, SEARCH_SYSTEM, searchSchema, searchPrompt } from "./lib/prompts.mjs";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const P = {
+  catalog: path.join(ROOT, "config/catalog.json"),
+  sources: process.env.SOURCES_FILE || path.join(ROOT, "config/sources.json"),
+  state: process.env.STATE_FILE || path.join(ROOT, "data/state.json"),
+  news: process.env.NEWS_FILE || path.join(ROOT, "docs/data/news.json"),
+};
+
+const CFG = {
+  lookbackDays: Number(process.env.LOOKBACK_DAYS ?? 3), // âge max d'un article RSS pris en compte
+  maxCandidates: Number(process.env.MAX_CANDIDATES ?? 80),
+  maxNewStories: Number(process.env.MAX_NEW_STORIES ?? 25),
+  retentionDays: Number(process.env.RETENTION_DAYS ?? 60),
+  doSearch: process.env.DO_SEARCH === "1" || process.env.FORCE_SEARCH === "1", // décidé par scripts/schedule.mjs
+  slot: process.env.SLOT || null,
+  // Garde-fou abonnement : au-delà de ce repère hebdomadaire (équivalent tarif API, en $), la recherche web
+  // est suspendue jusqu'à la semaine suivante ; les flux RSS continuent (ils consomment peu).
+  weeklyCapUsd: Number(process.env.WEEKLY_CAP_USD) || SETTINGS.weeklyCapUsd, // réglable dans l'appli
+};
+
+const ai = process.env.MOCK_CLAUDE === "1" ? await import("./lib/mock-claude.mjs") : await import("./lib/claude.mjs");
+
+const readJSON = async (p, fallback) => {
+  try {
+    return JSON.parse(await fs.readFile(p, "utf8"));
+  } catch {
+    return fallback;
+  }
+};
+
+const SOURCE_RANK = { officiel: 0, media: 1, x: 2, recherche: 3 };
+
+async function main() {
+  const catalog = await readJSON(P.catalog);
+  const sources = await readJSON(P.sources);
+  const state = await readJSON(P.state, { seenUrls: {}, lastSearchAt: null });
+  const news = await readJSON(P.news, { stories: [] });
+  const stories = news.stories ?? [];
+
+  const themeIds = catalog.themes.map((t) => t.id);
+  const allAis = catalog.themes.flatMap((t) => t.ais.map((a) => ({ ...a, theme: t.id })));
+  const keywordRe = new RegExp(`\\b(${allAis.flatMap((a) => a.keywords).map(escapeRegex).join("|")})\\b`, "i");
+
+  const knownUrls = new Set(Object.keys(state.seenUrls));
+  for (const s of stories) for (const src of s.sources) knownUrls.add(canonicalUrl(src.url));
+
+  // ---------- 1. Flux RSS ----------
+  const since = daysAgo(CFG.lookbackDays);
+  const feedStatus = [];
+  const rssItems = [];
+  await Promise.all(
+    sources.rss.map(async (src) => {
+      try {
+        const items = await fetchFeed(src);
+        const kept = items.filter(
+          (it) =>
+            (!it.date || new Date(it.date) >= since) &&
+            (it.aiFocused || keywordRe.test(`${it.title} ${it.description}`))
+        );
+        rssItems.push(...kept);
+        feedStatus.push({ name: src.name, ok: true, items: items.length, kept: kept.length });
+      } catch (e) {
+        feedStatus.push({ name: src.name, ok: false, error: String(e.message ?? e) });
+      }
+    })
+  );
+  log(`RSS : ${rssItems.length} articles IA récents sur ${sources.rss.length} flux`);
+
+  // ---------- 2. Recherche web autonome (comptes X, sites sans RSS) ----------
+  const searchItems = [];
+  const weekSoFar = state.usageWeeks?.[isoWeek(new Date())]?.costEquivUsd ?? 0;
+  if (CFG.doSearch && weekSoFar >= CFG.weeklyCapUsd) log(`⏸️  Recherche web suspendue : repère hebdo atteint (${weekSoFar.toFixed(2)} / ${CFG.weeklyCapUsd} $)`);
+  if (CFG.doSearch && weekSoFar < CFG.weeklyCapUsd) {
+    const groups = [["assistants"], ["images", "video"], ["musique", "voix", "quotidien"]];
+    const sinceSearch = state.lastSearchAt ? new Date(state.lastSearchAt) : daysAgo(2);
+    let okCount = 0;
+    for (const g of groups) {
+      const themes = catalog.themes.filter((t) => g.includes(t.id));
+      const known = stories.filter((s) => g.includes(s.theme) && new Date(s.date) >= daysAgo(5)).map((s) => s.title);
+      try {
+        const out = await ai.webSearchJSON({
+          system: SEARCH_SYSTEM,
+          schema: searchSchema,
+          user: searchPrompt({
+            now: new Date().toLocaleDateString("fr-FR", { dateStyle: "full", timeZone: "Europe/Paris" }),
+            since: sinceSearch.toLocaleDateString("fr-FR", { dateStyle: "long", timeZone: "Europe/Paris" }),
+            themes,
+            sources: sources.search,
+            known,
+          }),
+        });
+        if (out) okCount++;
+        for (const it of out?.items ?? []) {
+          if (!it?.url || !it?.title) continue;
+          searchItems.push({
+            title: it.title,
+            url: it.url,
+            description: it.snippet ?? "",
+            date: it.date && !isNaN(Date.parse(it.date)) ? new Date(it.date).toISOString() : new Date().toISOString(),
+            image: "",
+            sourceName: it.sourceName || new URL(it.url).hostname,
+            sourceType: ["officiel", "media", "x"].includes(it.sourceType) ? it.sourceType : "media",
+            lang: "",
+            origin: "recherche",
+            videoUrl: it.videoUrl || "",
+          });
+        }
+      } catch (e) {
+        log(`⚠️  Recherche ${g.join("+")} : ${e.message}`);
+      }
+    }
+    if (okCount > 0) state.lastSearchAt = new Date().toISOString();
+    log(`Recherche web : ${searchItems.length} résultats`);
+  }
+
+  // ---------- 3a. Anti-doublons, étape 1 : URL déjà vue ----------
+  const byUrl = new Map();
+  for (const it of [...rssItems, ...searchItems]) {
+    const key = canonicalUrl(it.url);
+    if (knownUrls.has(key)) continue;
+    const prev = byUrl.get(key);
+    if (!prev || SOURCE_RANK[it.sourceType] < SOURCE_RANK[prev.sourceType]) byUrl.set(key, { ...it, key });
+  }
+  let candidates = [...byUrl.values()]
+    .sort((a, b) => SOURCE_RANK[a.sourceType] - SOURCE_RANK[b.sourceType] || (b.date ?? "").localeCompare(a.date ?? ""))
+    .slice(0, CFG.maxCandidates);
+  log(`Après contrôle des URL déjà vues : ${candidates.length} candidats`);
+
+  if (candidates.length === 0) return finish();
+
+  // ---------- 3b. Anti-doublons, étape 2 : titres très proches (indice pour Claude) ----------
+  const toks = candidates.map((c) => tokens(c.title));
+  const similarHints = [];
+  for (let i = 0; i < candidates.length; i++)
+    for (let j = i + 1; j < candidates.length; j++)
+      if (jaccard(toks[i], toks[j]) >= 0.45) similarHints.push(`${i}≈${j}`);
+
+  // ---------- 3c. Anti-doublons, étape 3 : tri éditorial par Claude ----------
+  const recent = stories.filter((s) => new Date(s.date) >= daysAgo(14));
+  const decisions = [];
+  for (let start = 0; start < candidates.length; start += 40) {
+    const chunk = candidates.slice(start, start + 40);
+    const user = [
+      "## Stories déjà publiées (14 derniers jours)",
+      recent.length ? recent.map((s) => `- [${s.id}] ${s.date.slice(0, 10)} · ${s.ais.join(", ")} · ${s.title}`).join("\n") : "(aucune)",
+      "",
+      "## Candidats",
+      chunk
+        .map((c, k) => `### ${start + k}\nTitre : ${c.title}\nSource : ${c.sourceName} (${c.sourceType})\nDate : ${c.date?.slice(0, 10) ?? "?"}\nExtrait : ${c.description.slice(0, 400)}`)
+        .join("\n\n"),
+      "",
+      similarHints.length ? `## Paires aux titres très proches (probables doublons)\n${similarHints.join(", ")}` : "",
+    ].join("\n");
+    const out = await ai.callJSON({ system: TRIAGE_SYSTEM, user, schema: triageSchema, effort: "low" });
+    decisions.push(...out.decisions);
+  }
+
+  const storyById = new Map(stories.map((s) => [s.id, s]));
+  const groups = new Map();
+  let merged = 0, ignored = 0;
+  for (const d of decisions) {
+    const c = candidates[d.candidate];
+    if (!c) continue;
+    c.decided = true;
+    if (d.action === "merge" && storyById.has(d.storyId)) {
+      addSource(storyById.get(d.storyId), c);
+      merged++;
+    } else if (d.action === "new" || (d.action === "merge" && !storyById.has(d.storyId))) {
+      const key = d.group || `c${d.candidate}`;
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(c);
+    } else ignored++;
+  }
+  log(`Tri : ${groups.size} nouvelles annonces, ${merged} fusionnées avec l'existant, ${ignored} ignorées`);
+
+  // ---------- 4. Résumés + vidéo ----------
+  const aiIds = allAis.map((a) => a.id);
+  const aiCatalogText = catalog.themes.map((t) => `${t.id} : ${t.ais.map((a) => `${a.id} = ${a.name}`).join(", ")}`).join("\n");
+  const newGroups = [...groups.values()].slice(0, CFG.maxNewStories);
+  for (const group of groups.values()) if (!newGroups.includes(group)) group.forEach((c) => (c.decided = false)); // traité au prochain passage
+
+  for (const group of newGroups) {
+    group.sort((a, b) => SOURCE_RANK[a.sourceType] - SOURCE_RANK[b.sourceType]);
+    const docs = [];
+    let video = null, image = "";
+    for (const c of group.slice(0, 3)) {
+      video ??= videoFromUrl(c.videoUrl);
+      image ||= c.image;
+      if (docs.length >= 2) continue;
+      try {
+        const art = await fetchArticle(c.url);
+        docs.push({ c, text: art.text });
+        video ??= art.video;
+        image ||= art.image;
+      } catch {
+        docs.push({ c, text: c.description });
+      }
+    }
+    const user = [
+      "Identifiants des IA (thème : id = nom) :",
+      aiCatalogText,
+      "",
+      ...docs.map((d, i) => `## Source ${i + 1} — ${d.c.sourceName} (${d.c.sourceType}), ${d.c.date?.slice(0, 10) ?? ""}\nTitre : ${d.c.title}\n\n${d.text}`),
+    ].join("\n");
+    try {
+      const s = await ai.callJSON({ system: SUMMARY_SYSTEM, user, schema: summarySchema(themeIds, aiIds), effort: "medium" });
+      const dates = group.map((c) => c.date).filter(Boolean).sort();
+      const story = {
+        id: hash(group[0].key),
+        title: s.title,
+        theme: s.theme,
+        ais: [...new Set(s.ais)],
+        status: s.status,
+        importance: s.importance,
+        summary: { quoi: s.quoi, change: s.change, dispo: s.dispo, essayer: s.essayer },
+        date: dates[0] ?? new Date().toISOString(),
+        addedAt: new Date().toISOString(),
+        image,
+        video,
+        sources: [],
+      };
+      group.forEach((c) => addSource(story, c));
+      stories.push(story);
+      storyById.set(story.id, story);
+    } catch (e) {
+      log(`⚠️  Résumé impossible pour « ${group[0].title} » : ${e.message}`);
+      group.forEach((c) => (c.decided = false));
+    }
+  }
+
+  // Les URL traitées ne seront plus jamais reproposées
+  const now = new Date().toISOString();
+  for (const c of candidates) if (c.decided) state.seenUrls[c.key] = now;
+
+  return finish();
+
+  async function finish() {
+    const cutoff = daysAgo(CFG.retentionDays).toISOString();
+    for (const [u, t] of Object.entries(state.seenUrls)) if (t < cutoff) delete state.seenUrls[u];
+    const kept = stories.filter((s) => s.date >= cutoff).sort((a, b) => b.date.localeCompare(a.date));
+    // Consommation cumulée par jour et par semaine (écran Paramètres de l'appli)
+    const addUsage = (bucket, key, keep) => {
+      state[bucket] ??= {};
+      const u = (state[bucket][key] ??= { runs: 0, calls: 0, input: 0, output: 0, searches: 0, costEquivUsd: 0 });
+      u.runs++;
+      for (const k of ["calls", "input", "output", "searches"]) u[k] += ai.usage[k];
+      u.costEquivUsd = Math.round((u.costEquivUsd + ai.estimateCost()) * 1000) / 1000;
+      for (const k of Object.keys(state[bucket]).sort().slice(0, -keep)) delete state[bucket][k];
+      return u;
+    };
+    const week = isoWeek(new Date());
+    const day = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Paris" }).format(new Date());
+    const w = addUsage("usageWeeks", week, 8);
+    addUsage("usageDays", day, 14);
+    if (CFG.slot) state.lastSlot = CFG.slot;
+
+    const out = {
+      generatedAt: new Date().toISOString(),
+      themes: catalog.themes.map(({ id, label, emoji, color, ais }) => ({ id, label, emoji, color, ais: ais.map(({ id, name, maker }) => ({ id, name, maker })) })),
+      feeds: feedStatus.sort((a, b) => a.name.localeCompare(b.name)),
+      lastSearchAt: state.lastSearchAt,
+      usageThisWeek: { week, ...w, capUsd: CFG.weeklyCapUsd },
+      usage: { weeks: state.usageWeeks, days: state.usageDays, capUsd: CFG.weeklyCapUsd },
+      schedule: { runHours: runHours(SETTINGS), searchHours: searchHoursActive(SETTINGS) },
+      stories: kept,
+    };
+    await fs.mkdir(path.dirname(P.news), { recursive: true });
+    await fs.mkdir(path.dirname(P.state), { recursive: true });
+    await fs.writeFile(P.news, JSON.stringify(out, null, 1));
+    await fs.writeFile(P.state, JSON.stringify(state, null, 1));
+    const u = ai.usage;
+    log(`✅ ${kept.length} news dans l'appli · appels Claude : ${u.calls}, recherches : ${u.searches}, tokens lus : ${u.input}, écrits : ${u.output} (≈ ${ai.estimateCost().toFixed(3)} $ en tarif API, payé ici par l'abonnement)`);
+  }
+}
+
+function isoWeek(d) {
+  const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+  t.setUTCDate(t.getUTCDate() + 4 - (t.getUTCDay() || 7));
+  const y = t.getUTCFullYear();
+  return `${y}-S${String(Math.ceil(((t - Date.UTC(y, 0, 1)) / 86400000 + 1) / 7)).padStart(2, "0")}`;
+}
+
+function addSource(story, c) {
+  const key = canonicalUrl(c.url);
+  if (story.sources.some((s) => canonicalUrl(s.url) === key)) return;
+  story.sources.push({ name: c.sourceName, url: c.url, type: c.sourceType, origin: c.origin });
+  story.sources.sort((a, b) => SOURCE_RANK[a.type] - SOURCE_RANK[b.type]);
+  story.updatedAt = new Date().toISOString();
+}
+
+main().catch((e) => {
+  console.error(e);
+  process.exit(1);
+});
