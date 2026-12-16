@@ -32,7 +32,7 @@ export function targetSlot(now = new Date()) {
 
 export function decide({ now = new Date(), lastSlot = null, manual = false, forceSearch = false, settings = loadSettings() } = {}) {
   const slot = targetSlot(now);
-  if (manual) return { run: true, search: forceSearch, slot: slot.key };
+  if (manual) return { run: true, search: forceSearch, slot: "" }; // un lancement manuel ne remplace pas un créneau prévu
   const run = runHours(settings).includes(slot.hour) && lastSlot !== slot.key;
   return { run, search: run && searchHoursActive(settings).includes(slot.hour), slot: slot.key };
 }
