@@ -6,8 +6,8 @@
   <title>Veille IA</title>
   <meta name="robots" content="noindex, nofollow">
   <meta name="description" content="Les nouveautés IA grand public, triées, sans doublon et résumées en français.">
-  <meta name="theme-color" content="#0f1117" media="(prefers-color-scheme: dark)">
-  <meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b0e14" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f4f6fa" media="(prefers-color-scheme: light)">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -18,129 +18,121 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="top">
-    <div class="top-row">
-      <div class="brand">
-        <img src="icons/icon.svg" alt="" width="30" height="30">
-        <div>
-          <h1>Veille IA</h1>
-          <p id="updated" class="muted">Chargement…</p>
-        </div>
-      </div>
-      <div class="top-actions">
-        <button id="refresh" class="icon-btn" title="Actualiser" aria-label="Actualiser">↻</button>
-        <button id="openSettings" class="icon-btn" title="Paramètres" aria-label="Paramètres">⚙︎</button>
-      </div>
+
+<header>
+  <div class="brand"><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="7" cy="17" r="2.2" fill="currentColor" stroke="none"/><path d="M7 10.5a6.5 6.5 0 0 1 6.5 6.5"/><path d="M7 5a12 12 0 0 1 12 12"/></svg></div><b>Veille<span class="ia">IA</span></b></div>
+  <div class="search" id="search">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="Rechercher…" autocomplete="off">
+    <kbd>/</kbd><button class="clr" id="qClr" type="button" title="Effacer">✕</button>
+  </div>
+  <span class="updated" id="updated"></span>
+  <button class="ib" id="refresh" title="Actualiser">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>
+  </button>
+  <button class="ib" id="openSettings" title="Paramètres">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+  </button>
+</header>
+
+<div class="rz rz-head" id="headRz" title="Glisser pour agrandir la barre · double-clic pour revenir"></div>
+<button class="side-open" id="sideOpen" title="Afficher le menu"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/><path d="m14 10 2 2-2 2"/></svg></button>
+<div class="rz rz-side" id="sideRz" title="Glisser pour élargir · double-clic pour revenir"></div>
+<div class="layout">
+  <aside class="side">
+    <button class="side-tg" id="sideTg" title="Masquer le menu"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/><path d="m16 10-2 2 2 2"/></svg><span>Masquer le menu</span></button>
+    <div id="themes"></div>
+    <div class="nav-sep side-sep"></div>
+    <h5>Ma lecture</h5>
+    <div id="readNav"></div>
+    <div class="side-bottom"><div class="nav-sep side-sep"></div><div id="srcNav"></div></div>
+  </aside>
+  <main>
+    <div class="top"><h1 id="title">Toutes les news</h1><span class="sum" id="sum"></span>
+      <div class="tools">
+      <div class="filt" id="filt"><button class="fbtn" id="fBtn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg>Filtrer<span class="fcount" id="fCount"></span></button>
+        <div class="fpop" id="fPop"><div class="fhead">Filtrer par IA<button id="fClear">Tout effacer</button></div><div id="fList"></div></div></div>
+      <div class="seg" id="seg"><button data-g="day">Par jour</button><button data-g="ai">Par IA</button></div></div></div>
+    <div class="weekinfo" id="weekinfo"></div>
+    <div class="chips" id="chips"></div>
+    <div id="feed"><div class="loading">Chargement des news…</div></div>
+    <p class="foot-note">Les résumés sont écrits automatiquement par Claude à partir des sources citées. En cas de doute, ouvre la source officielle.</p>
+  </main>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet">
+  <div class="rz rz-panel" id="sheetRz" title="Glisser pour élargir · double-clic pour revenir"></div>
+  <div class="s-head"><h2>Paramètres</h2><button class="ib" id="close" title="Fermer (Échap)">✕</button></div>
+  <p class="sub" id="setSub">Enregistrés dans ton dépôt GitHub : pris en compte dès la prochaine mise à jour.</p>
+
+  <section class="set">
+    <div class="row"><button class="set-t" data-open="pAuto"><span>Mises à jour automatiques<small id="sumAuto"></small></span><i class="chev">›</i></button><label class="sw"><input type="checkbox" id="sAuto"><span></span></label></div>
+    <div class="panel" id="pAuto"><p class="hint">Récupère les news et les résume.</p><div class="sub-row"><span>Fréquence</span><select id="sEvery"></select></div></div>
+  </section>
+
+  <section class="set" data-dep="sAuto">
+    <div class="row"><button class="set-t" data-open="pMand"><span>Heures obligatoires<small id="sumMand"></small></span><i class="chev">›</i></button></div>
+    <div class="panel" id="pMand"><p class="hint">Toujours faites, même pendant la pause de nuit.</p><div class="hours" id="sMandatory"></div></div>
+  </section>
+
+  <section class="set" data-dep="sAuto">
+    <div class="row"><button class="set-t" data-open="pQuiet"><span>Pause de nuit<small id="sumQuiet"></small></span><i class="chev">›</i></button><label class="sw"><input type="checkbox" id="sQuiet"><span></span></label></div>
+    <div class="panel" id="pQuiet"><p class="hint">Pas de mise à jour, sauf aux heures obligatoires.</p><div class="sub-row"><span>De</span><select id="sQs"></select><span>à</span><select id="sQe"></select></div></div>
+  </section>
+
+  <section class="set" data-dep="sAuto">
+    <div class="row"><button class="set-t" data-open="pSearch"><span>Recherche web par Claude<small id="sumSearch"></small></span><i class="chev">›</i></button><label class="sw"><input type="checkbox" id="sSearch"><span></span></label></div>
+    <div class="panel" id="pSearch"><p class="hint">Comptes X et sites sans flux RSS, aux heures choisies. C'est ce qui consomme le plus.</p><div class="hours" id="sSearchH"></div><div class="sub-row"><span>Garde-fou par semaine</span><input type="number" id="sCap" min="1" max="200" step="1" inputmode="numeric"></div><p class="hint">Au-delà de ce repère de consommation, la recherche web se met en pause jusqu'à lundi. Les flux RSS continuent.</p></div>
+  </section>
+
+  <section class="set">
+    <div class="row"><button class="set-t" data-open="pDay"><span>Ta journée<small id="sCount"></small></span><i class="chev">›</i></button></div>
+    <div class="panel" id="pDay">
+      <div class="tl" id="sTl"></div>
+      <div class="tl-l"><span>0 h</span><span>6 h</span><span>12 h</span><span>18 h</span><span>23 h</span></div>
+      <div class="legend"><span><i style="background:color-mix(in srgb,var(--accent) 45%,transparent)"></i>Mise à jour</span><span><i style="background:var(--accent)"></i>+ recherche web</span><span><i style="background:repeating-linear-gradient(45deg,var(--line) 0 3px,transparent 3px 6px)"></i>Pause de nuit</span></div>
     </div>
-    <nav id="themes" class="themes" aria-label="Thèmes"></nav>
-    <div class="filters">
-      <input id="search" type="search" placeholder="Rechercher…" aria-label="Rechercher">
-      <select id="aiFilter" aria-label="Filtrer par IA"></select>
-      <button id="favToggle" class="chip-btn" aria-pressed="false" title="Favoris">★</button>
-    </div>
-  </header>
+  </section>
 
-  <main id="feed" aria-live="polite"></main>
+  <section class="set">
+    <div class="row"><button class="set-t" data-open="pUse"><span>Consommation<small id="sumUse"></small></span><i class="chev">›</i></button></div>
+    <div class="panel usage" id="pUse"><div id="usageBox"></div>
+      <div class="sub-row"><span>% affiché par claude.ai cette semaine</span><input id="quotaNote" type="number" min="0" max="100" step="1" inputmode="numeric" placeholder="%"></div>
+      <p class="hint">À relever dans claude.ai → Paramètres → Utilisation, pour comparer.</p></div>
+  </section>
 
-  <footer class="bottom">
-    <details>
-      <summary>Sources et état de la veille</summary>
-      <div id="sourcesInfo"></div>
-    </details>
-    <p class="muted small">Les résumés sont écrits automatiquement par Claude à partir des sources citées. En cas de doute, ouvre la source officielle.</p>
-  </footer>
+  <section class="set" id="ghSet">
+    <div class="row"><button class="set-t" data-open="pGh"><span>Connexion GitHub<small id="sumGh"></small></span><i class="chev">›</i></button></div>
+    <div class="panel" id="pGh"><p class="hint">Nécessaire pour enregistrer les paramètres, ajouter des sources et lancer une mise à jour. Le jeton reste uniquement sur cet appareil.</p>
+      <div class="sub-row"><span>Dépôt</span><input id="ghRepo" type="text" placeholder="pseudo/depot" autocapitalize="off" autocorrect="off" spellcheck="false"></div>
+      <div class="sub-row"><span>Jeton</span><input id="ghToken" type="password" placeholder="github_pat_…" autocomplete="off"></div>
+      <div class="ask-row"><button class="btn" id="ghTest">Vérifier la connexion</button></div>
+      <p class="msg" id="ghMsg" role="status"></p></div>
+  </section>
 
-  <dialog id="settings" class="sheet" aria-labelledby="settingsTitle">
-    <form method="dialog" class="sheet-head">
-      <h2 id="settingsTitle">Paramètres</h2>
-      <button class="icon-btn" aria-label="Fermer">✕</button>
-    </form>
+  <div class="actions">
+    <button class="uv" id="run"><span class="ld"></span>Lancer maintenant</button>
+    <button class="btn" id="save">Enregistrer</button>
+    <label class="chk"><input type="checkbox" id="runSearch">avec recherche web</label>
+  </div>
+  <p class="hint">Après « Lancer maintenant », les news arrivent 3 à 5 minutes plus tard.</p>
+</div>
 
-    <section class="set">
-      <h3>Consommation de ton abonnement Claude</h3>
-      <div id="usageBox"></div>
-      <label class="row small">
-        <span>% affiché par claude.ai cette semaine <span class="muted">(Paramètres → Utilisation)</span></span>
-        <input id="quotaNote" type="number" min="0" max="100" step="1" inputmode="numeric" placeholder="%">
-      </label>
-    </section>
+<div class="reader" id="reader" role="dialog" aria-label="News">
+  <div class="rz rz-panel" id="readerRz" title="Glisser pour élargir · double-clic pour revenir"></div>
+  <div class="r-head">
+    <span class="pos" id="rPos"></span>
+    <button class="ib" id="rPrev" title="Précédente (←)">←</button>
+    <button class="ib" id="rNext" title="Suivante (→)">→</button>
+    <button class="ib" id="rClose" title="Fermer (Échap)">✕</button>
+  </div>
+  <div class="r-body" id="rBody"></div>
+  <div class="r-foot"><button class="btn" id="rFav"></button><button class="btn" id="rMark"></button><button class="btn" id="rNext2">Suivante →</button></div>
+</div>
 
-    <section class="set">
-      <h3>Automatismes</h3>
-      <button id="toggleSearch" type="button" class="big-btn"></button>
-      <p class="hint">La recherche web (comptes X, sites sans RSS) est ce qui consomme le plus. Les flux RSS continuent même quand elle est arrêtée.</p>
-      <label class="row"><span>Mises à jour automatiques</span><input id="autoUpdates" type="checkbox" class="switch"></label>
-    </section>
+<div class="toasts" id="toasts"></div>
 
-    <section class="set">
-      <h3>Calendrier <span class="muted small">(heure de Paris)</span></h3>
-      <label class="row"><span>Fréquence</span>
-        <select id="everyHours">
-          <option value="1">toutes les heures</option><option value="2">toutes les 2 h</option><option value="3">toutes les 3 h</option>
-          <option value="4">toutes les 4 h</option><option value="6">toutes les 6 h</option><option value="12">toutes les 12 h</option>
-        </select>
-      </label>
-      <div class="row"><span>Pause la nuit</span>
-        <span class="inline">de <select id="quietStart"></select> à <select id="quietEnd"></select></span>
-      </div>
-      <p class="hint">Mêmes heures = pas de pause. Les heures obligatoires sont faites même pendant la pause.</p>
-      <p class="label">Heures obligatoires</p>
-      <div id="mandatoryHours" class="hours"></div>
-      <p class="label">Heures avec recherche web</p>
-      <div id="searchHours" class="hours"></div>
-      <label class="row"><span>Garde-fou hebdo <span class="muted small">(repère de consommation)</span></span><input id="weeklyCapUsd" type="number" min="1" max="200" step="1" inputmode="numeric"></label>
-      <div id="preview" class="preview"></div>
-    </section>
-
-    <div class="sheet-actions">
-      <button id="saveSettings" type="button" class="primary">Enregistrer</button>
-      <p id="saveMsg" class="small" role="status"></p>
-    </div>
-
-    <section class="set">
-      <h3>Mise à jour immédiate</h3>
-      <label class="row"><span>Avec recherche web</span><input id="runWithSearch" type="checkbox" class="switch"></label>
-      <button id="runNow" type="button" class="big-btn">▶︎ Lancer une mise à jour maintenant</button>
-      <p class="hint">Les news arrivent 3 à 5 minutes après.</p>
-    </section>
-
-    <details class="set" id="ghBox">
-      <summary><h3>Connexion GitHub</h3></summary>
-      <p class="hint">Nécessaire pour enregistrer les paramètres et lancer une mise à jour depuis l'appli. Le jeton reste uniquement sur cet appareil.</p>
-      <label class="row"><span>Dépôt</span><input id="ghRepo" type="text" placeholder="pseudo/veille-ia" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
-      <label class="row"><span>Jeton GitHub</span><input id="ghToken" type="password" placeholder="github_pat_…" autocomplete="off"></label>
-      <button id="ghTest" type="button" class="big-btn">Vérifier la connexion</button>
-      <p id="ghMsg" class="small" role="status"></p>
-    </details>
-  </dialog>
-
-  <template id="cardTpl">
-    <article class="card">
-      <div class="meta">
-        <span class="theme-badge"></span>
-        <span class="ais"></span>
-        <span class="status"></span>
-        <span class="new-badge" hidden>Nouveau</span>
-        <button class="fav" aria-label="Ajouter aux favoris">☆</button>
-      </div>
-      <h2 class="title"></h2>
-      <div class="media"></div>
-      <section class="block">
-        <h3>Ce que ça fait</h3>
-        <p class="quoi"></p>
-      </section>
-      <section class="block highlight">
-        <h3>Ce que ça change pour toi</h3>
-        <p class="change"></p>
-      </section>
-      <dl class="facts">
-        <div><dt>Pour qui</dt><dd class="dispo"></dd></div>
-        <div><dt>L'essayer</dt><dd class="essayer"></dd></div>
-      </dl>
-      <div class="sources"></div>
-    </article>
-  </template>
-
-  <script src="app.js" type="module"></script>
+<script src="app.js" type="module"></script>
 </body>
 </html>

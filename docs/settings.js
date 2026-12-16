@@ -1,31 +1,30 @@
-// Écran Paramètres : consommation, arrêt des recherches, calendrier, mise à jour immédiate.
+// Panneau Paramètres + accès à GitHub.
 // Les réglages sont enregistrés dans le dépôt GitHub (docs/data/settings.json) via l'API GitHub,
-// avec un jeton personnel gardé uniquement sur cet appareil.
+// avec un jeton personnel gardé uniquement sur cet appareil. Le même accès sert à modifier
+// config/sources.json (onglet Sources) et à lancer une mise à jour.
 import { DEFAULT_SETTINGS, normalizeSettings, runHours, searchHoursActive, isQuiet } from "./schedule-core.js";
 
-const $ = (s) => document.querySelector(s);
+const $ = (id) => document.getElementById(id);
 const SETTINGS_PATH = "docs/data/settings.json";
 const WORKFLOW = "update.yml";
-const ls = {
+export const ls = {
   get: (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
   set: (k, v) => localStorage.setItem(k, JSON.stringify(v)),
 };
 
-let current = normalizeSettings(DEFAULT_SETTINGS);
-let sha = null;
-let getData = () => null;
-
+// ---------- GitHub ----------
 function guessRepo() {
   const host = location.hostname;
-  if (!host.endsWith(".github.io")) return "";
+  if (!host.endsWith(".github.io")) return "Schintzzo/2ksgo-225mx-op4ef-eig37";
   const owner = host.split(".")[0];
   const repo = location.pathname.split("/").filter(Boolean)[0] || host;
   return `${owner}/${repo}`;
 }
-const repo = () => ($("#ghRepo").value.trim() || ls.get("ghRepo", "") || guessRepo()).replace(/^https?:\/\/github\.com\//, "").replace(/\/$/, "");
-const token = () => $("#ghToken").value.trim() || ls.get("ghToken", "");
+export const repo = () => (ls.get("ghRepo", "") || guessRepo()).replace(/^https?:\/\/github\.com\//, "").replace(/\/$/, "");
+export const token = () => ls.get("ghToken", "");
+export const connected = () => !!(token() && repo());
 
-async function gh(path, opts = {}) {
+export async function gh(path, opts = {}) {
   const res = await fetch(`https://api.github.com/repos/${repo()}${path}`, {
     ...opts,
     headers: { Accept: "application/vnd.github+json", Authorization: `Bearer ${token()}`, "X-GitHub-Api-Version": "2022-11-28", ...(opts.headers ?? {}) },
@@ -40,157 +39,130 @@ async function gh(path, opts = {}) {
 const b64encode = (str) => btoa(String.fromCharCode(...new TextEncoder().encode(str)));
 const b64decode = (b64) => new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\n/g, "")), (c) => c.charCodeAt(0)));
 
-async function loadSettings() {
-  if (token() && repo()) {
+/** Lit un fichier JSON du dépôt : { json, sha }. */
+export async function readJson(path) {
+  const f = await gh(`/contents/${path}`);
+  return { json: JSON.parse(b64decode(f.content)), sha: f.sha };
+}
+
+/** Modifie un fichier JSON du dépôt : change(json) renvoie le nouveau contenu. Relit le fichier en cas de conflit. */
+export async function updateJson(path, change, message) {
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const { json, sha } = await readJson(path);
+    const next = change(json);
     try {
-      const f = await gh(`/contents/${SETTINGS_PATH}`);
-      sha = f.sha;
-      return normalizeSettings(JSON.parse(b64decode(f.content)));
-    } catch (e) { /* on retombe sur la version publiée */ }
+      await gh(`/contents/${path}`, { method: "PUT", body: JSON.stringify({ message, content: b64encode(JSON.stringify(next, null, 2) + "\n"), sha }) });
+      return next;
+    } catch (e) {
+      if (attempt || (e.status !== 409 && e.status !== 422)) throw e;
+    }
+  }
+}
+
+export const needGitHub = () => Object.assign(new Error("connecte d'abord GitHub (⚙︎ Paramètres → Connexion GitHub)"), { needGh: true });
+
+// ---------- Réglages ----------
+// Dans le fichier, « pas de pause de nuit » = même heure de début et de fin.
+let S = toForm(DEFAULT_SETTINGS);
+function toForm(raw) {
+  const s = normalizeSettings(raw);
+  const quietOn = s.quietStart !== s.quietEnd;
+  return { ...s, quietOn, quietStart: quietOn ? s.quietStart : 1, quietEnd: quietOn ? s.quietEnd : 8 };
+}
+function fromForm(f) {
+  const { quietOn, ...s } = f;
+  return normalizeSettings({ ...s, quietEnd: quietOn ? s.quietEnd : s.quietStart });
+}
+export const currentSettings = () => fromForm(S);
+
+export async function loadSettings() {
+  if (connected()) {
+    try { return toForm((await readJson(SETTINGS_PATH)).json); } catch { /* on retombe sur la version publiée */ }
   }
   try {
     const r = await fetch(`data/settings.json?t=${Date.now()}`, { cache: "no-store" });
-    return normalizeSettings(await r.json());
+    return toForm(await r.json());
   } catch {
-    return normalizeSettings(DEFAULT_SETTINGS);
+    return toForm(ls.get("settingsCache", DEFAULT_SETTINGS));
   }
 }
 
-async function saveSettings(s, message) {
-  if (!token() || !repo()) {
-    $("#ghBox").open = true;
-    throw new Error("connecte d'abord GitHub (en bas de cet écran)");
-  }
-  const body = (shaValue) => JSON.stringify({ message, content: b64encode(JSON.stringify(s, null, 2) + "\n"), sha: shaValue ?? undefined });
-  try {
-    const r = await gh(`/contents/${SETTINGS_PATH}`, { method: "PUT", body: body(sha) });
-    sha = r.content.sha;
-  } catch (e) {
-    if (e.status !== 409 && e.status !== 422) throw e;
-    const f = await gh(`/contents/${SETTINGS_PATH}`); // le fichier a changé entre-temps : on reprend sa version
-    const r = await gh(`/contents/${SETTINGS_PATH}`, { method: "PUT", body: body(f.sha) });
-    sha = r.content.sha;
-  }
-  current = s;
-  ls.set("settingsCache", s);
-}
+const EVERY = [1, 2, 3, 4, 6, 8, 12, 24];
+const hl = (a) => (a.length ? a.map((h) => `${h} h`).join(", ") : "Aucune");
 
-// ---------- Formulaire ----------
-const hourLabel = (h) => `${h} h`;
-
-function fillHourSelect(sel) {
-  sel.replaceChildren(...Array.from({ length: 24 }, (_, h) => new Option(hourLabel(h), h)));
-}
-
-function hourChips(box, selected, onChange) {
-  box.replaceChildren();
-  for (let h = 0; h < 24; h++) {
+function hourGrid(box, key) {
+  box.replaceChildren(...Array.from({ length: 24 }, (_, h) => {
     const b = document.createElement("button");
-    b.type = "button";
-    b.className = "hour";
-    b.textContent = h;
-    b.setAttribute("aria-pressed", String(selected.includes(h)));
-    b.setAttribute("aria-label", hourLabel(h));
+    b.type = "button"; b.className = "hour"; b.textContent = h; b.title = `${h} h`;
+    b.setAttribute("aria-pressed", S[key].includes(h));
     b.onclick = () => {
-      b.setAttribute("aria-pressed", String(b.getAttribute("aria-pressed") !== "true"));
-      onChange();
+      S[key] = S[key].includes(h) ? S[key].filter((x) => x !== h) : [...S[key], h].sort((a, b) => a - b);
+      b.setAttribute("aria-pressed", S[key].includes(h));
+      preview();
     };
-    box.append(b);
-  }
-}
-const chipsValue = (box) => [...box.children].map((b, h) => (b.getAttribute("aria-pressed") === "true" ? h : null)).filter((h) => h !== null);
-
-function readForm() {
-  return normalizeSettings({
-    autoUpdates: $("#autoUpdates").checked,
-    autoSearch: current.autoSearch,
-    everyHours: Number($("#everyHours").value),
-    quietStart: Number($("#quietStart").value),
-    quietEnd: Number($("#quietEnd").value),
-    mandatoryHours: chipsValue($("#mandatoryHours")),
-    searchHours: chipsValue($("#searchHours")),
-    weeklyCapUsd: Number($("#weeklyCapUsd").value),
-  });
+    return b;
+  }));
 }
 
-function renderPreview() {
-  const s = readForm();
-  const run = runHours(s);
-  const search = searchHoursActive(s);
-  const box = $("#preview");
-  box.replaceChildren();
-  const title = document.createElement("p");
-  title.className = "label";
-  title.textContent = run.length ? `${run.length} mises à jour par jour :` : "Aucune mise à jour automatique.";
-  const line = document.createElement("div");
-  line.className = "timeline";
-  for (let h = 0; h < 24; h++) {
+function preview() {
+  const s = fromForm(S), run = runHours(s), search = searchHoursActive(s);
+  $("sTl").replaceChildren(...Array.from({ length: 24 }, (_, h) => {
     const c = document.createElement("span");
-    c.className = `tick${run.includes(h) ? " on" : ""}${search.includes(h) ? " search" : ""}${isQuiet(h, s) ? " quiet" : ""}`;
-    c.title = `${h} h${search.includes(h) ? " : mise à jour + recherche web" : run.includes(h) ? " : mise à jour" : ""}`;
-    c.textContent = h;
-    line.append(c);
-  }
-  const legend = document.createElement("p");
-  legend.className = "hint";
-  legend.textContent = "■ mise à jour   ■ + recherche web   ░ pause de nuit";
-  box.append(title, line, legend);
+    const q = isQuiet(h, s);
+    c.className = search.includes(h) ? "search" : run.includes(h) ? "on" : q ? "quiet" : "";
+    c.title = `${h} h${search.includes(h) ? " : mise à jour + recherche web" : run.includes(h) ? " : mise à jour" : q ? " : pause de nuit" : ""}`;
+    return c;
+  }));
+  $("sCount").textContent = run.length ? `${run.length} mises à jour par jour, dont ${search.length} avec recherche web` : "Aucune mise à jour automatique";
+  document.querySelectorAll("#sheet [data-dep]").forEach((el) => el.classList.toggle("dis", !$(el.dataset.dep).checked));
+  $("sumAuto").textContent = S.autoUpdates ? $("sEvery").selectedOptions[0]?.text ?? "" : "Désactivées";
+  $("sumMand").textContent = hl(S.mandatoryHours);
+  $("sumQuiet").textContent = S.quietOn ? `De ${S.quietStart} h à ${S.quietEnd} h` : "Désactivée";
+  $("sumSearch").textContent = S.autoSearch ? hl(S.searchHours) : "Désactivée";
 }
 
-function renderSearchButton() {
-  const b = $("#toggleSearch");
-  b.textContent = current.autoSearch ? "⏸ Arrêter les recherches automatiques" : "▶︎ Reprendre les recherches automatiques";
-  b.classList.toggle("danger", current.autoSearch);
+function fillSettings() {
+  $("sAuto").checked = S.autoUpdates; $("sEvery").value = S.everyHours;
+  $("sQuiet").checked = S.quietOn; $("sQs").value = S.quietStart; $("sQe").value = S.quietEnd;
+  $("sSearch").checked = S.autoSearch; $("sCap").value = S.weeklyCapUsd;
+  hourGrid($("sMandatory"), "mandatoryHours"); hourGrid($("sSearchH"), "searchHours");
+  preview();
 }
 
-function fillForm(s) {
-  $("#autoUpdates").checked = s.autoUpdates;
-  $("#everyHours").value = String(s.everyHours);
-  $("#quietStart").value = String(s.quietStart);
-  $("#quietEnd").value = String(s.quietEnd);
-  $("#weeklyCapUsd").value = String(s.weeklyCapUsd);
-  hourChips($("#mandatoryHours"), s.mandatoryHours, renderPreview);
-  hourChips($("#searchHours"), s.searchHours, renderPreview);
-  renderSearchButton();
-  renderPreview();
+function renderGh() {
+  $("ghRepo").value = repo();
+  $("ghToken").value = token();
+  $("sumGh").textContent = connected() ? `Connecté à ${repo()}` : "Non connecté";
 }
 
 // ---------- Consommation ----------
-function bar(ratio) {
-  const wrap = document.createElement("div");
-  wrap.className = "bar";
-  const fill = document.createElement("span");
-  fill.style.width = `${Math.min(100, Math.round(ratio * 100))}%`;
-  if (ratio >= 1) fill.classList.add("full");
-  else if (ratio >= 0.75) fill.classList.add("high");
-  wrap.append(fill);
-  return wrap;
-}
-
-function renderUsage() {
-  const box = $("#usageBox");
+function renderUsage(data) {
+  const box = $("usageBox");
   box.replaceChildren();
-  const data = getData();
-  const usage = data?.usage;
   const p = (text, cls = "") => { const e = document.createElement("p"); e.className = cls; e.textContent = text; return e; };
+  const usage = data?.usage;
   if (!usage?.weeks || !Object.keys(usage.weeks).length) {
-    box.append(p("Pas encore de données : elles apparaîtront après les premières mises à jour.", "hint"));
+    $("sumUse").textContent = "Pas encore de données";
+    box.append(p("Les chiffres apparaîtront après les premières mises à jour.", "hint"));
     return;
   }
-  const cap = usage.capUsd ?? current.weeklyCapUsd;
+  const cap = usage.capUsd ?? S.weeklyCapUsd;
   const weeks = Object.entries(usage.weeks).sort(([a], [b]) => b.localeCompare(a));
-  const [thisWeekKey, thisWeek] = weeks[0];
+  const [thisWeekKey, w] = weeks[0];
   const today = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Paris" }).format(new Date());
   const t = usage.days?.[today];
-
+  $("sumUse").textContent = `Cette semaine : ${Math.round((w.costEquivUsd / cap) * 100)} % du garde-fou`;
+  const bar = document.createElement("div"); bar.className = "bar";
+  const fill = document.createElement("span"); const ratio = w.costEquivUsd / cap;
+  fill.style.width = `${Math.min(100, Math.round(ratio * 100))}%`;
+  if (ratio >= 1) fill.className = "full"; else if (ratio >= 0.75) fill.className = "high";
+  bar.append(fill);
   box.append(
     p(`Aujourd'hui : ${t ? `${t.runs} passages, ${t.calls} appels à Claude, repère ${t.costEquivUsd.toFixed(2)}` : "aucun passage pour l'instant"}`),
-    p(`Cette semaine : ${thisWeek.runs} passages, ${thisWeek.calls} appels, ${thisWeek.searches} recherches web — repère ${thisWeek.costEquivUsd.toFixed(2)} / ${cap}`),
-    bar(thisWeek.costEquivUsd / cap),
-    p(thisWeek.costEquivUsd >= cap ? "Garde-fou atteint : la recherche web est en pause jusqu'à lundi. Les flux RSS continuent." : "Au-delà du garde-fou, la recherche web se met en pause jusqu'à la semaine suivante.", "hint")
+    p(`Cette semaine : ${w.runs} passages, ${w.calls} appels, ${w.searches} recherches web, repère ${w.costEquivUsd.toFixed(2)} / ${cap}`),
+    bar,
+    p(ratio >= 1 ? "Garde-fou atteint : la recherche web est en pause jusqu'à lundi. Les flux RSS continuent." : "Au-delà du garde-fou, la recherche web se met en pause jusqu'à la semaine suivante.", "hint"),
   );
-
-  // Historique + % notés par l'utilisateur pour comparer avec claude.ai
   const notes = ls.get("quotaNotes", {});
   const table = document.createElement("table");
   table.className = "usage-table";
@@ -205,108 +177,101 @@ function renderUsage() {
   }
   table.append(tb);
   box.append(table);
-
   const noted = weeks.filter(([wk, u]) => notes[wk] > 0 && u.costEquivUsd > 0);
   if (noted.length) {
     const perPoint = noted.reduce((a, [wk, u]) => a + u.costEquivUsd / notes[wk], 0) / noted.length;
-    box.append(p(`D'après tes relevés, la veille représente au plus ~${Math.round(thisWeek.costEquivUsd / perPoint)} % de ton quota cette semaine (le % de claude.ai inclut aussi tes conversations).`, "hint"));
+    box.append(p(`D'après tes relevés, la veille représente au plus ~${Math.round(w.costEquivUsd / perPoint)} % de ton quota cette semaine (le % de claude.ai inclut aussi tes conversations).`, "hint"));
   }
-  const input = $("#quotaNote");
+  const input = $("quotaNote");
   input.value = notes[thisWeekKey] ?? "";
   input.onchange = () => {
     const n = ls.get("quotaNotes", {});
     if (input.value === "") delete n[thisWeekKey]; else n[thisWeekKey] = Number(input.value);
     ls.set("quotaNotes", n);
-    renderUsage();
+    renderUsage(data);
   };
 }
 
-// ---------- Actions ----------
-function flash(el, text, ok = true) {
-  el.textContent = text;
-  el.className = `small ${ok ? "ok" : "err"}`;
-}
-
-async function onSave() {
-  const msg = $("#saveMsg");
-  flash(msg, "Enregistrement…");
-  try {
-    await saveSettings(readForm(), "Paramètres modifiés depuis l'appli");
-    flash(msg, "✓ Enregistré. Pris en compte dès la prochaine mise à jour.");
-  } catch (e) {
-    flash(msg, `Échec : ${e.message}`, false);
-  }
-}
-
-async function onToggleSearch() {
-  const msg = $("#saveMsg");
-  const next = normalizeSettings({ ...current, autoSearch: !current.autoSearch });
-  try {
-    await saveSettings(next, next.autoSearch ? "Recherches automatiques reprises" : "Recherches automatiques arrêtées");
-    renderSearchButton();
-    renderPreview();
-    flash(msg, next.autoSearch ? "✓ Recherches automatiques reprises." : "✓ Recherches automatiques arrêtées.");
-  } catch (e) {
-    flash(msg, `Échec : ${e.message}`, false);
-  }
-}
-
-async function onRunNow() {
-  const msg = $("#ghMsg");
-  const b = $("#runNow");
-  b.disabled = true;
-  try {
-    if (!token() || !repo()) throw new Error("connecte d'abord GitHub (en bas de cet écran)");
-    await gh(`/actions/workflows/${WORKFLOW}/dispatches`, {
-      method: "POST",
-      body: JSON.stringify({ ref: "main", inputs: { force_search: $("#runWithSearch").checked } }),
-    });
-    b.textContent = "✓ Mise à jour lancée";
-    setTimeout(() => { b.textContent = "▶︎ Lancer une mise à jour maintenant"; b.disabled = false; }, 8000);
-  } catch (e) {
-    $("#ghBox").open = true;
-    flash(msg, `Échec : ${e.message}`, false);
-    b.disabled = false;
-  }
-}
-
-async function onTest() {
-  const msg = $("#ghMsg");
-  ls.set("ghRepo", $("#ghRepo").value.trim());
-  ls.set("ghToken", $("#ghToken").value.trim());
-  flash(msg, "Vérification…");
-  try {
-    const r = await gh("");
-    if (!r.permissions?.push) throw new Error("le jeton ne peut pas modifier ce dépôt");
-    await gh(`/actions/workflows/${WORKFLOW}`);
-    flash(msg, `✓ Connecté à ${r.full_name}.`);
-    current = await loadSettings();
-    fillForm(current);
-  } catch (e) {
-    flash(msg, `Échec : ${e.message}`, false);
-  }
-}
-
-export function initSettings(dataGetter) {
-  getData = dataGetter;
-  fillHourSelect($("#quietStart"));
-  fillHourSelect($("#quietEnd"));
-  $("#ghRepo").value = ls.get("ghRepo", "") || guessRepo();
-  $("#ghToken").value = ls.get("ghToken", "");
-  for (const id of ["#autoUpdates", "#everyHours", "#quietStart", "#quietEnd"]) $(id).addEventListener("change", renderPreview);
-  $("#saveSettings").onclick = onSave;
-  $("#toggleSearch").onclick = onToggleSearch;
-  $("#runNow").onclick = onRunNow;
-  $("#ghTest").onclick = onTest;
-
-  $("#openSettings").onclick = async () => {
-    $("#saveMsg").textContent = "";
-    current = normalizeSettings(ls.get("settingsCache", DEFAULT_SETTINGS));
-    fillForm(current);
-    renderUsage();
-    $("#settings").showModal();
-    current = await loadSettings();
-    ls.set("settingsCache", current);
-    fillForm(current);
+// ---------- Mise en place ----------
+export function initSettings({ getData, toast, onSaved }) {
+  const openGh = () => {
+    document.querySelectorAll("#sheet .set.open").forEach((x) => x.classList.remove("open"));
+    $("ghSet").classList.add("open");
+    $("ghSet").scrollIntoView({ block: "nearest" });
   };
+  $("sEvery").replaceChildren(...EVERY.map((h) => new Option(h === 1 ? "Toutes les heures" : h === 24 ? "Une fois par jour" : `Toutes les ${h} h`, h)));
+  ["sQs", "sQe"].forEach((id) => $(id).replaceChildren(...Array.from({ length: 24 }, (_, h) => new Option(`${h} h`, h))));
+
+  document.querySelectorAll("#sheet .set-t").forEach((b) => (b.onclick = () => {
+    const set = b.closest(".set"), open = !set.classList.contains("open");
+    document.querySelectorAll("#sheet .set.open").forEach((x) => x.classList.remove("open"));
+    set.classList.toggle("open", open);
+  }));
+  $("sAuto").onchange = (e) => { S.autoUpdates = e.target.checked; preview(); };
+  $("sSearch").onchange = (e) => { S.autoSearch = e.target.checked; preview(); };
+  $("sQuiet").onchange = (e) => { S.quietOn = e.target.checked; preview(); };
+  $("sEvery").onchange = (e) => { S.everyHours = +e.target.value; preview(); };
+  $("sQs").onchange = (e) => { S.quietStart = +e.target.value; preview(); };
+  $("sQe").onchange = (e) => { S.quietEnd = +e.target.value; preview(); };
+  $("sCap").onchange = (e) => { S.weeklyCapUsd = Math.max(1, +e.target.value || DEFAULT_SETTINGS.weeklyCapUsd); };
+
+  $("openSettings").onclick = async () => {
+    S = toForm(ls.get("settingsCache", DEFAULT_SETTINGS));
+    fillSettings(); renderGh(); renderUsage(getData());
+    document.querySelectorAll("#sheet .set.open").forEach((x) => x.classList.remove("open"));
+    document.body.classList.add("open-sheet");
+    S = await loadSettings();
+    ls.set("settingsCache", fromForm(S));
+    fillSettings();
+  };
+
+  $("save").onclick = async () => {
+    if (!connected()) { openGh(); toast("Connecte d'abord GitHub pour enregistrer"); return; }
+    const b = $("save"); b.disabled = true;
+    try {
+      const next = fromForm(S);
+      await updateJson(SETTINGS_PATH, () => next, "Paramètres modifiés depuis l'appli");
+      ls.set("settingsCache", next);
+      onSaved?.(next);
+      toast("✓ Enregistré, pris en compte dès la prochaine mise à jour");
+    } catch (e) {
+      toast(`Échec : ${e.message}`);
+    } finally { b.disabled = false; }
+  };
+
+  const run = $("run");
+  run.onclick = async () => {
+    if (!connected()) { openGh(); toast("Connecte d'abord GitHub pour lancer une mise à jour"); return; }
+    if (run.classList.contains("busy")) return;
+    run.classList.add("busy");
+    try {
+      await gh(`/actions/workflows/${WORKFLOW}/dispatches`, {
+        method: "POST",
+        body: JSON.stringify({ ref: "main", inputs: { force_search: $("runSearch").checked } }),
+      });
+      toast("Mise à jour lancée, les news arrivent dans 3 à 5 minutes");
+    } catch (e) {
+      toast(`Échec : ${e.message}`);
+    } finally { run.classList.remove("busy"); }
+  };
+
+  $("ghTest").onclick = async () => {
+    const msg = $("ghMsg");
+    ls.set("ghRepo", $("ghRepo").value.trim());
+    ls.set("ghToken", $("ghToken").value.trim());
+    msg.className = "msg"; msg.textContent = "Vérification…";
+    try {
+      const r = await gh("");
+      if (!r.permissions?.push) throw new Error("le jeton ne peut pas modifier ce dépôt");
+      await gh(`/actions/workflows/${WORKFLOW}`);
+      msg.className = "msg gh-ok"; msg.textContent = `✓ Connecté à ${r.full_name}`;
+      renderGh();
+      S = await loadSettings(); fillSettings();
+    } catch (e) {
+      msg.className = "msg gh-err"; msg.textContent = `Échec : ${e.message}`;
+      renderGh();
+    }
+  };
+
+  return { openGh };
 }

@@ -1,275 +1,543 @@
-import { initSettings } from "./settings.js";
+// Veille IA : fil des news, lecture, favoris / lues, filtres, onglet Sources.
+import { initSettings, ls, repo, connected, readJson, updateJson } from "./settings.js";
+import { normalizeSettings, runHours } from "./schedule-core.js";
 
 const DATA_URL = "data/news.json";
-const STATUS_LABEL = { disponible: "Disponible", en_deploiement: "En déploiement", bientot: "Bientôt", en_test: "En test" };
-const SOURCE_TYPE = { officiel: "officiel", media: "média", x: "X", recherche: "web" };
+const SOURCES_PATH = "config/sources.json";
+const STATUS = { disponible: "Disponible", en_deploiement: "En déploiement", bientot: "Bientôt" };
+const ORDER = Object.keys(STATUS);
+const SRC_TYPE = { officiel: "officiel", media: "média", x: "X", recherche: "web" };
 
-const $ = (sel) => document.querySelector(sel);
-const store = {
-  get: (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
-  set: (k, v) => localStorage.setItem(k, JSON.stringify(v)),
-};
+const $ = (id) => document.getElementById(id);
+const esc = (t) => String(t ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const safeUrl = (u) => (/^https:\/\//.test(u ?? "") ? esc(u) : "");
 
-const state = {
-  data: null,
-  theme: store.get("theme", "all"),
-  ai: "all",
-  query: "",
-  favOnly: false,
-  favs: new Set(store.get("favs", [])),
-  lastVisit: store.get("lastVisit", null),
-};
+let DATA = null, TH = {}, AI = {}, NEWS = [];
+const READ = new Set(ls.get("read", []));
+const FAV = new Set([...ls.get("fav", []), ...ls.get("favs", [])]); // « favs » = favoris de l'ancienne version
+const saveRead = () => ls.set("read", [...READ]);
+const saveFav = () => ls.set("fav", [...FAV]);
+saveFav();
+const state = { view: "feed", theme: "all", q: "", group: ls.get("group", "day"), ais: new Set(), showOld: false };
+let SOURCES = ls.get("sourcesCache", null);
+let shown = [], rList = [], rPos = -1;
+let S = normalizeSettings(ls.get("settingsCache", {}));
 
-// La dernière visite est enregistrée quand on quitte l'appli : les news arrivées depuis sont marquées « Nouveau ».
-const saveVisit = () => store.set("lastVisit", new Date().toISOString());
-document.addEventListener("visibilitychange", () => document.visibilityState === "hidden" && saveVisit());
-addEventListener("pagehide", saveVisit);
+const STAR = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg>';
+const STAR_ON = STAR.replace('fill="none"', 'fill="currentColor"');
+const CHECK = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+const UNDO = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-15-6.7L3 13"/></svg>';
+const SPARK = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 17v4M17 19h4"/></svg>';
 
-async function load({ fresh = false } = {}) {
-  const btn = $("#refresh");
+// ---------- Données ----------
+// Le fichier news.json est converti dans la forme utilisée par l'affichage.
+function adapt(s) {
+  return {
+    id: s.id, title: s.title, theme: s.theme, status: s.status, importance: s.importance ?? 2,
+    quoi: s.summary?.quoi ?? "", change: s.summary?.change ?? "", dispo: s.summary?.dispo ?? "", essayer: s.summary?.essayer ?? "",
+    date: s.date, img: /^https:\/\//.test(s.image ?? "") ? s.image : "", video: s.video,
+    srcs: (s.sources ?? []).filter((x) => /^https?:\/\//.test(x.url)),
+    n: (s.sources ?? []).length, off: (s.sources ?? []).some((x) => x.type === "officiel"),
+    ais: s.ais.map((id) => AI[id] ?? (id === "autre" ? "Autre" : id)),
+  };
+}
+
+async function load({ fresh = false, quiet = true } = {}) {
+  const btn = $("refresh");
   btn.classList.add("spin");
   try {
     const res = await fetch(DATA_URL + (fresh ? `?t=${Date.now()}` : ""), { cache: fresh ? "no-store" : "default" });
-    state.data = await res.json();
-    render();
-  } catch (e) {
-    $("#updated").textContent = "Hors ligne : impossible de charger les news";
+    DATA = await res.json();
+    TH = Object.fromEntries(DATA.themes.map((t) => [t.id, t]));
+    AI = Object.fromEntries(DATA.themes.flatMap((t) => t.ais.map((a) => [a.id, a.name])));
+    NEWS = DATA.stories.filter((s) => ORDER.includes(s.status)).map(adapt);
+    if (DATA.schedule && !ls.get("settingsCache", null)) S = normalizeSettings(DATA.schedule);
+    renderUpdated();
+    renderNav();
+    render(!quiet);
+    openHash();
+    if (!quiet) toast(`↻ Actualisé · ${NEWS.length} news`);
+  } catch {
+    $("updated").textContent = "Hors ligne";
+    if (!DATA) $("feed").innerHTML = '<div class="empty">Impossible de charger les news. Vérifie ta connexion puis appuie sur ↻.</div>';
   } finally {
     btn.classList.remove("spin");
   }
 }
 
-const themeById = (id) => state.data.themes.find((t) => t.id === id);
-const aiName = (id) => state.data.themes.flatMap((t) => t.ais).find((a) => a.id === id)?.name ?? (id === "autre" ? "Autre" : id);
-
-function relTime(iso) {
-  const min = Math.round((Date.now() - Date.parse(iso)) / 60000);
-  if (min < 1) return "à l'instant";
-  if (min < 60) return `il y a ${min} min`;
-  const h = Math.round(min / 60);
-  if (h < 24) return `il y a ${h} h`;
-  return new Date(iso).toLocaleDateString("fr-FR", { day: "numeric", month: "long" });
-}
-
+// ---------- Dates et texte ----------
+const fmtTime = (d) => d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+// Certaines sources ne donnent que la date (minuit UTC) : on n'affiche pas d'heure.
+const noTime = (s) => /T00:00:00(\.000)?Z$/.test(s.date);
+function dayDiff(iso) { const a = new Date(), b = new Date(iso); a.setHours(0, 0, 0, 0); b.setHours(0, 0, 0, 0); return Math.round((a - b) / 864e5); }
+// Semaine en cours : du lundi 0 h au lundi suivant.
+const weekStart = () => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return d; };
+const inWeek = (s) => new Date(s.date) >= weekStart();
+const isNew = (s) => dayDiff(s.date) <= 0; // « nouvelle » = publiée aujourd'hui
+const longDate = (iso) => new Date(iso).toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" });
 function dayLabel(iso) {
-  const d = new Date(iso);
-  const today = new Date(); today.setHours(0, 0, 0, 0);
-  const diff = Math.round((today - new Date(d.getFullYear(), d.getMonth(), d.getDate())) / 86400000);
+  const diff = dayDiff(iso), long = longDate(iso);
   if (diff <= 0) return "Aujourd'hui";
   if (diff === 1) return "Hier";
-  return d.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" });
+  return long.charAt(0).toUpperCase() + long.slice(1);
 }
-
-function filtered() {
-  const q = state.query.trim().toLowerCase();
-  return state.data.stories.filter((s) =>
-    (state.theme === "all" || s.theme === state.theme) &&
-    (state.ai === "all" || s.ais.includes(state.ai)) &&
-    (!state.favOnly || state.favs.has(s.id)) &&
-    (!q || [s.title, s.summary.quoi, s.summary.change, ...s.ais.map(aiName)].join(" ").toLowerCase().includes(q))
-  );
+function when(s) {
+  const diff = dayDiff(s.date), t = noTime(s) ? "" : " à " + fmtTime(new Date(s.date));
+  if (diff <= 0) return t ? t.slice(3) : "Aujourd'hui";
+  return (diff === 1 ? "Hier" : longDate(s.date)) + t;
 }
+// « aujourd'hui à 21:04 », « hier à 18:00 », « lundi 14 décembre à 9:00 »
+const ago = (iso) => (dayDiff(iso) <= 0 ? "aujourd'hui à " + fmtTime(new Date(iso)) : when({ date: iso }));
+function renderUpdated() {
+  const d = new Date(DATA.generatedAt), diff = dayDiff(DATA.generatedAt);
+  $("updated").textContent = "Mis à jour " + (diff <= 0 ? "à " : diff === 1 ? "hier à " : `le ${d.toLocaleDateString("fr-FR", { day: "numeric", month: "long" })} à `) + fmtTime(d);
+}
+// Une ligne par phrase, retour à la ligne après « : ».
+const lines = (txt) => txt.split(/(?<=[.!?…])\s+(?=[A-ZÀ-ÖØ-Þ«"(0-9])/).map((p) => `<p>${esc(p).replace(/\s:\s+/g, " :<br>")}</p>`).join("");
+// Quand l'IA est « Autre », on retrouve le vrai nom (marque) dans le titre ou le texte.
+const BRANDS = [
+  ["Adobe", /adobe|photoshop|lightroom|firefly|premiere/i], ["Apple", /apple|iphone|ipad|ios \d|macos|siri/i],
+  ["Microsoft", /microsoft|copilot|windows|bing/i], ["Google", /google|android|youtube/i], ["Meta", /\bmeta\b|instagram|whatsapp/i],
+  ["Amazon", /amazon|alexa/i], ["Samsung", /samsung|galaxy/i], ["Canva", /canva/i], ["Spotify", /spotify/i],
+  ["Midjourney", /midjourney/i], ["Runway", /runway/i], ["ElevenLabs", /elevenlabs/i], ["Suno", /suno/i], ["Mistral", /mistral|le chat/i]];
+const aiName = (a, s) => (a !== "Autre" ? a : (BRANDS.find(([, re]) => re.test(s.title)) || BRANDS.find(([, re]) => re.test(s.quoi)) || ["Autre"])[0]);
+const aiPills = (s) => [...new Set(s.ais.map((a) => aiName(a, s)))].map((a) => `<span class="ai">${esc(a)}</span>`).join("");
+const sources = (s) => `${s.n} source${s.n > 1 ? "s" : ""}${s.off ? " · officielle" : ""}`;
+const ytId = (s) => (s.video?.type === "youtube" && /^[\w-]{11}$/.test(s.video.id) ? s.video.id : null);
+const thumbOf = (s) => (ytId(s) ? `https://i.ytimg.com/vi/${ytId(s)}/hqdefault.jpg` : s.img);
 
-function renderThemes() {
-  const nav = $("#themes");
-  nav.replaceChildren();
-  nav.setAttribute("role", "tablist");
-  const counts = {};
-  for (const s of state.data.stories) counts[s.theme] = (counts[s.theme] ?? 0) + 1;
-  const tabs = [{ id: "all", label: "Tout", emoji: "✨", color: "#6366f1" }, ...state.data.themes];
-  for (const t of tabs) {
+// ---------- Barre latérale + pastilles mobile ----------
+function renderNav() {
+  const unread = NEWS.filter((s) => !READ.has(s.id) && !FAV.has(s.id) && inWeek(s));
+  const items = [{ id: "all", label: "Toutes les news", n: unread.length },
+    ...DATA.themes.map((t) => ({ id: t.id, label: t.label, color: t.color, n: unread.filter((s) => s.theme === t.id).length })).filter((t) => t.n)];
+  const readItem = { id: "read", label: "Lues", n: NEWS.filter((s) => READ.has(s.id) && !FAV.has(s.id)).length, icon: CHECK };
+  const favItem = { id: "fav", label: "Favoris", n: NEWS.filter((s) => FAV.has(s.id)).length, icon: STAR_ON.replace("<svg", '<svg class="star-ic"') };
+  const srcItem = { id: "sources", label: "Sources", n: srcTotal(), icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg>' };
+  const special = (id) => ["read", "sources", "fav"].includes(id);
+  const isOn = (it) => (special(it.id) ? state.view === it.id : state.view === "feed" && state.theme === it.id);
+  const go = (it) => { if (special(it.id)) state.view = it.id; else { state.view = "feed"; state.theme = it.id; } renderNav(); render(true); scrollTo({ top: 0 }); };
+  const btn = (it, cls) => {
     const b = document.createElement("button");
-    b.className = "theme-tab";
-    b.setAttribute("role", "tab");
-    b.setAttribute("aria-selected", String(state.theme === t.id));
-    b.style.setProperty("--tab-color", t.color);
-    const n = t.id === "all" ? state.data.stories.length : counts[t.id] ?? 0;
-    b.append(`${t.emoji} ${t.label}`);
-    const c = document.createElement("span"); c.className = "count"; c.textContent = n;
-    b.append(c);
-    b.onclick = () => {
-      state.theme = t.id; state.ai = "all"; store.set("theme", t.id);
-      render(); b.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
-    };
-    nav.append(b);
-  }
-}
-
-function renderAiFilter() {
-  const sel = $("#aiFilter");
-  const themes = state.theme === "all" ? state.data.themes : [themeById(state.theme)].filter(Boolean);
-  sel.replaceChildren(new Option("Toutes les IA", "all"));
-  for (const t of themes) {
-    const g = document.createElement("optgroup"); g.label = `${t.emoji} ${t.label}`;
-    for (const a of t.ais) g.append(new Option(a.name, a.id));
-    sel.append(g);
-  }
-  sel.value = state.ai;
-}
-
-function mediaFor(story, el) {
-  const v = story.video;
-  const yt = v?.type === "youtube" && /^[\w-]{11}$/.test(v.id) ? v.id : null;
-  if (yt) {
-    const img = new Image();
-    img.loading = "lazy"; img.alt = ""; img.src = `https://i.ytimg.com/vi/${yt}/hqdefault.jpg`;
-    const play = document.createElement("button");
-    play.className = "play"; play.setAttribute("aria-label", "Lire la vidéo de démo");
-    play.innerHTML = "<span>▶</span><small>Vidéo de démo</small>";
-    play.onclick = () => {
-      const f = document.createElement("iframe");
-      f.src = `https://www.youtube-nocookie.com/embed/${yt}?autoplay=1&playsinline=1&rel=0`;
-      f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
-      f.allowFullscreen = true;
-      el.replaceChildren(f);
-    };
-    el.append(img, play);
-  } else if (v?.type === "mp4" && /^https:\/\//.test(v.url)) {
-    const vid = document.createElement("video");
-    vid.src = v.url; vid.controls = true; vid.preload = "none"; vid.playsInline = true;
-    if (story.image) vid.poster = story.image;
-    el.append(vid);
-  } else if (v?.type === "x" && /^https:\/\/x\.com\//.test(v.url)) {
-    const a = document.createElement("a");
-    a.className = "x-link"; a.href = v.url; a.target = "_blank"; a.rel = "noopener";
-    a.textContent = "▶  Voir la démo vidéo sur X";
-    el.style.background = "none";
-    el.append(a);
-  } else if (story.image && /^https:\/\//.test(story.image)) {
-    const img = new Image();
-    img.loading = "lazy"; img.alt = ""; img.src = story.image;
-    img.onerror = () => el.remove();
-    el.classList.add("image-only");
-    el.append(img);
-  }
-}
-
-function card(story) {
-  const node = $("#cardTpl").content.firstElementChild.cloneNode(true);
-  const theme = themeById(story.theme) ?? { emoji: "•", label: story.theme, color: "#6366f1" };
-  node.id = `s-${story.id}`;
-  node.style.setProperty("--theme-color", theme.color);
-  node.querySelector(".theme-badge").textContent = `${theme.emoji} ${theme.label}`;
-  const ais = node.querySelector(".ais");
-  for (const id of story.ais) {
-    const p = document.createElement("span"); p.className = "ai-pill"; p.textContent = aiName(id); ais.append(p);
-  }
-  const st = node.querySelector(".status");
-  st.textContent = STATUS_LABEL[story.status] ?? story.status;
-  st.classList.add(story.status);
-  if (state.lastVisit && (story.addedAt ?? story.date) > state.lastVisit) node.querySelector(".new-badge").hidden = false;
-
-  const fav = node.querySelector(".fav");
-  const syncFav = () => { const on = state.favs.has(story.id); fav.textContent = on ? "★" : "☆"; fav.classList.toggle("on", on); };
-  fav.onclick = () => {
-    state.favs.has(story.id) ? state.favs.delete(story.id) : state.favs.add(story.id);
-    store.set("favs", [...state.favs]); syncFav();
+    b.className = cls + (isOn(it) ? " on" : "");
+    b.innerHTML = (it.color ? `<span class="dot" style="--c:${esc(it.color)}"></span>` : it.icon || "") + esc(cls === "chip" && it.id === "all" ? "Tout" : it.label) + `<span class="n">${it.n}</span>`;
+    b.onclick = () => go(it);
+    return b;
   };
-  syncFav();
-
-  const title = node.querySelector(".title");
-  if (story.importance === 3) {
-    const hot = document.createElement("span"); hot.className = "hot"; hot.title = "Annonce majeure"; hot.textContent = "🔥"; title.append(hot);
-  }
-  title.append(story.title);
-  mediaFor(story, node.querySelector(".media"));
-  node.querySelector(".quoi").textContent = story.summary.quoi;
-  node.querySelector(".change").textContent = story.summary.change;
-  node.querySelector(".dispo").textContent = story.summary.dispo;
-  node.querySelector(".essayer").textContent = story.summary.essayer;
-
-  const src = node.querySelector(".sources");
-  const label = document.createElement("span"); label.className = "label";
-  label.textContent = story.sources.length > 1 ? `Vu dans ${story.sources.length} sources :` : "Source :";
-  src.append(label);
-  for (const s of story.sources) {
-    if (!/^https?:\/\//.test(s.url)) continue;
-    const a = document.createElement("a");
-    a.className = `src ${s.type}`; a.href = s.url; a.target = "_blank"; a.rel = "noopener";
-    a.textContent = s.name; a.title = `Source ${SOURCE_TYPE[s.type] ?? ""}`;
-    src.append(a);
-  }
-  return node;
+  const side = $("themes"); side.innerHTML = "";
+  items.forEach((it) => { side.appendChild(btn(it, "nav")); if (it.id === "all") { const s = document.createElement("div"); s.className = "nav-sep"; side.appendChild(s); } });
+  $("readNav").replaceChildren(btn(favItem, "nav"), btn(readItem, "nav"));
+  $("srcNav").replaceChildren(btn(srcItem, "nav"));
+  $("chips").replaceChildren(...items.map((it) => btn(it, "chip")), btn(favItem, "chip"), btn(readItem, "chip"), btn(srcItem, "chip"));
 }
 
-function render() {
-  const d = state.data;
-  $("#updated").textContent = `Mis à jour ${relTime(d.generatedAt)}`;
-  renderThemes();
-  renderAiFilter();
-  const feed = $("#feed");
-  feed.replaceChildren();
-  const list = filtered();
+// ---------- Lu / Favori ----------
+// Une news est « à lire », « lue » ou « en favori » (favori = gardée à part, sans limite de temps).
+function moveNews(s, to, card) {
+  const prev = { r: READ.has(s.id), f: FAV.has(s.id) };
+  READ.delete(s.id); FAV.delete(s.id);
+  if (to === "read") READ.add(s.id);
+  if (to === "fav") FAV.add(s.id);
+  saveRead(); saveFav();
+  const done = () => { renderNav(); render(false); if (document.body.classList.contains("open-reader")) fillReader(); };
+  if (card) { card.classList.add("leaving"); setTimeout(done, 250); } else done();
+  const msg = { read: "Ajoutée aux news lues", fav: "Ajoutée aux favoris", feed: "Remise dans les news à lire" }[to];
+  toast(msg, { label: "Annuler", fn: () => {
+    READ.delete(s.id); FAV.delete(s.id); if (prev.r) READ.add(s.id); if (prev.f) FAV.add(s.id);
+    saveRead(); saveFav(); renderNav(); render(false); if (document.body.classList.contains("open-reader")) fillReader();
+  } });
+}
+
+// ---------- Cartes ----------
+function card(s, i) {
+  const t = TH[s.theme] || { color: "#888", label: s.theme };
+  const isRead = READ.has(s.id) && !FAV.has(s.id), isFav = FAV.has(s.id);
+  const c = document.createElement("article");
+  c.className = "card" + (s.importance >= 3 ? " major" : "");
+  c.id = `s-${s.id}`;
+  c.tabIndex = 0;
+  c.style.setProperty("--i", Math.min(i, 20));
+  const th = thumbOf(s);
+  c.innerHTML = `
+    <div class="meta"><div class="ais">${aiPills(s)}</div>
+      ${s.importance >= 3 ? '<span class="hot" title="Nouveauté majeure">Majeur</span>' : ""}
+      ${state.view !== "feed" || state.theme === "all" ? `<span class="theme"><span class="dot" style="--c:${esc(t.color)}"></span>${esc(t.label)}</span>` : ""}</div>
+    <div class="main"><div class="txt"><h3>${esc(s.title)}</h3><p class="what">${esc(s.quoi)}</p></div>
+      ${th ? `<img class="thumb" loading="lazy" alt="" src="${safeUrl(th)}">` : ""}</div>
+    <div class="foot"><span class="st"><span class="sdot ${esc(s.status)}"></span>${STATUS[s.status]}</span><span>${sources(s)}</span>
+      <button class="fav${isFav ? " on" : ""}" title="${isFav ? "Retirer des favoris" : "Mettre en favori (à revoir plus tard)"}">${isFav ? STAR_ON : STAR}</button>
+      <button class="mark ${isRead || isFav ? "undo" : "do"}" title="${isRead ? "Remettre dans les news à lire" : "Marquer comme lue"}">${isRead ? UNDO + "Non lu" : CHECK + "Lu"}</button></div>`;
+  const img = c.querySelector(".thumb"); if (img) img.onerror = () => img.remove();
+  c.querySelector(".fav").onclick = (e) => { e.stopPropagation(); moveNews(s, isFav ? "feed" : "fav", c); };
+  c.querySelector(".mark").onclick = (e) => { e.stopPropagation(); moveNews(s, isRead ? "feed" : "read", c); };
+  c.onclick = () => openReader(i);
+  c.onkeydown = (e) => { if (e.target === c && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openReader(i); } };
+  c.addEventListener("pointermove", (e) => {
+    const r = c.getBoundingClientRect();
+    c.style.setProperty("--x", e.clientX - r.left + "px"); c.style.setProperty("--y", e.clientY - r.top + "px");
+  });
+  return c;
+}
+
+// ---------- Filtre par IA (plusieurs choix) ----------
+// Regroupe les variantes d'une même IA (ex. Gemini Live → Gemini).
+const FAMILY = { "Gemini Live": "Gemini", "GPT Image": "ChatGPT", "Apple Intelligence / Siri": "Apple", "Veo / Flow": "Google Flow" };
+const family = (s) => { const n = aiName(s.ais[0] ?? "Autre", s); return FAMILY[n] || n; };
+const fams = (s) => [...new Set(s.ais.map((a) => { const n = aiName(a, s); return FAMILY[n] || n; }))];
+const PRIO = ["Claude", "ChatGPT", "Gemini"], pr = (k) => (PRIO.includes(k) ? PRIO.indexOf(k) : 99);
+function renderFilter() {
+  const counts = new Map();
+  NEWS.forEach((s) => fams(s).forEach((f) => counts.set(f, (counts.get(f) || 0) + 1)));
+  const names = [...counts.keys()].sort((a, b) => pr(a) - pr(b) || a.localeCompare(b));
+  $("fList").replaceChildren(...names.map((n) => {
+    const b = document.createElement("button"); b.className = "fopt"; b.setAttribute("aria-pressed", state.ais.has(n));
+    b.innerHTML = `<span class="box">${CHECK}</span>${esc(n)}<span class="n">${counts.get(n)}</span>`;
+    b.onclick = (e) => { e.stopPropagation(); state.ais.has(n) ? state.ais.delete(n) : state.ais.add(n); render(true); };
+    return b;
+  }));
+  $("fCount").textContent = state.ais.size || "";
+  $("fBtn").classList.toggle("on", state.ais.size > 0);
+  $("filt").style.display = state.view === "sources" ? "none" : "";
+}
+$("fBtn").onclick = (e) => { e.stopPropagation(); $("filt").classList.toggle("open"); };
+$("fClear").onclick = (e) => { e.stopPropagation(); state.ais.clear(); render(true); };
+document.addEventListener("click", (e) => { if (!$("filt").contains(e.target)) $("filt").classList.remove("open"); });
+
+// ---------- Fil : par jour (disponible d'abord) ou par IA ----------
+const byStatusThenDate = (a, b) => ORDER.indexOf(a.status) - ORDER.indexOf(b.status) || new Date(b.date) - new Date(a.date);
+function grid(feed, items, animate) {
+  const g = document.createElement("div"); g.className = "grid";
+  items.forEach((s) => { const c = card(s, shown.length); shown.push(s); if (animate) c.classList.add("in"); g.appendChild(c); });
+  feed.appendChild(g);
+}
+function render(animate) {
+  if (!DATA) return;
+  const feed = $("feed"); feed.innerHTML = ""; shown = [];
+  $("seg").style.display = state.view === "sources" ? "none" : "";
+  $("seg").querySelectorAll("button").forEach((b) => b.classList.toggle("on", b.dataset.g === state.group));
+  renderFilter();
+  if (state.view === "sources") { $("weekinfo").innerHTML = ""; return renderSources(feed); }
+  const q = state.q.trim().toLowerCase();
+  const reading = state.view === "read", favs = state.view === "fav";
+  // Fil et « Lues » : seulement la semaine en cours (lundi → lundi). Favoris : sans limite.
+  const old = reading ? NEWS.filter((s) => READ.has(s.id) && !FAV.has(s.id) && !inWeek(s)) : [];
+  const list = NEWS.filter((s) =>
+    (favs ? FAV.has(s.id) : reading ? READ.has(s.id) && !FAV.has(s.id) && (inWeek(s) || state.showOld) : !READ.has(s.id) && !FAV.has(s.id) && inWeek(s) && (state.theme === "all" || s.theme === state.theme)) &&
+    (!state.ais.size || fams(s).some((f) => state.ais.has(f))) &&
+    (!q || [s.title, s.quoi, s.change, ...s.ais].join(" ").toLowerCase().includes(q)))
+    .sort((a, b) => new Date(b.date) - new Date(a.date));
+  $("title").textContent = favs ? "Favoris" : reading ? "News lues" : state.theme === "all" ? "Toutes les news" : TH[state.theme]?.label ?? "News";
+  const fresh = favs || reading ? 0 : list.filter(isNew).length;
+  // Un seul nombre : les nouvelles (en couleur) s'il y en a, sinon le total.
+  $("sum").innerHTML = `<span class="dash">—</span>${fresh ? `<b class="fresh">${fresh} nouvelle${fresh > 1 ? "s" : ""}</b>` : `${list.length} news`}`;
+  $("weekinfo").innerHTML = reading && old.length ? `<button class="linkbtn" id="oldBtn">${state.showOld ? "Masquer" : "Afficher"} les plus anciennes (${old.length})</button>` : "";
+  if ($("oldBtn")) $("oldBtn").onclick = () => { state.showOld = !state.showOld; render(true); };
   if (!list.length) {
-    const p = document.createElement("p"); p.className = "empty";
-    p.textContent = state.favOnly ? "Aucun favori pour l'instant. Touche ☆ sur une news pour la garder." : "Aucune nouveauté pour ce filtre.";
-    feed.append(p);
+    feed.innerHTML = `<div class="empty">${q ? "Aucune news ne correspond." : favs ? "Aucun favori pour l'instant. Clique sur ☆ sur une carte pour la garder ici et la revoir plus tard." : reading ? "Aucune news lue pour l'instant. Clique sur « ✓ Lu » sur une carte." : "Tout est lu 🎉"}</div>`;
+    return;
   }
-  let currentDay = "";
-  for (const s of list) {
-    const day = dayLabel(s.date);
-    if (day !== currentDay) {
-      const h = document.createElement("h2"); h.className = "day"; h.textContent = day; feed.append(h);
-      currentDay = day;
+  const byDay = (items) => { const m = new Map(); items.forEach((s) => { const k = new Date(s.date).toDateString(); if (!m.has(k)) m.set(k, []); m.get(k).push(s); }); return m; };
+  if (state.group === "ai") {
+    // Un bloc par IA : Claude, ChatGPT, Gemini d'abord, puis les autres (celle qui a le plus de news avant).
+    const groups = new Map();
+    list.forEach((s) => { const k = family(s); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(s); });
+    [...groups.entries()].sort((a, b) => pr(a[0]) - pr(b[0]) || b[1].length - a[1].length || a[0].localeCompare(b[0])).forEach(([k, items]) => {
+      const h = document.createElement("div"); h.className = "aih"; h.textContent = k; feed.appendChild(h);
+      byDay(items).forEach((di) => {
+        const sd = document.createElement("div"); sd.className = "subday"; sd.textContent = dayLabel(di[0].date); feed.appendChild(sd);
+        grid(feed, di.sort(byStatusThenDate), animate);
+      });
+    });
+    return;
+  }
+  byDay(list).forEach((items) => {
+    const h = document.createElement("div"); h.className = "day"; h.textContent = dayLabel(items[0].date); feed.appendChild(h);
+    grid(feed, items.sort(byStatusThenDate), animate);
+  });
+}
+$("seg").querySelectorAll("button").forEach((b) => (b.onclick = () => { state.group = b.dataset.g; ls.set("group", state.group); render(true); }));
+
+// ---------- Onglet Sources (config/sources.json dans le dépôt) ----------
+const srcTotal = () => (SOURCES ? SOURCES.rss.length + SOURCES.search.officialSitesWithoutRss.length + SOURCES.search.xAccounts.length : "");
+async function loadSources() {
+  try {
+    if (connected()) SOURCES = (await readJson(SOURCES_PATH)).json;
+    else {
+      const r = await fetch(`https://raw.githubusercontent.com/${repo()}/main/${SOURCES_PATH}?t=${Date.now()}`, { cache: "no-store" });
+      if (!r.ok) throw new Error(r.status);
+      SOURCES = await r.json();
     }
-    feed.append(card(s));
-  }
-  renderSources();
-  openHash();
+    ls.set("sourcesCache", SOURCES);
+  } catch { /* on garde la dernière version connue */ }
+  if (DATA) { renderNav(); if (state.view === "sources") render(false); }
+}
+async function changeSources(change, message) {
+  if (!connected()) { $("openSettings").click(); settings.openGh(); toast("Connecte d'abord GitHub pour modifier les sources"); return false; }
+  try {
+    SOURCES = await updateJson(SOURCES_PATH, (json) => { change(json); return json; }, message);
+    ls.set("sourcesCache", SOURCES); renderNav(); render(false);
+    return true;
+  } catch (e) { toast(`Échec : ${e.message}`); return false; }
+}
+function setupAddSource() {
+  const box = $("addsrc");
+  if (!box) return;
+  const kind = () => box.querySelector("input[name=kind]:checked").value;
+  const sync = () => {
+    const x = kind() === "x";
+    $("srcVal").placeholder = x ? "@compte ou lien x.com/compte" : "Adresse du site : exemple.com/blog";
+    $("srcName").style.display = x ? "none" : "";
+    $("srcHint").textContent = x ? "Claude regardera les derniers messages de ce compte X lors de la recherche web." : "Claude vérifiera ce site lors de la recherche web, aux heures choisies dans les Paramètres.";
+  };
+  box.querySelectorAll("input[name=kind]").forEach((r) => (r.onchange = () => { sync(); $("srcVal").focus(); }));
+  sync();
+  $("addOpen").onclick = () => { box.classList.add("open"); $("srcVal").focus(); };
+  $("addClose").onclick = () => box.classList.remove("open");
+  $("srcVal").onkeydown = $("srcName").onkeydown = (e) => { if (e.key === "Enter") $("srcAdd").click(); };
+  $("srcAdd").onclick = async () => {
+    const raw = $("srcVal").value.trim();
+    let value;
+    if (kind() === "x") {
+      // @compte, compte, x.com/compte ou twitter.com/compte → @compte
+      const m = raw.replace(/^https?:\/\//, "").replace(/^(www\.)?(x|twitter)\.com\//i, "").replace(/^@/, "").split(/[/?#]/)[0];
+      if (!/^[A-Za-z0-9_]{1,15}$/.test(m)) { toast("Compte X invalide : écris par exemple @perplexity_ai"); return; }
+      value = "@" + m;
+    } else {
+      value = raw.replace(/^https?:\/\//i, "").replace(/^www\./i, "").replace(/\/+$/, "");
+      if (!/^[a-z0-9-]+(\.[a-z0-9-]+)+(\/\S*)?$/i.test(value)) { toast("Adresse invalide : écris par exemple exemple.com/blog"); return; }
+    }
+    const sr = SOURCES?.search ?? { officialSitesWithoutRss: [], xAccounts: [] };
+    const all = [...sr.officialSitesWithoutRss.map((u) => u.split(" ")[0]), ...sr.xAccounts, ...(SOURCES?.rss ?? []).map((r) => r.url.replace(/^https?:\/\/(www\.)?/, ""))];
+    if (all.some((a) => a.toLowerCase() === value.toLowerCase())) { toast("Cette source est déjà dans la liste"); return; }
+    const name = kind() === "site" ? $("srcName").value.trim().replace(/[()]/g, "") : "";
+    const entry = kind() === "x" ? value : name ? `${value} (${name})` : value;
+    const btn = $("srcAdd"); btn.classList.add("busy");
+    const ok = await changeSources((j) => { (kind() === "x" ? j.search.xAccounts : j.search.officialSitesWithoutRss).push(entry); }, `Source ajoutée depuis l'appli : ${value}`);
+    btn.classList.remove("busy");
+    if (ok) toast(`✓ ${value} ajouté${kind() === "x" ? "" : "e"} aux sources`);
+  };
+  $("feed").querySelectorAll(".del").forEach((b) => (b.onclick = async () => {
+    const list = b.dataset.k === "x" ? "xAccounts" : "officialSitesWithoutRss", entry = b.dataset.v;
+    if (!confirm(`Retirer « ${entry} » des sources ?`)) return;
+    const ok = await changeSources((j) => { j.search[list] = j.search[list].filter((e) => e !== entry); }, `Source retirée depuis l'appli : ${entry}`);
+    if (ok) toast(`${entry} retiré des sources`, { label: "Annuler", fn: () => changeSources((j) => { if (!j.search[list].includes(entry)) j.search[list].push(entry); }, `Source remise depuis l'appli : ${entry}`) });
+  }));
+}
+function renderSources(feed) {
+  $("title").textContent = "Sources";
+  $("sum").innerHTML = SOURCES ? `<span class="dash">—</span>${srcTotal()} sources` : "";
+  if (!SOURCES) { feed.innerHTML = '<div class="loading">Chargement des sources…</div>'; return; }
+  const run = runHours(S), searchOn = S.autoUpdates && S.autoSearch;
+  const now = new Date().getHours(), next = run.find((h) => h > now) ?? run[0];
+  const hl = (a) => a.map((h) => h + " h").join(", ");
+  const quietOn = S.quietStart !== S.quietEnd;
+  const every = S.everyHours === 1 ? "Toutes les heures" : S.everyHours === 24 ? "Une fois par jour" : `Toutes les ${S.everyHours} h`;
+  const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return u; } };
+  const feedOk = Object.fromEntries((DATA.feeds ?? []).map((f) => [f.name, f]));
+  const sr = SOURCES.search;
+  feed.innerHTML = `
+    <div class="how">
+      <div><div class="k">Flux RSS</div><div class="v">${S.autoUpdates ? `${run.length} fois par jour` : "Désactivés"}</div>
+        <div class="s">${S.autoUpdates ? `${every} + heures obligatoires (${hl(S.mandatoryHours)})` : "Les mises à jour automatiques sont coupées"}</div></div>
+      <div><div class="k">Recherche web par Claude</div><div class="v">${searchOn ? `${S.searchHours.length} fois par jour` : "Désactivée"}</div>
+        <div class="s">${searchOn ? `À ${hl(S.searchHours)} · sites sans RSS et comptes X` : "Ne cherche pas sur le web"}${DATA.lastSearchAt ? ` · dernière ${ago(DATA.lastSearchAt)}` : ""}</div></div>
+      <div><div class="k">Prochaine vérification</div><div class="v">${run.length ? `${next <= now ? "Demain à " : "À "}${next === 0 ? "minuit" : next + " h"}` : "—"}</div>
+        <div class="s">Dernière ${ago(DATA.generatedAt)}${quietOn ? ` · pause de nuit de ${S.quietStart} h à ${S.quietEnd} h` : ""}</div></div>
+    </div>
+    <div class="addsrc" id="addsrc">
+      <button class="btn" id="addOpen">+ Ajouter une source</button>
+      <div class="addbox">
+        <h4>Ajouter une source</h4>
+        <div class="kind" role="radiogroup">
+          <label><input type="radio" name="kind" value="site" checked><span class="rd"></span>Site web</label>
+          <label><input type="radio" name="kind" value="x"><span class="rd"></span>Compte X</label>
+        </div>
+        <div class="addf">
+          <input id="srcVal" autocomplete="off">
+          <input id="srcName" placeholder="Nom (facultatif) : « Blog de Perplexity »" autocomplete="off">
+        </div>
+        <p class="hint" id="srcHint"></p>
+        <div class="ask-row"><button class="uv" id="srcAdd"><span class="ld"></span>Ajouter</button><button class="btn" id="addClose">Annuler</button></div>
+      </div>
+    </div>
+    <div class="day">Flux RSS <span class="n">lus à chaque mise à jour</span></div>
+    <p class="note">« Généraliste » : site qui ne parle pas que d'IA, on ne garde que les articles qui en parlent.</p>
+    <div class="src-grid">${SOURCES.rss.map((r) => { const f = feedOk[r.name]; return `
+      <div class="src"><div class="av">${esc(r.name[0])}</div><div class="tx"><div class="nm">${esc(r.name)}</div>
+        <div class="mt">${esc(host(r.url))} · ${esc((r.lang ?? "").toUpperCase())}${f && !f.ok ? ` · ${esc(f.error ?? "erreur")}` : ""}</div></div>
+        ${f && !f.ok ? '<span class="bd err" title="Ce flux n\'a pas pu être lu à la dernière mise à jour">En panne</span>' : `<span class="bd">${r.type === "officiel" ? "Officiel" : r.aiFocused ? "Média IA" : "Généraliste"}</span>`}</div>`; }).join("")}</div>
+    <div class="day">Sites web sans RSS <span class="n">vérifiés par la recherche web</span></div>
+    <div class="src-grid">${sr.officialSitesWithoutRss.map((u) => { const [d, ...rest] = u.split(" "); return `
+      <div class="src"><div class="av">${esc(d[0].toUpperCase())}</div><div class="tx"><div class="nm">${esc(d)}</div>
+        <div class="mt">${esc(rest.join(" ").replace(/[()]/g, "")) || "Site officiel"}</div></div><button class="del" data-k="site" data-v="${esc(u)}" title="Retirer cette source">✕</button></div>`; }).join("")}</div>
+    <div class="day">Comptes X <span class="n">vérifiés par la recherche web</span></div>
+    <div class="xs">${sr.xAccounts.map((a) => `<span>${esc(a)}<button class="del" data-k="x" data-v="${esc(a)}" title="Retirer ce compte">✕</button></span>`).join("")}</div>`;
+  setupAddSource();
 }
 
-function renderSources() {
-  const box = $("#sourcesInfo");
-  box.replaceChildren();
-  const ul = document.createElement("ul"); ul.className = "feeds";
-  for (const f of state.data.feeds ?? []) {
-    const li = document.createElement("li");
-    li.textContent = `${f.ok ? "🟢" : "🔴"} ${f.name}${f.ok ? "" : ` — ${f.error}`}`;
-    ul.append(li);
-  }
-  const p = document.createElement("p"); p.className = "small muted";
-  p.textContent = state.data.lastSearchAt
-    ? `Dernière recherche web (comptes X, sites sans RSS) : ${relTime(state.data.lastSearchAt)}.`
-    : "Recherche web : pas encore lancée.";
-  box.append(ul, p);
-  const sch = state.data.schedule;
-  if (sch) {
-    const q = document.createElement("p"); q.className = "small muted";
-    q.textContent = `Mises à jour automatiques à ${sch.runHours.map((h) => `${h} h`).join(", ")} · recherche web à ${sch.searchHours.map((h) => `${h} h`).join(", ")}.`;
-    box.append(q);
-  }
-  const u = state.data.usageThisWeek;
-  if (u) {
-    const r = document.createElement("p"); r.className = "small muted";
-    r.textContent = `Consommation de ton abonnement Claude cette semaine : ${u.runs} passages, ${u.calls} appels, ${Math.round(u.input / 1000)} k mots-jetons lus · repère ${u.costEquivUsd.toFixed(2)} / ${u.capUsd} (au-delà, la recherche web se met en pause jusqu'à la semaine suivante).`;
-    box.append(r);
-  }
+// ---------- Recherche ----------
+const q = $("q");
+q.oninput = () => { state.q = q.value; $("search").classList.toggle("has", !!q.value); render(false); };
+$("qClr").onclick = () => { q.value = ""; q.oninput(); q.focus(); };
+addEventListener("keydown", (e) => {
+  if (e.key === "/" && document.activeElement !== q && !document.body.matches(".open-sheet,.open-reader") && !/INPUT|TEXTAREA/.test(document.activeElement?.tagName)) { e.preventDefault(); q.focus(); }
+  if (e.key === "Escape" && document.activeElement === q) { q.value ? $("qClr").click() : q.blur(); }
+});
+
+// ---------- Lecture d'une news ----------
+function openReader(i, list) {
+  rList = list ?? shown.slice(); rPos = i; fillReader(); $("rBody").scrollTop = 0;
+  document.body.classList.add("open-reader");
+  history.replaceState(null, "", "#" + rList[rPos].id);
+}
+function media(s) {
+  const yt = ytId(s), v = s.video;
+  if (yt) return `<div class="r-media"><img alt="" src="https://i.ytimg.com/vi/${yt}/hqdefault.jpg"><button class="play" data-yt="${yt}"><span>▶</span>Vidéo de démo</button></div>`;
+  if (v?.type === "mp4" && /^https:\/\//.test(v.url)) return `<div class="r-media"><video src="${safeUrl(v.url)}" controls preload="none" playsinline${s.img ? ` poster="${safeUrl(s.img)}"` : ""}></video></div>`;
+  const img = s.img ? `<div class="r-media"><img class="r-img" alt="" src="${safeUrl(s.img)}"></div>` : "";
+  if (v?.type === "x" && /^https:\/\/x\.com\//.test(v.url)) return img + `<div class="r-media x"><a class="x-link" href="${safeUrl(v.url)}" target="_blank" rel="noopener">▶ Voir la démo vidéo sur X</a></div>`;
+  return img;
+}
+const known = (t) => t && !/^non précisé/i.test(t.trim());
+function fillReader() {
+  const s = rList[rPos]; if (!s) return;
+  const t = TH[s.theme] || { color: "#888", label: s.theme }, isRead = READ.has(s.id) && !FAV.has(s.id);
+  $("rPos").textContent = `${rPos + 1} / ${rList.length}`;
+  $("rPrev").disabled = rPos === 0; $("rNext").disabled = rPos === rList.length - 1;
+  $("rBody").innerHTML = `
+    ${media(s)}
+    <div class="r-info"><span class="sdot ${esc(s.status)}"></span>${STATUS[s.status]} · ${esc(t.label)} · ${when(s)} · ${sources(s)}${s.importance >= 3 ? ' <span class="hot">Majeur</span>' : ""}</div>
+    <div class="ais">${aiPills(s)}</div>
+    <h2>${esc(s.title)}</h2>
+    <div class="r-sec"><h4><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></i>Ce que ça fait</h4>${lines(s.quoi)}</div>
+    <div class="r-sec you"><h4><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></i>Ce que ça change pour toi</h4>${lines(s.change)}</div>
+    ${known(s.dispo) || known(s.essayer) ? `<dl class="facts">${known(s.dispo) ? `<div><dt>Pour qui</dt><dd>${esc(s.dispo)}</dd></div>` : ""}${known(s.essayer) ? `<div><dt>L'essayer</dt><dd>${esc(s.essayer)}</dd></div>` : ""}</dl>` : ""}
+    ${s.srcs.length ? `<div class="r-src"><h5>${s.srcs.length > 1 ? `Vu dans ${s.srcs.length} sources` : "Source"}</h5><div class="links">${s.srcs.map((x) => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}<small>${esc(SRC_TYPE[x.type] ?? "")}</small></a>`).join("")}</div></div>` : ""}
+    <div class="ask" id="ask"></div>`;
+  $("rBody").querySelectorAll(".r-media img").forEach((im) => (im.onerror = () => { if (!im.nextElementSibling) im.parentElement.remove(); }));
+  const play = $("rBody").querySelector(".play");
+  if (play) play.onclick = () => {
+    const f = document.createElement("iframe");
+    f.src = `https://www.youtube-nocookie.com/embed/${play.dataset.yt}?autoplay=1&playsinline=1&rel=0`;
+    f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true;
+    play.parentElement.replaceChildren(f);
+  };
+  renderAsk(s);
+  const m = $("rMark");
+  m.innerHTML = isRead ? UNDO + '<span class="l">Marquer comme non lue</span><span class="s">Non lu</span>' : CHECK + '<span class="l">Marquer comme lue</span><span class="s">Lu</span>';
+  m.onclick = () => moveNews(s, isRead ? "feed" : "read");
+  const f = $("rFav"), isFav = FAV.has(s.id);
+  f.classList.toggle("on", isFav);
+  f.innerHTML = isFav ? STAR_ON + '<span class="l">En favori</span><span class="s">Favori</span>' : STAR + '<span class="l">Garder en favori</span><span class="s">Favori</span>';
+  f.title = isFav ? "Retirer des favoris" : "Garder cette news dans Favoris, sans limite de temps";
+  f.onclick = () => moveNews(s, isFav ? "feed" : "fav");
+  $("rNext2").disabled = rPos === rList.length - 1;
 }
 
-function openHash() {
-  const id = location.hash.slice(1);
-  if (!id) return;
-  const el = document.getElementById(`s-${id}`) ?? document.getElementById(id);
-  if (!el && (state.theme !== "all" || state.ai !== "all" || state.favOnly || state.query) && state.data.stories.some((s) => s.id === id)) {
-    // La news ouverte depuis le widget est masquée par un filtre : on les retire.
-    Object.assign(state, { theme: "all", ai: "all", favOnly: false, query: "" });
-    $("#search").value = ""; $("#favToggle").setAttribute("aria-pressed", "false");
-    return render();
-  }
-  if (el) { el.scrollIntoView({ block: "start" }); el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 2000); }
+// ---------- Demander plus de détails ----------
+// Ouvre une nouvelle conversation sur claude.ai, déjà remplie avec la news, ses sources et ta question.
+const TOPICS = ["Disponible en France ?", "Prix / abonnement", "Comment l'essayer", "Comparer avec les autres IA", "Plus de contexte"];
+function renderAsk(s) {
+  const box = $("ask");
+  box.innerHTML = `<button class="ask-btn" id="askBtn">${SPARK} Demander plus de détails</button>
+    <div class="ask-box"><h4>${SPARK} Demander plus de détails</h4>
+      <p class="hint">Choisis ce qui t'intéresse, ou pose ta propre question. Claude s'ouvre dans un nouvel onglet avec la news et ses sources.</p>
+      <div class="topics">${TOPICS.map((t) => `<button class="topic" aria-pressed="false">${esc(t)}</button>`).join("")}</div>
+      <textarea id="askQ" placeholder="Ta question (facultatif) : « Est-ce que ça marche sur Android ? »"></textarea>
+      <div class="ask-row"><button class="uv" id="askSend">Demander à Claude</button><button class="btn" id="askClose">Annuler</button></div>
+    </div>`;
+  $("askBtn").onclick = () => { box.classList.add("open"); box.scrollIntoView({ behavior: "smooth", block: "nearest" }); };
+  $("askClose").onclick = () => box.classList.remove("open");
+  box.querySelectorAll(".topic").forEach((b) => (b.onclick = () => b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true")));
+  $("askSend").onclick = () => {
+    const topics = [...box.querySelectorAll(".topic[aria-pressed=true]")].map((b) => b.textContent), qq = $("askQ").value.trim();
+    if (!topics.length && !qq) { toast("Choisis un sujet ou écris ta question"); return; }
+    const prompt = [
+      `Voici une nouveauté IA : « ${s.title} ».`,
+      `Résumé : ${s.quoi}`,
+      s.srcs.length ? `Sources : ${s.srcs.map((x) => x.url).join(" ")}` : "",
+      "",
+      "Peux-tu me donner plus de détails, en français et simplement, en vérifiant les sources ?",
+      topics.length ? `Ce qui m'intéresse : ${topics.join(", ")}.` : "",
+      qq ? `Ma question : ${qq}` : "",
+    ].filter((l, i, a) => l || a[i - 1]).join("\n");
+    window.open("https://claude.ai/new?q=" + encodeURIComponent(prompt), "_blank", "noopener");
+    box.classList.remove("open");
+  };
 }
-
-$("#refresh").onclick = () => load({ fresh: true });
-$("#aiFilter").onchange = (e) => { state.ai = e.target.value; render(); };
-$("#search").oninput = (e) => { state.query = e.target.value; render(); };
-$("#favToggle").onclick = (e) => {
-  state.favOnly = !state.favOnly; e.currentTarget.setAttribute("aria-pressed", String(state.favOnly)); render();
+const go = (d) => { const n = rPos + d; if (n >= 0 && n < rList.length) { rPos = n; fillReader(); $("rBody").scrollTop = 0; history.replaceState(null, "", "#" + rList[rPos].id); } };
+const closeAll = () => {
+  if (document.body.classList.contains("open-reader")) history.replaceState(null, "", location.pathname + location.search);
+  document.body.classList.remove("open-reader", "open-sheet");
 };
-addEventListener("hashchange", openHash);
+$("rPrev").onclick = () => go(-1);
+$("rNext").onclick = $("rNext2").onclick = () => go(1);
+$("rClose").onclick = closeAll;
+$("close").onclick = $("scrim").onclick = closeAll;
+addEventListener("keydown", (e) => {
+  if (e.key === "Escape") { closeAll(); $("filt").classList.remove("open"); }
+  if (document.body.classList.contains("open-reader") && !/INPUT|TEXTAREA/.test(document.activeElement?.tagName)) {
+    if (e.key === "ArrowLeft") go(-1);
+    if (e.key === "ArrowRight") go(1);
+  }
+});
 
+// Lien direct vers une news (widget iPhone : …/#id) : on l'ouvre dans le panneau de lecture.
+function openHash() {
+  const id = decodeURIComponent(location.hash.slice(1));
+  if (!id || !DATA) return;
+  const i = shown.findIndex((s) => s.id === id);
+  if (i >= 0) return openReader(i);
+  const s = NEWS.find((x) => x.id === id);
+  if (s) openReader(0, [s]);
+}
+addEventListener("hashchange", () => { if (!document.body.classList.contains("open-reader")) openHash(); });
+
+// ---------- Toasts (avec bouton « Annuler » si besoin) ----------
+function toast(msg, action) {
+  const box = $("toasts");
+  if (action) box.querySelectorAll(".toast.act").forEach((t) => t.remove());
+  const t = document.createElement("div"); t.className = "toast" + (action ? " act" : ""); t.textContent = msg;
+  const hide = () => { t.classList.add("out"); setTimeout(() => t.remove(), 300); };
+  if (action) { const b = document.createElement("button"); b.textContent = action.label; b.onclick = () => { hide(); action.fn(); }; t.appendChild(b); }
+  box.appendChild(t);
+  setTimeout(hide, action ? 4000 : 2600);
+}
+
+// ---------- Menu de gauche : ouvrir / fermer ----------
+const root = document.documentElement.style;
+function setSide(off) { document.body.classList.toggle("side-off", off); ls.set("sideOff", off); }
+$("sideTg").onclick = () => setSide(true);
+$("sideOpen").onclick = () => setSide(false);
+setSide(ls.get("sideOff", false));
+
+// ---------- Bords à glisser pour élargir (menu, Paramètres, lecture, barre du haut) ; double-clic = taille d'origine ----------
+function resizer(el, cssVar, key, def, min, max, fromRight, vertical) {
+  const apply = (w) => root.setProperty(cssVar, w + "px");
+  const saved = ls.get(key, null); if (saved) apply(saved);
+  el.onpointerdown = (e) => {
+    e.preventDefault(); el.setPointerCapture(e.pointerId); el.classList.add("drag"); document.body.classList.add(vertical ? "resizing-y" : "resizing");
+    let w = null;
+    el.onpointermove = (ev) => { w = Math.round(Math.min(max(), Math.max(min, vertical ? ev.clientY : fromRight ? innerWidth - ev.clientX : ev.clientX))); apply(w); };
+    el.onpointerup = () => { el.onpointermove = el.onpointerup = null; el.classList.remove("drag"); document.body.classList.remove("resizing", "resizing-y"); if (w) ls.set(key, w); };
+  };
+  el.ondblclick = () => { apply(def); ls.set(key, null); };
+}
+resizer($("sideRz"), "--side", "sideW", 228, 180, () => 420, false);
+resizer($("sheetRz"), "--sheet-w", "sheetW", 380, 340, () => Math.min(760, innerWidth - 120), true);
+resizer($("headRz"), "--head", "headH", 56, 44, () => 96, false, true);
+resizer($("readerRz"), "--reader-w", "readerW", 600, 420, () => innerWidth - 120, true);
+
+// ---------- Démarrage ----------
+const settings = initSettings({
+  getData: () => DATA,
+  toast,
+  onSaved: (s) => { S = s; if (state.view === "sources") render(false); },
+});
+$("refresh").onclick = () => { load({ fresh: true, quiet: false }); loadSources(); };
 // Recharge à chaque retour sur l'appli (iPhone : appli rouverte depuis l'écran d'accueil)
-document.addEventListener("visibilitychange", () => document.visibilityState === "visible" && state.data && load({ fresh: true }));
-
-initSettings(() => state.data);
+document.addEventListener("visibilitychange", () => document.visibilityState === "visible" && DATA && load({ fresh: true }));
+fetch(`data/settings.json?t=${Date.now()}`, { cache: "no-store" }).then((r) => r.json()).then((j) => { S = normalizeSettings(j); ls.set("settingsCache", S); if (state.view === "sources") render(false); }).catch(() => {});
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
 load({ fresh: true });
+loadSources();
