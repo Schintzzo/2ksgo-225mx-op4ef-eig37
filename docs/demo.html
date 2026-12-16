@@ -654,11 +654,10 @@ function render(animate){
     .sort((a, b) => new Date(b.date) - new Date(a.date));
   $('title').textContent = favs ? 'Favoris' : reading ? 'News lues' : state.theme === 'all' ? 'Toutes les news' : TH[state.theme].label;
   const fresh = favs || reading ? 0 : list.filter(isNew).length;
-  $('sum').innerHTML = `<span class="dash">—</span>${list.length} news${fresh ? ` · <b class="fresh">${fresh} nouvelle${fresh > 1 ? 's' : ''}</b>` : ''}`;
-  const wk = WEEK_START.toLocaleDateString('fr-FR', {weekday:'long', day:'numeric', month:'long'});
-  $('weekinfo').innerHTML = favs ? 'Tes favoris restent ici sans limite de temps, jusqu\'à ce que tu les retires.'
-    : reading ? `News lues cette semaine (depuis ${wk}).${old.length ? ` <button class="linkbtn" id="oldBtn">${state.showOld ? 'Masquer' : 'Afficher'} les plus anciennes (${old.length})</button>` : ' Les plus anciennes seront archivées ici.'}`
-    : `Semaine du ${wk}. Les news restent jusqu\'à lundi prochain.`;
+  // Un seul nombre : les nouvelles (en couleur) s'il y en a, sinon le total.
+  $('sum').innerHTML = `<span class="dash">—</span>${fresh ? `<b class="fresh">${fresh} nouvelle${fresh > 1 ? 's' : ''}</b>` : `${list.length} news`}`;
+  // Seule info gardée : dans « Lues », le bouton pour voir les plus anciennes (s'il y en a).
+  $('weekinfo').innerHTML = reading && old.length ? `<button class="linkbtn" id="oldBtn">${state.showOld ? 'Masquer' : 'Afficher'} les plus anciennes (${old.length})</button>` : '';
   if ($('oldBtn')) $('oldBtn').onclick = () => { state.showOld = !state.showOld; render(true); };
   if (!list.length) {
     feed.innerHTML = `<div class="empty">${q ? 'Aucune news ne correspond.' : favs ? 'Aucun favori pour l\'instant. Clique sur ☆ sur une carte pour la garder ici et la revoir plus tard.' : reading ? 'Aucune news lue pour l\'instant. Clique sur « ✓ Lu » sur une carte.' : 'Tout est lu 🎉'}</div>`;
