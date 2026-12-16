@@ -43,7 +43,7 @@ header{position:sticky;top:0;z-index:20;height:var(--head);display:flex;align-it
 .ib:hover{background:var(--hover)}
 
 /* ---------- Mise en page ---------- */
-.layout{display:grid;grid-template-columns:var(--side) 1fr;min-height:calc(100vh - var(--head))}
+.layout{display:grid;grid-template-columns:var(--side) 1fr;transition:grid-template-columns .25s;min-height:calc(100vh - var(--head))}
 aside.side{position:sticky;top:var(--head);align-self:start;height:calc(100vh - var(--head));overflow:auto;padding:18px 12px;border-right:1px solid var(--line)}
 .side h5{margin:14px 12px 8px;font-size:11px;font-weight:600;color:var(--faint);text-transform:uppercase;letter-spacing:.07em}
 .side h5:first-child{margin-top:0}
@@ -72,10 +72,11 @@ main{min-width:0;padding:20px clamp(12px,2vw,28px) 100px}
 /* ---------- Carte ---------- */
 .card{position:relative;isolation:isolate;display:flex;flex-direction:column;gap:9px;padding:14px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);cursor:pointer;outline:none;transition:box-shadow .3s,border-color .3s}
 .card:focus-visible{border-color:var(--accent)}
-.meta{display:flex;align-items:center;gap:8px;min-width:0}
+.meta{display:flex;align-items:center;gap:8px;min-width:0;padding-bottom:9px;border-bottom:1px dashed color-mix(in srgb,var(--fg) 20%,transparent)}
 .ais{display:flex;gap:5px;min-width:0;overflow:hidden}
 .ai{font-size:12.5px;font-weight:700;letter-spacing:-.005em;color:var(--fg);background:var(--hover);border:1px solid var(--line);padding:2px 8px;border-radius:6px;white-space:nowrap}
-.theme{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--faint);white-space:nowrap}
+.theme{margin-left:auto;display:flex;align-items:center;gap:5px;font-size:11.5px;color:var(--faint);white-space:nowrap}
+.theme .dot{width:6px;height:6px}
 .meta .time{margin-left:auto;font-size:12px;color:var(--faint);white-space:nowrap;font-variant-numeric:tabular-nums}
 .hot{font-size:12px;color:var(--accent);font-weight:650;white-space:nowrap}
 .main{display:flex;gap:12px;align-items:flex-start}
@@ -94,7 +95,7 @@ main{min-width:0;padding:20px clamp(12px,2vw,28px) 100px}
 
 /* ---------- Lecture d'une news (même principe que le panneau Sheet) ---------- */
 .reader{position:fixed;z-index:41;background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .4s cubic-bezier(.2,.9,.2,1)}
-@media (min-width:760px){.reader{top:0;right:0;bottom:0;width:min(600px,100vw);border-radius:16px 0 0 16px;transform:translateX(105%)}}
+@media (min-width:760px){.reader{top:0;right:0;bottom:0;width:min(var(--reader-w,600px),100vw);border-radius:16px 0 0 16px;transform:translateX(105%)}}
 @media (max-width:759px){.reader{left:0;right:0;bottom:0;top:5vh;border-radius:18px 18px 0 0;transform:translateY(105%)}}
 .open-reader .reader{transform:none}
 .open-reader .scrim{opacity:1;pointer-events:auto}
@@ -106,8 +107,8 @@ main{min-width:0;padding:20px clamp(12px,2vw,28px) 100px}
 .r-img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;background:var(--line);margin-bottom:18px}
 .r-body .ai{font-size:14px;padding:4px 11px;border-radius:7px}
 .r-body h2{margin:14px 0 8px;font-size:21px;line-height:1.3;font-weight:680;letter-spacing:-.02em}
-.r-info{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--muted);font-size:12.5px}
-.r-sec{margin-top:24px}
+.r-info{display:flex;align-items:center;justify-content:flex-end;gap:6px;flex-wrap:wrap;color:var(--faint);font-size:11.5px;margin:-8px 0 14px}
+.r-sec{margin-top:22px;padding-top:18px;border-top:1px dashed color-mix(in srgb,var(--fg) 22%,transparent)}
 .r-sec h4{margin:0 0 10px;font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--faint)}
 .r-sec p{margin:0 0 10px;font-size:15px;line-height:1.6}
 @media (max-width:759px){.r-body{padding:18px 18px 40px}.r-body h2{font-size:19px}}
@@ -145,7 +146,7 @@ main{min-width:0;padding:20px clamp(12px,2vw,28px) 100px}
 /* ---------- Sheet + Switch (shadcn) ---------- */
 .scrim{position:fixed;inset:0;background:#0007;opacity:0;pointer-events:none;transition:opacity .3s;z-index:40}
 .sheet{position:fixed;z-index:41;background:var(--panel);border:1px solid var(--line);padding:20px;overflow:auto;transition:transform .4s cubic-bezier(.2,.9,.2,1)}
-@media (min-width:760px){.sheet{top:0;right:0;bottom:0;width:380px;border-radius:16px 0 0 16px;transform:translateX(105%)}}
+@media (min-width:760px){.sheet{top:0;right:0;bottom:0;width:min(var(--sheet-w,380px),100vw);border-radius:16px 0 0 16px;transform:translateX(105%)}}
 @media (max-width:759px){.sheet{left:0;right:0;bottom:0;max-height:85vh;border-radius:18px 18px 0 0;transform:translateY(105%)}
   .sheet::before{content:"";display:block;width:36px;height:4px;border-radius:4px;background:var(--line);margin:-8px auto 14px}}
 .open-sheet .scrim{opacity:1;pointer-events:auto}
@@ -258,7 +259,7 @@ main{min-width:0;padding:20px clamp(12px,2vw,28px) 100px}
 .xs span{font-size:13px;padding:4px 10px;border-radius:7px;background:var(--card);border:1px solid var(--line)}
 .note{color:var(--muted);font-size:12.5px;margin:-4px 0 10px}
 /* ---------- Demander plus de détails ---------- */
-.ask{margin-top:26px;padding-top:18px;border-top:1px solid var(--line)}
+.ask{margin-top:22px;padding-top:18px;border-top:1px dashed color-mix(in srgb,var(--fg) 22%,transparent)}
 .ask-btn{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);font-weight:600;font-size:14px;cursor:pointer;transition:background .2s,border-color .2s}
 .ask-btn:hover{background:var(--hover);border-color:color-mix(in srgb,var(--fg) 25%,var(--line))}
 .ask-box{display:none;margin-top:4px}
@@ -283,6 +284,22 @@ main{min-width:0;padding:20px clamp(12px,2vw,28px) 100px}
 .pending::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);animation:pulse 1.2s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.25}}
 .skel{height:12px;border-radius:6px;background:var(--hover);margin:8px 0;animation:pulse 1.2s ease-in-out infinite}
+/* ---------- Menu repliable + bords à glisser pour élargir ---------- */
+.side-tg{margin-right:2px}
+body.side-off .layout{grid-template-columns:0 1fr}
+body.side-off aside.side{visibility:hidden;padding:0;border:0;overflow:hidden}
+.rz{position:absolute;top:0;bottom:0;width:8px;cursor:col-resize;z-index:5;touch-action:none}
+.rz::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:2px;transform:translateX(-50%);background:var(--accent);opacity:0;transition:opacity .2s}
+.rz:hover::after,.rz.drag::after{opacity:.7}
+.rz-side{position:fixed;top:var(--head);left:calc(var(--side) - 4px);z-index:15}
+.rz-panel{left:0}
+body.side-off .rz-side{display:none}
+body.resizing{cursor:col-resize;user-select:none}
+body.resizing .sheet,body.resizing .reader,body.resizing .layout{transition:none}
+@media (max-width:899px){.side-tg,.rz-side{display:none}}
+@media (max-width:759px){.rz-panel{display:none}}
+.subday{display:flex;align-items:baseline;gap:6px;margin:14px 0 8px;font-size:12.5px;font-weight:600;color:var(--muted)}
+.subday span{color:var(--faint);font-weight:500}
 .toasts{position:fixed;z-index:60;bottom:18px;left:50%;transform:translateX(-50%);display:grid;gap:8px;width:min(340px,92vw)}
 @media (min-width:760px){.toasts{left:24px;transform:none}}
 .open-reader .toasts{bottom:76px}
@@ -295,6 +312,9 @@ main{min-width:0;padding:20px clamp(12px,2vw,28px) 100px}
 <body>
 
 <header>
+  <button class="ib side-tg" id="sideTg" title="Afficher / masquer le menu">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg>
+  </button>
   <div class="brand"><div class="logo">✦</div><b>Veille IA</b></div>
   <div class="search" id="search">
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -310,6 +330,7 @@ main{min-width:0;padding:20px clamp(12px,2vw,28px) 100px}
   </button>
 </header>
 
+<div class="rz rz-side" id="sideRz" title="Glisser pour élargir · double-clic pour revenir"></div>
 <div class="layout">
   <aside class="side">
     <h5>Thèmes</h5>
@@ -328,6 +349,7 @@ main{min-width:0;padding:20px clamp(12px,2vw,28px) 100px}
 
 <div class="scrim" id="scrim"></div>
 <div class="sheet" id="sheet">
+  <div class="rz rz-panel" id="sheetRz" title="Glisser pour élargir · double-clic pour revenir"></div>
   <div class="s-head"><h2>Paramètres</h2><button class="ib" id="close" title="Fermer (Échap)">✕</button></div>
   <p class="sub">Aperçu : tes choix restent sur cet appareil, rien n'est envoyé.</p>
 
@@ -367,6 +389,7 @@ main{min-width:0;padding:20px clamp(12px,2vw,28px) 100px}
 </div>
 
 <div class="reader" id="reader" role="dialog" aria-label="News">
+  <div class="rz rz-panel" id="readerRz" title="Glisser pour élargir · double-clic pour revenir"></div>
   <div class="r-head">
     <span class="pos" id="rPos"></span>
     <button class="ib" id="rPrev" title="Précédente (←)">←</button>
@@ -468,9 +491,8 @@ function card(s, i){
   c.style.setProperty('--i', i);
   c.innerHTML = `
     <div class="meta"><div class="ais">${aiPills(s)}</div>
-      ${state.view === 'read' || state.theme === 'all' ? `<span class="theme"><span class="dot" style="--c:${t.color}"></span>${t.label}</span>` : ''}
       ${s.importance >= 3 ? '<span class="hot">Important</span>' : ''}
-      <span class="time">${shortWhen(s)}</span></div>
+      ${state.view === 'read' || state.theme === 'all' ? `<span class="theme"><span class="dot" style="--c:${t.color}"></span>${t.label}</span>` : ''}</div>
     <div class="main"><div class="txt"><h3>${s.title}</h3><p class="what">${s.quoi}</p></div>
       ${s.img ? `<img class="thumb" loading="lazy" alt="" src="${s.img}" onerror="this.remove()">` : ''}</div>
     <div class="foot"><span class="st"><span class="sdot ${s.status}"></span>${STATUS[s.status]}</span><span>${sources(s)}</span>
@@ -489,14 +511,6 @@ function card(s, i){
 // Regroupe les variantes d'une même IA (ex. Gemini Live → Gemini).
 const FAMILY = {'Gemini Live':'Gemini', 'GPT Image':'ChatGPT', 'Apple Intelligence / Siri':'Apple', 'Veo / Flow':'Google Flow'};
 const family = s => { const n = aiName(s.ais[0], s); return FAMILY[n] || n; };
-function shortWhen(s){
-  const t = noTime(s) ? '' : fmtTime(new Date(s.date));
-  if (state.group === 'day' && state.view !== 'sources') return t;
-  const diff = dayDiff(s.date);
-  if (diff === 0) return t || 'Aujourd\'hui';
-  if (diff === 1) return 'Hier' + (t ? ' ' + t : '');
-  return new Date(s.date).toLocaleDateString('fr-FR', {day:'numeric', month:'short'});
-}
 const byStatusThenDate = (a, b) => ORDER.indexOf(a.status) - ORDER.indexOf(b.status) || new Date(b.date) - new Date(a.date);
 function section(feed, headHTML, items, animate, cls, id){
   const h = document.createElement('div'); h.className = 'day' + (cls ? ' ' + cls : ''); h.innerHTML = headHTML; if (id) h.id = id;
@@ -522,10 +536,11 @@ function render(animate){
     return;
   }
   if (state.group === 'ai') {
-    // Un bloc par IA : celle qui a le plus de news en premier.
+    // Un bloc par IA : Claude, ChatGPT, Gemini d'abord, puis les autres (celle qui a le plus de news avant).
+    const PRIO = ['Claude', 'ChatGPT', 'Gemini'], pr = k => PRIO.includes(k) ? PRIO.indexOf(k) : 99;
     const groups = new Map();
     list.forEach(s => { const k = family(s); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(s); });
-    const order = [...groups.entries()].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]));
+    const order = [...groups.entries()].sort((a, b) => pr(a[0]) - pr(b[0]) || b[1].length - a[1].length || a[0].localeCompare(b[0]));
     const idx = document.createElement('div'); idx.className = 'aindex';
     order.forEach(([k, items], i) => {
       const b = document.createElement('button'); b.innerHTML = `${k}<span class="n">${items.length}</span>`;
@@ -533,7 +548,21 @@ function render(animate){
       idx.appendChild(b);
     });
     feed.appendChild(idx);
-    order.forEach(([k, items], i) => section(feed, `${k}<span class="c">${items.length} news</span>`, items.sort(byStatusThenDate), animate, 'aih', 'ai-' + i));
+    order.forEach(([k, items], i) => {
+      const h = document.createElement('div'); h.className = 'day aih'; h.id = 'ai-' + i;
+      h.innerHTML = `${k}<span class="c">${items.length} news</span>`;
+      feed.appendChild(h);
+      // Mini tri par jour à l'intérieur du bloc
+      const days = new Map();
+      items.forEach(s => { const d = new Date(s.date).toDateString(); if (!days.has(d)) days.set(d, []); days.get(d).push(s); });
+      days.forEach(di => {
+        const [l, sub] = dayLabel(di[0].date);
+        const sd = document.createElement('div'); sd.className = 'subday'; sd.innerHTML = `${l}${sub ? `<span>${sub}</span>` : ''}`;
+        const g = document.createElement('div'); g.className = 'grid';
+        di.sort(byStatusThenDate).forEach(s => { const c = card(s, shown.length); shown.push(s); if (animate) c.classList.add('in'); g.appendChild(c); });
+        feed.append(sd, g);
+      });
+    });
     return;
   }
   const days = new Map();
@@ -592,9 +621,9 @@ function fillReader(){
   $('rPrev').disabled = rPos === 0; $('rNext').disabled = rPos === rList.length - 1;
   $('rBody').innerHTML = `
     ${s.img ? `<img class="r-img" alt="" src="${s.img}" onerror="this.remove()">` : ''}
+    <div class="r-info"><span class="sdot ${s.status}"></span>${STATUS[s.status]} · ${t.label} · ${when(s)} · ${sources(s)}${s.importance >= 3 ? ' · <span class="hot">Important</span>' : ''}</div>
     <div class="ais">${aiPills(s)}</div>
     <h2>${s.title}</h2>
-    <div class="r-info"><span class="sdot ${s.status}"></span>${STATUS[s.status]} · ${t.label} · ${when(s)} · ${sources(s)}${s.importance >= 3 ? ' · <span class="hot">Important</span>' : ''}</div>
     <div class="r-sec"><h4>Ce que ça fait</h4>${lines(s.quoi)}</div>
     <div class="r-sec"><h4>Ce que ça change pour toi</h4>${lines(s.change)}</div>
     <div class="ask" id="ask"></div>`;
@@ -618,9 +647,6 @@ function renderAsk(s){
       <div class="t">${SPARK} Plus de détails <span class="pending">Claude cherche…</span><span class="when">demandé à ${fmtTime(t)}</span></div>
       ${a.topics.length ? `<p><b>Tu as demandé :</b> ${a.topics.join(' · ')}</p>` : ''}
       ${a.q ? `<p><b>Ta question :</b> ${a.q.replace(/</g, '&lt;')}</p>` : ''}
-      <p>Claude relit ${s.n > 1 ? `les ${s.n} sources` : 'la source'} de cette news et cherche des infos récentes.</p>
-      <p>La réponse s'affichera ici dans quelques minutes, une phrase par ligne.</p>
-      <p style="color:var(--faint);font-size:12.5px">Démo : aucune demande n'est vraiment envoyée.</p>
       <div class="ask-row"><button class="btn" id="askCancel">Annuler la demande</button></div></div>`;
     $('askCancel').onclick = () => { delete ASKED[s.id]; ls.set('demoAsked', ASKED); renderAsk(s); };
     return;
@@ -735,6 +761,28 @@ run.onclick = () => {
   run.classList.add('busy');
   setTimeout(() => { run.classList.remove('busy'); toast('Mise à jour lancée, résultat dans ~8 min'); }, 1600);
 };
+
+// ---- Menu de gauche : ouvrir / fermer ----
+const root = document.documentElement.style;
+function setSide(off){ document.body.classList.toggle('side-off', off); ls.set('demoSideOff', off); }
+$('sideTg').onclick = () => setSide(!document.body.classList.contains('side-off'));
+setSide(ls.get('demoSideOff', false));
+
+// ---- Bords à glisser pour élargir (menu, Paramètres, lecture) ; double-clic = taille d'origine ----
+function resizer(el, cssVar, key, def, min, max, fromRight){
+  const apply = w => root.setProperty(cssVar, w + 'px');
+  const saved = ls.get(key, null); if (saved) apply(saved);
+  el.onpointerdown = e => {
+    e.preventDefault(); el.setPointerCapture(e.pointerId); el.classList.add('drag'); document.body.classList.add('resizing');
+    let w = null;
+    el.onpointermove = ev => { w = Math.round(Math.min(max(), Math.max(min, fromRight ? innerWidth - ev.clientX : ev.clientX))); apply(w); };
+    el.onpointerup = () => { el.onpointermove = el.onpointerup = null; el.classList.remove('drag'); document.body.classList.remove('resizing'); if (w) ls.set(key, w); };
+  };
+  el.ondblclick = () => { apply(def); ls.set(key, null); };
+}
+resizer($('sideRz'), '--side', 'demoSideW', 228, 180, () => 420, false);
+resizer($('sheetRz'), '--sheet-w', 'demoSheetW', 380, 340, () => Math.min(760, innerWidth - 120), true);
+resizer($('readerRz'), '--reader-w', 'demoReaderW', 600, 420, () => innerWidth - 120, true);
 
 renderNav();
 render(true);
