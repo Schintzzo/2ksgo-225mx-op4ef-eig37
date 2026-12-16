@@ -61,9 +61,11 @@ main{min-width:0;padding:20px clamp(12px,2vw,28px) 100px}
 .chips{display:none}
 
 /* ---------- Jours + grille ---------- */
-.day{display:flex;align-items:center;gap:10px;margin:22px 0 10px;font-size:12px;font-weight:600;color:var(--muted)}
-.day::after{content:"";flex:1;height:1px;background:var(--line)}
-.day span{color:var(--faint);font-weight:500}
+.day{display:flex;align-items:baseline;gap:10px;margin:28px 0 12px;font-size:15px;font-weight:650;letter-spacing:-.01em;color:var(--fg)}
+.day:first-of-type{margin-top:18px}
+.day::after{content:"";order:2;flex:1;height:1px;background:var(--line);align-self:center}
+.day span{color:var(--muted);font-size:13px;font-weight:500;letter-spacing:0}
+.day .c{order:3;font-size:12px;color:var(--faint);font-variant-numeric:tabular-nums}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:12px}
 .empty{color:var(--muted);padding:40px 0;text-align:center}
 
@@ -130,6 +132,7 @@ main{min-width:0;padding:20px clamp(12px,2vw,28px) 100px}
   .chips::-webkit-scrollbar{display:none}
   .chip{flex:0 0 auto;display:flex;align-items:center;gap:6px;height:30px;padding:0 11px;border-radius:99px;border:1px solid var(--line);background:var(--panel);color:var(--muted);font-size:13px;cursor:pointer}
   .chip.on{color:var(--bg);background:var(--fg);border-color:var(--fg)}
+  .chip .n{font-size:11.5px;opacity:.6;font-variant-numeric:tabular-nums}
 }
 @media (max-width:759px){
   .grid{grid-template-columns:1fr}
@@ -171,7 +174,40 @@ main{min-width:0;padding:20px clamp(12px,2vw,28px) 100px}
 @keyframes spin{to{transform:rotate(360deg)}}
 
 /* ---------- Toast Sonner (shadcn) ---------- */
+/* ---------- Bouton Lu / Non lu ---------- */
+.mark{margin-left:auto;display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 9px;border-radius:7px;border:1px solid var(--line);background:none;color:var(--muted);font-size:12px;font-weight:550;cursor:pointer;white-space:nowrap}
+.mark:hover{color:var(--fg);background:var(--hover)}
+.card.leaving{opacity:0;transform:scale(.97);filter:blur(4px);transition:opacity .25s,transform .25s,filter .25s}
+.r-foot{display:flex;gap:8px;padding:12px 14px;border-top:1px solid var(--line)}
+.r-foot .btn{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.r-foot .btn.done{color:var(--ok)}
+
+/* ---------- Réglages du panneau Paramètres ---------- */
+.s-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.set{padding:14px 0;border-bottom:1px solid var(--line);transition:opacity .2s}
+.set .row{padding:0;border:0}
+.set-h{font-weight:500}
+.set-h small{display:block;color:var(--muted);font-size:12.5px;font-weight:400}
+.sub-row{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13px;color:var(--muted)}
+.sheet select{height:32px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);padding:0 8px;font:inherit;font-size:13px}
+.hours{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;margin-top:10px}
+.hour{height:28px;padding:0;border-radius:6px;border:1px solid var(--line);background:none;color:var(--muted);font-size:12px;cursor:pointer;font-variant-numeric:tabular-nums}
+.hour:hover{color:var(--fg)}
+.hour[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg);font-weight:600}
+.dis{opacity:.4;pointer-events:none}
+.tl{display:grid;grid-template-columns:repeat(24,1fr);gap:2px;height:22px;margin-top:10px}
+.tl span{border-radius:3px;background:var(--line)}
+.tl .quiet{background:repeating-linear-gradient(45deg,var(--line) 0 3px,transparent 3px 6px)}
+.tl .on{background:color-mix(in srgb,var(--accent) 45%,transparent)}
+.tl .search{background:var(--accent)}
+.tl-l{display:flex;justify-content:space-between;font-size:11px;color:var(--faint);margin-top:4px;font-variant-numeric:tabular-nums}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:11.5px;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.toast{display:flex;align-items:center;gap:10px}
+.toast button{margin-left:auto;border:0;background:var(--hover);border-radius:7px;padding:4px 10px;font-size:12.5px;font-weight:600;cursor:pointer}
 .toasts{position:fixed;z-index:60;bottom:18px;left:50%;transform:translateX(-50%);display:grid;gap:8px;width:min(340px,92vw)}
+@media (min-width:760px){.toasts{left:24px;transform:none}}
+.open-reader .toasts{bottom:76px}
 .toast{background:var(--panel);border:1px solid var(--line);color:var(--fg);border-radius:11px;padding:11px 14px;box-shadow:0 10px 30px -10px #0008;font-weight:550;font-size:13.5px;animation:tin .4s cubic-bezier(.2,1.2,.4,1) both}
 .toast.out{animation:tout .3s ease both}
 @keyframes tin{from{opacity:0;transform:translateY(16px) scale(.95)}}
@@ -200,6 +236,8 @@ main{min-width:0;padding:20px clamp(12px,2vw,28px) 100px}
   <aside class="side">
     <h5>Thèmes</h5>
     <div id="themes"></div>
+    <h5>Ma lecture</h5>
+    <div id="readNav"></div>
   </aside>
   <main>
     <div class="top"><h1 id="title">Toutes les news</h1><span class="sum" id="sum"></span></div>
@@ -210,15 +248,39 @@ main{min-width:0;padding:20px clamp(12px,2vw,28px) 100px}
 
 <div class="scrim" id="scrim"></div>
 <div class="sheet" id="sheet">
-  <h2>Paramètres</h2>
-  <p class="sub">Aperçu du panneau, rien n'est enregistré.</p>
-  <div class="row"><div>Mises à jour automatiques<small>Toutes les 2 h + heures obligatoires</small></div><label class="sw"><input type="checkbox" checked><span></span></label></div>
-  <div class="row"><div>Recherche web par Claude<small>À 8 h, 12 h et 18 h</small></div><label class="sw"><input type="checkbox" checked><span></span></label></div>
-  <div class="row"><div>Pause de nuit<small>De 1 h à 8 h</small></div><label class="sw"><input type="checkbox" checked><span></span></label></div>
+  <div class="s-head"><h2>Paramètres</h2><button class="ib" id="close" title="Fermer (Échap)">✕</button></div>
+  <p class="sub">Aperçu : tes choix restent sur cet appareil, rien n'est envoyé.</p>
+
+  <section class="set">
+    <div class="row"><div>Mises à jour automatiques<small>Récupère les news et les résume</small></div><label class="sw"><input type="checkbox" id="sAuto"><span></span></label></div>
+    <div class="sub-row" data-dep="sAuto"><span>Fréquence</span><select id="sEvery"></select></div>
+  </section>
+
+  <section class="set" data-dep="sAuto">
+    <div class="set-h">Heures obligatoires<small>Toujours faites, même pendant la pause de nuit</small></div>
+    <div class="hours" id="sMandatory"></div>
+  </section>
+
+  <section class="set" data-dep="sAuto">
+    <div class="row"><div>Pause de nuit<small>Pas de mise à jour, sauf aux heures obligatoires</small></div><label class="sw"><input type="checkbox" id="sQuiet"><span></span></label></div>
+    <div class="sub-row" data-dep="sQuiet"><span>De</span><select id="sQs"></select><span>à</span><select id="sQe"></select></div>
+  </section>
+
+  <section class="set" data-dep="sAuto">
+    <div class="row"><div>Recherche web par Claude<small>Comptes X et sites sans flux RSS, aux heures choisies</small></div><label class="sw"><input type="checkbox" id="sSearch"><span></span></label></div>
+    <div class="hours" id="sSearchH" data-dep="sSearch"></div>
+  </section>
+
+  <section class="set">
+    <div class="set-h">Ta journée<small id="sCount"></small></div>
+    <div class="tl" id="sTl"></div>
+    <div class="tl-l"><span>0 h</span><span>6 h</span><span>12 h</span><span>18 h</span><span>23 h</span></div>
+    <div class="legend"><span><i style="background:color-mix(in srgb,var(--accent) 45%,transparent)"></i>Mise à jour</span><span><i style="background:var(--accent)"></i>+ recherche web</span><span><i style="background:repeating-linear-gradient(45deg,var(--line) 0 3px,transparent 3px 6px)"></i>Pause de nuit</span></div>
+  </section>
+
   <div class="actions">
     <button class="uv" id="run"><span class="ld"></span>Lancer maintenant</button>
     <button class="btn" id="save">Enregistrer</button>
-    <button class="btn" id="close" style="margin-left:auto">Fermer</button>
   </div>
 </div>
 
@@ -230,6 +292,7 @@ main{min-width:0;padding:20px clamp(12px,2vw,28px) 100px}
     <button class="ib" id="rClose" title="Fermer (Échap)">✕</button>
   </div>
   <div class="r-body" id="rBody"></div>
+  <div class="r-foot"><button class="btn" id="rMark"></button><button class="btn" id="rNext2">Suivante →</button></div>
 </div>
 
 <div class="toasts" id="toasts"></div>
@@ -241,44 +304,53 @@ const STATUS = {disponible:"Disponible", en_deploiement:"En déploiement", annon
 const ORDER = Object.keys(STATUS);
 // Les news « en test » ne sont pas affichées.
 const NEWS = DATA.stories.filter(s => ORDER.includes(s.status));
-const state = {theme:'all', q:''};
-let shown = [], pos = -1;
+const ls = {get:(k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, set:(k, v) => localStorage.setItem(k, JSON.stringify(v))};
+const READ = new Set(ls.get('demoRead', []));
+const saveRead = () => ls.set('demoRead', [...READ]);
+const state = {view:'feed', theme:'all', q:''};
+let shown = [], rList = [], rPos = -1;
 const $ = id => document.getElementById(id);
+const CHECK = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+const UNDO = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-15-6.7L3 13"/></svg>';
 // Certaines sources ne donnent que la date (minuit UTC) : on n'affiche pas d'heure.
 const noTime = s => /T00:00:00(\.000)?Z$/.test(s.date);
 const fmtTime = d => d.toLocaleTimeString('fr-FR', {hour:'2-digit', minute:'2-digit'});
 
-// ---- Filtres (barre latérale + pastilles mobile) ----
-const themes = [{id:'all', label:'Toutes les news', n:NEWS.length},
-  ...DATA.themes.map(t => ({id:t.id, label:t.label, color:t.color, n:NEWS.filter(s => s.theme === t.id).length})).filter(t => t.n)];
-function navButtons(box, items, cls){
-  box.innerHTML = '';
-  items.forEach(it => {
-    const b = document.createElement('button');
-    b.className = cls + (state.theme === it.id ? ' on' : '');
-    b.innerHTML = (it.color ? `<span class="dot" style="--c:${it.color}"></span>` : '') + it.label + (cls === 'nav' ? `<span class="n">${it.n}</span>` : '');
-    b.onclick = () => { state.theme = it.id; renderNav(); render(true); };
-    if (it.id === 'all' && cls === 'nav') b.classList.add('all');
-    box.appendChild(b);
-    if (it.id === 'all' && cls === 'nav') { const sep = document.createElement('div'); sep.className = 'nav-sep'; box.appendChild(sep); }
-  });
-}
+// ---- Barre latérale + pastilles mobile ----
 function renderNav(){
-  navButtons($('themes'), themes, 'nav');
-  navButtons($('chips'), themes.map(t => t.id === 'all' ? {...t, label:'Tout'} : t), 'chip');
+  const unread = NEWS.filter(s => !READ.has(s.id));
+  const items = [{id:'all', label:'Toutes les news', n:unread.length},
+    ...DATA.themes.map(t => ({id:t.id, label:t.label, color:t.color, n:unread.filter(s => s.theme === t.id).length})).filter(t => t.n)];
+  const readItem = {id:'read', label:'Lues', n:READ.size, icon:CHECK};
+  const isOn = it => it.id === 'read' ? state.view === 'read' : state.view === 'feed' && state.theme === it.id;
+  const go = it => { if (it.id === 'read') state.view = 'read'; else { state.view = 'feed'; state.theme = it.id; } renderNav(); render(true); };
+  const btn = (it, cls) => {
+    const b = document.createElement('button');
+    b.className = cls + (isOn(it) ? ' on' : '');
+    b.innerHTML = (it.color ? `<span class="dot" style="--c:${it.color}"></span>` : it.icon || '') + (cls === 'chip' && it.id === 'all' ? 'Tout' : it.label) + `<span class="n">${it.n}</span>`;
+    b.onclick = () => go(it);
+    return b;
+  };
+  const side = $('themes'); side.innerHTML = '';
+  items.forEach(it => { side.appendChild(btn(it, 'nav')); if (it.id === 'all') { const s = document.createElement('div'); s.className = 'nav-sep'; side.appendChild(s); } });
+  $('readNav').replaceChildren(btn(readItem, 'nav'));
+  $('chips').replaceChildren(...items.map(it => btn(it, 'chip')), btn(readItem, 'chip'));
 }
 
 // ---- Dates et texte ----
 const latest = new Date(Math.max(...NEWS.map(s => +new Date(s.date))));
 $('updated').textContent = 'Mis à jour à ' + fmtTime(latest);
-function when(iso, long){
-  const d = new Date(iso), a = new Date(latest), b = new Date(d);
-  a.setHours(0,0,0,0); b.setHours(0,0,0,0);
-  const diff = Math.round((a - b) / 864e5);
-  if (/T00:00:00(\.000)?Z$/.test(iso)) return diff === 0 ? 'Aujourd\'hui' : diff === 1 ? 'Hier' : d.toLocaleDateString('fr-FR', {weekday:'long', day:'numeric', month:'long'});
-  if (diff === 0) return (long ? 'Aujourd\'hui à ' : '') + fmtTime(d);
-  if (diff === 1) return 'Hier' + (long ? ' à ' : ' ') + fmtTime(d);
-  return d.toLocaleDateString('fr-FR', long ? {weekday:'long', day:'numeric', month:'long'} : {day:'numeric', month:'short'});
+function dayDiff(iso){ const a = new Date(latest), b = new Date(iso); a.setHours(0,0,0,0); b.setHours(0,0,0,0); return Math.round((a - b) / 864e5); }
+const longDate = iso => new Date(iso).toLocaleDateString('fr-FR', {weekday:'long', day:'numeric', month:'long'});
+function dayLabel(iso){
+  const diff = dayDiff(iso), long = longDate(iso);
+  if (diff === 0) return ['Aujourd\'hui', long];
+  if (diff === 1) return ['Hier', long];
+  return [long.charAt(0).toUpperCase() + long.slice(1), ''];
+}
+function when(s){
+  const diff = dayDiff(s.date), t = noTime(s) ? '' : ' à ' + fmtTime(new Date(s.date));
+  return (diff === 0 ? 'Aujourd\'hui' : diff === 1 ? 'Hier' : longDate(s.date)) + t;
 }
 // Une ligne par phrase.
 const lines = txt => txt.split(/(?<=[.!?…])\s+(?=[A-ZÀ-ÖØ-Þ«"(0-9])/).map(p => `<p>${p}</p>`).join('');
@@ -292,23 +364,34 @@ const aiName = (a, s) => a !== 'Autre' ? a : ((BRANDS.find(([, re]) => re.test(s
 const aiPills = s => [...new Set(s.ais.map(a => aiName(a, s)))].map(a => `<span class="ai">${a}</span>`).join('');
 const sources = s => `${s.n} source${s.n > 1 ? 's' : ''}${s.off ? ' · officielle' : ''}`;
 
+// ---- Lu / Non lu ----
+function setRead(s, val, card){
+  val ? READ.add(s.id) : READ.delete(s.id); saveRead();
+  const done = () => { renderNav(); render(false); if (document.body.classList.contains('open-reader')) fillReader(); };
+  if (card) { card.classList.add('leaving'); setTimeout(done, 250); } else done();
+  toast(val ? 'Ajoutée aux news lues' : 'Remise dans les news à lire', {label:'Annuler', fn:() => setRead(s, !val)});
+}
+
 // ---- Cartes ----
 function card(s, i){
   const t = TH[s.theme] || {color:'#888', label:s.theme};
+  const isRead = READ.has(s.id);
   const c = document.createElement('article');
   c.className = 'card';
   c.tabIndex = 0;
   c.style.setProperty('--i', i);
   c.innerHTML = `
     <div class="meta"><div class="ais">${aiPills(s)}</div>
-      ${state.theme === 'all' ? `<span class="theme"><span class="dot" style="--c:${t.color}"></span>${t.label}</span>` : ''}
+      ${state.view === 'read' || state.theme === 'all' ? `<span class="theme"><span class="dot" style="--c:${t.color}"></span>${t.label}</span>` : ''}
       ${s.importance >= 3 ? '<span class="hot">Important</span>' : ''}
       ${noTime(s) ? '' : `<span class="time">${fmtTime(new Date(s.date))}</span>`}</div>
     <div class="main"><div class="txt"><h3>${s.title}</h3><p class="what">${s.quoi}</p></div>
       ${s.img ? `<img class="thumb" loading="lazy" alt="" src="${s.img}" onerror="this.remove()">` : ''}</div>
-    <div class="foot"><span class="st"><span class="sdot ${s.status}"></span>${STATUS[s.status]}</span><span>${sources(s)}</span><span class="read">Lire →</span></div>`;
+    <div class="foot"><span class="st"><span class="sdot ${s.status}"></span>${STATUS[s.status]}</span><span>${sources(s)}</span>
+      <button class="mark" title="${isRead ? 'Remettre dans les news à lire' : 'Marquer comme lue'}">${isRead ? UNDO + 'Non lu' : CHECK + 'Lu'}</button></div>`;
+  c.querySelector('.mark').onclick = e => { e.stopPropagation(); setRead(s, !isRead, c); };
   c.onclick = () => openReader(i);
-  c.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openReader(i); } };
+  c.onkeydown = e => { if (e.target === c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openReader(i); } };
   c.addEventListener('pointermove', e => {
     const r = c.getBoundingClientRect();
     c.style.setProperty('--x', (e.clientX - r.left) + 'px'); c.style.setProperty('--y', (e.clientY - r.top) + 'px');
@@ -317,32 +400,27 @@ function card(s, i){
 }
 
 // ---- Fil : groupé par jour ; dans chaque jour, « Disponible » d'abord puis « En déploiement » ----
-function dayLabel(iso){
-  const d = new Date(iso), a = new Date(latest), b = new Date(d);
-  a.setHours(0,0,0,0); b.setHours(0,0,0,0);
-  const diff = Math.round((a - b) / 864e5);
-  const long = d.toLocaleDateString('fr-FR', {weekday:'long', day:'numeric', month:'long'});
-  if (diff === 0) return ['Aujourd\'hui', long];
-  if (diff === 1) return ['Hier', long];
-  return [long.charAt(0).toUpperCase() + long.slice(1), ''];
-}
 function render(animate){
   const q = state.q.trim().toLowerCase();
+  const reading = state.view === 'read';
   const list = NEWS.filter(s =>
-    (state.theme === 'all' || s.theme === state.theme) &&
+    (reading ? READ.has(s.id) : !READ.has(s.id) && (state.theme === 'all' || s.theme === state.theme)) &&
     (!q || (s.title + ' ' + s.quoi + ' ' + s.ais.join(' ')).toLowerCase().includes(q)))
     .sort((a, b) => new Date(b.date) - new Date(a.date));
-  $('title').textContent = state.theme === 'all' ? 'Toutes les news' : TH[state.theme].label;
+  $('title').textContent = reading ? 'News lues' : state.theme === 'all' ? 'Toutes les news' : TH[state.theme].label;
   $('sum').textContent = list.length + ' news';
   const feed = $('feed'); feed.innerHTML = ''; shown = [];
-  if (!list.length) { feed.innerHTML = '<div class="empty">Aucune news ne correspond.</div>'; return; }
+  if (!list.length) {
+    feed.innerHTML = `<div class="empty">${q ? 'Aucune news ne correspond.' : reading ? 'Aucune news lue pour l\'instant. Clique sur « ✓ Lu » sur une carte.' : 'Tout est lu 🎉'}</div>`;
+    return;
+  }
   const days = new Map();
   list.forEach(s => { const k = new Date(s.date).toDateString(); if (!days.has(k)) days.set(k, []); days.get(k).push(s); });
   days.forEach(items => {
     items.sort((a, b) => ORDER.indexOf(a.status) - ORDER.indexOf(b.status) || new Date(b.date) - new Date(a.date));
     const [l, sub] = dayLabel(items[0].date);
     const h = document.createElement('div'); h.className = 'day';
-    h.innerHTML = `${l}${sub ? ` <span class="n">${sub}</span>` : ''}`;
+    h.innerHTML = `${l}${sub ? ` <span class="n">${sub}</span>` : ''}<span class="c">${items.length}</span>`;
     const g = document.createElement('div'); g.className = 'grid';
     items.forEach(s => { const c = card(s, shown.length); shown.push(s); if (animate) c.classList.add('in'); g.appendChild(c); });
     feed.append(h, g);
@@ -352,48 +430,102 @@ const q = $('q');
 q.oninput = () => { state.q = q.value; $('search').classList.toggle('has', !!q.value); render(false); };
 $('qClr').onclick = () => { q.value = ''; q.oninput(); q.focus(); };
 addEventListener('keydown', e => {
-  if (e.key === '/' && document.activeElement !== q) { e.preventDefault(); q.focus(); }
+  if (e.key === '/' && document.activeElement !== q && !document.body.matches('.open-sheet,.open-reader')) { e.preventDefault(); q.focus(); }
   if (e.key === 'Escape' && document.activeElement === q) { q.value ? $('qClr').click() : q.blur(); }
 });
 
 // ---- Lecture d'une news ----
-function openReader(i){
-  pos = i; const s = shown[i], t = TH[s.theme] || {color:'#888', label:s.theme};
-  $('rPos').textContent = `${i + 1} / ${shown.length}`;
-  $('rPrev').disabled = i === 0; $('rNext').disabled = i === shown.length - 1;
+function openReader(i){ rList = shown.slice(); rPos = i; fillReader(); $('rBody').scrollTop = 0; document.body.classList.add('open-reader'); }
+function fillReader(){
+  const s = rList[rPos]; if (!s) return;
+  const t = TH[s.theme] || {color:'#888', label:s.theme}, isRead = READ.has(s.id);
+  $('rPos').textContent = `${rPos + 1} / ${rList.length}`;
+  $('rPrev').disabled = rPos === 0; $('rNext').disabled = rPos === rList.length - 1;
   $('rBody').innerHTML = `
     ${s.img ? `<img class="r-img" alt="" src="${s.img}" onerror="this.remove()">` : ''}
     <div class="ais">${aiPills(s)}</div>
     <h2>${s.title}</h2>
-    <div class="r-info"><span class="sdot ${s.status}"></span>${STATUS[s.status]} · ${t.label} · ${when(s.date, true)} · ${sources(s)}${s.importance >= 3 ? ' · <span class="hot">Important</span>' : ''}</div>
+    <div class="r-info"><span class="sdot ${s.status}"></span>${STATUS[s.status]} · ${t.label} · ${when(s)} · ${sources(s)}${s.importance >= 3 ? ' · <span class="hot">Important</span>' : ''}</div>
     <div class="r-sec"><h4>Ce que ça fait</h4>${lines(s.quoi)}</div>
     <div class="r-sec"><h4>Ce que ça change pour toi</h4>${lines(s.change)}</div>`;
-  $('rBody').scrollTop = 0;
-  document.body.classList.add('open-reader');
+  const m = $('rMark');
+  m.innerHTML = isRead ? UNDO + 'Marquer comme non lue' : CHECK + 'Marquer comme lue';
+  m.onclick = () => setRead(s, !isRead);
+  $('rNext2').disabled = rPos === rList.length - 1;
 }
+const go = d => { const n = rPos + d; if (n >= 0 && n < rList.length) { rPos = n; fillReader(); $('rBody').scrollTop = 0; } };
 const closeAll = () => document.body.classList.remove('open-reader', 'open-sheet');
-$('rPrev').onclick = () => pos > 0 && openReader(pos - 1);
-$('rNext').onclick = () => pos < shown.length - 1 && openReader(pos + 1);
+$('rPrev').onclick = () => go(-1);
+$('rNext').onclick = $('rNext2').onclick = () => go(1);
 $('rClose').onclick = closeAll;
 
-// ---- Paramètres ----
-$('openSettings').onclick = () => document.body.classList.add('open-sheet');
+// ---- Paramètres (mêmes règles que la vraie app : schedule-core.js) ----
+const DEFAULTS = {autoUpdates:true, autoSearch:true, everyHours:2, quietOn:true, quietStart:1, quietEnd:8, mandatoryHours:[8,12,17,18,19], searchHours:[8,12,18]};
+let S = {...DEFAULTS, ...ls.get('demoSettings', {})};
+const EVERY = [1,2,3,4,6,8,12,24];
+$('sEvery').replaceChildren(...EVERY.map(h => new Option(h === 1 ? 'Toutes les heures' : h === 24 ? 'Une fois par jour' : `Toutes les ${h} h`, h)));
+['sQs','sQe'].forEach(id => $(id).replaceChildren(...Array.from({length:24}, (_, h) => new Option(`${h} h`, h))));
+function hourGrid(box, key){
+  box.replaceChildren(...Array.from({length:24}, (_, h) => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'hour'; b.textContent = h; b.title = `${h} h`;
+    b.setAttribute('aria-pressed', S[key].includes(h));
+    b.onclick = () => { S[key] = S[key].includes(h) ? S[key].filter(x => x !== h) : [...S[key], h].sort((a, b) => a - b); b.setAttribute('aria-pressed', S[key].includes(h)); preview(); };
+    return b;
+  }));
+}
+const isQuiet = h => S.quietOn && S.quietStart !== S.quietEnd && (S.quietStart < S.quietEnd ? h >= S.quietStart && h < S.quietEnd : h >= S.quietStart || h < S.quietEnd);
+function runHours(){
+  if (!S.autoUpdates) return [];
+  const set = new Set(S.mandatoryHours);
+  for (let h = 0; h < 24; h += S.everyHours) if (!isQuiet(h)) set.add(h);
+  if (S.autoSearch) S.searchHours.forEach(h => set.add(h));
+  return [...set].sort((a, b) => a - b);
+}
+function preview(){
+  const run = runHours(), search = S.autoUpdates && S.autoSearch ? S.searchHours : [];
+  $('sTl').replaceChildren(...Array.from({length:24}, (_, h) => {
+    const c = document.createElement('span');
+    c.className = search.includes(h) ? 'search' : run.includes(h) ? 'on' : isQuiet(h) ? 'quiet' : '';
+    c.title = `${h} h${search.includes(h) ? ' : mise à jour + recherche web' : run.includes(h) ? ' : mise à jour' : isQuiet(h) ? ' : pause de nuit' : ''}`;
+    return c;
+  }));
+  $('sCount').textContent = run.length ? `${run.length} mises à jour par jour, dont ${search.length} avec recherche web` : 'Aucune mise à jour automatique';
+  document.querySelectorAll('#sheet [data-dep]').forEach(el => el.classList.toggle('dis', !$(el.dataset.dep).checked));
+}
+function fillSettings(){
+  $('sAuto').checked = S.autoUpdates; $('sEvery').value = S.everyHours;
+  $('sQuiet').checked = S.quietOn; $('sQs').value = S.quietStart; $('sQe').value = S.quietEnd;
+  $('sSearch').checked = S.autoSearch;
+  hourGrid($('sMandatory'), 'mandatoryHours'); hourGrid($('sSearchH'), 'searchHours');
+  preview();
+}
+$('sAuto').onchange = e => { S.autoUpdates = e.target.checked; preview(); };
+$('sSearch').onchange = e => { S.autoSearch = e.target.checked; preview(); };
+$('sQuiet').onchange = e => { S.quietOn = e.target.checked; preview(); };
+$('sEvery').onchange = e => { S.everyHours = +e.target.value; preview(); };
+$('sQs').onchange = e => { S.quietStart = +e.target.value; preview(); };
+$('sQe').onchange = e => { S.quietEnd = +e.target.value; preview(); };
+$('openSettings').onclick = () => { S = {...DEFAULTS, ...ls.get('demoSettings', {})}; fillSettings(); document.body.classList.add('open-sheet'); };
 $('close').onclick = $('scrim').onclick = closeAll;
+$('save').onclick = () => { ls.set('demoSettings', S); toast('✓ Paramètres enregistrés'); };
 addEventListener('keydown', e => {
   if (e.key === 'Escape') closeAll();
   if (document.body.classList.contains('open-reader')) {
-    if (e.key === 'ArrowLeft') $('rPrev').click();
-    if (e.key === 'ArrowRight') $('rNext').click();
+    if (e.key === 'ArrowLeft') go(-1);
+    if (e.key === 'ArrowRight') go(1);
   }
 });
 
-// ---- Toasts ----
-function toast(msg){
-  const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg;
-  $('toasts').appendChild(t);
-  setTimeout(() => { t.classList.add('out'); setTimeout(() => t.remove(), 300); }, 2400);
+// ---- Toasts (avec bouton « Annuler » si besoin) ----
+function toast(msg, action){
+  const box = $('toasts');
+  if (action) box.querySelectorAll('.toast.act').forEach(t => t.remove());
+  const t = document.createElement('div'); t.className = 'toast' + (action ? ' act' : ''); t.textContent = msg;
+  const hide = () => { t.classList.add('out'); setTimeout(() => t.remove(), 300); };
+  if (action) { const b = document.createElement('button'); b.textContent = action.label; b.onclick = () => { hide(); action.fn(); }; t.appendChild(b); }
+  box.appendChild(t);
+  setTimeout(hide, action ? 4000 : 2400);
 }
-$('save').onclick = () => toast('✓ Paramètres enregistrés');
 $('refresh').onclick = () => { render(true); toast('↻ Actualisé · ' + NEWS.length + ' news'); };
 const run = $('run');
 run.onclick = () => {
