@@ -59,7 +59,12 @@ jobs:
           SEARCH_HOURS: ${{ vars.SEARCH_HOURS }}
           CLAUDE_MODEL: ${{ vars.CLAUDE_MODEL }}
           WEEKLY_CAP_USD: ${{ vars.WEEKLY_CAP_USD || '12' }}
-        run: node scripts/update.mjs
+        run: |
+          if [ -z "$CLAUDE_CODE_OAUTH_TOKEN" ]; then
+            echo "::warning::Secret CLAUDE_CODE_OAUTH_TOKEN absent : ajoute-le (Settings → Secrets → Actions) pour activer la veille."
+            exit 0
+          fi
+          node scripts/update.mjs
 
       - name: Publier les nouvelles news
         if: steps.when.outputs.run == 'true'
