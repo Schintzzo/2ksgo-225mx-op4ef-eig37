@@ -444,3 +444,15 @@ header .logo{width:calc(var(--head) * .46);height:calc(var(--head) * .46);font-s
 .r-src a svg{color:var(--faint)}
 .facts dd p{margin:0 0 6px}
 .facts dd p:last-child{margin:0}
+.ask.has .ask-btn{margin-top:12px}
+.ask-ans+.ask-ans{margin-top:10px}
+.ask-ans{background:color-mix(in srgb,var(--accent) 5%,var(--card));border-color:color-mix(in srgb,var(--accent) 25%,var(--line))}
+.ask-ans .t svg{color:var(--accent)}
+.ask-ans .asked{font-size:12.5px;color:var(--faint)}
+.ask-ans .ans p{color:var(--fg);font-size:14.5px;line-height:1.6;margin:0 0 8px}
+.ask-ans .links{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ask-ans .links a{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 10px;border-radius:7px;border:1px solid var(--line);background:var(--card);color:var(--fg);text-decoration:none;font-size:12.5px;font-weight:550}
+.ask-ans .links a:hover{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 55%,var(--line))}
+.ask-ans.wait{background:var(--card);border-style:dashed;border-color:var(--line)}
+.ask-ans.wait .hint{margin:4px 0 0}
+.ask-ans.err{background:var(--card);border-color:var(--line)}

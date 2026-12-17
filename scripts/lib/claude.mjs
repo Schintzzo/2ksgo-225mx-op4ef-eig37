@@ -83,3 +83,15 @@ export async function webSearchJSON({ system, user, schema }) {
 }
 
 export const estimateCost = () => usage.costEquivUsd;
+
+/** « Demander plus de détails » depuis l'appli : Claude peut ouvrir les sources et chercher sur le web. */
+export async function detailsJSON({ system, user, schema }) {
+  const model = process.env.MODEL_DETAILS || process.env.CLAUDE_MODEL || "sonnet";
+  const args = [
+    ...BASE, "--model", model, "--effort", "medium",
+    "--tools", "WebSearch,WebFetch", "--allowedTools", "WebSearch", "WebFetch",
+    "--system-prompt", system, "--json-schema", JSON.stringify(schema),
+  ];
+  const res = await runClaude(args, user, 8 * 60 * 1000);
+  return res.structured_output ?? JSON.parse(res.result);
+}

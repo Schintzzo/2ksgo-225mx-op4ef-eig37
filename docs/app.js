@@ -1,5 +1,5 @@
 // Veille IA : fil des news, lecture, favoris / lues, filtres, onglet Sources.
-import { initSettings, ls, repo, connected, readJson, updateJson } from "./settings.js";
+import { initSettings, ls, gh, repo, connected, readJson, updateJson } from "./settings.js";
 import { normalizeSettings, runHours } from "./schedule-core.js";
 
 const DATA_URL = "data/news.json";
@@ -437,34 +437,94 @@ function fillReader() {
 }
 
 // ---------- Demander plus de détails ----------
-// Ouvre une nouvelle conversation sur claude.ai, déjà remplie avec la news, ses sources et ta question.
+// La demande lance le workflow « details.yml » sur GitHub (avec l'abonnement Claude). Claude relit la news et ses
+// sources, puis la réponse est ajoutée à docs/data/details.json. L'appli la récupère toute seule (1 à 3 minutes).
 const TOPICS = ["Disponible en France ?", "Prix / abonnement", "Comment l'essayer", "Comparer avec les autres IA", "Plus de contexte"];
+const DETAILS_PATH = "docs/data/details.json";
+const PENDING = ls.get("asked", {}); // { idDeLaNews: [{ rid, topics, question, at }] }
+let DETAILS = ls.get("detailsCache", {});
+const savePending = () => ls.set("asked", PENDING);
+let pollTimer = null;
+async function fetchDetails() {
+  try {
+    DETAILS = connected() ? (await readJson(DETAILS_PATH)).json : await (await fetch(`data/details.json?t=${Date.now()}`, { cache: "no-store" })).json();
+    ls.set("detailsCache", DETAILS);
+  } catch { /* on garde la dernière version connue */ }
+  for (const [id, list] of Object.entries(PENDING)) {
+    const done = new Set((DETAILS[id] ?? []).map((d) => d.rid));
+    const keep = [];
+    for (const p of list) {
+      if (done.has(p.rid)) {
+        const st = NEWS.find((x) => x.id === id);
+        toast(`✓ Claude a répondu${st ? ` : ${st.title.slice(0, 50)}${st.title.length > 50 ? "…" : ""}` : ""}`, st ? { label: "Voir", fn: () => openReader(0, [st]) } : undefined);
+      } else if (Date.now() - p.at > 20 * 60e3) toast("Une demande à Claude n'a pas abouti. Tu peux la refaire.");
+      else keep.push(p);
+    }
+    if (keep.length) PENDING[id] = keep; else delete PENDING[id];
+  }
+  savePending();
+  const cur = rList[rPos];
+  if (cur && document.body.classList.contains("open-reader") && $("askCards")) renderCards(cur);
+}
+function schedulePoll() {
+  clearTimeout(pollTimer);
+  if (Object.keys(PENDING).length) pollTimer = setTimeout(async () => { await fetchDetails(); schedulePoll(); }, 10000);
+}
+const fmtAt = (iso) => (dayDiff(iso) <= 0 ? "à " + fmtTime(new Date(iso)) : when({ date: iso }).replace(/^./, (c) => c.toLowerCase()));
+const asked = (d) => [d.topics?.length ? d.topics.map(esc).join(" · ") : "", d.question ? `« ${esc(d.question)} »` : ""].filter(Boolean).join(" · ");
+function cardsHtml(s) {
+  const answers = DETAILS[s.id] ?? [], pending = PENDING[s.id] ?? [];
+  return answers.map((d) => `<div class="ask-ans${d.error ? " err" : ""}">
+      <div class="t">${SPARK} ${d.error ? "Pas de réponse" : "Réponse de Claude"}<span class="when">${fmtAt(d.at)}</span></div>
+      ${asked(d) ? `<p class="asked">Tu as demandé : ${asked(d)}</p>` : ""}
+      ${d.error ? `<p>${esc(d.error)}</p>` : `<div class="ans">${lines(d.answer ?? "")}</div>`}
+      ${d.sources?.length ? `<div class="links">${d.sources.filter((x) => /^https?:\/\//.test(x.url)).map((x) => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>`).join("")}</div>` : ""}
+    </div>`).join("") + pending.map((p) => `<div class="ask-ans wait">
+      <div class="t">${SPARK} <span class="pending">Claude cherche…</span><span class="when">demandé ${fmtAt(new Date(p.at).toISOString())}</span></div>
+      ${asked(p) ? `<p class="asked">Tu as demandé : ${asked(p)}</p>` : ""}
+      <p class="hint">La réponse arrive en général en 1 à 3 minutes. Tu peux continuer à lire, elle s'affichera ici.</p>
+    </div>`).join("");
+}
+// Met à jour les réponses sans toucher à la question en cours d'écriture.
+function renderCards(s) {
+  const has = !!((DETAILS[s.id] ?? []).length || (PENDING[s.id] ?? []).length);
+  $("askCards").innerHTML = cardsHtml(s);
+  $("askBtn").innerHTML = `${SPARK} ${has ? "Poser une autre question" : "Demander plus de détails"}`;
+  $("ask").classList.toggle("has", has);
+}
 function renderAsk(s) {
   const box = $("ask");
-  box.innerHTML = `<button class="ask-btn" id="askBtn">${SPARK} Demander plus de détails</button>
+  box.classList.remove("open");
+  box.innerHTML = `<div id="askCards"></div><button class="ask-btn" id="askBtn"></button>
     <div class="ask-box"><h4>${SPARK} Demander plus de détails</h4>
-      <p class="hint">Choisis ce qui t'intéresse, ou pose ta propre question. Claude s'ouvre dans un nouvel onglet avec la news et ses sources.</p>
+      <p class="hint">Choisis ce qui t'intéresse, ou pose ta propre question. Claude relit la news et ses sources, puis sa réponse s'affiche ici.</p>
       <div class="topics">${TOPICS.map((t) => `<button class="topic" aria-pressed="false">${esc(t)}</button>`).join("")}</div>
-      <textarea id="askQ" placeholder="Ta question (facultatif) : « Est-ce que ça marche sur Android ? »"></textarea>
-      <div class="ask-row"><button class="uv" id="askSend">Demander à Claude</button><button class="btn" id="askClose">Annuler</button></div>
+      <textarea id="askQ" maxlength="800" placeholder="Ta question (facultatif) : « Est-ce que ça marche sur Android ? »"></textarea>
+      <div class="ask-row"><button class="uv" id="askSend"><span class="ld"></span>Envoyer à Claude</button><button class="btn" id="askClose">Annuler</button></div>
     </div>`;
-  $("askBtn").onclick = () => { box.classList.add("open"); box.scrollIntoView({ behavior: "smooth", block: "nearest" }); };
+  renderCards(s);
+  $("askBtn").onclick = () => { box.classList.add("open"); $("askQ").focus({ preventScroll: true }); box.querySelector(".ask-box").scrollIntoView({ behavior: "smooth", block: "nearest" }); };
   $("askClose").onclick = () => box.classList.remove("open");
   box.querySelectorAll(".topic").forEach((b) => (b.onclick = () => b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true")));
-  $("askSend").onclick = () => {
-    const topics = [...box.querySelectorAll(".topic[aria-pressed=true]")].map((b) => b.textContent), qq = $("askQ").value.trim();
-    if (!topics.length && !qq) { toast("Choisis un sujet ou écris ta question"); return; }
-    const prompt = [
-      `Voici une nouveauté IA : « ${s.title} ».`,
-      `Résumé : ${s.quoi}`,
-      s.srcs.length ? `Sources : ${s.srcs.map((x) => x.url).join(" ")}` : "",
-      "",
-      "Peux-tu me donner plus de détails, en français et simplement, en vérifiant les sources ?",
-      topics.length ? `Ce qui m'intéresse : ${topics.join(", ")}.` : "",
-      qq ? `Ma question : ${qq}` : "",
-    ].filter((l, i, a) => l || a[i - 1]).join("\n");
-    window.open("https://claude.ai/new?q=" + encodeURIComponent(prompt), "_blank", "noopener");
-    box.classList.remove("open");
+  $("askSend").onclick = async () => {
+    const topics = [...box.querySelectorAll(".topic[aria-pressed=true]")].map((b) => b.textContent), question = $("askQ").value.trim();
+    if (!topics.length && !question) { toast("Choisis un sujet ou écris ta question"); return; }
+    if (!connected()) { $("openSettings").click(); settings.openGh(); toast("Connecte d'abord GitHub pour demander à Claude"); return; }
+    const btn = $("askSend"); if (btn.classList.contains("busy")) return;
+    btn.classList.add("busy");
+    const rid = Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+    try {
+      await gh("/actions/workflows/details.yml/dispatches", {
+        method: "POST",
+        body: JSON.stringify({ ref: "main", inputs: { story_id: s.id, request_id: rid, topics: topics.join("|"), question } }),
+      });
+      (PENDING[s.id] ??= []).push({ rid, topics, question, at: Date.now() });
+      savePending(); schedulePoll(); renderAsk(s);
+      toast("Demande envoyée à Claude, réponse dans 1 à 3 minutes");
+    } catch (e) {
+      btn.classList.remove("busy");
+      toast(e.status === 404 ? "Échec : le jeton GitHub doit avoir le droit « Actions »" : `Échec : ${e.message}`);
+    }
   };
 }
 const go = (d) => { const n = rPos + d; if (n >= 0 && n < rList.length) { rPos = n; fillReader(); $("rBody").scrollTop = 0; history.replaceState(null, "", "#" + rList[rPos].id); } };
@@ -538,8 +598,9 @@ const settings = initSettings({
 });
 $("refresh").onclick = () => { load({ fresh: true, quiet: false }); loadSources(); };
 // Recharge à chaque retour sur l'appli (iPhone : appli rouverte depuis l'écran d'accueil)
-document.addEventListener("visibilitychange", () => document.visibilityState === "visible" && DATA && load({ fresh: true }));
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && DATA) { load({ fresh: true }); fetchDetails().then(schedulePoll); } });
 fetch(`data/settings.json?t=${Date.now()}`, { cache: "no-store" }).then((r) => r.json()).then((j) => { S = normalizeSettings(j); ls.set("settingsCache", S); if (state.view === "sources") render(false); }).catch(() => {});
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
 load({ fresh: true });
 loadSources();
+fetchDetails().then(schedulePoll);

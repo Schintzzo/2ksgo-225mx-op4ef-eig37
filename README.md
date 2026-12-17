@@ -34,6 +34,7 @@ Un passage sans nouvel article ne consomme rien. Un garde-fou suspend la recherc
 | Ton et critères des résumés / du tri | `scripts/lib/prompts.mjs` |
 | Modèles | variables GitHub `MODEL_TRIAGE` (défaut `sonnet`), `MODEL_SUMMARY` et `MODEL_SEARCH` (défaut `haiku`), ou `CLAUDE_MODEL` pour tout |
 | Heures, fréquence, pause de nuit, arrêt des recherches, garde-fou | dans l'appli : ⚙︎ Paramètres (enregistré dans `docs/data/settings.json`) |
+| « Demander plus de détails » sur une news | dans l'appli : Claude répond en 1 à 3 min via `.github/workflows/details.yml` (réponses dans `docs/data/details.json`, modèle : variable `MODEL_DETAILS`, défaut `sonnet`) |
 
 ## Mise en ligne (une seule fois)
 

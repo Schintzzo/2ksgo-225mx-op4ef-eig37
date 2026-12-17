@@ -1,0 +1,66 @@
+name: Plus de détails sur une news
+
+# Lancé depuis l'appli (« Demander plus de détails ») : Claude relit la news et ses sources,
+# puis la réponse est ajoutée à docs/data/details.json, que l'appli affiche dans la fiche.
+on:
+  workflow_dispatch:
+    inputs:
+      story_id:
+        description: "Identifiant de la news"
+        required: true
+        type: string
+      request_id:
+        description: "Identifiant de la demande (créé par l'appli)"
+        required: true
+        type: string
+      topics:
+        description: "Sujets choisis, séparés par |"
+        required: false
+        type: string
+        default: ""
+      question:
+        description: "Question libre"
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: veille-ia-details
+  cancel-in-progress: false
+
+jobs:
+  details:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Installer Claude Code
+        run: npm install -g @anthropic-ai/claude-code
+
+      - name: Demander à Claude (avec l'abonnement Claude)
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          STORY_ID: ${{ inputs.story_id }}
+          REQUEST_ID: ${{ inputs.request_id }}
+          TOPICS: ${{ inputs.topics }}
+          QUESTION: ${{ inputs.question }}
+          MODEL_DETAILS: ${{ vars.MODEL_DETAILS }}
+          CLAUDE_MODEL: ${{ vars.CLAUDE_MODEL }}
+        run: node scripts/details.mjs
+
+      - name: Publier la réponse
+        run: |
+          git config user.name "veille-ia-bot"
+          git config user.email "veille-ia-bot@users.noreply.github.com"
+          git add docs/data/details.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Plus de détails : réponse à une question"
+          for i in 1 2 3 4; do git pull --rebase -q && git push -q && break; sleep 5; done
