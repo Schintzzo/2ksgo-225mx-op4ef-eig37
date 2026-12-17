@@ -136,61 +136,23 @@ function renderGh() {
   $("sumGh").textContent = connected() ? `Connecté à ${repo()}` : "Non connecté";
 }
 
-// ---------- Consommation ----------
+// ---------- Consommation : juste du visuel ----------
+// Une jauge pour la semaine en cours (par rapport au garde-fou) et un petit histogramme des semaines passées.
 function renderUsage(data) {
   const box = $("usageBox");
-  box.replaceChildren();
-  const p = (text, cls = "") => { const e = document.createElement("p"); e.className = cls; e.textContent = text; return e; };
   const usage = data?.usage;
-  if (!usage?.weeks || !Object.keys(usage.weeks).length) {
-    $("sumUse").textContent = "Pas encore de données";
-    box.append(p("Les chiffres apparaîtront après les premières mises à jour.", "hint"));
-    return;
-  }
+  if (!usage?.weeks || !Object.keys(usage.weeks).length) { $("sumUse").textContent = "Pas encore de données"; box.innerHTML = ""; return; }
   const cap = usage.capUsd ?? S.weeklyCapUsd;
-  const weeks = Object.entries(usage.weeks).sort(([a], [b]) => b.localeCompare(a));
-  const [thisWeekKey, w] = weeks[0];
-  const today = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Paris" }).format(new Date());
-  const t = usage.days?.[today];
-  $("sumUse").textContent = `Cette semaine : ${Math.round((w.costEquivUsd / cap) * 100)} % du garde-fou`;
-  const bar = document.createElement("div"); bar.className = "bar";
-  const fill = document.createElement("span"); const ratio = w.costEquivUsd / cap;
-  fill.style.width = `${Math.min(100, Math.round(ratio * 100))}%`;
-  if (ratio >= 1) fill.className = "full"; else if (ratio >= 0.75) fill.className = "high";
-  bar.append(fill);
-  box.append(
-    p(`Aujourd'hui : ${t ? `${t.runs} passages, ${t.calls} appels à Claude, repère ${t.costEquivUsd.toFixed(2)}` : "aucun passage pour l'instant"}`),
-    p(`Cette semaine : ${w.runs} passages, ${w.calls} appels, ${w.searches} recherches web, repère ${w.costEquivUsd.toFixed(2)} / ${cap}`),
-    bar,
-    p(ratio >= 1 ? "Garde-fou atteint : la recherche web est en pause jusqu'à lundi. Les flux RSS continuent." : "Au-delà du garde-fou, la recherche web se met en pause jusqu'à la semaine suivante.", "hint"),
-  );
-  const notes = ls.get("quotaNotes", {});
-  const table = document.createElement("table");
-  table.className = "usage-table";
-  table.innerHTML = "<thead><tr><th>Semaine</th><th>Passages</th><th>Repère</th><th>% claude.ai</th></tr></thead>";
-  const tb = document.createElement("tbody");
-  for (const [wk, u] of weeks) {
-    const tr = document.createElement("tr");
-    for (const v of [wk.replace(/^\d{4}-/, ""), u.runs, u.costEquivUsd.toFixed(2), notes[wk] != null ? `${notes[wk]} %` : "—"]) {
-      const td = document.createElement("td"); td.textContent = v; tr.append(td);
-    }
-    tb.append(tr);
-  }
-  table.append(tb);
-  box.append(table);
-  const noted = weeks.filter(([wk, u]) => notes[wk] > 0 && u.costEquivUsd > 0);
-  if (noted.length) {
-    const perPoint = noted.reduce((a, [wk, u]) => a + u.costEquivUsd / notes[wk], 0) / noted.length;
-    box.append(p(`D'après tes relevés, la veille représente au plus ~${Math.round(w.costEquivUsd / perPoint)} % de ton quota cette semaine (le % de claude.ai inclut aussi tes conversations).`, "hint"));
-  }
-  const input = $("quotaNote");
-  input.value = notes[thisWeekKey] ?? "";
-  input.onchange = () => {
-    const n = ls.get("quotaNotes", {});
-    if (input.value === "") delete n[thisWeekKey]; else n[thisWeekKey] = Number(input.value);
-    ls.set("quotaNotes", n);
-    renderUsage(data);
-  };
+  const weeks = Object.entries(usage.weeks).sort(([a], [b]) => a.localeCompare(b)).slice(-8);
+  const w = weeks[weeks.length - 1][1];
+  const pct = (u) => Math.round((u.costEquivUsd / cap) * 100);
+  const lvl = (p) => (p >= 100 ? "full" : p >= 75 ? "high" : "");
+  const p = pct(w);
+  $("sumUse").textContent = `Cette semaine : ${p} % du garde-fou`;
+  box.innerHTML = `
+    <div class="gauge"><b>${p}<small>%</small></b><span>du garde-fou<br>cette semaine</span></div>
+    <div class="bar"><span class="${lvl(p)}" style="width:${Math.min(100, p)}%"></span></div>
+    ${weeks.length > 1 ? `<div class="weeks">${weeks.map(([k, u]) => { const q = pct(u); return `<div title="${k} : ${q} %"><i class="${lvl(q)}" style="height:${Math.max(4, Math.min(100, q))}%"></i><small>${k.replace(/^\d{4}-[SW]?/, "S")}</small></div>`; }).join("")}</div>` : ""}`;
 }
 
 // ---------- Mise en place ----------

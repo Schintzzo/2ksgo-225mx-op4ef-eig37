@@ -497,3 +497,13 @@ header{height:calc(var(--head) + env(safe-area-inset-top));padding-top:env(safe-
 }
 /* Boutons Favori / Lu / Suivante : à la fin de la news, plus collés en bas de l'écran */
 .r-body .r-foot{margin-top:26px;padding:18px 0 0;border-top:1px solid var(--line)}
+/* Consommation : jauge + semaines */
+.gauge{display:flex;align-items:center;gap:12px;margin-top:10px}
+.gauge b{font-size:34px;font-weight:750;letter-spacing:-.03em;line-height:1}
+.gauge b small{font-size:16px;font-weight:650;color:var(--muted);margin-left:2px}
+.gauge span{font-size:12.5px;color:var(--muted);line-height:1.35}
+.weeks{display:flex;align-items:flex-end;gap:6px;height:70px;margin-top:14px}
+.weeks div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px}
+.weeks i{display:block;width:100%;max-width:26px;border-radius:5px 5px 2px 2px;background:var(--accent)}
+.weeks i.high{background:#e8930c}.weeks i.full{background:#e5484d}
+.weeks small{font-size:10.5px;color:var(--faint)}

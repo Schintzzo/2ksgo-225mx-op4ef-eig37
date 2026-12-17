@@ -15,7 +15,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=10">
+  <link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
 
@@ -96,9 +96,7 @@
 
   <section class="set">
     <div class="row"><button class="set-t" data-open="pUse"><span>Consommation<small id="sumUse"></small></span><i class="chev">›</i></button></div>
-    <div class="panel usage" id="pUse"><div id="usageBox"></div>
-      <div class="sub-row"><span>% affiché par claude.ai cette semaine</span><input id="quotaNote" type="number" min="0" max="100" step="1" inputmode="numeric" placeholder="%"></div>
-      <p class="hint">À relever dans claude.ai → Paramètres → Utilisation, pour comparer.</p></div>
+    <div class="panel usage" id="pUse"><div id="usageBox"></div></div>
   </section>
 
   <section class="set" id="ghSet">
@@ -131,6 +129,6 @@
 
 <div class="toasts" id="toasts"></div>
 
-<script src="app.js?v=10" type="module"></script>
+<script src="app.js?v=12" type="module"></script>
 </body>
 </html>
