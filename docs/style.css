@@ -409,7 +409,6 @@ header .logo{width:calc(var(--head) * .46);height:calc(var(--head) * .46);font-s
 .facts div{padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card)}
 .facts dt{font-size:11.5px;font-weight:600;color:var(--faint);text-transform:uppercase;letter-spacing:.07em}
 .facts dd{margin:3px 0 0;font-size:14px}
-.foot-note{color:var(--faint);font-size:12px;margin:40px 0 10px;text-align:center}
 .src .bd.err{color:#e5484d;border-color:color-mix(in srgb,#e5484d 45%,var(--line))}
 .src .del,.xs .del{opacity:.0;transition:opacity .2s}
 .src:hover .del,.xs span:hover .del{opacity:1}
