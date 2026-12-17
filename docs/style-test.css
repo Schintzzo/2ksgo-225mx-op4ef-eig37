@@ -1,71 +1,100 @@
 /* ==========================================================================
-   Design « test » : plus éditorial, pour donner envie de lire.
-   Activé avec ?design=test (et désactivé avec ?design=normal). Ne s'applique que sous html.mag.
+   Design « test » : donner envie de lire.
+   Activé dans ⚙︎ Paramètres → Nouveau design (ou ?design=test / ?design=normal). Ne s'applique que sous html.mag.
+   Polices : Newsreader (titres) et Inter (texte), hébergées dans docs/fonts (licence SIL OFL).
    ========================================================================== */
-html.mag{--r:16px;--serif:ui-serif,"New York","Iowan Old Style",Georgia,serif}
+@font-face{font-family:"Newsreader";src:url(fonts/newsreader.woff2) format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:"InterV";src:url(fonts/inter.woff2) format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
+html.mag{--r:16px;--title:"Newsreader",ui-serif,Georgia,serif;--red:#e5484d}
+html.mag body{font-family:"InterV",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-feature-settings:"cv11","ss01"}
 
-/* ---------- Fil ---------- */
-html.mag .top h1,html.mag #title{font-family:var(--serif);font-weight:700;letter-spacing:-.015em}
-html.mag .day{margin:34px 0 14px;font-family:var(--serif);font-size:20px;font-weight:700;letter-spacing:-.01em}
-html.mag .day:first-of-type{margin-top:20px}
-html.mag .day::after{opacity:.7}
-html.mag .aih{font-family:var(--serif)}
-html.mag .grid{grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:20px}
+/* ---------- En-tête de page et jours (repères) ---------- */
+html.mag #title{font-family:var(--title);font-size:34px;font-weight:600;letter-spacing:-.02em;line-height:1.1}
+html.mag .day{position:sticky;top:calc(var(--head) + env(safe-area-inset-top));z-index:5;margin:26px -6px 10px;padding:10px 6px;
+  font-family:var(--title);font-size:23px;font-weight:600;letter-spacing:-.015em;
+  background:color-mix(in srgb,var(--bg) 86%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+html.mag .day:first-of-type{margin-top:12px}
+html.mag .day .c{font-family:"InterV",sans-serif;font-size:12px;font-weight:500;letter-spacing:0;color:var(--faint)}
+html.mag .aih{font-family:var(--title);font-size:26px;font-weight:600}
+html.mag .grid{grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px}
 
-html.mag .card{padding:16px;gap:10px;overflow:hidden;border-color:color-mix(in srgb,var(--line) 70%,transparent);box-shadow:0 1px 2px rgba(0,0,0,.04)}
+/* ---------- Cartes ---------- */
+html.mag .card{padding:18px 18px 16px;gap:10px;border-color:color-mix(in srgb,var(--line) 80%,transparent);
+  transition:transform .3s cubic-bezier(.2,.9,.2,1),box-shadow .3s,border-color .3s}
 html.mag .card::after{display:none}
-html.mag .card:hover{border-color:var(--line);box-shadow:0 10px 30px -18px rgba(0,0,0,.45);transform:translateY(-2px)}
-html.mag .card{transition:transform .25s cubic-bezier(.2,.9,.2,1),box-shadow .25s,border-color .25s}
-html.mag .card.major{box-shadow:none;border-color:color-mix(in srgb,#e5484d 40%,var(--line))}
-
-/* La photo passe en haut, sur toute la largeur de la carte. */
-html.mag .card .main{display:contents}
-html.mag .card .thumb{order:-1;width:calc(100% + 32px);height:auto;aspect-ratio:16/9;margin:-16px -16px 2px;border-radius:0;align-self:auto;transition:transform .5s cubic-bezier(.2,.9,.2,1)}
-html.mag .card:hover .thumb{transform:scale(1.02)}
-html.mag .card .meta{padding:0}
-html.mag .card h3{margin:0 0 6px;font-family:var(--serif);font-size:18px;line-height:1.28;font-weight:700;letter-spacing:-.01em}
+html.mag .card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--fg) 18%,var(--line));box-shadow:0 16px 34px -22px rgba(0,0,0,.55)}
+html.mag .card h3{margin:0 0 7px;font-family:var(--title);font-size:20px;line-height:1.22;font-weight:600;letter-spacing:-.012em;text-wrap:pretty;transition:color .2s}
+html.mag .card:hover h3{color:color-mix(in srgb,var(--accent) 70%,var(--fg))}
 html.mag .card .what{font-size:14px;line-height:1.55;-webkit-line-clamp:3}
-html.mag .card .foot{margin:auto -16px -16px;padding:10px 12px 10px 16px;background:none;border-top-color:color-mix(in srgb,var(--line) 70%,transparent)}
+html.mag .card .main{gap:16px;align-items:flex-start}
+html.mag .card .thumb{width:104px;height:104px;margin:2px 0 0;border-radius:12px;align-self:flex-start;transition:transform .4s cubic-bezier(.2,.9,.2,1)}
+html.mag .card:hover .thumb{transform:scale(1.04)}
+html.mag .card .theme{color:color-mix(in srgb,var(--tc,var(--muted)) 75%,var(--muted))}
+html.mag .card .foot{margin:auto -18px -16px;padding:9px 12px 9px 18px;background:none;border-top-color:color-mix(in srgb,var(--line) 70%,transparent)}
+/* News du jour pas encore lue : un point bleu devant le titre. */
+html.mag .card.is-new h3::before{content:"";display:inline-block;width:8px;height:8px;margin:0 8px .14em 0;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent);vertical-align:middle}
+/* News majeure : contour rouge complet. */
+html.mag .card.major{border-color:color-mix(in srgb,var(--red) 60%,var(--line));box-shadow:0 0 0 1px color-mix(in srgb,var(--red) 25%,transparent)}
+html.mag .card.major:hover{border-color:var(--red);box-shadow:0 0 0 1px color-mix(in srgb,var(--red) 35%,transparent),0 16px 34px -22px rgba(229,72,77,.5)}
 
-/* La première news du jour (avec photo) : en grand, sur toute la ligne. */
-html.mag #feed>.day:first-child+.grid>.card:first-child:has(.thumb){grid-column:1/-1}
-html.mag #feed>.day:first-child+.grid>.card:first-child h3{font-size:24px;line-height:1.22}
-html.mag #feed>.day:first-child+.grid>.card:first-child .what{font-size:15px;-webkit-line-clamp:4}
-@media (min-width:760px){
-  html.mag #feed>.day:first-child+.grid>.card:first-child:has(.thumb){display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-rows:auto 1fr auto;column-gap:22px;row-gap:10px}
-  html.mag #feed>.day:first-child+.grid>.card:first-child .thumb{grid-column:1;grid-row:1/4;width:calc(100% + 16px);height:calc(100% + 32px);min-height:300px;aspect-ratio:auto;margin:-16px 0 -16px -16px}
-  html.mag #feed>.day:first-child+.grid>.card:first-child .meta{grid-column:2;grid-row:1;padding-top:6px}
-  html.mag #feed>.day:first-child+.grid>.card:first-child .txt{grid-column:2;grid-row:2;align-self:center}
-  html.mag #feed>.day:first-child+.grid>.card:first-child h3{font-size:28px}
-  html.mag #feed>.day:first-child+.grid>.card:first-child .foot{grid-column:2;grid-row:3;margin:0 -16px -16px 0;padding-left:0}
-}
+/* Apparition en douceur au défilement (et après l'accueil). */
+html.mag .card.rv{opacity:0;transform:translateY(18px)}
+html.mag .card.rv.on{opacity:1;transform:none;transition:opacity .6s ease var(--d,0ms),transform .7s cubic-bezier(.2,.9,.2,1) var(--d,0ms),box-shadow .3s,border-color .3s}
+html.mag .card.rv.on:hover{transform:translateY(-3px);transition-delay:0ms}
+html.mag body.hello-on .card.rv{opacity:0;transform:translateY(18px)}
+
+/* ---------- Accueil ---------- */
+#hello{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:var(--bg);cursor:pointer;
+  transition:opacity .6s ease,transform .7s cubic-bezier(.2,.9,.2,1),filter .6s}
+#hello.out{opacity:0;transform:scale(1.03);filter:blur(6px);pointer-events:none}
+#hello .h-in{text-align:center;padding:24px}
+#hello .h-date{margin:0;font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);animation:hin .7s cubic-bezier(.2,.9,.2,1) .1s both}
+#hello h1{margin:10px 0 14px;font-family:var(--title);font-size:clamp(52px,12vw,84px);font-weight:600;letter-spacing:-.03em;line-height:1;animation:hin .9s cubic-bezier(.2,.9,.2,1) .25s both}
+#hello .h-sub{margin:0;font-size:17px;color:var(--muted);opacity:0;transform:translateY(8px);transition:opacity .5s,transform .6s cubic-bezier(.2,.9,.2,1)}
+#hello .h-sub.show{opacity:1;transform:none}
+#hello .h-sub b{color:var(--accent);font-weight:650}
+@keyframes hin{from{opacity:0;transform:translateY(14px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
 
 /* ---------- Lecture d'une news ---------- */
+html.mag .r-head{position:relative}
+html.mag .r-prog{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .1s linear}
 html.mag .r-body{padding-top:0}
-html.mag .r-body>*:not(.r-media){max-width:660px;margin-left:auto;margin-right:auto}
-html.mag .r-media{margin:0 -26px 20px}
-html.mag .r-img,html.mag .r-media iframe,html.mag .r-media video{border-radius:0}
+html.mag .r-body>*:not(.r-media){max-width:680px;margin-left:auto;margin-right:auto}
+html.mag .r-media{margin:0 -26px 18px}
+html.mag .r-img,html.mag .r-media img,html.mag .r-media iframe,html.mag .r-media video{border-radius:0}
 html.mag .r-body .r-media .r-img{margin:0}
-html.mag .r-info{justify-content:flex-start;margin:18px 0 14px;font-size:12.5px}
+html.mag .r-info{justify-content:flex-start;margin:18px 0 16px;font-size:12.5px}
 html.mag .r-body .r-media+.r-info{margin-top:0}
-html.mag .r-body h2{margin:12px 0 18px;font-family:var(--serif);font-size:30px;line-height:1.18;font-weight:700;letter-spacing:-.02em}
-html.mag .r-sec{margin-top:26px;padding:0;border:0;background:none;border-radius:0}
-html.mag .r-sec+.r-sec{margin-top:26px}
-html.mag .r-sec h4{gap:0;margin:0 0 10px;font-size:12px;font-weight:650;text-transform:uppercase;letter-spacing:.09em;color:var(--faint)}
+html.mag .r-info .rt{color:var(--muted);font-weight:550}
+html.mag .r-body h2{margin:14px 0 6px;font-family:var(--title);font-size:34px;line-height:1.12;font-weight:600;letter-spacing:-.022em;text-wrap:balance}
+/* Chapô : la première phrase, en grand. */
+html.mag .r-sec.first p:first-of-type{margin:0 0 16px;padding:0 0 16px;border-bottom:1px solid var(--line);font-family:var(--title);font-size:21px;line-height:1.45;color:var(--fg)}
+html.mag .r-sec.first p:first-of-type::before{display:none}
+html.mag .r-sec{margin-top:22px;padding:18px 20px 8px;border-radius:14px}
+html.mag .r-sec.first{margin-top:16px;padding:0;border:0;background:none}
+html.mag .r-sec h4{gap:10px;font-size:13px;font-weight:650;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
 html.mag .r-sec h4 i{display:none}
-html.mag .r-sec p{font-size:17px;line-height:1.7;margin-bottom:12px}
-html.mag .r-sec p::before{top:.78em}
-html.mag .r-sec.you{padding:16px 20px 6px;border-left:3px solid var(--accent);border-radius:0 12px 12px 0;background:color-mix(in srgb,var(--accent) 7%,transparent)}
+html.mag .r-sec h4::before{content:var(--n);display:grid;place-items:center;width:22px;height:22px;border-radius:50%;font-size:11.5px;letter-spacing:0;color:var(--fg);background:var(--hover);border:1px solid var(--line)}
 html.mag .r-sec.you h4{color:var(--accent)}
-html.mag .facts{margin-top:26px;gap:0;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));border-top:1px solid var(--line)}
-html.mag .facts div{padding:16px 0 4px;border:0;border-radius:0;background:none}
-html.mag .facts div+div{padding-left:20px}
+html.mag .r-sec.you h4::before{color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent);border-color:color-mix(in srgb,var(--accent) 35%,transparent)}
+html.mag .r-sec p{font-size:16.5px;line-height:1.7}
+html.mag .r-sec p::before{top:.8em}
+html.mag .facts{margin-top:16px}
 html.mag .facts dd{font-size:15px;line-height:1.6}
+/* La photo de la carte s'envole jusqu'en haut de la news. */
+html.mag body.vt .reader,html.mag body.vt .scrim{transition:none}
+::view-transition-group(news-img){animation-duration:.5s;animation-timing-function:cubic-bezier(.2,.9,.2,1)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.35s}
+
 @media (max-width:759px){
-  html.mag .r-media{margin:0 -18px 18px}
-  html.mag .r-body h2{font-size:25px}
-  html.mag .r-sec p{font-size:16.5px}
-  html.mag .facts div+div{padding-left:0}
-  html.mag .card h3{font-size:18.5px}
-  html.mag #feed>.day:first-child+.grid>.card:first-child h3{font-size:23px}
+  html.mag #title{font-size:29px}
+  html.mag .day{font-size:21px}
+  html.mag .grid{grid-template-columns:1fr}
+  html.mag .card h3{font-size:19px}
+  html.mag .card .thumb{width:84px;height:84px}
+  html.mag .r-media{margin:0 -18px 16px}
+  html.mag .r-body h2{font-size:28px}
+  html.mag .r-sec.first p:first-of-type{font-size:19px}
+  html.mag .r-sec p{font-size:16px}
 }
+@media (prefers-reduced-motion:reduce){html.mag .card,html.mag .card .thumb{transition:none}}
