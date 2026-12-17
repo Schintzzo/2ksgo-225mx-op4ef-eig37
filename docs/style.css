@@ -361,7 +361,6 @@ body.resizing .sheet,body.resizing .reader,body.resizing .layout{transition:none
 .r-foot #rFav:hover svg{transform:rotate(-12deg) scale(1.12)}
 .r-foot #rMark:hover{color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--panel));border-color:color-mix(in srgb,var(--ok) 50%,var(--line))}
 .r-foot #rMark:hover svg{transform:scale(1.15)}
-.r-foot #rNext2:hover:not(:disabled){color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--panel));border-color:color-mix(in srgb,var(--accent) 50%,var(--line))}
 /* Barre du haut : bord du bas à glisser */
 .rz-head{position:fixed;left:0;right:0;top:calc(var(--head) - 4px);height:8px;width:auto;bottom:auto;cursor:row-resize;z-index:21}
 .rz-head::after{top:50%;bottom:auto;left:0;right:0;width:auto;height:2px;transform:translateY(-50%)}

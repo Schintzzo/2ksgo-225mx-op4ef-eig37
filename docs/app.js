@@ -725,7 +725,6 @@ function fillReader() {
   f.innerHTML = isFav ? STAR_ON + '<span class="l">En favori</span><span class="s">Favori</span>' : STAR + '<span class="l">Garder en favori</span><span class="s">Favori</span>';
   f.title = isFav ? "Retirer des favoris" : "Garder cette news dans Favoris, sans limite de temps";
   f.onclick = () => moveNews(s, isFav ? "feed" : "fav");
-  $("rNext2").disabled = rPos === rList.length - 1;
 }
 
 // Lecture d'une suggestion : même fenêtre que les news (pourquoi c'est utile, étapes, source).
@@ -748,7 +747,6 @@ function fillSug(s) {
   f.innerHTML = isFav ? STAR_ON + '<span class="l">En favori</span><span class="s">Favori</span>' : STAR + '<span class="l">Garder en favori</span><span class="s">Favori</span>';
   f.title = isFav ? "Retirer des favoris" : "Garder cette suggestion dans Favoris";
   f.onclick = () => moveNews(s, isFav ? "feed" : "fav");
-  $("rNext2").disabled = rPos === rList.length - 1;
 }
 
 // ---------- Demander plus de détails ----------
@@ -860,7 +858,7 @@ const closeAll = () => {
   b.remove("open-reader", "open-sheet", "open-menu", "open-tri");
 };
 $("rPrev").onclick = () => go(-1);
-$("rNext").onclick = $("rNext2").onclick = () => go(1);
+$("rNext").onclick = () => go(1);
 $("rClose").onclick = closeAll;
 $("close").onclick = $("scrim").onclick = closeAll;
 addEventListener("keydown", (e) => {
@@ -1006,7 +1004,7 @@ function speak(s) {
 }
 // On coupe la voix quand on change de news ou qu'on ferme.
 const stopSpeak = () => { if (window.speechSynthesis?.speaking) speechSynthesis.cancel(); };
-document.addEventListener("click", (e) => { if (e.target.closest("#rPrev,#rNext,#rNext2,#rClose,#rMark,.scrim")) stopSpeak(); }, true);
+document.addEventListener("click", (e) => { if (e.target.closest("#rPrev,#rNext,#rClose,#rMark,.scrim")) stopSpeak(); }, true);
 
 // ---------- Tableau de bord (colonne de droite, grands écrans) ----------
 function renderRail() {
