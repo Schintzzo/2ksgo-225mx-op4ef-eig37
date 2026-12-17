@@ -1221,7 +1221,7 @@ $("sNotif").onchange = async (e) => {
       const reg = await navigator.serviceWorker.ready;
       const sub = (await reg.pushManager.getSubscription()) || (await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: keyBytes(VAPID_PUBLIC) }));
       await saveSub(sub, true);
-      reg.showNotification("Notifications activées", { body: "Tu seras prévenu dès qu'il y a de nouvelles news.", icon: "icons/icon-192.png", tag: "veille-test" });
+      reg.showNotification("Notifications activées", { body: "Tu seras prévenu dès qu'il y a de nouvelles news.", icon: "icons/logo-192.png", tag: "veille-test" });
       toast("✓ Notifications activées");
     } else {
       const sub = await getSub();
