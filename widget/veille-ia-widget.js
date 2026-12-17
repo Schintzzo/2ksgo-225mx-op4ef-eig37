@@ -52,7 +52,7 @@ async function loadJSON(url, name, timeout = 15) {
   }
 }
 async function loadIcon() {
-  const cache = fm.joinPath(fm.cacheDirectory(), "veille-ia-icone.png");
+  const cache = fm.joinPath(fm.cacheDirectory(), "veille-ia-logo-2.png");
   if (fm.fileExists(cache)) return fm.readImage(cache);
   try { const img = await new Request(`${APP_URL}icons/icon-192.png`).loadImage(); fm.writeImage(cache, img); return img; } catch (e) { return null; }
 }
