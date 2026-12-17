@@ -30,16 +30,6 @@
     "hint": "nouvelles fonctions concrètes de ChatGPT, Claude, Gemini… et usages qui font gagner du temps"
   },
   {
-    "id": "argent",
-    "label": "Argent, banque & impôts",
-    "hint": "impôts, aides, épargne, frais bancaires, échéances à ne pas rater (France)"
-  },
-  {
-    "id": "admin",
-    "label": "Démarches administratives",
-    "hint": "démarches en ligne, changements de règles, documents, droits (France)"
-  },
-  {
     "id": "securite",
     "label": "Sécurité, arnaques & mots de passe",
     "hint": "sécurité au travail (utiliser l'IA comme Claude en cabinet sans exposer les données clients, bonnes pratiques), arnaques en cours, mots de passe"
@@ -50,53 +40,8 @@
     "hint": "nouveaux outils, fonctions et méthodes pour s'organiser et gagner du temps (mails, agenda, notes, automatisations)"
   },
   {
-    "id": "travail",
-    "label": "Travail & carrière",
-    "hint": "droit du travail, formation (CPF), outils pro, négociation"
-  },
-  {
-    "id": "energie",
-    "label": "Énergie & factures",
-    "hint": "électricité, gaz, carburant, abonnements, économies sur les factures"
-  },
-  {
-    "id": "conso",
-    "label": "Droits du consommateur",
-    "hint": "garanties, remboursements, résiliations, litiges"
-  },
-  {
-    "id": "maison",
-    "label": "Maison connectée",
-    "hint": "domotique, HomeKit, Google Home, Alexa, box internet, Wi-Fi"
-  },
-  {
-    "id": "sante",
-    "label": "Santé & sport",
-    "hint": "applis santé, Apple Santé, sommeil, activité, prévention"
-  },
-  {
-    "id": "voyage",
-    "label": "Voyages & transports",
-    "hint": "billets, applis de voyage, transports, droits des passagers"
-  },
-  {
-    "id": "photo",
-    "label": "Photo & vidéo",
-    "hint": "astuces photo sur smartphone, retouche, montage, stockage"
-  },
-  {
-    "id": "apprendre",
-    "label": "Apprendre & langues",
-    "hint": "applis et méthodes pour apprendre, langues, cours gratuits"
-  },
-  {
     "id": "abonnements",
     "label": "Abonnements & streaming",
     "hint": "nouveautés des services de streaming et abonnements : nouvelles fonctions, refontes, offres et astuces pour payer moins"
-  },
-  {
-    "id": "cuisine",
-    "label": "Cuisine & courses",
-    "hint": "applis de courses, anti-gaspi, idées de repas, économies"
   }
 ]

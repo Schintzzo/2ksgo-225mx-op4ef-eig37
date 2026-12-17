@@ -12,7 +12,7 @@ const read = (p, d) => { try { return JSON.parse(fs.readFileSync(path.join(ROOT,
 
 const catalog = read("docs/data/suggest-domains.json", []);
 const cfg = read("config/suggestions.json", { domains: [] });
-const domains = catalog.filter((d) => (cfg.domains ?? []).includes(d.id));
+const domains = [...catalog, ...(cfg.custom ?? []).map((c) => ({ ...c, hint: c.hint || "nouveautés et astuces utiles" }))].filter((d) => (cfg.domains ?? []).includes(d.id));
 if (!domains.length) { console.log("Aucun domaine choisi : rien à faire."); process.exit(0); }
 
 const all = read("docs/data/suggestions.json", { days: {} });

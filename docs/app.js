@@ -153,9 +153,9 @@ function renderNav() {
   const items = [{ id: "all", label: "Toutes les news", n: unread.length },
     ...DATA.themes.map((t) => ({ id: t.id, label: t.label, color: t.color, n: unread.filter((s) => s.theme === t.id).length })).filter((t) => t.n)];
   const readItem = { id: "read", label: "Lues", n: NEWS.filter((s) => READ.has(s.id) && !FAV.has(s.id)).length, icon: CHECK };
-  const favItem = { id: "fav", label: "Favoris", n: NEWS.filter((s) => FAV.has(s.id)).length, icon: STAR_ON.replace("<svg", '<svg class="star-ic"') };
+  const favItem = { id: "fav", label: "Favoris", n: NEWS.filter((s) => FAV.has(s.id)).length + sgAll().filter((i) => FAV.has(i.id)).length, icon: STAR_ON.replace("<svg", '<svg class="star-ic"') };
   const srcItem = { id: "sources", label: "Sources", n: srcTotal(), icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg>' };
-  const sugItem = { id: "suggest", label: "Suggestions", n: sugToday().length || "", icon: BULB };
+  const sugItem = { id: "suggest", label: "Suggestions", n: sugToday().filter((i) => !READ.has(i.id) && !FAV.has(i.id)).length || "", icon: BULB };
   const special = (id) => ["read", "sources", "fav", "suggest"].includes(id);
   const isOn = (it) => (special(it.id) ? state.view === it.id : state.view === "feed" && state.theme === it.id);
   const go = (it) => { if (special(it.id)) state.view = it.id; else { state.view = "feed"; state.theme = it.id; } setMenu(false); renderNav(); render(true); scrollTo({ top: 0 }); };
@@ -183,7 +183,7 @@ function moveNews(s, to, card) {
   saveRead(); saveFav(); mark(s.id, to);
   const done = () => { renderNav(); render(false); if (document.body.classList.contains("open-reader")) fillReader(); };
   if (card) { card.classList.add("leaving"); setTimeout(done, 250); } else done();
-  const msg = { read: "Ajoutée aux news lues", fav: "Ajoutée aux favoris", feed: "Remise dans les news à lire" }[to];
+  const msg = (s.sug ? { read: "Suggestion marquée comme lue", fav: "Suggestion ajoutée aux favoris", feed: "Suggestion remise à lire" } : { read: "Ajoutée aux news lues", fav: "Ajoutée aux favoris", feed: "Remise dans les news à lire" })[to];
   toast(msg, { label: "Annuler", fn: () => {
     READ.delete(s.id); FAV.delete(s.id); if (prev.r) READ.add(s.id); if (prev.f) FAV.add(s.id);
     saveRead(); saveFav(); mark(s.id, prev.f ? "fav" : prev.r ? "read" : "feed"); renderNav(); render(false); if (document.body.classList.contains("open-reader")) fillReader();
@@ -293,7 +293,13 @@ function render(animate) {
   $("sum").innerHTML = `<span class="dash">—</span>${fresh ? `<b class="fresh">${fresh} nouvelle${fresh > 1 ? "s" : ""}</b>` : `${list.length} news`}`;
   $("weekinfo").innerHTML = reading && old.length ? `<button class="linkbtn" id="oldBtn">${state.showOld ? "Masquer" : "Afficher"} les plus anciennes (${old.length})</button>` : "";
   if ($("oldBtn")) $("oldBtn").onclick = () => { state.showOld = !state.showOld; render(true); };
-  if (!list.length) {
+  const favSug = favs ? sgAll().filter((i) => FAV.has(i.id)).sort((a, b) => b.day.localeCompare(a.day)) : [];
+  if (favSug.length) queueMicrotask(() => {
+    if (state.view !== "fav") return;
+    feed.insertAdjacentHTML("beforeend", `<div class="day">Suggestions</div>${favSug.map((i) => sgRow(i, `${sgDomLabel(i.domain)} · ${dayLabel(i.day + "T12:00:00")}`)).join("")}`);
+    bindSg(feed);
+  });
+  if (!list.length && !favSug.length) {
     feed.innerHTML = `<div class="empty">${q ? "Aucune news ne correspond." : favs ? "Aucun favori pour l'instant. Clique sur ☆ sur une carte pour la garder ici et la revoir plus tard." : reading ? "Aucune news lue pour l'instant. Clique sur « ✓ Lu » sur une carte." : "Tout est lu 🎉"}</div>`;
     return;
   }
@@ -321,7 +327,7 @@ $("seg").querySelectorAll("button").forEach((b) => (b.onclick = () => { state.gr
 // ---------- Onglet « Suggestions du jour » (docs/data/suggestions.json, préparé chaque matin par suggest.yml) ----------
 const BULB = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2V17h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"/></svg>';
 const SUG_CFG = "config/suggestions.json", SUG_DATA = "docs/data/suggestions.json";
-let SUG = ls.get("sugCache", null), SUGCFG = ls.get("sugCfg", null), SUGDOM = ls.get("sugDom", null), sugOpen = false, sugTimer = null;
+let SUG = ls.get("sugCache", null), SUGCFG = ls.get("sugCfg", null), SUGDOM = ls.get("sugDom", null), sugOpen = false, sugShowDone = false, sugTimer = null;
 const parisDay = () => new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Paris" });
 const sugToday = () => SUG?.days?.[parisDay()]?.items ?? [];
 async function loadSuggest(fromApi = false) {
@@ -350,44 +356,107 @@ function sugPoll() {
     else sugPoll();
   }, 15000);
 }
+const SG_IC = {
+  comptabilite: '<rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8.5 6.5h7M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h.01M12 18h3.5"/>',
+  excel: '<rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M3 9h18M3 15h18M9 3v18"/>',
+  voiture: '<path d="M5 17h14M4.5 17 4 12l2-5.5A2 2 0 0 1 7.9 5h8.2a2 2 0 0 1 1.9 1.5L20 12l-.5 5"/><path d="M4 12h16"/><circle cx="7.5" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/>',
+  iphone: '<rect x="6.5" y="2" width="11" height="20" rx="2.8"/><path d="M10.5 18.5h3"/>',
+  pc: '<rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>',
+  ia: '<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',
+  securite: '<path d="M12 2.5 4.5 5.5v6c0 4.6 3.2 8.4 7.5 10 4.3-1.6 7.5-5.4 7.5-10v-6z"/><path d="m9 12 2 2 4-4"/>',
+  productivite: '<circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.7 2.7L16.5 9"/>',
+  abonnements: '<rect x="2.5" y="5" width="19" height="13" rx="2.5"/><path d="m10 9 5 2.5-5 2.5z"/><path d="M8 21h8"/>',
+};
+const sgIcon = (id) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${SG_IC[id] ?? '<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/>'}</svg>`;
+const sgDomains = () => [...(SUGDOM ?? []), ...(SUGCFG?.custom ?? [])];
+const CHEV = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
+const sgAll = () => Object.entries(SUG?.days ?? {}).flatMap(([k, d]) => (d.items ?? []).map((x) => ({ ...x, day: k })));
+const sgDomLabel = (id) => sgDomains().find((d) => d.id === id)?.label ?? id;
+const sgSrc = (i) => (i.source ? `<a class="sg-src" href="${safeUrl(i.source.url)}" target="_blank" rel="noopener">${esc(i.source.name)}<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>` : "");
+const sgSteps = (i) => (i.steps?.length ? `<ol class="sg-steps">${i.steps.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>` : "");
+// Boutons Favori / Lu, comme sur les news (même synchronisation entre appareils).
+const sgActs = (i) => {
+  const isFav = FAV.has(i.id), isRead = READ.has(i.id) && !isFav;
+  return `<span class="sg-acts" data-sid="${esc(i.id)}"><button class="fav${isFav ? " on" : ""}" title="${isFav ? "Retirer des favoris" : "Mettre en favori"}">${isFav ? STAR_ON : STAR}</button>
+    <button class="mark ${isRead || isFav ? "undo" : "do"}" title="${isRead ? "Remettre dans les suggestions à lire" : "Marquer comme lue"}">${isRead ? UNDO + "Non lu" : CHECK + "Lu"}</button></span>`;
+};
+const sgHead = (i, eyebrow) => `<div class="sg-head"><span class="sg-ic">${sgIcon(i.domain)}</span><div class="sg-meta">${eyebrow ? `<span class="sg-eye">${eyebrow}</span>` : ""}<span class="sg-dom">${esc(sgDomLabel(i.domain))}</span></div>${i.importance >= 3 ? '<span class="hot">À ne pas rater</span>' : ""}</div>`;
+// Carte : la plus importante du jour en grand (étapes visibles), les autres avec « Comment faire » à déplier.
+const sgCard = (i, feat) => `<article class="sg${feat ? " feat open" : ""}${i.importance >= 3 ? " imp" : ""}">
+    ${sgHead(i, feat ? "La suggestion du jour" : "")}
+    <h3>${esc(i.title)}</h3><p class="sg-why">${esc(i.why)}</p>
+    ${i.steps?.length ? `${feat ? "" : `<button class="sg-how" aria-expanded="false">Comment faire<span>${i.steps.length} étapes</span>${CHEV}</button>`}<div class="sg-body">${sgSteps(i)}</div>` : ""}
+    <div class="sg-foot">${sgSrc(i)}${sgActs(i)}</div></article>`;
+// Ligne compacte qui se déplie (jours précédents, lues, favoris).
+const sgRow = (i, sub) => `<article class="sg-row${i.importance >= 3 ? " imp" : ""}">
+    <button class="sg-rh" aria-expanded="false"><span class="sg-ic sm">${sgIcon(i.domain)}</span><span class="sg-rt"><b>${esc(i.title)}</b><small>${esc(sub ?? sgDomLabel(i.domain))}</small></span>${CHEV}</button>
+    <div class="sg-body"><p class="sg-why">${esc(i.why)}</p>${sgSteps(i)}<div class="sg-foot">${sgSrc(i)}${sgActs(i)}</div></div></article>`;
+function bindSg(root) {
+  root.querySelectorAll(".sg-how,.sg-rh").forEach((b) => (b.onclick = () => {
+    const box = b.closest(".sg,.sg-row"), open = !box.classList.contains("open");
+    box.classList.toggle("open", open); b.setAttribute("aria-expanded", open);
+  }));
+  root.querySelectorAll(".sg-acts").forEach((a) => {
+    const id = a.dataset.sid, box = a.closest(".sg,.sg-row"), isFav = FAV.has(id), isRead = READ.has(id) && !isFav;
+    a.querySelector(".fav").onclick = (e) => { e.stopPropagation(); moveNews({ id, sug: true }, isFav ? "feed" : "fav", box); };
+    a.querySelector(".mark").onclick = (e) => { e.stopPropagation(); moveNews({ id, sug: true }, isRead || isFav ? "feed" : "read", box); };
+  });
+}
 function renderSuggest(feed) {
-  const today = sugToday(), dom = Object.fromEntries((SUGDOM ?? []).map((d) => [d.id, d.label]));
-  const chosen = new Set(SUGCFG?.domains ?? []), pending = !!ls.get("sugPending", 0);
-  $("title").textContent = "Suggestions du jour";
+  const today = sugToday().filter((i) => !READ.has(i.id) && !FAV.has(i.id));
+  const chosen = new Set(SUGCFG?.domains ?? []), pending = !!ls.get("sugPending", 0), todayKey = parisDay();
+  $("title").textContent = "Suggestions";
   $("sum").innerHTML = today.length ? `<span class="dash">—</span><b class="fresh">${today.length} aujourd'hui</b>` : "";
-  const days = Object.entries(SUG?.days ?? {}).sort((a, b) => b[0].localeCompare(a[0])).slice(0, 14);
-  const card = (i) => `<article class="sg${i.importance >= 3 ? " imp" : ""}">
-      <div class="sg-top"><span class="sg-dom">${esc(dom[i.domain] ?? i.domain)}</span>${i.importance >= 3 ? '<span class="hot">Important</span>' : ""}</div>
-      <h3>${esc(i.title)}</h3><p class="sg-why">${esc(i.why)}</p>
-      ${i.steps?.length ? `<ol class="sg-steps">${i.steps.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>` : ""}
-      ${i.source ? `<a class="sg-src" href="${safeUrl(i.source.url)}" target="_blank" rel="noopener">${esc(i.source.name)}<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>` : ""}
-    </article>`;
-  const todayKey = parisDay();
+  const byImp = (a, b) => b.importance - a.importance, todo = (i) => !READ.has(i.id) && !FAV.has(i.id);
+  const t = SUG?.days?.[todayKey], all = sgAll();
+  const items = all.filter((i) => i.day === todayKey && todo(i)).sort(byImp);
+  const past = all.filter((i) => i.day !== todayKey && todo(i)).sort((a, b) => b.day.localeCompare(a.day) || byImp(a, b)).slice(0, 30);
+  const done = all.filter((i) => READ.has(i.id) && !FAV.has(i.id)).sort((a, b) => b.day.localeCompare(a.day));
+  const dayOf = (i) => `${sgDomLabel(i.domain)} · ${dayLabel(i.day + "T12:00:00")}`;
   feed.innerHTML = `
     <div class="sg-bar">
       <button class="btn${sugOpen ? " on" : ""}" id="sgDom" aria-expanded="${sugOpen}">Mes domaines<span class="n">${chosen.size}</span></button>
-      <button class="btn" id="sgMore"${pending ? " disabled" : ""}>${pending ? "Claude cherche…" : "Nouvelle suggestion"}</button>
+      <button class="btn" id="sgMore"${pending ? " disabled" : ""}>${pending ? '<span class="ld"></span>Claude cherche…' : "Nouvelle suggestion"}</button>
     </div>
     <div class="sg-pick${sugOpen ? " open" : ""}" id="sgPick">
-      <div class="sg-chips">${(SUGDOM ?? []).map((d) => `<button class="topic" data-id="${esc(d.id)}" aria-pressed="${chosen.has(d.id)}" title="${esc(d.hint)}">${esc(d.label)}</button>`).join("")}</div>
+      <div class="sg-chips">${sgDomains().map((d) => `<button class="sg-chip" data-id="${esc(d.id)}" aria-pressed="${chosen.has(d.id)}" title="${esc(d.hint ?? "")}"><span class="sg-ic xs">${sgIcon(d.id)}</span>${esc(d.label)}${d.custom ? `<span class="x" data-del="${esc(d.id)}" title="Supprimer ce domaine">×</span>` : ""}</button>`).join("")}
+        <button class="sg-chip add" id="sgAdd">+ Ajouter un domaine</button></div>
+      <div class="sg-new" id="sgNew"><input id="sgNewL" type="text" maxlength="60" placeholder="Nom du domaine (ex. : Montage vidéo)"><input id="sgNewH" type="text" maxlength="200" placeholder="Ce qui t'intéresse dedans (facultatif)"></div>
       <input id="sgNote" type="text" maxlength="300" placeholder="Une précision ? (ex. : je travaille en cabinet comptable)" value="${esc(SUGCFG?.note ?? "")}">
       <div class="ask-row"><button class="uv" id="sgSave">Enregistrer</button></div>
     </div>
-    ${pending ? '<div class="sg-wait">Claude prépare une suggestion, ça prend 1 à 3 minutes.</div>' : ""}
-    ${days.length && days[0][0] === todayKey ? "" : '<div class="empty sg-empty">Les suggestions arrivent chaque matin vers 7 h.</div>'}
-    ${days.map(([k, d]) => `<div class="day">${dayLabel(k + "T12:00:00")}</div>
-      ${d.items?.length ? `<div class="sg-grid">${[...d.items].sort((a, b) => b.importance - a.importance).map(card).join("")}</div>` : '<div class="sg-none">Rien d\'assez utile ce jour-là.</div>'}`).join("")}`;
+    ${pending ? '<div class="sg-wait"><span class="ld"></span>Claude prépare une suggestion, ça prend 1 à 3 minutes.</div>' : ""}
+    <div class="sg-date">${new Date().toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" })}</div>
+    ${items.length ? `${sgCard(items[0], true)}${items.length > 1 ? `<div class="sg-grid">${items.slice(1).map((i) => sgCard(i)).join("")}</div>` : ""}`
+      : `<div class="sg-empty"><span class="sg-ic lg">${sgIcon("ia")}</span><p>${t?.items?.length ? "Tout est lu pour aujourd'hui." : t ? "Rien d'assez utile aujourd'hui." : "Ta suggestion arrive chaque matin vers 7 h."}</p><small>Tu peux en demander une avec « Nouvelle suggestion ».</small></div>`}
+    ${past.length ? `<div class="day">À lire des jours précédents</div>${past.map((i) => sgRow(i, dayOf(i))).join("")}` : ""}
+    ${done.length ? `<button class="linkbtn sg-donebtn" id="sgDone">${sugShowDone ? "Masquer" : "Afficher"} les suggestions lues (${done.length})</button>${sugShowDone ? done.map((i) => sgRow(i, dayOf(i))).join("") : ""}` : ""}`;
+  bindSg(feed);
+  if ($("sgDone")) $("sgDone").onclick = () => { sugShowDone = !sugShowDone; render(false); };
   $("sgDom").onclick = () => { sugOpen = !sugOpen; render(false); };
-  feed.querySelectorAll("#sgPick .topic").forEach((b) => (b.onclick = () => b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true")));
+  const pick = $("sgPick");
+  pick.querySelectorAll(".sg-chip[data-id]").forEach((b) => (b.onclick = (e) => {
+    if (e.target.dataset.del) { b.dataset.removed = "1"; b.remove(); return; }
+    b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true");
+  }));
+  $("sgAdd").onclick = () => { $("sgNew").classList.add("open"); $("sgNewL").focus(); };
   $("sgSave").onclick = async () => {
     if (!connected()) { $("openSettings").click(); settings.openGh(); toast("Connecte d'abord GitHub pour enregistrer tes domaines"); return; }
-    const domains = [...feed.querySelectorAll("#sgPick .topic[aria-pressed=true]")].map((b) => b.dataset.id);
+    const kept = new Set([...pick.querySelectorAll(".sg-chip[data-id]")].map((b) => b.dataset.id));
+    let custom = (SUGCFG?.custom ?? []).filter((c) => kept.has(c.id));
+    const domains = [...pick.querySelectorAll(".sg-chip[data-id][aria-pressed=true]")].map((b) => b.dataset.id);
+    const label = $("sgNewL").value.trim();
+    if (label) {
+      const id = "perso-" + label.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 30);
+      custom = custom.filter((c) => c.id !== id).concat({ id, label, hint: $("sgNewH").value.trim(), custom: true });
+      if (!domains.includes(id)) domains.push(id);
+    }
     if (!domains.length) { toast("Choisis au moins un domaine"); return; }
     const note = $("sgNote").value.trim();
     try {
-      SUGCFG = await updateJson(SUG_CFG, (j) => ({ ...(j ?? {}), domains, note }), "Suggestions : domaines choisis dans l'appli");
+      SUGCFG = await updateJson(SUG_CFG, (j) => ({ ...(j ?? {}), domains, custom, note }), "Suggestions : domaines choisis dans l'appli");
       ls.set("sugCfg", SUGCFG); sugOpen = false; render(false);
-      toast("✓ Domaines enregistrés");
+      toast(label ? `✓ Domaine « ${label} » ajouté` : "✓ Domaines enregistrés");
     } catch (e) { toast(`Échec : ${e.message}`); }
   };
   $("sgMore").onclick = async () => {
