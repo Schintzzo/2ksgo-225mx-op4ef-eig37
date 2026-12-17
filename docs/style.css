@@ -522,3 +522,8 @@ header{height:calc(var(--head) + env(safe-area-inset-top));padding-top:env(safe-
 .r-body .r-media+.r-info{margin-top:0}
 .r-info{justify-content:flex-start;margin:4px 0 14px;font-size:12.5px}
 @media (max-width:759px){.r-body .r-media:not(.x):first-child{margin:-18px -18px 16px}}
+
+/* ---------- Cartes : image en bandeau au-dessus (hauteur modérée) ---------- */
+.card .main{display:contents}
+.card .thumb{order:-1;width:calc(100% + 28px);height:112px;margin:-14px -14px 2px;border-radius:calc(var(--r) - 1px) calc(var(--r) - 1px) 0 0;align-self:auto}
+@media (max-width:759px){.card .thumb{height:120px}}
