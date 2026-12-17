@@ -138,9 +138,26 @@
       "name": "Microsoft Tech Community – Excel Blog",
       "url": "https://techcommunity.microsoft.com/blog/excelblog/a-more-powerful-excel-new-functions-and-copilot-capabilities/4573868"
      }
+    },
+    {
+     "id": "2026-12-17-mxrtqewr-0",
+     "domain": "pc",
+     "title": "Windows 11 : l'Explorateur retrouve tes fichiers plus vite dans « Ce PC »",
+     "why": "La mise à jour de décembre rend la recherche dans « Ce PC » plus rapide grâce à l'index de Windows. Tu peux vérifier que tes dossiers importants sont bien indexés.",
+     "steps": [
+      "Installe la mise à jour Windows de décembre 2026 (Paramètres > Windows Update).",
+      "Ouvre Paramètres > Confidentialité et sécurité > Recherche Windows.",
+      "Vérifie que tes dossiers de travail sont bien dans la liste des dossiers indexés.",
+      "Dans l'Explorateur, clique sur « Ce PC » et lance une recherche."
+     ],
+     "importance": 1,
+     "source": {
+      "name": "Windows Latest",
+      "url": "https://www.windowslatest.com/2026/12/08/i-tested-windows-11-december-2026-update-heres-everything-new-improved-and-fixed/"
+     }
     }
    ],
-   "at": "2026-12-17T07:10:47.310Z"
+   "at": "2026-12-17T17:18:52.291Z"
   }
  }
 }
