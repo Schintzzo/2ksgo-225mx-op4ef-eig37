@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-17T03:43:52.891Z",
+ "generatedAt": "2026-12-17T08:41:34.599Z",
  "themes": [
   {
    "id": "assistants",
@@ -395,7 +395,7 @@
    "name": "01net",
    "ok": true,
    "items": 30,
-   "kept": 3
+   "kept": 2
   },
   {
    "name": "9to5Google",
@@ -413,7 +413,7 @@
    "name": "Android Authority",
    "ok": true,
    "items": 80,
-   "kept": 13
+   "kept": 14
   },
   {
    "name": "Ars Technica",
@@ -425,7 +425,7 @@
    "name": "BDM (Blog du Modérateur)",
    "ok": true,
    "items": 30,
-   "kept": 5
+   "kept": 6
   },
   {
    "name": "Engadget – IA",
@@ -437,7 +437,7 @@
    "name": "Frandroid",
    "ok": true,
    "items": 15,
-   "kept": 2
+   "kept": 3
   },
   {
    "name": "Google – Blog IA",
@@ -466,14 +466,14 @@
   {
    "name": "Korben",
    "ok": true,
-   "items": 49,
+   "items": 52,
    "kept": 5
   },
   {
    "name": "Les Numériques",
    "ok": true,
    "items": 40,
-   "kept": 3
+   "kept": 2
   },
   {
    "name": "MacRumors",
@@ -485,7 +485,7 @@
    "name": "Numerama",
    "ok": true,
    "items": 15,
-   "kept": 2
+   "kept": 1
   },
   {
    "name": "OpenAI",
@@ -545,23 +545,23 @@
  "lastSearchAt": "2026-12-16T21:04:09.396Z",
  "usageThisWeek": {
   "week": "2026-S51",
-  "runs": 4,
-  "calls": 58,
-  "input": 1085387,
-  "output": 176206,
+  "runs": 5,
+  "calls": 63,
+  "input": 1112189,
+  "output": 182901,
   "searches": 23,
-  "costEquivUsd": 0.876,
+  "costEquivUsd": 0.941,
   "capUsd": 12
  },
  "usage": {
   "weeks": {
    "2026-S51": {
-    "runs": 4,
-    "calls": 58,
-    "input": 1085387,
-    "output": 176206,
+    "runs": 5,
+    "calls": 63,
+    "input": 1112189,
+    "output": 182901,
     "searches": 23,
-    "costEquivUsd": 0.876
+    "costEquivUsd": 0.941
    }
   },
   "days": {
@@ -574,12 +574,12 @@
     "costEquivUsd": 0.441
    },
    "2026-12-17": {
-    "runs": 3,
-    "calls": 33,
-    "input": 219807,
-    "output": 62522,
+    "runs": 4,
+    "calls": 38,
+    "input": 246609,
+    "output": 69217,
     "searches": 0,
-    "costEquivUsd": 0.435
+    "costEquivUsd": 0.5
    }
   },
   "capUsd": 12
@@ -605,6 +605,107 @@
   ]
  },
  "stories": [
+  {
+   "id": "46531074dd33",
+   "title": "Gemini peut maintenant s'ouvrir directement sur son agent",
+   "theme": "assistants",
+   "ais": [
+    "gemini",
+    "geminilive"
+   ],
+   "status": "en_deploiement",
+   "importance": 2,
+   "summary": {
+    "quoi": "Dans l'application Gemini, tu peux régler l'appli pour qu'elle s'ouvre directement sur l'agent de Google, c'est-à-dire ta conversation continue avec lui, au lieu du chat Gemini classique. Cela se fait avec un interrupteur « Open agent on start » dans les réglages, sous Préférences. L'agent peut répondre à des questions rapides, prendre des tâches et t'envoyer des mises à jour sans que tu les demandes.",
+    "change": "Avant, il fallait un tap de plus pour atteindre l'agent à chaque ouverture de l'appli. Maintenant, tu y arrives directement, et tu peux aussi garder l'ancienne façon de faire, l'option étant facultative. C'est pratique si tu veux suivre une même conversation pour y reprendre des tâches au fil de la journée.",
+    "dispo": "Offre gratuite (la source parle d'un agent gratuit). Plateformes exactes non précisées. Pays : États-Unis, Canada, Australie et Corée du Sud seulement ; France et Europe non précisées, d'autres pays annoncés pour début 2027.",
+    "essayer": "Dans l'application Gemini, ouvre les réglages, va dans Préférences et active « Open agent on start », si l'option est visible chez toi."
+   },
+   "date": "2026-12-17T08:10:22.000Z",
+   "addedAt": "2026-12-17T08:41:11.072Z",
+   "image": "https://www.androidauthority.com/wp-content/uploads/2026/12/A-close-up-showing-Neon-selected-in-the-Gemini-app-on-a-smartphone-scaled.jpg",
+   "video": {
+    "type": "x",
+    "url": "https://x.com/joshwoodward/status/2133435077417943283"
+   },
+   "sources": [
+    {
+     "name": "Android Authority",
+     "url": "https://www.androidauthority.com/google-gemini-agent-default-startup-setting-3747540/",
+     "type": "media",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2026-12-17T08:41:11.072Z",
+   "checked": true
+  },
+  {
+   "id": "4ae696a55e81",
+   "title": "Google va encadrer l'accès de Claude à Gmail et Drive dès février 2027",
+   "theme": "assistants",
+   "ais": [
+    "claude",
+    "googleapps"
+   ],
+   "status": "bientot",
+   "importance": 2,
+   "summary": {
+    "quoi": "À partir du 1er février 2027, les IA venues d'autres entreprises que Google, comme Claude, devront passer par les outils officiels de Google (les serveurs MCP ou le Workspace CLI) pour lire ou ranger tes e-mails et tes fichiers Drive. MCP est un standard qui permet à une IA de se connecter à d'autres services. Ces IA ne pourront pas garder plus de 30 jours ce qu'elles retiennent de tes e-mails et fichiers, ni s'en servir pour entraîner un modèle.",
+    "change": "Aujourd'hui, Claude peut envoyer des e-mails et ranger des fichiers dans Drive dès que tu lui ouvres l'accès à ton compte Google. Avec cette règle, Google veut contrôler cette connexion et obliger les IA à effacer les données dès qu'on les déconnecte, ce qui limiterait ce qu'elles gardent de ta boîte mail. Le texte ne dit pas clairement si cela touche aussi les comptes personnels, ni si les connecteurs devront changer avant le 1er février.",
+    "dispo": "Non précisé pour les particuliers : le texte vise les outils IA tiers qui se connectent à Gmail et Drive, et ne distingue pas clairement les comptes personnels des comptes professionnels. Plateformes et pays : non précisé. Pour les requêtes, la version gratuite (« Standard Tier ») est limitée à 5 000 requêtes par jour, par projet et par produit, à partir du 1er avril 2027, et une offre payante (« Scaled Tier ») prend le relais au-delà.",
+    "essayer": "Non précisé : il n'y a rien à essayer pour l'instant, la règle n'entrera en vigueur qu'en février 2027."
+   },
+   "date": "2026-12-17T07:52:30.000Z",
+   "addedAt": "2026-12-17T08:41:22.107Z",
+   "image": "https://img.frandroid.com/images.frandroid.com/wp-content/uploads/2026/12/google-chrome-mot-de-passe.jpg?resize=1200,675&key=5ffe588c",
+   "video": {
+    "type": "youtube",
+    "id": "nZyY923bCiM",
+    "url": "https://www.youtube.com/watch?v=nZyY923bCiM"
+   },
+   "sources": [
+    {
+     "name": "Frandroid",
+     "url": "https://www.frandroid.com/marques/3368313_gmail-et-drive-google-impose-des-limites-a-ses-concurrents-juste-quand-claude-arrive-sur-son-terrain",
+     "type": "media",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2026-12-17T08:41:22.107Z",
+   "checked": true
+  },
+  {
+   "id": "4ac385718e4b",
+   "title": "Android pourrait bientôt laisser ChatGPT et Claude rivaliser avec Gemini",
+   "theme": "assistants",
+   "ais": [
+    "gemini",
+    "chatgpt",
+    "claude"
+   ],
+   "status": "bientot",
+   "importance": 2,
+   "summary": {
+    "quoi": "Google prépare sur Android des fonctions qui permettraient à d'autres assistants comme ChatGPT ou Claude de lire le contenu de ton écran pour répondre à tes questions. Ces assistants pourraient aussi avoir les mêmes accès système que Gemini, et être lancés avec un mot d'activation proche de « Hey Google ». Ces éléments ont été repérés dans le code de la version beta d'Android 18, mais ils ne sont pas encore actifs et Google n'a rien annoncé.",
+    "change": "Aujourd'hui, Gemini est l'assistant par défaut d'Android et a un accès privilégié à certaines fonctions du téléphone, alors que les autres assistants en ont moins. Si le changement arrive, tu pourrais utiliser ChatGPT ou Claude avec les mêmes facilités, par exemple pour leur demander ce qui est affiché à l'écran. Cela peut t'éviter de devoir passer par Gemini pour ce type de question.",
+    "dispo": "Offre non précisée (gratuit ou payant). Plateforme : smartphones Android. Pays : Europe, car le changement découle d'une décision de la Commission européenne ; elle impose à Google de l'appliquer d'ici juillet 2027.",
+    "essayer": "Non précisé : rien n'est encore activé, et il faudra attendre une annonce de Google."
+   },
+   "date": "2026-12-17T07:00:34.000Z",
+   "addedAt": "2026-12-17T08:41:31.515Z",
+   "image": "https://www.presse-citron.net/app/uploads/2026/03/test-pixel-10a-gemini-880x587.jpg",
+   "video": null,
+   "sources": [
+    {
+     "name": "Presse-citron",
+     "url": "https://www.presse-citron.net/utilisateurs-android-ue-google-remplacer-gemini-chatgpt-claude/",
+     "type": "media",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2026-12-17T08:41:31.515Z",
+   "checked": true
+  },
   {
    "id": "a18299d9cb2a",
    "title": "ChatGPT peut créer musiques, sons, voix et images grâce à ElevenLabs",
@@ -1218,9 +1319,21 @@
      "url": "https://www.androidauthority.com/viral-gpt-6-3-astra-type-guess-phone-password-3747103/",
      "type": "media",
      "origin": "rss"
+    },
+    {
+     "name": "Frandroid",
+     "url": "https://www.frandroid.com/marques/3368297_gpt-6-3-astra-est-capable-de-deviner-le-code-secret-votre-iphone-sans-meme-regarder-votre-ecran",
+     "type": "media",
+     "origin": "rss"
+    },
+    {
+     "name": "Android Authority",
+     "url": "https://www.androidauthority.com/gpt-6-3-astra-phone-pin-guessing-intelligence-interview-3747449/",
+     "type": "media",
+     "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-17T03:42:38.950Z",
+   "updatedAt": "2026-12-17T08:41:02.963Z",
    "checked": true
   },
   {

@@ -199,17 +199,26 @@
   "https://wired.com/story/the-jensen-huang-scandal-was-years-in-the-making-and-couldnt-have-happened-without-trump": "2026-12-17T03:43:50.340Z",
   "https://testingcatalog.com/muse-to-get-meeting-bot-games-and-video-editing-features": "2026-12-17T03:43:50.340Z",
   "https://blogdumoderateur.com/top-20-modeles-ia-performants-decembre-2026": "2026-12-17T03:43:50.340Z",
-  "https://korben.info/ai-hulud-ver-agents-ia-depots.html?amp%3Butm_medium=feed&amp%3Butm_campaign=flux-principal": "2026-12-17T03:43:50.340Z"
+  "https://korben.info/ai-hulud-ver-agents-ia-depots.html?amp%3Butm_medium=feed&amp%3Butm_campaign=flux-principal": "2026-12-17T03:43:50.340Z",
+  "https://androidauthority.com/google-gemini-agent-default-startup-setting-3747540": "2026-12-17T08:41:31.516Z",
+  "https://frandroid.com/marques/3368313_gmail-et-drive-google-impose-des-limites-a-ses-concurrents-juste-quand-claude-arrive-sur-son-terrain": "2026-12-17T08:41:31.516Z",
+  "https://frandroid.com/marques/3368297_gpt-6-3-astra-est-capable-de-deviner-le-code-secret-votre-iphone-sans-meme-regarder-votre-ecran": "2026-12-17T08:41:31.516Z",
+  "https://presse-citron.net/utilisateurs-android-ue-google-remplacer-gemini-chatgpt-claude": "2026-12-17T08:41:31.516Z",
+  "https://frandroid.com/marques/3368275_google-paie-1-milliard-de-dollars-pour-avoir-ouvert-gemini-aux-enfants-sans-accord-parental": "2026-12-17T08:41:31.516Z",
+  "https://presse-citron.net/ia-priorite-nationale-france-garantir-puissance-de-calcul-mistral": "2026-12-17T08:41:31.516Z",
+  "https://blogdumoderateur.com/comment-la-redoute-travaille-visibilite-reponses-chatgpt-gemini-perplexity": "2026-12-17T08:41:31.516Z",
+  "https://techcrunch.com/2026/12/16/how-higgsfield-built-a-fast-growing-business-around-ai-video": "2026-12-17T08:41:31.516Z",
+  "https://androidauthority.com/gpt-6-3-astra-phone-pin-guessing-intelligence-interview-3747449": "2026-12-17T08:41:31.516Z"
  },
  "lastSearchAt": "2026-12-16T21:04:09.396Z",
  "usageWeeks": {
   "2026-S51": {
-   "runs": 4,
-   "calls": 58,
-   "input": 1085387,
-   "output": 176206,
+   "runs": 5,
+   "calls": 63,
+   "input": 1112189,
+   "output": 182901,
    "searches": 23,
-   "costEquivUsd": 0.876
+   "costEquivUsd": 0.941
   }
  },
  "usageDays": {
@@ -222,13 +231,13 @@
    "costEquivUsd": 0.441
   },
   "2026-12-17": {
-   "runs": 3,
-   "calls": 33,
-   "input": 219807,
-   "output": 62522,
+   "runs": 4,
+   "calls": 38,
+   "input": 246609,
+   "output": 69217,
    "searches": 0,
-   "costEquivUsd": 0.435
+   "costEquivUsd": 0.5
   }
  },
- "lastSlot": "2026-12-17T00"
+ "lastSlot": "2026-12-17T10"
 }
