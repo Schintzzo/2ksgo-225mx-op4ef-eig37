@@ -17,7 +17,7 @@
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <script>try{if(localStorage.getItem("design")!=='"classic"')document.documentElement.classList.add("v2")}catch(e){document.documentElement.classList.add("v2")}</script>
   <link rel="stylesheet" href="style.css?v=27">
-  <link rel="stylesheet" href="v2.css?v=1">
+  <link rel="stylesheet" href="v2.css?v=2">
 </head>
 <body>
 
@@ -62,6 +62,7 @@
     <div id="feed"><div class="loading">Chargement des news…</div></div>
   </main>
   <aside class="rail v2only" id="rail" aria-label="Tableau de bord"></aside>
+<button class="rail-open v2only" id="railOpen" title="Afficher le tableau de bord"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M15 4v16"/><path d="m10 10-2 2 2 2"/></svg></button>
 </div>
 
 <div class="scrim" id="scrim"></div>
@@ -71,7 +72,7 @@
   <p class="sub" id="setSub">Enregistrés dans ton dépôt GitHub : pris en compte dès la prochaine mise à jour.</p>
 
   <section class="set">
-    <div class="row"><button class="set-t" data-open="pLook"><span>Nouveau design (test)<small id="sumLook"></small></span><i class="chev">›</i></button><label class="sw"><input type="checkbox" id="sLook"><span></span></label></div>
+    <div class="row"><button class="set-t" data-open="pLook"><span>Nouveau design<small id="sumLook"></small></span><i class="chev">›</i></button><label class="sw"><input type="checkbox" id="sLook"><span></span></label></div>
     <div class="panel" id="pLook"><p class="hint">Désactive pour revenir au design classique. Le choix reste sur cet appareil.</p></div>
   </section>
 
@@ -156,6 +157,6 @@
 
 <div class="toasts" id="toasts"></div>
 
-<script src="app.js?v=27" type="module"></script>
+<script src="app.js?v=28" type="module"></script>
 </body>
 </html>

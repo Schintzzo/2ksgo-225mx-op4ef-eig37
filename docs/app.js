@@ -1025,6 +1025,7 @@ function renderRail() {
   const inMin = next == null ? null : ((nextH ?? next + 24) * 60 - (h * 60 + now.getMinutes()));
   const sug = sugToday().find((i) => !READ.has(i.id) && !FAV.has(i.id));
   rail.innerHTML = `
+    <button class="side-tg rail-tg" id="railTg" title="Masquer le tableau de bord"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M15 4v16"/><path d="m8 10 2 2-2 2"/></svg><span>Masquer le tableau de bord</span></button>
     <section class="rc rc-prog">
       <div class="ring"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" class="trk"/><circle cx="40" cy="40" r="34" class="val" style="stroke-dasharray:${C};stroke-dashoffset:${C * (1 - pct)}"/></svg><b>${unread.length}</b><small>à lire</small></div>
       <div class="rc-txt"><h4>${unread.length ? `≈ ${mins} min de lecture` : "Tout est lu"}</h4>
@@ -1041,11 +1042,17 @@ function renderRail() {
     </section>
     ${sug ? `<section class="rc rc-sug" id="railSug"><h5>${BULB} Suggestion du jour</h5><p>${esc(sug.title)}</p><small>${esc(sgDomLabel(sug.domain))}</small></section>` : ""}
     <section class="rc rc-up"><span class="live"></span><div><b>${inMin == null ? "Mises à jour en pause" : `Prochaine mise à jour à ${next} h`}</b><small>${inMin == null ? "" : `dans ${inMin >= 60 ? Math.floor(inMin / 60) + " h " : ""}${inMin % 60} min · `}${esc($("updated").textContent || "")}</small></div></section>`;
+  $("railTg").onclick = () => setRail(true);
   if ($("railTri")) $("railTri").onclick = openTri;
   rail.querySelectorAll(".rt").forEach((b) => (b.onclick = () => { state.view = "feed"; state.theme = b.dataset.t; renderNav(); render(true); scrollTo({ top: 0 }); }));
   rail.querySelectorAll(".ra").forEach((b) => (b.onclick = () => { state.view = "feed"; state.theme = "all"; state.ais = new Set([b.dataset.ai]); renderNav(); render(true); scrollTo({ top: 0 }); }));
   if ($("railSug")) $("railSug").onclick = () => openReader(0, [{ ...sug, day: parisDay(), sug: true }]);
 }
+
+// Masquer / afficher le tableau de bord, comme le menu de gauche (choix gardé sur l'appareil).
+function setRail(off) { document.body.classList.toggle("rail-off", off); ls.set("railOff", off); }
+$("railOpen").onclick = () => setRail(false);
+setRail(ls.get("railOff", false));
 
 // ---------- Tri express : une news à la fois, on décide d'un geste ----------
 let TRI = { list: [], pos: 0, hist: [], n: { read: 0, fav: 0, skip: 0 } };
@@ -1138,7 +1145,7 @@ $("sLook").onchange = (e) => {
   document.documentElement.classList.toggle("v2", e.target.checked);
   ls.set("design", e.target.checked ? "v2" : "classic");
   renderLook(); if (DATA) { renderNav(); render(true); }
-  toast(e.target.checked ? "Nouveau design activé" : "Retour au design classique");
+  toast(e.target.checked ? "Nouveau design activé" : "Design classique");
 };
 renderLook();
 

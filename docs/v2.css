@@ -1,5 +1,5 @@
 /* =====================================================================
-   Nouveau design (test). Tout est sous html.v2 : l'interrupteur des
+   Nouveau design. Tout est sous html.v2 : l'interrupteur des
    Paramètres retire la classe et l'appli revient au design classique.
    Couleurs en OKLCH : même luminosité perçue pour toutes les teintes,
    un fond neutre légèrement bleuté, des surfaces plus claires quand elles
@@ -237,6 +237,19 @@ html.v2{
 .v2 #rFav.on svg{animation:v2star .45s cubic-bezier(.2,.8,.3,1.6)}
 .v2 .r-foot .btn:active{transform:scale(.97)}
 @keyframes v2star{0%{transform:scale(.4) rotate(-30deg)}100%{transform:none}}
+
+/* Tableau de bord masqué (bouton en haut de la colonne, comme « Masquer le menu ») */
+.v2 .rail-tg{margin:0 0 -2px;flex:0 0 auto}
+.rail-open{display:none}
+@media (min-width:1280px){
+  .v2 body.rail-off .layout{grid-template-columns:var(--side) minmax(0,1fr) 0}
+  .v2 body.rail-off.side-off .layout{grid-template-columns:0 minmax(0,1fr) 0}
+  .v2 body.rail-off .rail{display:none}
+  .v2 body.rail-off main{padding-right:64px}
+  .v2 body.rail-off .brief{display:flex}
+  .v2 body.rail-off .rail-open{display:grid;place-items:center;position:fixed;z-index:16;right:14px;top:calc(var(--head) + 14px);width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--muted);cursor:pointer;box-shadow:0 4px 14px -8px #0006}
+  .v2 body.rail-off .rail-open:hover{color:var(--fg);background:var(--hover)}
+}
 
 /* ---------- Tri express ---------- */
 .tri{display:none}

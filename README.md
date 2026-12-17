@@ -37,7 +37,7 @@ Un passage sans nouvel article ne consomme rien. Un garde-fou suspend la recherc
 | « Demander plus de détails » sur une news | dans l'appli : Claude répond en 1 à 3 min via `.github/workflows/details.yml` (réponses dans `docs/data/details.json`, modèle : variable `MODEL_DETAILS`, défaut `sonnet`) |
 | Notifications sur le téléphone | ⚙︎ Paramètres → Notifications (sur iPhone, depuis l'app ajoutée à l'écran d'accueil). Envoi par `scripts/notify.mjs` après chaque mise à jour qui trouve de nouvelles news ; clé privée dans le secret `VAPID_PRIVATE_KEY`, appareils dans `data/push.json` |
 | Suggestions du jour | onglet « Suggestions » : 0 à 3 conseils utiles chaque matin vers 7 h dans les domaines choisis (« Mes domaines », enregistrés dans `config/suggestions.json`). Préparés par `.github/workflows/suggest.yml` (`scripts/suggest.mjs`), résultat dans `docs/data/suggestions.json` |
-| Nouveau design (test) | activé par défaut, désactivable dans Paramètres → « Nouveau design (test) » (retour au design classique, choix gardé sur l'appareil). Styles dans `docs/v2.css`. Ajoute : tableau de bord à droite (grand écran), « Tri express » (touche T : → lu, ← plus tard, ↑ favori), repère « Nouveau » depuis la dernière visite, bouton « Écouter » dans la lecture |
+| Nouveau design | design principal ; Paramètres → « Nouveau design » le désactive (design classique, choix gardé sur l'appareil). Styles dans `docs/v2.css`. Ajoute : tableau de bord à droite (grand écran, masquable comme le menu), « Tri express » (touche T : → lu, ← plus tard, ↑ favori), repère « Nouveau » depuis la dernière visite, bouton « Écouter » dans la lecture |
 
 ## Mise en ligne (une seule fois)
 
