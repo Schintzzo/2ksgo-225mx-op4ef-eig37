@@ -456,3 +456,9 @@ header .logo{width:calc(var(--head) * .46);height:calc(var(--head) * .46);font-s
 .ask-ans.wait{background:var(--card);border-style:dashed;border-color:var(--line)}
 .ask-ans.wait .hint{margin:4px 0 0}
 .ask-ans.err{background:var(--card);border-color:var(--line)}
+/* Bas de carte : jamais plus large que la carte (le texte des sources se raccourcit) */
+.foot{min-width:0}
+.foot .st{flex:0 0 auto}
+.foot>span:not(.st){flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.foot .fav,.foot .mark{flex:0 0 auto}
+.card{min-width:0}

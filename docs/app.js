@@ -164,7 +164,7 @@ function card(s, i) {
       ${state.view !== "feed" || state.theme === "all" ? `<span class="theme"><span class="dot" style="--c:${esc(t.color)}"></span>${esc(t.label)}</span>` : ""}</div>
     <div class="main"><div class="txt"><h3>${esc(s.title)}</h3><p class="what">${esc(s.quoi)}</p></div>
       ${th ? `<img class="thumb" loading="lazy" alt="" src="${safeUrl(th)}">` : ""}</div>
-    <div class="foot"><span class="st"><span class="sdot ${esc(s.status)}"></span>${STATUS[s.status]}</span><span>${sources(s)}</span>
+    <div class="foot"><span class="st"><span class="sdot ${esc(s.status)}"></span>${STATUS[s.status]}</span><span title="${sources(s)}">${s.n} source${s.n > 1 ? "s" : ""}</span>
       <button class="fav${isFav ? " on" : ""}" title="${isFav ? "Retirer des favoris" : "Mettre en favori (à revoir plus tard)"}">${isFav ? STAR_ON : STAR}</button>
       <button class="mark ${isRead || isFav ? "undo" : "do"}" title="${isRead ? "Remettre dans les news à lire" : "Marquer comme lue"}">${isRead ? UNDO + "Non lu" : CHECK + "Lu"}</button></div>`;
   const img = c.querySelector(".thumb"); if (img) img.onerror = () => img.remove();
@@ -205,6 +205,16 @@ document.addEventListener("click", (e) => { if (!$("filt").contains(e.target)) $
 
 // ---------- Fil : par jour (disponible d'abord) ou par IA ----------
 const byStatusThenDate = (a, b) => ORDER.indexOf(a.status) - ORDER.indexOf(b.status) || new Date(b.date) - new Date(a.date);
+// Dans un jour : « Disponible » d'abord, puis « En déploiement »… et dans chaque statut, les news d'une même IA côte à côte
+// (Claude, ChatGPT, Gemini d'abord, puis l'IA qui a le plus de news), les plus récentes en premier.
+function sortDay(items) {
+  const size = new Map();
+  items.forEach((s) => { const k = s.status + "|" + family(s); size.set(k, (size.get(k) || 0) + 1); });
+  const n = (s) => size.get(s.status + "|" + family(s));
+  return items.sort((a, b) => ORDER.indexOf(a.status) - ORDER.indexOf(b.status)
+    || pr(family(a)) - pr(family(b)) || n(b) - n(a) || family(a).localeCompare(family(b))
+    || new Date(b.date) - new Date(a.date));
+}
 function grid(feed, items, animate) {
   const g = document.createElement("div"); g.className = "grid";
   items.forEach((s) => { const c = card(s, shown.length); shown.push(s); if (animate) c.classList.add("in"); g.appendChild(c); });
@@ -252,7 +262,7 @@ function render(animate) {
   }
   byDay(list).forEach((items) => {
     const h = document.createElement("div"); h.className = "day"; h.textContent = dayLabel(items[0].date); feed.appendChild(h);
-    grid(feed, items.sort(byStatusThenDate), animate);
+    grid(feed, sortDay(items), animate);
   });
 }
 $("seg").querySelectorAll("button").forEach((b) => (b.onclick = () => { state.group = b.dataset.g; ls.set("group", state.group); render(true); }));
