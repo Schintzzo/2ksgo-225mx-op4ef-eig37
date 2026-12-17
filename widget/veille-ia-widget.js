@@ -20,6 +20,8 @@ const bg = C("#f4f6f9", "#0d1016");
 const fg = C("#181d27", "#f2f3f7");
 const muted = C("#555b66", "#a9aeb8");
 const line = C("#e3e6ec", "#1e232d");
+const accent = C("#236ade", "#7ab3ff");
+const accentTint = C("#e4edfc", "#172338");
 const faint = C("#7b808a", "#757a84");
 // Couleur d'une teinte (OKLCH → hex), même luminosité pour toutes : comme les thèmes et les IA dans l'appli.
 function oklch(L, Cc, h) {
@@ -49,6 +51,12 @@ async function loadJSON(url, name, timeout = 15) {
     return fm.fileExists(cache) ? JSON.parse(fm.readString(cache)) : null;
   }
 }
+async function loadIcon() {
+  const cache = fm.joinPath(fm.cacheDirectory(), "veille-ia-icone.png");
+  if (fm.fileExists(cache)) return fm.readImage(cache);
+  try { const img = await new Request(`${APP_URL}icons/icon-192.png`).loadImage(); fm.writeImage(cache, img); return img; } catch (e) { return null; }
+}
+
 const SHOWN = ["disponible", "en_deploiement", "bientot"];
 const ORDER = { disponible: 0, en_deploiement: 1, bientot: 2 };
 const BRANDS = [
@@ -87,11 +95,11 @@ if (data) {
 }
 
 // ---------- Widget ----------
-// Sobre et lisible : pas d'en-tête, des titres en grand, une seule ligne d'infos (IA en couleur · heure).
+// Sobre et lisible : un en-tête discret, des titres en grand, une seule ligne d'infos (IA en couleur · heure).
 const big = family === "large" || family === "extraLarge";
 const w = new ListWidget();
 w.backgroundColor = bg;
-w.setPadding(big ? 18 : 14, 16, big ? 18 : 14, 16);
+w.setPadding(big ? 16 : 14, 16, big ? 16 : 14, 16);
 w.url = APP_URL;
 w.refreshAfterDate = new Date(Date.now() + 30 * 60 * 1000);
 
@@ -131,20 +139,41 @@ function empty(msg) {
   w.addSpacer();
 }
 
+// En-tête : icône de l'appli, nom, et pastille « N à lire »
+const icon = await loadIcon();
+const head = w.addStack();
+head.centerAlignContent();
+if (icon) {
+  const im = head.addImage(icon);
+  im.imageSize = new Size(20, 20);
+  im.cornerRadius = 6;
+  head.addSpacer(7);
+}
+if (family !== "small" || !icon) text(head, "Veille IA", Font.boldSystemFont(15), fg); // petit widget : l'icône suffit
+head.addSpacer();
+if (data && stories.total) {
+  const p = head.addStack();
+  p.backgroundColor = accentTint;
+  p.cornerRadius = 10;
+  p.setPadding(3, 9, 3, 9);
+  p.centerAlignContent();
+  text(p, String(stories.total), Font.boldSystemFont(12), accent);
+  if (family !== "small") { p.addSpacer(3); text(p, "à lire", Font.semiboldSystemFont(12), accent); }
+}
+w.addSpacer(big ? 16 : family === "small" ? 12 : 11);
+
 if (!data) empty("Impossible de charger les news");
 else if (!stories.length) empty("Tout est lu");
 else if (family === "small") {
   // Petit : la news la plus récente
   const s = stories[0];
   w.url = `${APP_URL}#${s.id}`;
-  themeTile(w, s, 26);
-  w.addSpacer(10);
-  text(w, s.title, Font.semiboldSystemFont(15), fg, 4);
+  text(w, s.title, Font.semiboldSystemFont(14.5), fg, 4);
   w.addSpacer();
   meta(w, s, 11);
 } else {
   // Moyen : 2 news, grand : 4 news, chacune sur 2 lignes, bien espacées et séparées par un trait fin
-  const gap = big ? 15 : 10;
+  const gap = big ? 12 : 9;
   stories.slice(0, big ? 4 : 2).forEach((s, i) => {
     if (i) {
       w.addSpacer(gap);
@@ -156,11 +185,11 @@ else if (family === "small") {
     const row = w.addStack();
     row.url = `${APP_URL}#${s.id}`;
     row.topAlignContent();
-    themeTile(row, s, 26);
+    themeTile(row, s, big ? 26 : 24);
     row.addSpacer(11);
     const col = row.addStack();
     col.layoutVertically();
-    text(col, s.title, Font.semiboldSystemFont(15), fg, 2);
+    text(col, s.title, Font.semiboldSystemFont(big ? 15 : 14), fg, big ? 2 : 1);
     col.addSpacer(3);
     meta(col, s, 11.5);
     row.addSpacer();
