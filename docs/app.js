@@ -329,7 +329,7 @@ async function loadSuggest(fromApi = false) {
     SUG = fromApi && connected() ? (await readJson(SUG_DATA)).json : await (await fetch(`data/suggestions.json?t=${Date.now()}`, { cache: "no-store" })).json();
     ls.set("sugCache", SUG);
   } catch { /* on garde la dernière version */ }
-  try { if (!SUGDOM) { SUGDOM = await (await fetch("data/suggest-domains.json")).json(); ls.set("sugDom", SUGDOM); } } catch {}
+  try { SUGDOM = await (await fetch(`data/suggest-domains.json?t=${Date.now()}`, { cache: "no-store" })).json(); ls.set("sugDom", SUGDOM); } catch {}
   try {
     SUGCFG = connected() ? (await readJson(SUG_CFG)).json
       : await (await fetch(`https://raw.githubusercontent.com/${repo()}/main/${SUG_CFG}?t=${Date.now()}`, { cache: "no-store" })).json();

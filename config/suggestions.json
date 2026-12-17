@@ -1,5 +1,15 @@
 {
   "_info": "Domaines des « Suggestions du jour », choisis dans l'appli (onglet Suggestions → Mes domaines).",
-  "domains": ["comptabilite", "voiture"],
+  "domains": [
+    "comptabilite",
+    "excel",
+    "voiture",
+    "iphone",
+    "pc",
+    "ia",
+    "securite",
+    "productivite",
+    "abonnements"
+  ],
   "note": ""
 }

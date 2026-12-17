@@ -23,9 +23,10 @@ const past = Object.entries(all.days).sort().slice(-45).flatMap(([, d]) => (d.it
 const MORE = process.env.MORE === "1"; // demandé depuis l'appli : on en veut au moins une
 
 const SYSTEM = `Tu prépares les « suggestions du jour » d'un particulier français (iPhone, PC Windows, voiture avec CarPlay).
-Il veut des conseils importants ou vraiment utiles pour sa vie de tous les jours : une optimisation, un réglage, une nouveauté à connaître, une échéance, une astuce qui fait gagner du temps ou de l'argent.
+Ce qu'il veut : des recommandations tirées de l'actualité récente qui FACILITENT, OPTIMISENT ou AMÉLIORENT son quotidien : nouvelle fonction utile, refonte ou amélioration du design d'une application, nouvel outil, optimisation ou astuce concrète qui fait gagner du temps.
+Ce qu'il ne veut pas : la réglementation, les obligations légales, les échéances administratives, les news sans bénéfice pratique.
 Règles :
-- Uniquement dans les domaines demandés. Privilégie ce qui est récent (nouvelle fonction, changement de règle, échéance proche) ou une astuce concrète peu connue.
+- Uniquement dans les domaines demandés. Privilégie les nouveautés des dernières semaines ; à défaut, une astuce concrète peu connue.
 - Qualité avant quantité : ${MORE ? "donne au moins 1 suggestion, au plus 3" : "0 à 3 suggestions ; s'il n'y a rien d'assez utile aujourd'hui, renvoie une liste vide"}.
 - Vérifie avec la recherche web (sources fiables : sites officiels, service-public.fr, impots.gouv.fr, Apple, Microsoft, médias reconnus). N'invente rien.
 - Ne répète pas une suggestion déjà donnée (liste fournie).
