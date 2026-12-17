@@ -1,1 +1,60 @@
-{ "days": {} }
+{
+ "days": {
+  "2026-12-17": {
+   "items": [
+    {
+     "id": "2026-12-17-mxqyc5bx-0",
+     "domain": "comptabilite",
+     "title": "Facture électronique : tu dois déjà pouvoir recevoir tes factures (depuis le 1er sept. 2026)",
+     "why": "Depuis le 1er septembre 2026, toute entreprise assujettie à la TVA doit pouvoir recevoir ses factures fournisseurs en format électronique via une plateforme agréée. L'émission, elle, devient obligatoire pour les PME et micro-entreprises le 1er septembre 2027.",
+     "steps": [
+      "Vérifie que tu as bien choisi une plateforme agréée (ou celle de ton logiciel de compta) pour recevoir tes factures.",
+      "Préviens tes fournisseurs de ton adresse de facturation électronique.",
+      "Cartographie tes flux : ventes entre entreprises (facture électronique) et ventes aux particuliers ou à l'étranger (e-reporting).",
+      "Profite de l'hiver pour tester l'émission avant l'échéance de septembre 2027."
+     ],
+     "importance": 3,
+     "source": {
+      "name": "Service-public.fr Entreprendre",
+      "url": "https://entreprendre.service-public.gouv.fr/actualites/A18953?lang=fr"
+     }
+    },
+    {
+     "id": "2026-12-17-mxqyc5bx-1",
+     "domain": "voiture",
+     "title": "CarPlay : ajoute le widget Ambient Music (iOS 26.4)",
+     "why": "iOS 26.4 ajoute à CarPlay un widget qui lance des playlists d'ambiance (Chill, Productivité, Sommeil, Bien-être) en un seul toucher. C'est pratique pour les longs trajets.",
+     "steps": [
+      "Mets ton iPhone à jour vers iOS 26.4 ou plus récent.",
+      "Va dans Réglages > Général > CarPlay, puis choisis ta voiture.",
+      "Ouvre la section Widgets et ajoute Ambient Music.",
+      "Branche-toi à ta voiture et balaie vers l'écran des widgets pour lancer une ambiance."
+     ],
+     "importance": 1,
+     "source": {
+      "name": "Mac4Ever",
+      "url": "https://www.mac4ever.com/auto/195315-ios-26-4-toutes-les-nouveautes-de-carplay"
+     }
+    },
+    {
+     "id": "2026-12-17-mxqyc5bx-2",
+     "domain": "voiture",
+     "title": "CarPlay : les assistants IA vocaux (ChatGPT, Gemini, Claude) arrivent dans la voiture",
+     "why": "Depuis iOS 26.4, Apple autorise une catégorie d'applications vocales conversationnelles sur CarPlay. Tu peux donc discuter avec un assistant IA les mains libres, à condition que l'appli ait été adaptée par son éditeur.",
+     "steps": [
+      "Mets à jour ton iPhone vers iOS 26.4 ou plus récent.",
+      "Mets à jour l'appli de l'assistant (ChatGPT, Gemini, etc.) depuis l'App Store.",
+      "Branche CarPlay et cherche l'appli sur l'écran d'accueil. Si elle n'y est pas, ajoute-la dans Réglages > Général > CarPlay > ta voiture.",
+      "Parle-lui directement : l'appli s'ouvre en mode vocal, sans texte ni images."
+     ],
+     "importance": 2,
+     "source": {
+      "name": "Mac4Ever",
+      "url": "https://www.mac4ever.com/auto/195315-ios-26-4-toutes-les-nouveautes-de-carplay"
+     }
+    }
+   ],
+   "at": "2026-12-17T02:39:54.971Z"
+  }
+ }
+}
