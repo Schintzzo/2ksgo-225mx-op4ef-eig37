@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-17T03:04:07.254Z",
+ "generatedAt": "2026-12-17T03:43:52.891Z",
  "themes": [
   {
    "id": "assistants",
@@ -407,7 +407,7 @@
    "name": "9to5Mac",
    "ok": true,
    "items": 100,
-   "kept": 25
+   "kept": 26
   },
   {
    "name": "Android Authority",
@@ -545,23 +545,23 @@
  "lastSearchAt": "2026-12-16T21:04:09.396Z",
  "usageThisWeek": {
   "week": "2026-S51",
-  "runs": 3,
-  "calls": 49,
-  "input": 1006968,
-  "output": 156189,
+  "runs": 4,
+  "calls": 58,
+  "input": 1085387,
+  "output": 176206,
   "searches": 23,
-  "costEquivUsd": 0.71,
+  "costEquivUsd": 0.876,
   "capUsd": 12
  },
  "usage": {
   "weeks": {
    "2026-S51": {
-    "runs": 3,
-    "calls": 49,
-    "input": 1006968,
-    "output": 156189,
+    "runs": 4,
+    "calls": 58,
+    "input": 1085387,
+    "output": 176206,
     "searches": 23,
-    "costEquivUsd": 0.71
+    "costEquivUsd": 0.876
    }
   },
   "days": {
@@ -574,12 +574,12 @@
     "costEquivUsd": 0.441
    },
    "2026-12-17": {
-    "runs": 2,
-    "calls": 24,
-    "input": 141388,
-    "output": 42505,
+    "runs": 3,
+    "calls": 33,
+    "input": 219807,
+    "output": 62522,
     "searches": 0,
-    "costEquivUsd": 0.269
+    "costEquivUsd": 0.435
    }
   },
   "capUsd": 12
@@ -665,9 +665,15 @@
      "url": "https://9to5google.com/2026/12/16/gemini-agent-rollout/",
      "type": "media",
      "origin": "rss"
+    },
+    {
+     "name": "TestingCatalog",
+     "url": "https://www.testingcatalog.com/google-launches-proactive-gemini-agent-in-the-gemini-app/",
+     "type": "media",
+     "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-17T03:03:01.743Z",
+   "updatedAt": "2026-12-17T03:42:38.951Z",
    "checked": true
   },
   {
@@ -908,9 +914,15 @@
      "url": "https://www.androidauthority.com/immersive-audio-overviews-gemini-notebook-rollout-3747370/",
      "type": "media",
      "origin": "rss"
+    },
+    {
+     "name": "TestingCatalog",
+     "url": "https://www.testingcatalog.com/google-prepares-immersive-audio-overviews-on-gemini-notebook/",
+     "type": "media",
+     "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-17T03:01:51.293Z",
+   "updatedAt": "2026-12-17T03:42:38.951Z",
    "checked": true
   },
   {
@@ -1045,9 +1057,15 @@
      "url": "https://korben.info/apple-reporte-les-fonctions-de-sa-watch-qui-ecoutent-aussi-les-voisins.html?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=flux-principal",
      "type": "media",
      "origin": "rss"
+    },
+    {
+     "name": "9to5Mac",
+     "url": "https://9to5mac.com/2026/12/14/apple-delaying-the-siri-recap-and-live-rewind-for-apple-watch/",
+     "type": "media",
+     "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-17T03:03:33.977Z",
+   "updatedAt": "2026-12-17T03:42:38.951Z",
    "checked": true
   },
   {
@@ -1194,9 +1212,48 @@
      "url": "https://www.presse-citron.net/voler-code-smartphone-nouvelle-ia-chatgpt/",
      "type": "media",
      "origin": "rss"
+    },
+    {
+     "name": "Android Authority",
+     "url": "https://www.androidauthority.com/viral-gpt-6-3-astra-type-guess-phone-password-3747103/",
+     "type": "media",
+     "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-17T03:04:02.511Z",
+   "updatedAt": "2026-12-17T03:42:38.950Z",
+   "checked": true
+  },
+  {
+   "id": "b4a7dbed6aa8",
+   "title": "Meta lance son agent IA Muse en Inde, sur WhatsApp et iPhone",
+   "theme": "assistants",
+   "ais": [
+    "autre"
+   ],
+   "status": "en_deploiement",
+   "importance": 2,
+   "summary": {
+    "quoi": "Muse est un agent IA, c'est-à-dire une IA qui agit à ta place et ne se contente pas de répondre. Il peut t'aider à faire tes achats, préparer des résumés quotidiens ou hebdomadaires, gérer ton agenda et tes e-mails, et chercher des économies. Il se connecte à des outils comme Gmail, Google Drive, Spotify ou Calendly, et en Inde à des services de livraison de repas et de courses, de voyage et de santé.",
+    "change": "Muse passe par WhatsApp, donc tu n'as pas besoin d'installer une application de plus, mais il a remplacé les agents concurrents Instinct et Twin sur cette messagerie. Le niveau de base est gratuit, et les formules payantes (1 599 ₹ par mois pour Power, 8 999 ₹ pour Maximum en Inde) débloquent une utilisation plus importante, sans que l'article précise les limites exactes du gratuit. Au quotidien, il peut servir à organiser tes journées, trier tes e-mails ou comparer tes achats, et l'article indique que le paiement par UPI (système de paiement indien) est pris en charge pour les achats.",
+    "dispo": "Offre : niveau de base gratuit ; formules payantes Power et Maximum (20 $ et 100 $ par mois aux États-Unis). Plateformes : iPhone d'abord, Android ensuite (date non précisée), et WhatsApp. Pays : lancé en Inde, déjà déployé dans l'Union européenne, au Brésil et dans plusieurs pays du Golfe ; la France n'est pas citée nommément et les tarifs européens ne sont pas précisés.",
+    "essayer": "Non précisé."
+   },
+   "date": "2026-12-16T03:42:00.000Z",
+   "addedAt": "2026-12-17T03:42:57.373Z",
+   "image": "https://techcrunch.com/wp-content/uploads/2026/09/muse-ai-meta.jpg?w=1200",
+   "video": {
+    "type": "x",
+    "url": "https://x.com/purvaasays/status/2131634308708213074"
+   },
+   "sources": [
+    {
+     "name": "TechCrunch – IA",
+     "url": "https://techcrunch.com/2026/12/15/meta-brings-muse-to-india-after-forcing-instinct-off-whatsapp/",
+     "type": "media",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2026-12-17T03:42:57.373Z",
    "checked": true
   },
   {
@@ -1236,9 +1293,27 @@
      "url": "https://siecledigital.fr/2026/12/16/gemini-franchit-un-nouveau-cap-et-devient-un-veritable-assistant-personnel-capable-dagir-en-toute-autonomie/",
      "type": "media",
      "origin": "rss"
+    },
+    {
+     "name": "Engadget – IA",
+     "url": "https://www.engadget.com/2347493/google-gemini-computer-use-mac-app-free-users/",
+     "type": "media",
+     "origin": "rss"
+    },
+    {
+     "name": "MacRumors",
+     "url": "https://www.macrumors.com/2026/12/15/gemini-mac-computer-use-free/",
+     "type": "media",
+     "origin": "rss"
+    },
+    {
+     "name": "Android Authority",
+     "url": "https://www.androidauthority.com/gemini-desktop-updates-mac-windows-3746881/",
+     "type": "media",
+     "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-17T03:01:51.293Z",
+   "updatedAt": "2026-12-17T03:42:38.951Z",
    "checked": true
   },
   {
@@ -1387,9 +1462,45 @@
      "url": "https://9to5google.com/2026/12/15/lyria-4-music/",
      "type": "media",
      "origin": "rss"
+    },
+    {
+     "name": "The Decoder",
+     "url": "https://the-decoder.com/googles-new-music-model-lyria-4-can-weave-your-guitar-riffs-and-hummed-melodies-into-full-songs/",
+     "type": "media",
+     "origin": "rss"
+    },
+    {
+     "name": "01net",
+     "url": "https://www.01net.com/actualites/google-devoile-une-ia-capable-de-transformer-un-air-fredonne-en-chanson.html",
+     "type": "media",
+     "origin": "rss"
+    },
+    {
+     "name": "Presse-citron",
+     "url": "https://www.presse-citron.net/google-ia-musicale-lyria-4-creer-morceau-complet/",
+     "type": "media",
+     "origin": "rss"
+    },
+    {
+     "name": "Android Authority",
+     "url": "https://www.androidauthority.com/google-lyria-4-released-flow-music-3746731/",
+     "type": "media",
+     "origin": "rss"
+    },
+    {
+     "name": "Ars Technica",
+     "url": "https://arstechnica.com/google/2026/12/google-announces-lyria-4-music-ai-with-more-creative-control/",
+     "type": "media",
+     "origin": "rss"
+    },
+    {
+     "name": "TestingCatalog",
+     "url": "https://www.testingcatalog.com/google-prepares-lyria-4-music-model-and-gemini-decision-2/",
+     "type": "media",
+     "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-16T23:07:44.347Z",
+   "updatedAt": "2026-12-17T03:42:38.951Z",
    "checked": true
   },
   {
@@ -1418,9 +1529,15 @@
      "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/",
      "type": "officiel",
      "origin": "rss"
+    },
+    {
+     "name": "Android Authority",
+     "url": "https://www.androidauthority.com/google-flow-agent-multi-shot-videos-3746988/",
+     "type": "media",
+     "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-16T21:05:01.969Z",
+   "updatedAt": "2026-12-17T03:42:38.951Z",
    "checked": true
   },
   {
@@ -1448,9 +1565,78 @@
      "url": "https://9to5mac.com/2026/12/15/chatgpt-dots-send-emails-on-your-behalf/",
      "type": "media",
      "origin": "rss"
+    },
+    {
+     "name": "01net",
+     "url": "https://www.01net.com/actualites/chatgpt-dots-peut-desormais-recevoir-des-mails-comme-un-veritable-collegue-de-travail.html",
+     "type": "media",
+     "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-16T23:08:02.758Z",
+   "updatedAt": "2026-12-17T03:42:38.951Z",
+   "checked": true
+  },
+  {
+   "id": "fc1f374f8558",
+   "title": "WeftCut : un logiciel de montage vidéo libre que Claude Code peut piloter",
+   "theme": "video",
+   "ais": [
+    "claude"
+   ],
+   "status": "disponible",
+   "importance": 1,
+   "summary": {
+    "quoi": "WeftCut est un logiciel de montage vidéo libre, c'est-à-dire dont le code est public. Il n'embarque aucun modèle d'IA : ce sont Claude Code ou Codex, des assistants d'IA, qui peuvent piloter sa timeline (la frise où l'on place les plans et les sons). Tu peux donc confier certaines étapes du montage à l'IA.",
+    "change": "Les modifications faites par l'IA peuvent être relues après coup et annulées en bloc, à quelques réglages près. Tu gardes ainsi la main sur le résultat, au lieu de subir un montage automatique que tu ne peux pas défaire. Pour un particulier, cela peut servir à faire exécuter des tâches répétitives à l'IA, puis à vérifier ce qu'elle a fait.",
+    "dispo": "Logiciel libre, donc gratuit selon le texte. Plateformes et pays : Non précisé. L'accès à Claude Code ou à Codex n'est pas détaillé dans la source.",
+    "essayer": "Non précisé"
+   },
+   "date": "2026-12-15T10:24:01.000Z",
+   "addedAt": "2026-12-17T03:43:11.476Z",
+   "image": "https://korben.info/weftcut-monteur-video-agent-mcp/weftcut-monteur-video-agent-mcp-1.jpg",
+   "video": null,
+   "sources": [
+    {
+     "name": "Korben",
+     "url": "https://korben.info/weftcut-monteur-video-agent-mcp.html?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=flux-principal",
+     "type": "media",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2026-12-17T03:43:11.476Z",
+   "checked": true
+  },
+  {
+   "id": "44b5fa022989",
+   "title": "Nano Banana 3 de Google : retouche de photos au glisser-déposer, filtres imparfaits",
+   "theme": "images",
+   "ais": [
+    "nanobanana"
+   ],
+   "status": "disponible",
+   "importance": 2,
+   "summary": {
+    "quoi": "Nano Banana 3 est le nouveau modèle d'images de Google, surtout axé sur la retouche. Tu importes une photo, l'outil repère les éléments modifiables (vêtements, objets) et tu peux les déplacer au glisser-déposer ou les changer avec une consigne écrite. Il sait aussi découper l'image en calques, ajuster les sources de lumière et reconnaître des objets précis.",
+    "change": "Modifier une partie précise d'une photo demandait souvent d'écrire une consigne ou d'utiliser un logiciel de retouche, alors qu'ici un geste suffit. Le journaliste de Wired montre aussi la limite : en quelques glissements, il a pu faire apparaître sa photo dénudée, et l'outil a bloqué certaines demandes plus poussées. Google dit que ses filtres ne sont pas toujours efficaces et que chaque image contient un filigrane invisible (SynthID) et des métadonnées (C2PA) qui indiquent qu'elle est générée par IA. Pour toi, cela veut dire qu'il faut être prudent avec les photos de vraies personnes, les tiennes comme celles des autres.",
+    "dispo": "Gratuit d'après Wired (« widely accessible and free to use »). Plateformes (iPhone, Android, web) et pays : Non précisé.",
+    "essayer": "Non précisé"
+   },
+   "date": "2026-12-15T10:00:00.000Z",
+   "addedAt": "2026-12-17T03:43:20.522Z",
+   "image": "https://media.wired.com/photos/6b206e22eb95fc872b8d09c6/master/pass/Nano%20Banana%203%20Promo%20(Dark).png",
+   "video": {
+    "type": "mp4",
+    "url": "https://media.wired.com/clips/6b1bfdf4c334233a99275463/720p/pass/nano-banana__spatial-demo-layers__16-9%20(1).mp4"
+   },
+   "sources": [
+    {
+     "name": "Wired – IA",
+     "url": "https://www.wired.com/story/google-nano-banana-3-ai-model-let-me-strip-my-selfie-and-yank-the-briefs-down/",
+     "type": "media",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2026-12-17T03:43:20.522Z",
    "checked": true
   },
   {
@@ -1484,9 +1670,15 @@
      "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
      "type": "officiel",
      "origin": "rss"
+    },
+    {
+     "name": "TestingCatalog",
+     "url": "https://www.testingcatalog.com/google-releases-gemini-decision-2-with-faster-scoring/",
+     "type": "media",
+     "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-17T03:02:13.730Z",
+   "updatedAt": "2026-12-17T03:42:38.950Z",
    "checked": true
   },
   {
@@ -1547,6 +1739,72 @@
     }
    ],
    "updatedAt": "2026-12-17T03:02:34.410Z",
+   "checked": true
+  },
+  {
+   "id": "e0cd7b11f11f",
+   "title": "Grok peut créer et mettre en ligne de petites apps web, avec base de données",
+   "theme": "assistants",
+   "ais": [
+    "grok"
+   ],
+   "status": "disponible",
+   "importance": 2,
+   "summary": {
+    "quoi": "Grok Bot peut maintenant construire une petite application web (tableau de bord, portail, mini-site) et la mettre en ligne. L'hébergement, une base de données (un espace où sont rangées les données de l'app) et la connexion des utilisateurs sont fournis automatiquement. Rien n'est publié tant que tu ne l'as pas décidé.",
+    "change": "Tu n'as pas à mettre en place l'hébergement ni la base de données toi-même. Tu peux prévisualiser l'app, choisir son adresse, puis choisir qui peut l'ouvrir : les personnes invitées, ton équipe ou toute personne ayant le lien. Des contrôles de sécurité automatiques bloquent notamment les clés et mots de passe écrits dans les fichiers, et une relecture par une IA cherche les problèmes sérieux avant la mise en ligne. Ça peut servir à partager un petit outil, un suivi de tâches ou une page d'informations avec quelques personnes.",
+    "dispo": "Offres payantes donnant accès aux agents cloud (le texte ne précise pas les noms des offres). Plateformes : application de bureau citée dans les notes de version ; les autres plateformes sont non précisées. Pays : Non précisé. Pour les offres Teams et Enterprise, le partage public est désactivé par défaut tant qu'un administrateur ne l'active pas.",
+    "essayer": "Dans l'application de bureau, dans le premier chat d'un Bot, demande à Grok de créer et publier une app : une carte de publication apparaît dans le chat."
+   },
+   "date": "2026-12-14T22:15:24.000Z",
+   "addedAt": "2026-12-17T03:43:30.363Z",
+   "image": "https://storage.ghost.io/c/2a/1b/2a1b1782-8506-4d7d-bf53-ad3fb52e2a0f/content/images/2026/12/HZh7AJ3boAAwVrW.jpeg",
+   "video": {
+    "type": "x",
+    "url": "https://x.com/bot/status/2132582066567123369"
+   },
+   "sources": [
+    {
+     "name": "TestingCatalog",
+     "url": "https://www.testingcatalog.com/grok-bot-can-now-build-and-deploy-apps-with-hosting-and-sign-in/",
+     "type": "media",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2026-12-17T03:43:30.363Z",
+   "checked": true
+  },
+  {
+   "id": "fb6f502261d0",
+   "title": "DeepSeek sort V4.1-Flash-1214, plus rapide sur les tâches d'agent",
+   "theme": "assistants",
+   "ais": [
+    "deepseek"
+   ],
+   "status": "disponible",
+   "importance": 2,
+   "summary": {
+    "quoi": "DeepSeek a publié une mise à jour de son modèle V4.1 Flash. Le modèle lance plusieurs outils en même temps, ce qui réduit les temps d'attente et fait finir les tâches plus vite. Il peut aussi lire l'écran et utiliser des applications de bureau en arrière-plan pour des tâches longues, à condition d'être branché à un outil compatible et de recevoir les autorisations nécessaires.",
+    "change": "Par rapport à la version 1017, la principale amélioration est la vitesse, à longueur de réponse comparable. Selon les chiffres de DeepSeek, le score OSWorld (test de travail sur ordinateur) passe de 74,9 à 83,3, mais ces résultats n'ont pas été vérifiés par un tiers. Pour toi, l'intérêt concret concerne surtout l'automatisation de tâches sur ordinateur, si tu sais configurer un outil compatible.",
+    "dispo": "Accessible sur le web DeepSeek, dans l'application et via l'API, avec des poids ouverts (licence MIT) sur Hugging Face et ModelScope. Tarif API : 0,15 $ par million de tokens en entrée et 0,60 $ en sortie en heures creuses, 0,30 $ et 1,20 $ en heures de pointe. La fonction ordinateur de DeepSeek Harness est désactivée par défaut et fonctionne sur macOS 14 ou plus récent et Windows 11 64 bits. Offre gratuite, plateformes mobiles et disponibilité en France : Non précisé.",
+    "essayer": "Non précisé pour l'application grand public ; la fonction ordinateur est décrite dans le guide Computer Use de la documentation API de DeepSeek."
+   },
+   "date": "2026-12-14T21:03:27.000Z",
+   "addedAt": "2026-12-17T03:43:39.629Z",
+   "image": "https://storage.ghost.io/c/2a/1b/2a1b1782-8506-4d7d-bf53-ad3fb52e2a0f/content/images/2026/12/banner-35.webp",
+   "video": {
+    "type": "x",
+    "url": "https://x.com/deepseek_ai/status/2132452693746864478"
+   },
+   "sources": [
+    {
+     "name": "TestingCatalog",
+     "url": "https://www.testingcatalog.com/deepseek-releases-v4-1-flash-1214-with-better-computer-use/",
+     "type": "media",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2026-12-17T03:43:39.629Z",
    "checked": true
   },
   {
@@ -1634,9 +1892,21 @@
      "url": "https://9to5mac.com/2026/12/14/openai-teases-mysterious-livestream-announcement-today-dive-in/",
      "type": "media",
      "origin": "rss"
+    },
+    {
+     "name": "Siècle Digital",
+     "url": "https://siecledigital.fr/2026/12/15/avec-skydive-openai-veut-vous-permettre-de-piloter-votre-ordinateur-sans-toucher-a-votre-clavier-ni-a-votre-souris/",
+     "type": "media",
+     "origin": "rss"
+    },
+    {
+     "name": "TestingCatalog",
+     "url": "https://www.testingcatalog.com/openai-launches-skydive-for-real-time-computer-use-on-mac/",
+     "type": "media",
+     "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-16T23:08:32.102Z",
+   "updatedAt": "2026-12-17T03:42:38.951Z",
    "checked": true,
    "aliases": [
     "6ed63faabc21"
@@ -1682,9 +1952,15 @@
      "url": "https://www.frandroid.com/culture-tech/intelligence-artificielle/3368007_jai-cree-trois-widgets-android-sur-mesure-avec-claude-en-45-minutes-ce-qui-marche-et-ce-qui-coince",
      "type": "media",
      "origin": "rss"
+    },
+    {
+     "name": "TestingCatalog",
+     "url": "https://www.testingcatalog.com/claude-builds-custom-home-screen-widgets-on-ios-and-android/",
+     "type": "media",
+     "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-17T03:01:51.293Z",
+   "updatedAt": "2026-12-17T03:42:38.951Z",
    "checked": true
   },
   {
@@ -1712,9 +1988,15 @@
      "url": "https://9to5google.com/2026/12/14/gemini-app-agent/",
      "type": "media",
      "origin": "rss"
+    },
+    {
+     "name": "Wired – IA",
+     "url": "https://www.wired.com/story/google-takes-on-metas-muse-with-gemini-agent/",
+     "type": "media",
+     "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-16T23:08:19.730Z",
+   "updatedAt": "2026-12-17T03:42:38.951Z",
    "checked": true
   },
   {
@@ -1790,9 +2072,48 @@
      "url": "https://9to5mac.com/2026/12/14/ios-27-4-will-expand-this-advanced-siri-ai-feature-per-leak/",
      "type": "media",
      "origin": "rss"
+    },
+    {
+     "name": "9to5Mac",
+     "url": "https://9to5mac.com/2026/12/15/everything-new-in-ios-27-4-beta-1-so-far/",
+     "type": "media",
+     "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-16T23:07:53.375Z",
+   "updatedAt": "2026-12-17T03:42:38.951Z",
+   "checked": true
+  },
+  {
+   "id": "03024c619b6f",
+   "title": "Meta prépare des jeux, un bot de réunions et du montage vidéo pour Muse",
+   "theme": "assistants",
+   "ais": [
+    "metaai"
+   ],
+   "status": "en_test",
+   "importance": 1,
+   "summary": {
+    "quoi": "Selon une fuite relayée par TestingCatalog, Meta préparerait plusieurs nouveautés pour Muse, son assistant IA : un bot qui rejoint tes réunions, les résume et s'appuie sur ce qui y a été dit. Il est aussi question de jeux multijoueurs créés à partir d'une idée décrite à l'assistant, et d'outils de montage vidéo (découper, étendre un plan, changer le format de l'image). Meta n'a rien annoncé officiellement.",
+    "change": "Pour l'instant, ce sont des fonctions qui n'existent pas encore dans Muse. Claude et Grok proposent déjà un assistant qui rejoint les réunions : Claude Meetings est en bêta depuis novembre, d'abord avec Google Meet et sur les offres Team et Enterprise. Si Muse l'ajoute, tu pourrais avoir un résumé de réunion sans prendre de notes. Les autres idées, comme partager un jeu ou un espace, restent des pistes à surveiller.",
+    "dispo": "Non précisé. Rien n'est disponible pour l'instant, et aucune date, offre ou plateforme n'a été annoncée.",
+    "essayer": "Non précisé : il n'y a encore rien à essayer dans Muse."
+   },
+   "date": "2026-12-14T10:54:30.000Z",
+   "addedAt": "2026-12-17T03:43:50.340Z",
+   "image": "https://storage.ghost.io/c/2a/1b/2a1b1782-8506-4d7d-bf53-ad3fb52e2a0f/content/images/2026/12/Screenshot-2026-12-12-at-22.31.10-1.png",
+   "video": {
+    "type": "x",
+    "url": "https://x.com/claudeai/status/2120973994191094179"
+   },
+   "sources": [
+    {
+     "name": "TestingCatalog",
+     "url": "https://www.testingcatalog.com/muse-to-get-meeting-bot-games-and-video-editing-features/",
+     "type": "media",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2026-12-17T03:43:50.340Z",
    "checked": true
   },
   {
@@ -1824,9 +2145,15 @@
      "url": "https://www.blogdumoderateur.com/gpt-6-3-astra-nouveau-modele-phare-openai/",
      "type": "media",
      "origin": "rss"
+    },
+    {
+     "name": "Siècle Digital",
+     "url": "https://siecledigital.fr/2026/12/14/avec-son-nouveau-modele-gpt-63-astra-openai-privilegie-lefficacite-plutot-que-la-course-a-la-puissance/",
+     "type": "media",
+     "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-16T23:08:30.019Z",
+   "updatedAt": "2026-12-17T03:42:38.951Z",
    "checked": true
   },
   {
