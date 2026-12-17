@@ -103,9 +103,44 @@
       "name": "iGen – iOS 26.2 : toutes les nouveautés",
       "url": "https://www.igen.fr/ios/2025/12/ios-262-disponible-en-version-finale-toutes-les-nouveautes-de-cette-mise-jour-pas-si-anodine-153795"
      }
+    },
+    {
+     "id": "2026-12-17-mxr80j46-0",
+     "domain": "excel",
+     "title": "Excel : Copilot nettoie tes données et crée tes requêtes tout seul",
+     "why": "Microsoft vient d'ajouter à Copilot dans Excel « clean data », qui repère les devises mélangées ou les arrondis irréguliers, et « get data », qui crée la requête Power Query à ta place. Ça évite de corriger ou d'importer à la main.",
+     "steps": [
+      "Ouvre ton classeur dans Excel avec une licence Copilot (certaines nouveautés arrivent d'abord chez les Insiders).",
+      "Ouvre le volet Copilot.",
+      "Demande par exemple « nettoie les données de cette table » ou « récupère les données de... ».",
+      "Relis les corrections proposées, puis valide celles qui te conviennent.",
+      "Si besoin, demande l'historique des modifications pour annuler ce que tu ne veux pas."
+     ],
+     "importance": 2,
+     "source": {
+      "name": "Microsoft Tech Community – Excel Blog",
+      "url": "https://techcommunity.microsoft.com/blog/excelblog/a-more-powerful-excel-new-functions-and-copilot-capabilities/4573868"
+     }
+    },
+    {
+     "id": "2026-12-17-mxr80j46-1",
+     "domain": "comptabilite",
+     "title": "Excel : Copilot a des compétences prêtes pour rapprochements et analyses",
+     "why": "Excel propose des compétences Copilot préconstruites pour la comptabilité et la finance (analyse financière, rapprochements). Tu peux aussi enregistrer ta propre routine pour la rejouer ensuite.",
+     "steps": [
+      "Ouvre le volet Copilot dans Excel (déploiement progressif, d'abord chez les Insiders).",
+      "Choisis une compétence de comptabilité ou de finance, comme le rapprochement.",
+      "Pour une tâche que tu répètes, utilise « Skill recorder » pour enregistrer ta procédure.",
+      "Réutilise-la ensuite sur un autre classeur, après avoir relu le résultat."
+     ],
+     "importance": 2,
+     "source": {
+      "name": "Microsoft Tech Community – Excel Blog",
+      "url": "https://techcommunity.microsoft.com/blog/excelblog/a-more-powerful-excel-new-functions-and-copilot-capabilities/4573868"
+     }
     }
    ],
-   "at": "2026-12-17T03:51:59.386Z"
+   "at": "2026-12-17T07:10:47.310Z"
   }
  }
 }
