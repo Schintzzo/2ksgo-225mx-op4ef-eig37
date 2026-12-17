@@ -116,7 +116,7 @@ function renderNav() {
   const srcItem = { id: "sources", label: "Sources", n: srcTotal(), icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg>' };
   const special = (id) => ["read", "sources", "fav"].includes(id);
   const isOn = (it) => (special(it.id) ? state.view === it.id : state.view === "feed" && state.theme === it.id);
-  const go = (it) => { if (special(it.id)) state.view = it.id; else { state.view = "feed"; state.theme = it.id; } renderNav(); render(true); scrollTo({ top: 0 }); };
+  const go = (it) => { if (special(it.id)) state.view = it.id; else { state.view = "feed"; state.theme = it.id; } setMenu(false); renderNav(); render(true); scrollTo({ top: 0 }); };
   const btn = (it, cls) => {
     const b = document.createElement("button");
     b.className = cls + (isOn(it) ? " on" : "");
@@ -548,7 +548,7 @@ function renderAsk(s) {
 const go = (d) => { const n = rPos + d; if (n >= 0 && n < rList.length) { rPos = n; fillReader(); $("rBody").scrollTop = 0; history.replaceState(null, "", "#" + rList[rPos].id); } };
 const closeAll = () => {
   if (document.body.classList.contains("open-reader")) history.replaceState(null, "", location.pathname + location.search);
-  document.body.classList.remove("open-reader", "open-sheet");
+  document.body.classList.remove("open-reader", "open-sheet", "open-menu");
 };
 $("rPrev").onclick = () => go(-1);
 $("rNext").onclick = $("rNext2").onclick = () => go(1);
@@ -585,9 +585,41 @@ function toast(msg, action) {
 }
 
 // ---------- Menu de gauche : ouvrir / fermer ----------
+// Téléphone : le menu sort de la gauche (bouton ☰, ou glisser le doigt depuis le bord gauche ; balayer vers la gauche pour le fermer).
+const mobile = matchMedia("(max-width: 899px)");
+function setMenu(open) { document.body.classList.toggle("open-menu", open && mobile.matches); $("sideTg").querySelector("span").textContent = mobile.matches ? "Fermer le menu" : "Masquer le menu"; }
+$("menuBtn").onclick = () => setMenu(true);
+mobile.addEventListener("change", () => setMenu(false));
+setMenu(false);
+(() => {
+  const side = document.querySelector("aside.side");
+  let sx = null, sy = 0, dx = 0, mode = "", locked = false;
+  addEventListener("touchstart", (e) => {
+    if (!mobile.matches || document.body.matches(".open-reader,.open-sheet")) return;
+    const t = e.touches[0], open = document.body.classList.contains("open-menu");
+    if (!open && t.clientX > 28) return;
+    sx = t.clientX; sy = t.clientY; dx = 0; mode = open ? "close" : "open"; locked = false;
+  }, { passive: true });
+  addEventListener("touchmove", (e) => {
+    if (sx === null) return;
+    const t = e.touches[0]; dx = t.clientX - sx;
+    if (!locked) {
+      if (Math.abs(t.clientY - sy) > Math.abs(dx) + 4) { sx = null; return; } // geste vertical : on laisse défiler
+      if (Math.abs(dx) < 8) return;
+      locked = true; side.classList.add("dragging");
+    }
+    const w = side.offsetWidth;
+    side.style.transform = `translateX(${mode === "open" ? Math.min(0, -w + dx) : Math.min(0, dx)}px)`;
+  }, { passive: true });
+  addEventListener("touchend", () => {
+    if (sx === null) return;
+    sx = null; side.classList.remove("dragging"); side.style.transform = "";
+    if (locked) setMenu(mode === "open" ? dx > 60 : dx > -60);
+  });
+})();
 const root = document.documentElement.style;
 function setSide(off) { document.body.classList.toggle("side-off", off); ls.set("sideOff", off); }
-$("sideTg").onclick = () => setSide(true);
+$("sideTg").onclick = () => (mobile.matches ? setMenu(false) : setSide(true));
 $("sideOpen").onclick = () => setSide(false);
 setSide(ls.get("sideOff", false));
 

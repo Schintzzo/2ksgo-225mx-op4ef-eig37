@@ -466,3 +466,17 @@ header .logo{width:calc(var(--head) * .46);height:calc(var(--head) * .46);font-s
 .fsec:not(:first-child){margin-top:4px;border-top:1px solid var(--line);padding-top:10px}
 .fopt .sdot{margin-right:-2px}
 #fList{max-height:min(70vh,520px);overflow:auto}
+/* ---------- Téléphone et tablette : le menu de gauche s'ouvre en glissant (ou avec ☰) ---------- */
+.menu-btn{display:none}
+@media (max-width:899px){
+  .menu-btn{display:inline-flex}
+  .chips{display:none!important}
+  aside.side{display:flex!important;flex-direction:column;position:fixed;top:0;left:0;bottom:auto;height:100vh;height:100dvh;width:min(300px,84vw);z-index:42;
+    background:var(--panel);border-right:1px solid var(--line);border-radius:0 16px 16px 0;visibility:visible!important;
+    padding:calc(16px + env(safe-area-inset-top)) 12px calc(16px + env(safe-area-inset-bottom))!important;
+    transform:translateX(-105%);transition:transform .3s cubic-bezier(.2,.9,.2,1);box-shadow:none}
+  body.open-menu aside.side{transform:none;box-shadow:0 20px 60px -10px #000a}
+  body.open-menu .scrim{opacity:1;pointer-events:auto}
+  body.open-menu{overflow:hidden}
+  aside.side.dragging{transition:none}
+}
