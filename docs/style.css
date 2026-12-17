@@ -560,66 +560,18 @@ header{height:calc(var(--head) + env(safe-area-inset-top));padding-top:env(safe-
 .sg-new input{margin-top:0}
 .sg-pick input:focus{border-color:var(--accent)}
 .sg-wait{display:flex;align-items:center;gap:10px;margin:0 0 14px;padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--accent) 7%,transparent);border:1px solid color-mix(in srgb,var(--accent) 25%,var(--line));color:var(--muted);font-size:13.5px}
-.sg-date{margin:6px 0 12px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
-.sg-date::first-letter{text-transform:uppercase}
-/* Cartes du jour */
-.sg{position:relative;display:flex;flex-direction:column;gap:10px;padding:18px 18px 12px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);transition:border-color .25s,box-shadow .25s,transform .25s}
-.sg:hover{border-color:color-mix(in srgb,var(--fg) 16%,var(--line));box-shadow:0 14px 32px -22px rgba(0,0,0,.5)}
-.sg.imp,.sg-row.imp{border-color:color-mix(in srgb,#e5484d 60%,var(--line));box-shadow:0 0 0 1px color-mix(in srgb,#e5484d 22%,transparent)}
-.sg-head{display:flex;align-items:center;gap:12px}
-.sg-meta{display:flex;flex-direction:column;min-width:0;margin-right:auto}
-.sg-eye{font-size:11px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
-.sg-dom{font-size:12.5px;color:var(--muted);font-weight:550}
-.sg h3{margin:2px 0 0;font-size:17px;line-height:1.32;font-weight:650;letter-spacing:-.012em;text-wrap:pretty}
-.sg-why{margin:0;color:var(--muted);font-size:14.5px;line-height:1.6}
-.sg.feat{padding:22px 24px 14px;margin-bottom:14px;background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 6%,var(--card)),var(--card) 60%)}
-.sg.feat h3{font-size:22px;line-height:1.25;letter-spacing:-.018em}
-.sg.feat .sg-why{font-size:15.5px;color:color-mix(in srgb,var(--fg) 78%,var(--muted))}
-.sg.feat .sg-ic{width:44px;height:44px;border-radius:13px}.sg.feat .sg-ic svg{width:21px;height:21px}
-.sg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px;margin-bottom:8px}
-/* « Comment faire » à déplier */
-.sg-how{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px;border-radius:9px;border:1px solid var(--line);background:none;color:var(--fg);font-size:13px;font-weight:600;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
-.sg-how span{color:var(--faint);font-weight:500}
-.sg-how svg{transition:transform .25s}
-.sg-how:hover{border-color:color-mix(in srgb,var(--accent) 55%,var(--line));color:var(--accent)}
-.sg.open .sg-how svg,.sg-row.open .sg-rh>svg{transform:rotate(180deg)}
-.sg-body{display:block;max-height:0;overflow:hidden;transition:max-height .35s cubic-bezier(.2,.9,.2,1)}
-.sg.open .sg-body,.sg-row.open .sg-body{max-height:900px}
-.sg-steps{margin:4px 0 2px;padding:0;list-style:none;counter-reset:st}
-.sg-steps li{position:relative;counter-increment:st;padding:0 0 10px 34px;font-size:14.5px;line-height:1.55}
-.sg-steps li::before{content:counter(st);position:absolute;left:0;top:-1px;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;font-size:11.5px;font-weight:650;color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent);border:1px solid color-mix(in srgb,var(--accent) 30%,transparent)}
-.sg-steps li:not(:last-child)::after{content:"";position:absolute;left:10.5px;top:23px;bottom:1px;width:1px;background:color-mix(in srgb,var(--accent) 22%,transparent)}
-.sg-foot{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:10px;border-top:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
-.sg-src{display:inline-flex;align-items:center;gap:5px;min-width:0;font-size:12.5px;color:var(--muted);text-decoration:none;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.sg-src:hover{color:var(--accent)}
-.sg-acts{display:flex;gap:6px;margin-left:auto}
-.sg-acts .fav{margin-left:0}
-/* Lignes compactes (jours précédents, lues, favoris) */
-.sg-row{margin-bottom:8px;border-radius:12px;background:var(--card);border:1px solid var(--line);transition:border-color .2s}
-.sg-row:hover{border-color:color-mix(in srgb,var(--fg) 16%,var(--line))}
-.sg-rh{display:flex;align-items:center;gap:12px;width:100%;padding:10px 14px 10px 10px;border:0;background:none;color:var(--fg);text-align:left;cursor:pointer;font:inherit}
-.sg-rh>svg{flex:0 0 auto;color:var(--faint);transition:transform .25s}
-.sg-rt{display:flex;flex-direction:column;min-width:0;flex:1}
-.sg-rt b{font-size:14.5px;font-weight:600;line-height:1.35}
-.sg-rt small{font-size:12px;color:var(--faint)}
-.sg-row .sg-body{padding:0 14px 0 54px}
-.sg-row.open .sg-body{padding-bottom:12px}
-.sg-row .sg-why{margin-bottom:10px}
-.sg.leaving,.sg-row.leaving{opacity:0;transform:scale(.98);transition:opacity .25s,transform .25s}
-.sg-donebtn{display:block;margin:16px 0 10px;color:var(--muted)}
-.sg-empty{display:flex;flex-direction:column;align-items:center;gap:8px;padding:34px 16px;margin-bottom:10px;border-radius:var(--r);border:1px dashed var(--line);text-align:center}
-.sg-empty p{margin:6px 0 0;font-size:15px;font-weight:600}
-.sg-empty small{color:var(--faint);font-size:13px}
-@media (max-width:759px){
-  .sg-grid{grid-template-columns:1fr}
-  .sg.feat{padding:18px 18px 12px}
-  .sg.feat h3{font-size:20px}
-  .sg-new.open{grid-template-columns:1fr}
-  .sg-row .sg-body{padding-left:14px}
-  .sg-head{flex-wrap:wrap;row-gap:10px}
-  .sg-meta{flex:1 1 calc(100% - 64px)}
-  .sg-head .hot{order:5}
-}
+/* Cartes : les mêmes que les news ; le domaine s'affiche comme une pastille d'IA, avec son icône */
+.sg-pill{display:inline-flex;align-items:center;gap:5px}
+.sg-pill svg{width:13px;height:13px;color:var(--accent);flex:0 0 auto}
+.r-body .sg-pill svg{width:15px;height:15px}
+/* Étapes dans la lecture */
+.r-steps{margin:0 0 6px;padding:0;list-style:none;counter-reset:st}
+.r-steps li{position:relative;counter-increment:st;padding:0 0 12px 34px;font-size:15px;line-height:1.6}
+.r-steps li::before{content:counter(st);position:absolute;left:0;top:1px;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;font-size:11.5px;font-weight:700;color:var(--fg);background:var(--hover);border:1px solid var(--line)}
+/* Séparation avant les suggestions lues */
+.sg-done{margin:26px 0 6px;padding-top:14px;border-top:1px solid var(--line)}
+.sg-done .linkbtn{color:var(--muted)}
+@media (max-width:759px){.sg-new.open{grid-template-columns:1fr}}
 
 /* ---------- Cartes : seulement le titre (le résumé reste dans la lecture) ---------- */
 .card .what{display:none}

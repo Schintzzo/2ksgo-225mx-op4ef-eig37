@@ -276,7 +276,7 @@ function render(animate) {
   $("seg").querySelectorAll("button").forEach((b) => b.classList.toggle("on", b.dataset.g === state.group));
   renderFilter();
   if (state.view === "sources") { $("weekinfo").innerHTML = ""; return renderSources(feed); }
-  if (state.view === "suggest") { $("weekinfo").innerHTML = ""; return renderSuggest(feed); }
+  if (state.view === "suggest") { $("weekinfo").innerHTML = ""; return renderSuggest(feed, animate); }
   const q = state.q.trim().toLowerCase();
   const reading = state.view === "read", favs = state.view === "fav";
   // Fil : toutes les news pas encore lues, même anciennes. « Lues » : semaine en cours (les plus anciennes sur demande). Favoris : sans limite.
@@ -294,11 +294,7 @@ function render(animate) {
   $("weekinfo").innerHTML = reading && old.length ? `<button class="linkbtn" id="oldBtn">${state.showOld ? "Masquer" : "Afficher"} les plus anciennes (${old.length})</button>` : "";
   if ($("oldBtn")) $("oldBtn").onclick = () => { state.showOld = !state.showOld; render(true); };
   const favSug = favs ? sgAll().filter((i) => FAV.has(i.id)).sort((a, b) => b.day.localeCompare(a.day)) : [];
-  if (favSug.length) queueMicrotask(() => {
-    if (state.view !== "fav") return;
-    feed.insertAdjacentHTML("beforeend", `<div class="day">Suggestions</div>${favSug.map((i) => sgRow(i, `${sgDomLabel(i.domain)} · ${dayLabel(i.day + "T12:00:00")}`)).join("")}`);
-    bindSg(feed);
-  });
+  const sugFavs = () => { if (!favSug.length) return; const h = document.createElement("div"); h.className = "aih"; h.textContent = "Suggestions"; feed.appendChild(h); sgGrids(feed, favSug, animate); };
   if (!list.length && !favSug.length) {
     feed.innerHTML = `<div class="empty">${q ? "Aucune news ne correspond." : favs ? "Aucun favori pour l'instant. Clique sur ☆ sur une carte pour la garder ici et la revoir plus tard." : reading ? "Aucune news lue pour l'instant. Clique sur « ✓ Lu » sur une carte." : "Tout est lu 🎉"}</div>`;
     return;
@@ -315,12 +311,14 @@ function render(animate) {
         grid(feed, di.sort(byStatusThenDate), animate);
       });
     });
+    sugFavs();
     return;
   }
   byDay(list).forEach((items) => {
     const h = document.createElement("div"); h.className = "day"; h.textContent = dayLabel(items[0].date); feed.appendChild(h);
     grid(feed, sortDay(items), animate);
   });
+  sugFavs();
 }
 $("seg").querySelectorAll("button").forEach((b) => (b.onclick = () => { state.group = b.dataset.g; ls.set("group", state.group); render(true); }));
 
@@ -369,50 +367,47 @@ const SG_IC = {
 };
 const sgIcon = (id) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${SG_IC[id] ?? '<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/>'}</svg>`;
 const sgDomains = () => [...(SUGDOM ?? []), ...(SUGCFG?.custom ?? [])];
-const CHEV = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
 const sgAll = () => Object.entries(SUG?.days ?? {}).flatMap(([k, d]) => (d.items ?? []).map((x) => ({ ...x, day: k })));
 const sgDomLabel = (id) => sgDomains().find((d) => d.id === id)?.label ?? id;
-const sgSrc = (i) => (i.source ? `<a class="sg-src" href="${safeUrl(i.source.url)}" target="_blank" rel="noopener">${esc(i.source.name)}<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>` : "");
-const sgSteps = (i) => (i.steps?.length ? `<ol class="sg-steps">${i.steps.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>` : "");
-// Boutons Favori / Lu, comme sur les news (même synchronisation entre appareils).
-const sgActs = (i) => {
+// Une suggestion s'affiche comme une news : même carte (titre seul), même lecture quand on clique.
+const sgPill = (i) => `<span class="ai sg-pill">${sgIcon(i.domain)}${esc(sgDomLabel(i.domain))}</span>`;
+function sgCardEl(i, idx) {
   const isFav = FAV.has(i.id), isRead = READ.has(i.id) && !isFav;
-  return `<span class="sg-acts" data-sid="${esc(i.id)}"><button class="fav${isFav ? " on" : ""}" title="${isFav ? "Retirer des favoris" : "Mettre en favori"}">${isFav ? STAR_ON : STAR}</button>
-    <button class="mark ${isRead || isFav ? "undo" : "do"}" title="${isRead ? "Remettre dans les suggestions à lire" : "Marquer comme lue"}">${isRead ? UNDO + "Non lu" : CHECK + "Lu"}</button></span>`;
-};
-const sgHead = (i, eyebrow) => `<div class="sg-head"><span class="sg-ic">${sgIcon(i.domain)}</span><div class="sg-meta">${eyebrow ? `<span class="sg-eye">${eyebrow}</span>` : ""}<span class="sg-dom">${esc(sgDomLabel(i.domain))}</span></div>${i.importance >= 3 ? '<span class="hot">À ne pas rater</span>' : ""}</div>`;
-// Carte : la plus importante du jour en grand (étapes visibles), les autres avec « Comment faire » à déplier.
-const sgCard = (i, feat) => `<article class="sg${feat ? " feat open" : ""}${i.importance >= 3 ? " imp" : ""}">
-    ${sgHead(i, feat ? "La suggestion du jour" : "")}
-    <h3>${esc(i.title)}</h3><p class="sg-why">${esc(i.why)}</p>
-    ${i.steps?.length ? `${feat ? "" : `<button class="sg-how" aria-expanded="false">Comment faire<span>${i.steps.length} étapes</span>${CHEV}</button>`}<div class="sg-body">${sgSteps(i)}</div>` : ""}
-    <div class="sg-foot">${sgSrc(i)}${sgActs(i)}</div></article>`;
-// Ligne compacte qui se déplie (jours précédents, lues, favoris).
-const sgRow = (i, sub) => `<article class="sg-row${i.importance >= 3 ? " imp" : ""}">
-    <button class="sg-rh" aria-expanded="false"><span class="sg-ic sm">${sgIcon(i.domain)}</span><span class="sg-rt"><b>${esc(i.title)}</b><small>${esc(sub ?? sgDomLabel(i.domain))}</small></span>${CHEV}</button>
-    <div class="sg-body"><p class="sg-why">${esc(i.why)}</p>${sgSteps(i)}<div class="sg-foot">${sgSrc(i)}${sgActs(i)}</div></div></article>`;
-function bindSg(root) {
-  root.querySelectorAll(".sg-how,.sg-rh").forEach((b) => (b.onclick = () => {
-    const box = b.closest(".sg,.sg-row"), open = !box.classList.contains("open");
-    box.classList.toggle("open", open); b.setAttribute("aria-expanded", open);
-  }));
-  root.querySelectorAll(".sg-acts").forEach((a) => {
-    const id = a.dataset.sid, box = a.closest(".sg,.sg-row"), isFav = FAV.has(id), isRead = READ.has(id) && !isFav;
-    a.querySelector(".fav").onclick = (e) => { e.stopPropagation(); moveNews({ id, sug: true }, isFav ? "feed" : "fav", box); };
-    a.querySelector(".mark").onclick = (e) => { e.stopPropagation(); moveNews({ id, sug: true }, isRead || isFav ? "feed" : "read", box); };
+  const c = document.createElement("article");
+  c.className = "card sgc" + (i.importance >= 3 ? " major" : "");
+  c.tabIndex = 0;
+  c.style.setProperty("--i", Math.min(idx, 20));
+  c.innerHTML = `
+    <div class="meta"><div class="ais">${sgPill(i)}</div>${i.importance >= 3 ? '<span class="hot">À ne pas rater</span>' : ""}</div>
+    <div class="main"><div class="txt"><h3>${esc(i.title)}</h3></div></div>
+    <div class="foot"><span class="st">${i.steps?.length ? `${i.steps.length} étape${i.steps.length > 1 ? "s" : ""}` : "Astuce"}</span>${i.source ? `<span>${esc(i.source.name)}</span>` : ""}
+      <button class="fav${isFav ? " on" : ""}" title="${isFav ? "Retirer des favoris" : "Mettre en favori"}">${isFav ? STAR_ON : STAR}</button>
+      <button class="mark ${isRead || isFav ? "undo" : "do"}" title="${isRead ? "Remettre dans les suggestions à lire" : "Marquer comme lue"}">${isRead ? UNDO + "Non lu" : CHECK + "Lu"}</button></div>`;
+  c.querySelector(".fav").onclick = (e) => { e.stopPropagation(); moveNews(i, isFav ? "feed" : "fav", c); };
+  c.querySelector(".mark").onclick = (e) => { e.stopPropagation(); moveNews(i, isRead || isFav ? "feed" : "read", c); };
+  c.onclick = () => openReader(idx);
+  c.onkeydown = (e) => { if (e.target === c && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openReader(idx); } };
+  return c;
+}
+// Ajoute les suggestions groupées par jour (même titres de jour que les news) ; elles rejoignent la liste de lecture (shown).
+function sgGrids(feed, items, animate) {
+  const days = new Map();
+  items.forEach((i) => { if (!days.has(i.day)) days.set(i.day, []); days.get(i.day).push({ ...i, sug: true }); });
+  days.forEach((list, day) => {
+    const h = document.createElement("div"); h.className = "day"; h.textContent = dayLabel(day + "T12:00:00"); feed.appendChild(h);
+    const g = document.createElement("div"); g.className = "grid";
+    list.sort((a, b) => b.importance - a.importance).forEach((i) => { const c = sgCardEl(i, shown.length); shown.push(i); if (animate) c.classList.add("in"); g.appendChild(c); });
+    feed.appendChild(g);
   });
 }
-function renderSuggest(feed) {
-  const today = sugToday().filter((i) => !READ.has(i.id) && !FAV.has(i.id));
+function renderSuggest(feed, animate) {
   const chosen = new Set(SUGCFG?.domains ?? []), pending = !!ls.get("sugPending", 0), todayKey = parisDay();
-  $("title").textContent = "Suggestions";
-  $("sum").innerHTML = today.length ? `<span class="dash">—</span><b class="fresh">${today.length} aujourd'hui</b>` : "";
-  const byImp = (a, b) => b.importance - a.importance, todo = (i) => !READ.has(i.id) && !FAV.has(i.id);
-  const t = SUG?.days?.[todayKey], all = sgAll();
-  const items = all.filter((i) => i.day === todayKey && todo(i)).sort(byImp);
-  const past = all.filter((i) => i.day !== todayKey && todo(i)).sort((a, b) => b.day.localeCompare(a.day) || byImp(a, b)).slice(0, 30);
+  const todo = (i) => !READ.has(i.id) && !FAV.has(i.id), all = sgAll(), t = SUG?.days?.[todayKey];
+  const items = all.filter(todo).sort((a, b) => b.day.localeCompare(a.day)).slice(0, 60);
   const done = all.filter((i) => READ.has(i.id) && !FAV.has(i.id)).sort((a, b) => b.day.localeCompare(a.day));
-  const dayOf = (i) => `${sgDomLabel(i.domain)} · ${dayLabel(i.day + "T12:00:00")}`;
+  const nToday = items.filter((i) => i.day === todayKey).length;
+  $("title").textContent = "Suggestions";
+  $("sum").innerHTML = `<span class="dash">—</span>${nToday ? `<b class="fresh">${nToday} nouvelle${nToday > 1 ? "s" : ""}</b>` : `${items.length} à lire`}`;
   feed.innerHTML = `
     <div class="sg-bar">
       <button class="btn${sugOpen ? " on" : ""}" id="sgDom" aria-expanded="${sugOpen}">Mes domaines<span class="n">${chosen.size}</span></button>
@@ -426,12 +421,14 @@ function renderSuggest(feed) {
       <div class="ask-row"><button class="uv" id="sgSave">Enregistrer</button></div>
     </div>
     ${pending ? '<div class="sg-wait"><span class="ld"></span>Claude prépare une suggestion, ça prend 1 à 3 minutes.</div>' : ""}
-    <div class="sg-date">${new Date().toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" })}</div>
-    ${items.length ? `${sgCard(items[0], true)}${items.length > 1 ? `<div class="sg-grid">${items.slice(1).map((i) => sgCard(i)).join("")}</div>` : ""}`
-      : `<div class="sg-empty"><span class="sg-ic lg">${sgIcon("ia")}</span><p>${t?.items?.length ? "Tout est lu pour aujourd'hui." : t ? "Rien d'assez utile aujourd'hui." : "Ta suggestion arrive chaque matin vers 7 h."}</p><small>Tu peux en demander une avec « Nouvelle suggestion ».</small></div>`}
-    ${past.length ? `<div class="day">À lire des jours précédents</div>${past.map((i) => sgRow(i, dayOf(i))).join("")}` : ""}
-    ${done.length ? `<button class="linkbtn sg-donebtn" id="sgDone">${sugShowDone ? "Masquer" : "Afficher"} les suggestions lues (${done.length})</button>${sugShowDone ? done.map((i) => sgRow(i, dayOf(i))).join("") : ""}` : ""}`;
-  bindSg(feed);
+    ${items.length ? "" : `<div class="empty">${t?.items?.length || done.length ? "Tout est lu 🎉" : t ? "Rien d'assez utile aujourd'hui." : "Ta suggestion arrive chaque matin vers 7 h."}</div>`}`;
+  sgGrids(feed, items, animate);
+  if (done.length) {
+    const w = document.createElement("div"); w.className = "sg-done";
+    w.innerHTML = `<button class="linkbtn" id="sgDone">${sugShowDone ? "Masquer" : "Afficher"} les suggestions lues (${done.length})</button>`;
+    feed.appendChild(w);
+    if (sugShowDone) sgGrids(feed, done, false);
+  }
   if ($("sgDone")) $("sgDone").onclick = () => { sugShowDone = !sugShowDone; render(false); };
   $("sgDom").onclick = () => { sugOpen = !sugOpen; render(false); };
   const pick = $("sgPick");
@@ -614,6 +611,7 @@ const known = (t) => t && !/^non précisé/i.test(t.trim());
 const R_FOOT = document.querySelector(".r-foot"); // gardé en mémoire : le contenu de la news est remplacé à chaque fois
 function fillReader() {
   const s = rList[rPos]; if (!s) return;
+  if (s.sug) return fillSug(s);
   const t = TH[s.theme] || { color: "#888", label: s.theme }, isRead = READ.has(s.id) && !FAV.has(s.id);
   $("rPos").textContent = `${rPos + 1} / ${rList.length}`;
   $("rPrev").disabled = rPos === 0; $("rNext").disabled = rPos === rList.length - 1;
@@ -647,6 +645,29 @@ function fillReader() {
   f.classList.toggle("on", isFav);
   f.innerHTML = isFav ? STAR_ON + '<span class="l">En favori</span><span class="s">Favori</span>' : STAR + '<span class="l">Garder en favori</span><span class="s">Favori</span>';
   f.title = isFav ? "Retirer des favoris" : "Garder cette news dans Favoris, sans limite de temps";
+  f.onclick = () => moveNews(s, isFav ? "feed" : "fav");
+  $("rNext2").disabled = rPos === rList.length - 1;
+}
+
+// Lecture d'une suggestion : même fenêtre que les news (pourquoi c'est utile, étapes, source).
+function fillSug(s) {
+  const isFav = FAV.has(s.id), isRead = READ.has(s.id) && !isFav;
+  $("rPos").textContent = `${rPos + 1} / ${rList.length}`;
+  $("rPrev").disabled = rPos === 0; $("rNext").disabled = rPos === rList.length - 1;
+  $("rBody").innerHTML = `
+    <div class="r-info">${esc(sgDomLabel(s.domain))} · ${dayLabel(s.day + "T12:00:00")}${s.source ? ` · <a class="srcbtn" href="${safeUrl(s.source.url)}" target="_blank" rel="noopener">${esc(s.source.name)}<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>` : ""}${s.importance >= 3 ? ' <span class="hot">À ne pas rater</span>' : ""}</div>
+    <div class="ais">${sgPill(s)}</div>
+    <h2>${esc(s.title)}</h2>
+    <div class="r-sec you"><h4><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></i>Ce que ça change pour toi</h4>${lines(s.why)}</div>
+    ${s.steps?.length ? `<div class="r-sec"><h4><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg></i>Comment faire</h4><ol class="r-steps">${s.steps.map((x) => `<li>${esc(x)}</li>`).join("")}</ol></div>` : ""}`;
+  $("rBody").appendChild(R_FOOT);
+  const m = $("rMark");
+  m.innerHTML = isRead ? UNDO + '<span class="l">Marquer comme non lue</span><span class="s">Non lu</span>' : CHECK + '<span class="l">Marquer comme lue</span><span class="s">Lu</span>';
+  m.onclick = () => moveNews(s, isRead ? "feed" : "read");
+  const f = $("rFav");
+  f.classList.toggle("on", isFav);
+  f.innerHTML = isFav ? STAR_ON + '<span class="l">En favori</span><span class="s">Favori</span>' : STAR + '<span class="l">Garder en favori</span><span class="s">Favori</span>';
+  f.title = isFav ? "Retirer des favoris" : "Garder cette suggestion dans Favoris";
   f.onclick = () => moveNews(s, isFav ? "feed" : "fav");
   $("rNext2").disabled = rPos === rList.length - 1;
 }
@@ -768,6 +789,8 @@ function openHash() {
   if (i >= 0) return openReader(i);
   const s = NEWS.find((x) => x.id === id);
   if (s) return openReader(0, [s]);
+  const g = sgAll().find((x) => x.id === id);
+  if (g) return openReader(0, [{ ...g, sug: true }]);
   if (!openHash.retried) { openHash.retried = true; load({ fresh: true }); } // news toute fraîche : on recharge une fois
 }
 addEventListener("hashchange", () => { if (!document.body.classList.contains("open-reader")) openHash(); });
