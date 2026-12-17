@@ -69,6 +69,8 @@ function when(iso) {
 
 const [data, reading] = await Promise.all([loadJSON(`${APP_URL}data/news.json`, "veille-ia.json"), loadJSON(READING_URL, "veille-ia-lecture.json", 8)]);
 const done = new Set(Object.entries(reading?.items ?? {}).filter(([, v]) => v.s === "read" || v.s === "fav").map(([id]) => id));
+// Une news fusionnée avec une autre garde l'état (lue / favori) de celle qui a disparu.
+const isDone = (s) => done.has(s.id) || (!reading?.items?.[s.id] && (s.aliases ?? []).some((a) => done.has(a)));
 
 let stories = [], fresh = 0, aiName = () => "";
 if (data) {
@@ -78,7 +80,7 @@ if (data) {
     if (n) return n;
     return (BRANDS.find(([, re]) => re.test(s.title)) || BRANDS.find(([, re]) => re.test(s.summary?.quoi ?? "")) || ["IA"])[0];
   };
-  const all = data.stories.filter((s) => SHOWN.includes(s.status) && !done.has(s.id) && (!themeFilter || s.theme === themeFilter));
+  const all = data.stories.filter((s) => SHOWN.includes(s.status) && !isDone(s) && (!themeFilter || s.theme === themeFilter));
   fresh = all.filter((s) => dayDiff(s.date) <= 0).length;
   // Les plus récentes d'abord ; dans un même jour, « Disponible » avant « En déploiement ».
   stories = all.sort((a, b) => dayDiff(a.date) - dayDiff(b.date) || ORDER[a.status] - ORDER[b.status] || new Date(b.date) - new Date(a.date));

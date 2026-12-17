@@ -409,7 +409,7 @@ header .logo{width:calc(var(--head) * .46);height:calc(var(--head) * .46);font-s
 .r-media.x{aspect-ratio:auto;background:none}
 .x-link{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 14px;border-radius:10px;border:1px solid var(--line);color:var(--fg);text-decoration:none;font-weight:600}
 .x-link:hover{background:var(--hover)}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:12px 0 0}
+.facts{display:grid;grid-template-columns:1fr;gap:10px;margin:12px 0 0}
 .facts div{padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card)}
 .facts dt{font-size:11.5px;font-weight:600;color:var(--faint);text-transform:uppercase;letter-spacing:.07em}
 .facts dd{margin:3px 0 0;font-size:14px}

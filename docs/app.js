@@ -29,6 +29,12 @@ const pruneRS = (m) => Object.fromEntries(Object.entries(m).filter(([, v]) => v.
 function applyRS() {
   READ.clear(); FAV.clear();
   for (const [id, v] of Object.entries(RS)) { if (v.s === "read") READ.add(id); if (v.s === "fav") FAV.add(id); }
+  // Deux news fusionnées en une : celle qui reste garde l'état (lue / favori) de celle qui a disparu.
+  for (const n of NEWS) {
+    if (RS[n.id] || !n.aliases.length) continue;
+    const v = n.aliases.map((a) => RS[a]).filter(Boolean).sort((a, b) => b.t - a.t)[0];
+    if (v?.s === "read") READ.add(n.id); if (v?.s === "fav") FAV.add(n.id);
+  }
   saveRead(); saveFav();
 }
 function mark(id, s) { RS[id] = { s, t: Date.now() }; ls.set("readState", RS); schedulePush(); }
@@ -79,6 +85,7 @@ function adapt(s) {
     srcs: (s.sources ?? []).filter((x) => /^https?:\/\//.test(x.url)),
     n: (s.sources ?? []).length, off: (s.sources ?? []).some((x) => x.type === "officiel"),
     ais: s.ais.map((id) => AI[id] ?? (id === "autre" ? "Autre" : id)),
+    aliases: s.aliases ?? [],
   };
 }
 
@@ -91,6 +98,7 @@ async function load({ fresh = false, quiet = true } = {}) {
     TH = Object.fromEntries(DATA.themes.map((t) => [t.id, t]));
     AI = Object.fromEntries(DATA.themes.flatMap((t) => t.ais.map((a) => [a.id, a.name])));
     NEWS = DATA.stories.filter((s) => ORDER.includes(s.status)).map(adapt);
+    applyRS();
     if (DATA.schedule && !ls.get("settingsCache", null)) S = normalizeSettings(DATA.schedule);
     renderUpdated();
     renderNav();

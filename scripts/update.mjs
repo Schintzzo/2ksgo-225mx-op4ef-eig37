@@ -314,6 +314,8 @@ async function consolidate(stories) {
     keep.video ??= dup.video;
     keep.image ||= dup.image;
     if (dup.date < keep.date) keep.date = dup.date;
+    // L'appli retrouve ainsi l'état « lue » ou « favori » de la fiche disparue.
+    keep.aliases = [...new Set([...(keep.aliases ?? []), dup.id, ...(dup.aliases ?? [])])];
     stories.splice(stories.indexOf(dup), 1);
     merged++;
   }
