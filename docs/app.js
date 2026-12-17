@@ -729,6 +729,16 @@ document.addEventListener("visibilitychange", () => { if (document.visibilitySta
 fetch(`data/settings.json?t=${Date.now()}`, { cache: "no-store" }).then((r) => r.json()).then((j) => { S = normalizeSettings(j); ls.set("settingsCache", S); if (state.view === "sources") render(false); }).catch(() => {});
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
 
+// ---------- Choix du design (test magazine ou classique) ----------
+{
+  const on = document.documentElement.classList.contains("mag");
+  $("sDesign").checked = on; $("sumDesign").textContent = on ? "Activé" : "Désactivé";
+  $("sDesign").onchange = (e) => {
+    try { localStorage.setItem("designTest", e.target.checked ? "1" : ""); } catch {}
+    const u = new URL(location.href); u.searchParams.delete("design"); location.replace(u.href);
+  };
+}
+
 // ---------- Notifications : une alerte sur cet appareil quand la mise à jour trouve de nouvelles news ----------
 const VAPID_PUBLIC = "BCsZ-Wu8_x3rRC31Dkyq6VESW5fp7zr5T6X1iFEvSJ3dipC3YYvQhE-5OILcQbCP-gnMzbBG-0hnBGu8RNGagvQ";
 const PUSH_PATH = "data/push.json";
