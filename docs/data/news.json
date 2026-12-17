@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-17T08:41:34.599Z",
+ "generatedAt": "2026-12-17T10:34:03.444Z",
  "themes": [
   {
    "id": "assistants",
@@ -413,7 +413,7 @@
    "name": "Android Authority",
    "ok": true,
    "items": 80,
-   "kept": 14
+   "kept": 13
   },
   {
    "name": "Ars Technica",
@@ -425,7 +425,7 @@
    "name": "BDM (Blog du Modérateur)",
    "ok": true,
    "items": 30,
-   "kept": 6
+   "kept": 4
   },
   {
    "name": "Engadget – IA",
@@ -437,7 +437,7 @@
    "name": "Frandroid",
    "ok": true,
    "items": 15,
-   "kept": 3
+   "kept": 0
   },
   {
    "name": "Google – Blog IA",
@@ -466,8 +466,8 @@
   {
    "name": "Korben",
    "ok": true,
-   "items": 52,
-   "kept": 5
+   "items": 47,
+   "kept": 4
   },
   {
    "name": "Les Numériques",
@@ -485,19 +485,19 @@
    "name": "Numerama",
    "ok": true,
    "items": 15,
-   "kept": 1
+   "kept": 0
   },
   {
    "name": "OpenAI",
    "ok": true,
-   "items": 1472,
-   "kept": 10
+   "items": 1473,
+   "kept": 11
   },
   {
    "name": "Presse-citron",
    "ok": true,
    "items": 30,
-   "kept": 3
+   "kept": 4
   },
   {
    "name": "Siècle Digital",
@@ -539,29 +539,29 @@
    "name": "Wired – IA",
    "ok": true,
    "items": 10,
-   "kept": 8
+   "kept": 9
   }
  ],
- "lastSearchAt": "2026-12-16T21:04:09.396Z",
+ "lastSearchAt": "2026-12-17T10:33:41.043Z",
  "usageThisWeek": {
   "week": "2026-S51",
-  "runs": 5,
-  "calls": 63,
-  "input": 1112189,
-  "output": 182901,
-  "searches": 23,
-  "costEquivUsd": 0.941,
+  "runs": 6,
+  "calls": 70,
+  "input": 1782270,
+  "output": 227582,
+  "searches": 48,
+  "costEquivUsd": 1.341,
   "capUsd": 12
  },
  "usage": {
   "weeks": {
    "2026-S51": {
-    "runs": 5,
-    "calls": 63,
-    "input": 1112189,
-    "output": 182901,
-    "searches": 23,
-    "costEquivUsd": 0.941
+    "runs": 6,
+    "calls": 70,
+    "input": 1782270,
+    "output": 227582,
+    "searches": 48,
+    "costEquivUsd": 1.341
    }
   },
   "days": {
@@ -574,12 +574,12 @@
     "costEquivUsd": 0.441
    },
    "2026-12-17": {
-    "runs": 4,
-    "calls": 38,
-    "input": 246609,
-    "output": 69217,
-    "searches": 0,
-    "costEquivUsd": 0.5
+    "runs": 5,
+    "calls": 45,
+    "input": 916690,
+    "output": 113898,
+    "searches": 25,
+    "costEquivUsd": 0.9
    }
   },
   "capUsd": 12
@@ -846,9 +846,15 @@
      "url": "https://www.testingcatalog.com/meta-releases-muse-image-2-and-muse-video-2-on-muse-and-apis/",
      "type": "media",
      "origin": "rss"
+    },
+    {
+     "name": "The Decoder",
+     "url": "https://the-decoder.com/meta-launches-muse-video-2-and-muse-image-2-ai-models/",
+     "type": "media",
+     "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-17T03:02:46.235Z",
+   "updatedAt": "2026-12-17T10:33:47.699Z",
    "checked": true
   },
   {
@@ -1331,9 +1337,15 @@
      "url": "https://www.androidauthority.com/gpt-6-3-astra-phone-pin-guessing-intelligence-interview-3747449/",
      "type": "media",
      "origin": "rss"
+    },
+    {
+     "name": "01net",
+     "url": "https://www.01net.com/actualites/gpt-6-3-astra-devine-code-pin-smartphone-sans-voir-ecran.html",
+     "type": "media",
+     "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-17T08:41:02.963Z",
+   "updatedAt": "2026-12-17T10:33:47.699Z",
    "checked": true
   },
   {
@@ -1367,6 +1379,66 @@
     }
    ],
    "updatedAt": "2026-12-17T03:42:57.373Z",
+   "checked": true
+  },
+  {
+   "id": "f90d83c2681c",
+   "title": "Claude crée plusieurs diapositives en même temps dans PowerPoint",
+   "theme": "assistants",
+   "ais": [
+    "claude"
+   ],
+   "status": "disponible",
+   "importance": 2,
+   "summary": {
+    "quoi": "Claude for PowerPoint peut maintenant créer plusieurs diapositives à la fois, au lieu de les faire une par une. Il respecte aussi le style et les conventions de la présentation ou du modèle que tu complètes. Il peut prendre tes modèles comme point de départ et choisir un graphique adapté à tes données.",
+    "change": "Tu gagnes du temps sur la mise en forme d'une présentation, car Claude avance sur plusieurs diapositives en même temps. Tes modèles et tes couleurs sont mieux respectés, donc tu retouches moins le résultat. Pour une réunion ou un exposé, tu peux obtenir un premier jet plus vite et y mettre ensuite ton contenu. Claude utilise ton compte Claude existant, avec les mêmes limites d'utilisation.",
+    "dispo": "Forfaits Pro, Max, Team et Enterprise uniquement (pas le gratuit). Plateformes : web, Windows et Mac, dans les versions prises en charge de PowerPoint. Pays : Non précisé.",
+    "essayer": "Non précisé"
+   },
+   "date": "2026-12-16T00:00:00.000Z",
+   "addedAt": "2026-12-17T10:33:53.946Z",
+   "image": "https://assets.claude.com/34db7c5f019cf7e9692c7c7e8ea4f76664c686f3.png?rect=0%2C72%2C3840%2C2016&w=2400&h=1260&fit=crop",
+   "video": null,
+   "sources": [
+    {
+     "name": "Claude (changelog officiel Anthropic)",
+     "url": "https://claude.com/changelog/claude-for-powerpoint-parallel-slides",
+     "type": "officiel",
+     "origin": "recherche"
+    }
+   ],
+   "updatedAt": "2026-12-17T10:33:53.946Z",
+   "checked": true
+  },
+  {
+   "id": "c837f7b2d68c",
+   "title": "Claude for Word affiche ses modifications en suivi, regroupées en une liste",
+   "theme": "assistants",
+   "ais": [
+    "claude"
+   ],
+   "status": "disponible",
+   "importance": 1,
+   "summary": {
+    "quoi": "Tu peux maintenant demander à Claude for Word de traiter les annotations laissées par l'autre partie dans un document. En mode Suivi des modifications, chaque changement fait par Claude apparaît comme une modification suivie. Toutes ces modifications sont regroupées à un seul endroit.",
+    "change": "Tu vois d'un coup d'œil tout ce que Claude a changé, et tu décides pour chaque modification : accepter ou refuser. Tu gardes la main sur le texte final, ce qui est utile pour relire un contrat, un courrier ou un document à plusieurs. Le texte ne précise pas comment ça se passait avant cette nouveauté.",
+    "dispo": "Réservé aux forfaits Pro, Max, Team et Enterprise, via le complément Claude for Word dans Word. Plateformes autres que Word : Non précisé. Disponibilité en France ou en Europe : Non précisé.",
+    "essayer": "Non précisé (il faut d'abord avoir le complément Claude for Word dans Word, puis activer le mode Suivi des modifications)."
+   },
+   "date": "2026-12-16T00:00:00.000Z",
+   "addedAt": "2026-12-17T10:34:01.649Z",
+   "image": "https://assets.claude.com/5b2ede1d43ee077caa80bbf6842fef349ca41982.png?rect=0%2C72%2C3840%2C2016&w=2400&h=1260&fit=crop",
+   "video": null,
+   "sources": [
+    {
+     "name": "Claude (changelog officiel Anthropic)",
+     "url": "https://claude.com/changelog/claude-for-word-redlining",
+     "type": "officiel",
+     "origin": "recherche"
+    }
+   ],
+   "updatedAt": "2026-12-17T10:34:01.649Z",
    "checked": true
   },
   {

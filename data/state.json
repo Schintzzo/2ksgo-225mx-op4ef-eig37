@@ -208,17 +208,26 @@
   "https://presse-citron.net/ia-priorite-nationale-france-garantir-puissance-de-calcul-mistral": "2026-12-17T08:41:31.516Z",
   "https://blogdumoderateur.com/comment-la-redoute-travaille-visibilite-reponses-chatgpt-gemini-perplexity": "2026-12-17T08:41:31.516Z",
   "https://techcrunch.com/2026/12/16/how-higgsfield-built-a-fast-growing-business-around-ai-video": "2026-12-17T08:41:31.516Z",
-  "https://androidauthority.com/gpt-6-3-astra-phone-pin-guessing-intelligence-interview-3747449": "2026-12-17T08:41:31.516Z"
+  "https://androidauthority.com/gpt-6-3-astra-phone-pin-guessing-intelligence-interview-3747449": "2026-12-17T08:41:31.516Z",
+  "https://openai.com/business/customer-stories/perfectted": "2026-12-17T10:34:01.649Z",
+  "https://claude.com/changelog/claude-for-powerpoint-parallel-slides": "2026-12-17T10:34:01.649Z",
+  "https://claude.com/changelog/claude-for-word-redlining": "2026-12-17T10:34:01.649Z",
+  "https://the-decoder.com/reports-detail-a-1-2-billion-taiwan-pipeline-funneling-banned-nvidia-blackwell-ultra-chips-to-china": "2026-12-17T10:34:01.649Z",
+  "https://androidauthority.com/gemini-agent-explained-3747228": "2026-12-17T10:34:01.649Z",
+  "https://wired.com/story/these-couples-therapists-are-embracing-ai-to-help-resolve-relationship-conflicts": "2026-12-17T10:34:01.649Z",
+  "https://the-decoder.com/meta-launches-muse-video-2-and-muse-image-2-ai-models": "2026-12-17T10:34:01.649Z",
+  "https://presse-citron.net/revolut-metal-combien-pourriez-vous-economiser-en-regroupant-vos-abonnements": "2026-12-17T10:34:01.649Z",
+  "https://01net.com/actualites/gpt-6-3-astra-devine-code-pin-smartphone-sans-voir-ecran.html": "2026-12-17T10:34:01.649Z"
  },
- "lastSearchAt": "2026-12-16T21:04:09.396Z",
+ "lastSearchAt": "2026-12-17T10:33:41.043Z",
  "usageWeeks": {
   "2026-S51": {
-   "runs": 5,
-   "calls": 63,
-   "input": 1112189,
-   "output": 182901,
-   "searches": 23,
-   "costEquivUsd": 0.941
+   "runs": 6,
+   "calls": 70,
+   "input": 1782270,
+   "output": 227582,
+   "searches": 48,
+   "costEquivUsd": 1.341
   }
  },
  "usageDays": {
@@ -231,13 +240,13 @@
    "costEquivUsd": 0.441
   },
   "2026-12-17": {
-   "runs": 4,
-   "calls": 38,
-   "input": 246609,
-   "output": 69217,
-   "searches": 0,
-   "costEquivUsd": 0.5
+   "runs": 5,
+   "calls": 45,
+   "input": 916690,
+   "output": 113898,
+   "searches": 25,
+   "costEquivUsd": 0.9
   }
  },
- "lastSlot": "2026-12-17T10"
+ "lastSlot": "2026-12-17T12"
 }
