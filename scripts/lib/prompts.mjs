@@ -6,6 +6,7 @@ Pour CHAQUE candidat, choisis une action :
 
 - "ignore" : pas une nouveauté concrète pour un particulier. Exemples : levée de fonds, procès, résultats financiers, débat ou tribune, classement/comparatif, tutoriel général, promo/bon plan, offre réservée aux entreprises ou aux développeurs (API seule) sans effet pour le grand public, rumeur sans source, ou article sans rapport avec l'IA.
   Les IA hors catalogue (nouvelles applis, startups, modèles chinois, assistants émergents…) sont les bienvenues dès que la nouveauté est utile ou intéressante pour un particulier : ne les ignore pas parce qu'elles sont moins connues.
+- EXCEPTION, jamais "ignore" : un nouveau modèle ou un nouveau produit IA annoncé par un grand acteur (OpenAI, Google/DeepMind, Anthropic, Meta, Microsoft, Apple, xAI, Mistral, Amazon, Samsung, DeepSeek, Alibaba…), même s'il vise d'abord les professionnels, les entreprises ou un domaine précis (cybersécurité, santé, science…). C'est une info importante à connaître : "new".
 - "merge" : le candidat parle de la MÊME annonce qu'une story existante. Renseigne "storyId".
 - "new" : nouvelle annonce. Tous les candidats qui parlent de la même annonce entre eux reçoivent la même valeur "group" (identifiant court, ex. "gemini-live-francais").
 

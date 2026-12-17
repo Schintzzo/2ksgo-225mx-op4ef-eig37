@@ -239,7 +239,11 @@
       "@krea_ai",
       "@NotebookLM",
       "@hume_ai",
-      "@heygen_official"
+      "@heygen_official",
+      "@Google",
+      "@sundarpichai",
+      "@demishassabis",
+      "@sama"
     ]
   }
 }

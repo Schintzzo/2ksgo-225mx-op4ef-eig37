@@ -184,7 +184,7 @@ async function main() {
       const key = d.group || `c${d.candidate}`;
       if (!groups.has(key)) groups.set(key, []);
       groups.get(key).push(c);
-    } else ignored++;
+    } else { ignored++; log(`  ignoré : ${c.title.slice(0, 90)} — ${d.reason ?? ""}`); }
   }
   log(`Tri : ${groups.size} nouvelles annonces, ${merged} fusionnées avec l'existant, ${ignored} ignorées`);
 
