@@ -277,17 +277,27 @@
   "https://9to5mac.com/2026/12/17/claude-dictation-mac-live-translation-iphone": "2026-12-17T19:23:04.697Z",
   "https://theverge.com/ai-artificial-intelligence/1058421/anthropic-claude-quick-write-dictation": "2026-12-17T19:23:04.697Z",
   "https://testingcatalog.com/meta-releases-muse-realtime-voice-for-developers": "2026-12-17T19:23:04.697Z",
-  "https://techcrunch.com/2026/12/17/lovable-now-lets-you-vibe-code-native-ios-and-android-apps": "2026-12-17T19:23:04.697Z"
+  "https://techcrunch.com/2026/12/17/lovable-now-lets-you-vibe-code-native-ios-and-android-apps": "2026-12-17T19:23:04.697Z",
+  "https://huggingface.co/blog/allenai/molmo3-vllm": "2026-12-17T21:15:08.838Z",
+  "https://techcrunch.com/2026/12/17/mercor-acknowledges-customers-paused-projects-after-security-incident": "2026-12-17T21:15:08.838Z",
+  "https://techcrunch.com/2026/12/17/lutnick-stands-by-embattled-nvidia-ceo-jensen-huang": "2026-12-17T21:15:08.838Z",
+  "https://9to5google.com/2026/12/17/google-will-soon-let-parents-and-schools-block-ai-in-search": "2026-12-17T21:15:08.838Z",
+  "https://the-decoder.com/claudes-new-quick-write-feature-lets-you-dictate-into-almost-any-desktop-app": "2026-12-17T21:15:08.838Z",
+  "https://presse-citron.net/france-intelligence-artificielle-mistral-5-flash-et-mistral-5-nano": "2026-12-17T21:15:08.838Z",
+  "https://techcrunch.com/2026/12/17/lutnick-says-he-will-require-tech-to-brick-chips-and-gpus-smuggled-into-china": "2026-12-17T21:15:08.838Z",
+  "https://9to5google.com/2026/12/17/gemini-live-voice-speed": "2026-12-17T21:15:08.838Z",
+  "https://techcrunch.com/2026/12/17/small-pipes-could-be-a-big-business-if-autofac-can-automate-it": "2026-12-17T21:15:08.838Z",
+  "https://the-decoder.com/suspected-ai-powered-cyberattacks-continue-to-hit-the-private-sector-and-us-government": "2026-12-17T21:15:08.838Z"
  },
  "lastSearchAt": "2026-12-17T17:16:57.002Z",
  "usageWeeks": {
   "2026-S51": {
-   "runs": 11,
-   "calls": 92,
-   "input": 2489191,
-   "output": 284241,
+   "runs": 12,
+   "calls": 95,
+   "input": 2516924,
+   "output": 286612,
    "searches": 69,
-   "costEquivUsd": 1.99
+   "costEquivUsd": 2.07
   }
  },
  "usageDays": {
@@ -300,13 +310,13 @@
    "costEquivUsd": 0.441
   },
   "2026-12-17": {
-   "runs": 10,
-   "calls": 67,
-   "input": 1623611,
-   "output": 170557,
+   "runs": 11,
+   "calls": 70,
+   "input": 1651344,
+   "output": 172928,
    "searches": 46,
-   "costEquivUsd": 1.549
+   "costEquivUsd": 1.629
   }
  },
- "lastSlot": "2026-12-17T20"
+ "lastSlot": "2026-12-17T22"
 }

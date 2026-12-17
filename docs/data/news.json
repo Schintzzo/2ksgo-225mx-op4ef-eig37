@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-17T19:23:06.323Z",
+ "generatedAt": "2026-12-17T21:15:10.434Z",
  "themes": [
   {
    "id": "assistants",
@@ -401,13 +401,13 @@
    "name": "9to5Google",
    "ok": true,
    "items": 100,
-   "kept": 11
+   "kept": 13
   },
   {
    "name": "9to5Mac",
    "ok": true,
    "items": 100,
-   "kept": 23
+   "kept": 21
   },
   {
    "name": "Android Authority",
@@ -419,7 +419,7 @@
    "name": "Ars Technica",
    "ok": true,
    "items": 20,
-   "kept": 2
+   "kept": 1
   },
   {
    "name": "BDM (Blog du Modérateur)",
@@ -431,7 +431,7 @@
    "name": "Engadget – IA",
    "ok": true,
    "items": 20,
-   "kept": 5
+   "kept": 2
   },
   {
    "name": "Frandroid",
@@ -461,12 +461,12 @@
    "name": "Hugging Face – Blog",
    "ok": true,
    "items": 944,
-   "kept": 10
+   "kept": 11
   },
   {
    "name": "Korben",
    "ok": true,
-   "items": 49,
+   "items": 50,
    "kept": 4
   },
   {
@@ -491,13 +491,13 @@
    "name": "OpenAI",
    "ok": true,
    "items": 1474,
-   "kept": 9
+   "kept": 8
   },
   {
    "name": "Presse-citron",
    "ok": true,
    "items": 30,
-   "kept": 5
+   "kept": 6
   },
   {
    "name": "Siècle Digital",
@@ -521,7 +521,7 @@
    "name": "TestingCatalog",
    "ok": true,
    "items": 100,
-   "kept": 20
+   "kept": 19
   },
   {
    "name": "The Decoder",
@@ -545,23 +545,23 @@
  "lastSearchAt": "2026-12-17T17:16:57.002Z",
  "usageThisWeek": {
   "week": "2026-S51",
-  "runs": 11,
-  "calls": 92,
-  "input": 2489191,
-  "output": 284241,
+  "runs": 12,
+  "calls": 95,
+  "input": 2516924,
+  "output": 286612,
   "searches": 69,
-  "costEquivUsd": 1.99,
+  "costEquivUsd": 2.07,
   "capUsd": 12
  },
  "usage": {
   "weeks": {
    "2026-S51": {
-    "runs": 11,
-    "calls": 92,
-    "input": 2489191,
-    "output": 284241,
+    "runs": 12,
+    "calls": 95,
+    "input": 2516924,
+    "output": 286612,
     "searches": 69,
-    "costEquivUsd": 1.99
+    "costEquivUsd": 2.07
    }
   },
   "days": {
@@ -574,12 +574,12 @@
     "costEquivUsd": 0.441
    },
    "2026-12-17": {
-    "runs": 10,
-    "calls": 67,
-    "input": 1623611,
-    "output": 170557,
+    "runs": 11,
+    "calls": 70,
+    "input": 1651344,
+    "output": 172928,
     "searches": 46,
-    "costEquivUsd": 1.549
+    "costEquivUsd": 1.629
    }
   },
   "capUsd": 12
@@ -605,6 +605,36 @@
   ]
  },
  "stories": [
+  {
+   "id": "33862944ff90",
+   "title": "Gemini Live peut maintenant accélérer ou ralentir sa voix sur Android et iOS",
+   "theme": "voix",
+   "ais": [
+    "geminilive"
+   ],
+   "status": "disponible",
+   "importance": 2,
+   "summary": {
+    "quoi": "Tu peux régler la vitesse de la voix de Gemini Live, pour la rendre plus rapide ou plus lente. Cette option est disponible sur Android et sur iOS. Google présente aussi une version améliorée, appelée « Gemini Live 1 », sortie 14 jours après son dernier modèle audio.",
+    "change": "Si la voix te paraît trop rapide ou trop lente, tu peux l'ajuster à ta convenance pendant une conversation vocale. Ça peut t'aider à mieux suivre une réponse longue ou à aller plus vite quand tu connais déjà le sujet. Le texte ne précise pas les réglages exacts ni les limites de cette option.",
+    "dispo": "Offre (gratuit, payant) : Non précisé. Plateformes : Android et iOS (pas de précision sur le web ni sur Mac/PC). Pays : Non précisé.",
+    "essayer": "Non précisé"
+   },
+   "date": "2026-12-17T19:41:43.000Z",
+   "addedAt": "2026-12-17T21:15:08.838Z",
+   "image": "https://9to5google.com/wp-content/uploads/sites/4/2026/12/Gemini-Live-redesign-cover.jpg?quality=82&strip=all&w=1600",
+   "video": null,
+   "sources": [
+    {
+     "name": "9to5Google",
+     "url": "https://9to5google.com/2026/12/17/gemini-live-voice-speed/",
+     "type": "media",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2026-12-17T21:15:08.838Z",
+   "checked": true
+  },
   {
    "id": "c8e41075ba2c",
    "title": "Lovable peut maintenant créer des applications iPhone et Android à partir d'une consigne",
@@ -708,9 +738,15 @@
      "url": "https://www.theverge.com/ai-artificial-intelligence/1058421/anthropic-claude-quick-write-dictation",
      "type": "media",
      "origin": "rss"
+    },
+    {
+     "name": "The Decoder",
+     "url": "https://the-decoder.com/claudes-new-quick-write-feature-lets-you-dictate-into-almost-any-desktop-app/",
+     "type": "media",
+     "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-17T19:22:53.285Z",
+   "updatedAt": "2026-12-17T21:15:02.659Z",
    "checked": true
   },
   {
@@ -868,9 +904,15 @@
      "url": "https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/",
      "type": "media",
      "origin": "rss"
+    },
+    {
+     "name": "Presse-citron",
+     "url": "https://www.presse-citron.net/france-intelligence-artificielle-mistral-5-flash-et-mistral-5-nano/",
+     "type": "media",
+     "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-17T19:22:53.284Z",
+   "updatedAt": "2026-12-17T21:15:02.659Z",
    "checked": true
   },
   {
@@ -1462,9 +1504,15 @@
      "url": "https://the-decoder.com/google-pays-1-billion-and-finally-lets-schools-opt-out-of-ai-search-after-ftc-privacy-settlement/",
      "type": "media",
      "origin": "rss"
+    },
+    {
+     "name": "9to5Google",
+     "url": "https://9to5google.com/2026/12/17/google-will-soon-let-parents-and-schools-block-ai-in-search/",
+     "type": "media",
+     "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-17T14:39:02.361Z",
+   "updatedAt": "2026-12-17T21:15:02.659Z",
    "checked": true
   },
   {
