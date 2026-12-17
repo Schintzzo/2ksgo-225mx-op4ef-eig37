@@ -337,3 +337,10 @@ html.v2{
 .v2 .aih{display:flex;align-items:center;gap:10px}
 .v2 .aih-i{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;font-size:15px;font-weight:850;color:oklch(.2 .04 var(--h));background:oklch(.8 .13 var(--h))}
 .v2 .aih .c{font-size:11.5px;font-weight:650;color:var(--muted);background:var(--hover);padding:2px 8px;border-radius:99px;letter-spacing:0}
+/* Thème sur l'image : un dégradé sombre dans le coin et une pastille plus foncée, pour qu'on lise le thème avant l'image */
+.v2 .cover::before{content:"";position:absolute;z-index:1;left:0;top:0;width:75%;height:85%;pointer-events:none;
+  background:radial-gradient(120% 100% at 0% 0%,oklch(0 0 0 / .62),oklch(0 0 0 / .28) 45%,transparent 75%)}
+.v2 .cover .thc{z-index:2;height:26px;padding:0 11px 0 8px;font-size:12px;font-weight:750;color:#fff;
+  background:oklch(.13 .01 264 / .78);border-color:oklch(1 0 0 / .18);box-shadow:0 4px 14px -4px oklch(0 0 0 / .6)}
+.v2 .cover .thc svg{width:14px;height:14px}
+.v2 .cover .hot,.v2 .cover .vid{z-index:2}
