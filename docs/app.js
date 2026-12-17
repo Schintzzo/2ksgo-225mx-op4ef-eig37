@@ -116,7 +116,7 @@ function adapt(s) {
     n: (s.sources ?? []).length, off: (s.sources ?? []).some((x) => x.type === "officiel"),
     ais: s.ais.map((id) => AI[id] ?? (id === "autre" ? "Autre" : id)),
     aliases: s.aliases ?? [],
-    intro: s.summary?.intro?.ai && s.summary?.intro?.text ? s.summary.intro : null,
+    intro: /[a-z0-9]{2}/i.test(s.summary?.intro?.ai ?? "") && (s.summary?.intro?.text ?? "").length > 20 ? s.summary.intro : null,
   };
 }
 

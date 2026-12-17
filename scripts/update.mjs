@@ -310,9 +310,10 @@ async function main() {
 // et fusionne celles qui parlent de la même annonce (ex. deux articles écrits différemment).
 // Présentation d'une IA peu connue ({ ai, text }), ou null pour une IA très connue.
 function makeIntro(name, text) {
+  const bare = (x) => String(x ?? "").replace(/^["'«»\s]+|["'«»\s]+$/g, ""); // « "" » renvoyé au lieu d'un champ vide
   name = String(name ?? "").trim().slice(0, 40);
   text = String(text ?? "").trim().slice(0, 400);
-  return name && text ? { ai: name, text } : null;
+  return bare(name).length > 1 && bare(text).length > 20 ? { ai: bare(name), text } : null;
 }
 
 // News publiées avant la fonction « C'est quoi ? » : présentation ajoutée par lots de 15 (un petit appel par passage).

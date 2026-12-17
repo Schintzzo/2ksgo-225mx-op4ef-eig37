@@ -2539,10 +2539,7 @@
     "change": "D'habitude, le commercial rassemble à la main des infos éparpillées entre Salesforce, ses e-mails et Slack avant chaque rendez-vous. Ici, Claude fait ce travail et propose les mises à jour, que la personne doit approuver avant leur enregistrement. Il ne voit que ce que les droits Salesforce de la personne lui permettent. Pour toi, c'est utile seulement si ton cabinet suit ses clients ou ses prospects dans Salesforce ; sinon, la nouveauté ne te concerne pas directement.",
     "dispo": "Bêta sur tous les plans Claude payants, avec un compte Salesforce et l'accord d'un administrateur Salesforce. Plateformes : application Claude (l'article mentionne aussi l'usage en déplacement, donc mobile). Pays : Non précisé.",
     "essayer": "Le connecteur Salesforce se trouve dans la marketplace de Claude, et un administrateur Salesforce peut demander l'accès au plug-in complet via AgentExchange.",
-    "intro": {
-     "ai": "\"\"",
-     "text": "\"\""
-    }
+    "intro": null
    },
    "date": "2026-12-15T16:59:18.000Z",
    "addedAt": "2026-12-17T23:31:19.437Z",
