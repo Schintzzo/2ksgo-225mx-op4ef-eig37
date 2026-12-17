@@ -238,17 +238,35 @@
   "https://techcrunch.com/2026/12/17/frontier-labs-arent-opening-up-ai-chatbots-for-user-safety-testing": "2026-12-17T15:30:53.745Z",
   "https://the-decoder.com/ai-models-uncover-earliest-known-shakespeare-court-document-from-1593-in-digitized-legal-records": "2026-12-17T15:30:53.745Z",
   "https://the-decoder.com/physical-intelligence-reveals-new-robotic-model-%cf%801-hitting-a-nearly-seven-minute-task-horizon": "2026-12-17T15:30:53.745Z",
-  "https://theverge.com/podcast/1057751/signal-meredith-whittaker-privacy-ai-cybersecurity-post-quantum-encryption": "2026-12-17T15:30:53.745Z"
+  "https://theverge.com/podcast/1057751/signal-meredith-whittaker-privacy-ai-cybersecurity-post-quantum-encryption": "2026-12-17T15:30:53.745Z",
+  "https://blog.google/company-news/outreach-and-initiatives/google-org/research-activation-fund": "2026-12-17T17:17:38.613Z",
+  "https://blog.google/products-and-platforms/products/search/google-finance-ios-app": "2026-12-17T17:17:38.613Z",
+  "https://huggingface.co/blog/mapping-evaluation-ecosystem": "2026-12-17T17:17:38.613Z",
+  "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed": "2026-12-17T17:17:38.613Z",
+  "https://9to5mac.com/2026/12/17/elyx-for-mac-sketch-creators": "2026-12-17T17:17:38.613Z",
+  "https://presse-citron.net/claude-usines-anthropic-protocole-mhs-ia-robots": "2026-12-17T17:17:38.613Z",
+  "https://the-decoder.com/google-finance-lands-on-iphone-with-ai-answers-about-your-portfolio": "2026-12-17T17:17:38.613Z",
+  "https://techcrunch.com/2026/12/17/pocket-says-it-has-sold-600k-devices-as-it-preps-to-launch-an-agent-for-work-automation": "2026-12-17T17:17:38.613Z",
+  "https://wired.com/story/anthropic-wants-to-solve-biology-it-needs-scientists-help": "2026-12-17T17:17:38.613Z",
+  "https://the-decoder.com/openais-donut-shaped-ai-speaker-reportedly-slips-to-march-or-april-amid-supply-chain-issues": "2026-12-17T17:17:38.613Z",
+  "https://frandroid.com/culture-tech/intelligence-artificielle/3369491_ia-locale-sans-abonnement-mistral-et-nvidia-lachent-nemochonk-sur-bittorrent": "2026-12-17T17:17:38.613Z",
+  "https://androidauthority.com/fire-tv-stick-hd-deal-amazon-3747769": "2026-12-17T17:17:38.613Z",
+  "https://numerama.com/sciences/2403615-il-faut-que-ca-cesse-apres-lhypothese-de-riemann-plus-de-300-signataires-appellent-a-boycotter-le-mathematicien-danthropic.html": "2026-12-17T17:17:38.613Z",
+  "https://testingcatalog.com/google-prepares-gemini-helium-and-antigravity-agents-menu": "2026-12-17T17:17:38.613Z",
+  "https://9to5mac.com/2026/12/17/new-details-on-openai-hardware-product-include-release-timing-software-more": "2026-12-17T17:17:38.613Z",
+  "https://testingcatalog.com/mistral-released-nemochonk-nano-flash-open-weight-models": "2026-12-17T17:17:38.613Z",
+  "https://9to5mac.com/2026/12/17/weather-apps-for-carplay": "2026-12-17T17:17:38.613Z",
+  "https://numerama.com/tech/2403697-mistral-publie-deux-nouveaux-modeles-dia-en-torrent-258-go-et-63-go-a-telecharger.html": "2026-12-17T17:17:38.613Z"
  },
- "lastSearchAt": "2026-12-17T10:33:41.043Z",
+ "lastSearchAt": "2026-12-17T17:16:57.002Z",
  "usageWeeks": {
   "2026-S51": {
-   "runs": 8,
-   "calls": 76,
-   "input": 1832064,
-   "output": 233776,
-   "searches": 48,
-   "costEquivUsd": 1.475
+   "runs": 9,
+   "calls": 84,
+   "input": 2432840,
+   "output": 274661,
+   "searches": 69,
+   "costEquivUsd": 1.841
   }
  },
  "usageDays": {
@@ -261,13 +279,13 @@
    "costEquivUsd": 0.441
   },
   "2026-12-17": {
-   "runs": 7,
-   "calls": 51,
-   "input": 966484,
-   "output": 120092,
-   "searches": 25,
-   "costEquivUsd": 1.034
+   "runs": 8,
+   "calls": 59,
+   "input": 1567260,
+   "output": 160977,
+   "searches": 46,
+   "costEquivUsd": 1.4
   }
  },
- "lastSlot": "2026-12-17T17"
+ "lastSlot": "2026-12-17T18"
 }

@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-17T15:30:56.087Z",
+ "generatedAt": "2026-12-17T17:17:39.996Z",
  "themes": [
   {
    "id": "assistants",
@@ -401,19 +401,19 @@
    "name": "9to5Google",
    "ok": true,
    "items": 100,
-   "kept": 13
+   "kept": 11
   },
   {
    "name": "9to5Mac",
    "ok": true,
    "items": 100,
-   "kept": 26
+   "kept": 25
   },
   {
    "name": "Android Authority",
    "ok": true,
    "items": 80,
-   "kept": 11
+   "kept": 10
   },
   {
    "name": "Ars Technica",
@@ -443,13 +443,13 @@
    "name": "Google – Blog IA",
    "ok": true,
    "items": 20,
-   "kept": 6
+   "kept": 8
   },
   {
    "name": "Google – Gemini",
    "ok": true,
    "items": 20,
-   "kept": 9
+   "kept": 8
   },
   {
    "name": "Google DeepMind",
@@ -460,32 +460,32 @@
   {
    "name": "Hugging Face – Blog",
    "ok": true,
-   "items": 942,
-   "kept": 8
+   "items": 943,
+   "kept": 9
   },
   {
    "name": "Korben",
    "ok": true,
    "items": 49,
-   "kept": 5
+   "kept": 4
   },
   {
    "name": "Les Numériques",
    "ok": true,
    "items": 40,
-   "kept": 1
+   "kept": 0
   },
   {
    "name": "MacRumors",
    "ok": true,
    "items": 20,
-   "kept": 2
+   "kept": 1
   },
   {
    "name": "Numerama",
    "ok": true,
    "items": 15,
-   "kept": 0
+   "kept": 2
   },
   {
    "name": "OpenAI",
@@ -497,7 +497,7 @@
    "name": "Presse-citron",
    "ok": true,
    "items": 30,
-   "kept": 4
+   "kept": 5
   },
   {
    "name": "Siècle Digital",
@@ -521,7 +521,7 @@
    "name": "TestingCatalog",
    "ok": true,
    "items": 100,
-   "kept": 16
+   "kept": 18
   },
   {
    "name": "The Decoder",
@@ -542,26 +542,26 @@
    "kept": 7
   }
  ],
- "lastSearchAt": "2026-12-17T10:33:41.043Z",
+ "lastSearchAt": "2026-12-17T17:16:57.002Z",
  "usageThisWeek": {
   "week": "2026-S51",
-  "runs": 8,
-  "calls": 76,
-  "input": 1832064,
-  "output": 233776,
-  "searches": 48,
-  "costEquivUsd": 1.475,
+  "runs": 9,
+  "calls": 84,
+  "input": 2432840,
+  "output": 274661,
+  "searches": 69,
+  "costEquivUsd": 1.841,
   "capUsd": 12
  },
  "usage": {
   "weeks": {
    "2026-S51": {
-    "runs": 8,
-    "calls": 76,
-    "input": 1832064,
-    "output": 233776,
-    "searches": 48,
-    "costEquivUsd": 1.475
+    "runs": 9,
+    "calls": 84,
+    "input": 2432840,
+    "output": 274661,
+    "searches": 69,
+    "costEquivUsd": 1.841
    }
   },
   "days": {
@@ -574,12 +574,12 @@
     "costEquivUsd": 0.441
    },
    "2026-12-17": {
-    "runs": 7,
-    "calls": 51,
-    "input": 966484,
-    "output": 120092,
-    "searches": 25,
-    "costEquivUsd": 1.034
+    "runs": 8,
+    "calls": 59,
+    "input": 1567260,
+    "output": 160977,
+    "searches": 46,
+    "costEquivUsd": 1.4
    }
   },
   "capUsd": 12
@@ -605,6 +605,121 @@
   ]
  },
  "stories": [
+  {
+   "id": "0bac878ef342",
+   "title": "Elyx, une application Mac gratuite pour créer des designs avec l'IA",
+   "theme": "images",
+   "ais": [
+    "autre"
+   ],
+   "status": "disponible",
+   "importance": 1,
+   "summary": {
+    "quoi": "Elyx est une application gratuite pour Mac qui sert à créer des designs avec l'IA. Elle vient d'être lancée par les cofondateurs de Sketch, le logiciel de design. Le texte source ne donne pas d'autres détails sur ce qu'elle fait.",
+    "change": "Le texte ne détaille pas les fonctions d'Elyx, donc on ne sait pas encore ce qu'elle apporte de plus que les outils existants. Si tu fais des visuels, des maquettes ou des affiches sur Mac, c'est une option gratuite à tester. Pour la qualité des résultats et les limites, Non précisé.",
+    "dispo": "Gratuit ; plateforme : Mac uniquement ; pays : Non précisé.",
+    "essayer": "Non précisé."
+   },
+   "date": "2026-12-17T17:10:24.000Z",
+   "addedAt": "2026-12-17T17:17:24.157Z",
+   "image": "https://9to5mac.com/wp-content/uploads/sites/6/2026/12/elyxr.webp?w=1600",
+   "video": null,
+   "sources": [
+    {
+     "name": "9to5Mac",
+     "url": "https://9to5mac.com/2026/12/17/elyx-for-mac-sketch-creators/",
+     "type": "media",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2026-12-17T17:17:24.157Z",
+   "checked": true
+  },
+  {
+   "id": "5004236b2894",
+   "title": "Google Finance arrive sur iPhone, avec des réponses IA sur tes placements",
+   "theme": "quotidien",
+   "ais": [
+    "googleapps"
+   ],
+   "status": "disponible",
+   "importance": 2,
+   "summary": {
+    "quoi": "Google lance son application Google Finance sur iPhone, dans le monde entier. Elle affiche les cours en temps réel, les dernières infos de marché et des graphiques qui expliquent pourquoi une action a bougé. Tu peux aussi suivre ton portefeuille et poser une question à une IA, qui répond en donnant des liens vers des sites d'information.",
+    "change": "Tes portefeuilles sont synchronisés automatiquement entre l'appli et le site web, donc tu retrouves les mêmes données partout. Tu vois d'un coup d'œil la répartition de tes placements, les risques de concentration (trop d'argent sur une même action) et les variations du jour. Tu peux demander à l'IA de comparer deux actions ou d'expliquer une tendance, mais vérifie toujours ses réponses à la source avant de décider quoi que ce soit.",
+    "dispo": "Plateformes : iPhone (iOS, via l'App Store), et l'appli existe déjà sur Android depuis plus tôt cette année. Offre (gratuit ou payant) : Non précisé. Pays : lancement mondial annoncé par Google, France non citée nommément dans le texte.",
+    "essayer": "Télécharge l'application Google Finance depuis l'App Store, puis ouvre-la et crée ton portefeuille."
+   },
+   "date": "2026-12-17T17:00:00.000Z",
+   "addedAt": "2026-12-17T17:17:17.643Z",
+   "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/Finance_iOSApp_SocialShare_2784.max-600x600.format-webp_7tnTmM5.webp",
+   "video": {
+    "type": "x",
+    "url": "https://x.com/rmstein/status/2051716535392350426"
+   },
+   "sources": [
+    {
+     "name": "Google – Blog IA",
+     "url": "https://blog.google/products-and-platforms/products/search/google-finance-ios-app/",
+     "type": "officiel",
+     "origin": "rss"
+    },
+    {
+     "name": "The Decoder",
+     "url": "https://the-decoder.com/google-finance-lands-on-iphone-with-ai-answers-about-your-portfolio/",
+     "type": "media",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2026-12-17T17:17:17.643Z",
+   "checked": true
+  },
+  {
+   "id": "bc7d851f6406",
+   "title": "Mistral publie NemoChonk Nano et Flash, deux IA libres à télécharger",
+   "theme": "assistants",
+   "ais": [
+    "autre"
+   ],
+   "status": "disponible",
+   "importance": 2,
+   "summary": {
+    "quoi": "Mistral a publié sans explication deux nouveaux modèles d'IA, NemoChonk Nano et NemoChonk Flash, sous forme de simples liens torrent (fichiers à télécharger entre particuliers). Nano compte 95 milliards de paramètres dont 7 milliards sont actifs à chaque mot produit, et Flash en compte 422 milliards dont 24 milliards actifs. Ces modèles fonctionnent avec un système de « mélange d'experts » : seule une petite partie du réseau travaille à chaque mot, ce qui leur permet de répondre vite malgré leur taille.",
+    "change": "Tu peux, en théorie, télécharger le modèle et le faire tourner sur ta propre machine, sans passer par un site ou un abonnement. Mais le test du média Frandroid montre que le Nano (63,3 Go) ne tient pas dans un portable à 64 Go de mémoire, et qu'il faudrait viser 96 à 128 Go. Le Flash (258 Go) est réservé aux serveurs, donc pour la plupart des gens, cette nouveauté n'a pas d'effet concret pour l'instant.",
+    "dispo": "Fichiers publiés le 17 décembre 2026 via les liens torrent du compte X de Mistral, donc gratuits au téléchargement. Pour le faire tourner chez toi, il faut un ordinateur très puissant (Windows testé par Frandroid). Accès par l'API Mistral : non confirmé officiellement, seuls des identifiants de modèles ont été repérés. Prix : Non précisé. Licence : Non précisé. Pays : Non précisé.",
+    "essayer": "Non précisé pour un usage simple ; pour les fichiers, les liens torrent se trouvent sur le compte X de Mistral, mais il faut une machine avec assez de mémoire."
+   },
+   "date": "2026-12-17T15:43:12.000Z",
+   "addedAt": "2026-12-17T17:17:38.613Z",
+   "image": "https://img.frandroid.com/images.frandroid.com/wp-content/uploads/2026/10/mistral.png?resize=1200,675&key=3a83e041",
+   "video": {
+    "type": "youtube",
+    "id": "nZyY923bCiM",
+    "url": "https://www.youtube.com/watch?v=nZyY923bCiM"
+   },
+   "sources": [
+    {
+     "name": "Frandroid",
+     "url": "https://www.frandroid.com/culture-tech/intelligence-artificielle/3369491_ia-locale-sans-abonnement-mistral-et-nvidia-lachent-nemochonk-sur-bittorrent",
+     "type": "media",
+     "origin": "rss"
+    },
+    {
+     "name": "TestingCatalog",
+     "url": "https://www.testingcatalog.com/mistral-released-nemochonk-nano-flash-open-weight-models/",
+     "type": "media",
+     "origin": "rss"
+    },
+    {
+     "name": "Numerama",
+     "url": "https://www.numerama.com/tech/2403697-mistral-publie-deux-nouveaux-modeles-dia-en-torrent-258-go-et-63-go-a-telecharger.html",
+     "type": "media",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2026-12-17T17:17:38.613Z",
+   "checked": true
+  },
   {
    "id": "f57d17109476",
    "title": "iOS 27.3 ajoute une nouvelle fonction à Apple Photos",
