@@ -5,6 +5,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { detailsJSON, usage } from "./lib/claude.mjs";
 import { sendPush } from "./lib/push.mjs";
+import { redFlag, safeLink } from "./lib/security.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = path.join(ROOT, "docs/data/suggestions.json");
@@ -68,13 +69,14 @@ try {
   const seen = new Set((all.days[day]?.items ?? []).map((i) => i.title.toLowerCase()));
   items = (r.items ?? [])
     .filter((i) => i.title && !seen.has(i.title.toLowerCase()))
+    .filter((i) => { const f = redFlag(i.title, i.why, i.steps); if (f) console.log(`🛡️  Suggestion écartée (${f}) : ${i.title}`); return !f; })
     .slice(0, 3)
     .map((i, k) => ({
       id: `${day}-${Date.now().toString(36)}-${k}`,
       domain: i.domain, title: i.title.trim(), why: i.why.trim(),
       steps: (i.steps ?? []).map((s) => s.trim()).filter(Boolean).slice(0, 6),
       importance: i.importance ?? 2,
-      source: /^https?:\/\//.test(i.source?.url ?? "") ? { name: i.source.name, url: i.source.url } : null,
+      source: safeLink(i.source?.url) ? { name: i.source.name, url: safeLink(i.source.url) } : null,
     }));
   console.log(`${items.length} suggestion(s) (${usage.calls} appel, repère ${usage.costEquivUsd.toFixed(3)})`);
 } catch (e) {

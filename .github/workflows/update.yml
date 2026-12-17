@@ -26,7 +26,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0 (version figée : une mise à jour piégée ne peut pas s'insérer)
 
       - name: Est-ce l'heure d'un créneau ?
         id: when
@@ -37,7 +37,7 @@ jobs:
           SEARCH_HOURS: ${{ vars.SEARCH_HOURS }}
         run: node scripts/schedule.mjs
 
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
         if: steps.when.outputs.run == 'true'
         with:
           node-version: 22
@@ -47,7 +47,7 @@ jobs:
         if: steps.when.outputs.run == 'true'
         run: |
           npm ci
-          npm install -g @anthropic-ai/claude-code
+          npm install -g @anthropic-ai/claude-code@2.1.351  # version figée (voir README, Sécurité)
 
       - name: Lire les sources, trier, résumer (avec l'abonnement Claude)
         if: steps.when.outputs.run == 'true'

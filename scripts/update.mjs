@@ -12,6 +12,7 @@ import { runHours, searchHoursActive } from "../docs/schedule-core.js";
 
 const SETTINGS = loadSettings();
 import { CONSOLIDATE_SYSTEM, consolidateSchema, TRIAGE_SYSTEM, triageSchema, SUMMARY_SYSTEM, summarySchema, SEARCH_SYSTEM, searchSchema, searchPrompt } from "./lib/prompts.mjs";
+import { redFlag, safeLink } from "./lib/security.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const P = {
@@ -107,6 +108,7 @@ async function main() {
         if (out) okCount++;
         for (const it of out?.items ?? []) {
           if (!it?.url || !it?.title) continue;
+          if (!safeLink(it.url) || redFlag(it.title, it.snippet)) { log(`🛡️  Résultat de recherche écarté (lien ou texte suspect) : ${String(it.url).slice(0, 80)}`); continue; }
           searchItems.push({
             title: it.title,
             url: it.url,
@@ -219,6 +221,8 @@ async function main() {
     ].join("\n");
     try {
       const s = await ai.callJSON({ system: SUMMARY_SYSTEM, user, schema: summarySchema(themeIds, aiIds), effort: "medium" });
+      const flag = redFlag(s.title, s.quoi, s.change, s.dispo, s.essayer);
+      if (flag) { log(`🛡️  Fiche écartée (${flag}) : « ${group[0].title} »`); continue; } // source probablement piégée
       const dates = group.map((c) => c.date).filter(Boolean).sort();
       const story = {
         id: hash(group[0].key),

@@ -4,6 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { detailsJSON, usage } from "./lib/claude.mjs";
+import { redFlag, safeLink } from "./lib/security.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const NEWS = path.join(ROOT, "docs/data/news.json");
@@ -59,7 +60,9 @@ const user = [
 
 try {
   const r = await detailsJSON({ system: SYSTEM, user, schema });
-  const sources = (r.sources ?? []).filter((s) => /^https?:\/\//.test(s.url)).slice(0, 6);
+  const sources = (r.sources ?? []).map((s) => ({ name: s.name, url: safeLink(s.url) })).filter((s) => s.url).slice(0, 6);
+  const flag = redFlag(r.answer);
+  if (flag) throw new Error(`réponse écartée par la protection (${flag})`);
   save({ ...base, answer: String(r.answer ?? "").trim(), sources, at: new Date().toISOString() });
   console.log(`Réponse ajoutée (${usage.calls} appel, repère ${usage.costEquivUsd.toFixed(3)})`);
 } catch (e) {

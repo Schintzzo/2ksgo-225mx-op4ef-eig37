@@ -1,3 +1,4 @@
+import { cleanExternal, dropHiddenHtml } from "./security.mjs";
 import crypto from "node:crypto";
 
 const TRACKING_PARAMS = /^(utm_|fbclid|gclid|mc_cid|mc_eid|ref$|ref_src|ref_url|source$|s$|cmpid|xtor|at_medium|at_campaign|ocid|taid)/i;
@@ -35,12 +36,13 @@ export function decodeEntities(s) {
 }
 
 export function stripHtml(html) {
-  return decodeEntities(
-    String(html ?? "")
+  // Texte masqué, commentaires et caractères invisibles retirés : ce que l'humain ne voit pas n'est pas montré à l'IA.
+  return cleanExternal(decodeEntities(
+    dropHiddenHtml(html)
       .replace(/<(script|style|noscript|svg|iframe)[\s\S]*?<\/\1>/gi, " ")
       .replace(/<br\s*\/?>|<\/p>|<\/h\d>|<\/li>/gi, "\n")
       .replace(/<[^>]+>/g, " ")
-  )
+  ))
     .replace(/[ \t\u00a0]+/g, " ")
     .replace(/\n\s*\n+/g, "\n")
     .trim();

@@ -2,6 +2,9 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
+  <!-- Sécurité : seuls les scripts de l'appli s'exécutent, et la page ne peut contacter que GitHub (pas d'envoi de données ailleurs). -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-x9EKnFstXF+xdDTGpD0aQQ9S7Em2emZPGj/NxwdlXWQ='; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; media-src https:; font-src 'self'; connect-src 'self' https://api.github.com https://raw.githubusercontent.com; frame-src https://www.youtube-nocookie.com; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Veille IA</title>
   <meta name="robots" content="noindex, nofollow">
@@ -15,7 +18,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/logo3-64.png" type="image/png">
   <link rel="apple-touch-icon" href="icons/logo3-apple-180.png">
-  <script>try{if(localStorage.getItem("design")!=='"classic"')document.documentElement.classList.add("v2")}catch(e){document.documentElement.classList.add("v2")}</script>
+  <script>if(self!==top){document.documentElement.style.display="none";try{top.location=self.location.href}catch(e){}}try{if(localStorage.getItem("design")!=='"classic"')document.documentElement.classList.add("v2")}catch(e){document.documentElement.classList.add("v2")}</script>
   <link rel="stylesheet" href="style.css?v=27">
   <link rel="stylesheet" href="v2.css?v=5">
 </head>
@@ -157,6 +160,6 @@
 
 <div class="toasts" id="toasts"></div>
 
-<script src="app.js?v=36" type="module"></script>
+<script src="app.js?v=37" type="module"></script>
 </body>
 </html>

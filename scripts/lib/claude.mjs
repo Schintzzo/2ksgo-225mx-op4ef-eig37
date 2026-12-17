@@ -3,6 +3,7 @@
 // créé une seule fois avec `claude setup-token` : aucune clé API, aucun crédit à acheter.
 import { spawn } from "node:child_process";
 import { log } from "./util.mjs";
+import { SECURITY_RULES, claudeEnv, cleanExternal, cleanOutput } from "./security.mjs";
 
 // Modèles par tâche (alias "haiku", "sonnet", "opus" = dernière version). Modifiables sans toucher au code.
 // - triage (contrôle anti-doublons) : Sonnet, car c'est la décision la plus délicate, et elle consomme peu
@@ -19,7 +20,7 @@ export const usage = { input: 0, output: 0, searches: 0, calls: 0, costEquivUsd:
 
 function runClaude(args, stdin, timeoutMs = 10 * 60 * 1000) {
   return new Promise((resolve, reject) => {
-    const child = spawn("claude", args, { stdio: ["pipe", "pipe", "pipe"], env: process.env });
+    const child = spawn("claude", args, { stdio: ["pipe", "pipe", "pipe"], env: claudeEnv() }); // sans les secrets inutiles à Claude
     let out = "", err = "";
     const timer = setTimeout(() => { child.kill("SIGTERM"); reject(new Error("Délai dépassé")); }, timeoutMs);
     child.stdout.on("data", (d) => (out += d));
@@ -33,7 +34,7 @@ function runClaude(args, stdin, timeoutMs = 10 * 60 * 1000) {
       if (res.is_error) return reject(new Error(`Claude : ${res.result ?? res.subtype ?? "erreur"}`));
       resolve(res);
     });
-    child.stdin.end(stdin);
+    child.stdin.end(cleanExternal(stdin));
   });
 }
 
@@ -53,12 +54,11 @@ const BASE = ["-p", "--output-format", "json", "--no-session-persistence", "--st
 /** Tri et résumés : aucune outil, réponse JSON validée par un schéma. */
 export async function callJSON({ system, user, schema, effort = "medium" }) {
   const model = TASK_MODEL[effort] ?? MODELS.summary;
-  const args = [...BASE, "--model", model, "--effort", effort, "--tools", "", "--system-prompt", system, "--json-schema", JSON.stringify(schema)];
+  const args = [...BASE, "--model", model, "--effort", effort, "--tools", "", "--system-prompt", system + SECURITY_RULES, "--json-schema", JSON.stringify(schema)];
   for (let attempt = 1; ; attempt++) {
     try {
       const res = await runClaude(args, user);
-      if (res.structured_output) return res.structured_output;
-      return JSON.parse(res.result);
+      return cleanOutput(res.structured_output ?? JSON.parse(res.result));
     } catch (e) {
       if (attempt >= 2) throw e;
       log(`↻ nouvel essai après : ${e.message}`);
@@ -71,11 +71,11 @@ export async function webSearchJSON({ system, user, schema }) {
   const args = [
     ...BASE, "--model", MODELS.search, "--effort", "medium",
     "--tools", "WebSearch,WebFetch", "--allowedTools", "WebSearch", "WebFetch",
-    "--system-prompt", system, "--json-schema", JSON.stringify(schema),
+    "--system-prompt", system + SECURITY_RULES, "--json-schema", JSON.stringify(schema),
   ];
   try {
     const res = await runClaude(args, user, 15 * 60 * 1000);
-    return res.structured_output ?? JSON.parse(res.result);
+    return cleanOutput(res.structured_output ?? JSON.parse(res.result));
   } catch (e) {
     log("⚠️  Recherche web :", e.message);
     return null;
@@ -90,8 +90,8 @@ export async function detailsJSON({ system, user, schema }) {
   const args = [
     ...BASE, "--model", model, "--effort", "medium",
     "--tools", "WebSearch,WebFetch", "--allowedTools", "WebSearch", "WebFetch",
-    "--system-prompt", system, "--json-schema", JSON.stringify(schema),
+    "--system-prompt", system + SECURITY_RULES, "--json-schema", JSON.stringify(schema),
   ];
   const res = await runClaude(args, user, 8 * 60 * 1000);
-  return res.structured_output ?? JSON.parse(res.result);
+  return cleanOutput(res.structured_output ?? JSON.parse(res.result));
 }

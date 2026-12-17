@@ -73,3 +73,19 @@ puis dans l'appli : ⚙︎ → Connexion GitHub → colle-le → « Vérifier la
 npm install
 npm run test:mock
 ```
+
+## Sécurité
+
+| Protection | Où | Contre quoi |
+|---|---|---|
+| Pare-feu de la page (Content-Security-Policy) | `docs/index.html` | Seuls les scripts de l'appli s'exécutent ; la page ne peut contacter que GitHub. Même si du code piégé arrivait dans une news, il ne pourrait ni s'exécuter ni envoyer ton jeton ailleurs. |
+| Échappement de tout le texte affiché, liens limités à `https` | `docs/app.js` (`esc`, `safeUrl`) | Code piégé dans un titre, un résumé, un lien ou une image. |
+| Anti-cadre (clickjacking) | `docs/index.html` | Un autre site qui afficherait l'appli en transparence pour te faire cliquer à ton insu : l'appli devient invisible. |
+| Anti-injection de consignes, entrée | `scripts/lib/security.mjs` (`dropHiddenHtml`, `cleanExternal`) | Messages cachés pour l'IA dans les pages lues : commentaires HTML, texte masqué (`display:none`, taille 0, `hidden`…), caractères Unicode invisibles. |
+| Anti-injection de consignes, consignes | `SECURITY_RULES`, ajoutées à chaque appel à Claude | Le contenu externe est une donnée, jamais un ordre ; jamais de demande de mot de passe, code ou jeton. |
+| Anti-injection de consignes, sortie | `redFlag`, `safeLink` dans `update.mjs`, `suggest.mjs`, `details.mjs` | Une fiche qui réclame des identifiants ou contient des traces d'injection est écartée ; liens non-https, raccourcis, avec identifiants ou vers une adresse IP supprimés. |
+| Claude sans outils dangereux | `scripts/lib/claude.mjs` | Claude n'a que la recherche web (ou aucun outil) : il ne peut ni lire de fichiers, ni lancer de commandes, ni modifier le dépôt. Les secrets inutiles (clé VAPID, jetons GitHub) ne lui sont pas transmis. |
+| Versions figées | `.github/workflows/*.yml` | Une mise à jour piégée d'une action GitHub ou de Claude Code ne peut pas s'insérer et voler les secrets. Pour mettre à jour : changer l'empreinte / le numéro de version à la main. |
+| Automatismes fermés | `.github/workflows/*.yml` | Ne se lancent que selon l'horaire ou par toi (jeton) ; jamais par un inconnu. |
+
+Ce qui reste public (le dépôt l'est) : `data/reading.json` (news lues / favoris), `data/push.json` (abonnements aux notifications, inutilisables sans la clé privée), `docs/data/settings.json` (horaires), `config/suggestions.json` (domaines choisis). Aucun mot de passe, jeton ni clé privée n'est dans le dépôt.
