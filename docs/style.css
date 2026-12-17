@@ -480,3 +480,8 @@ header .logo{width:calc(var(--head) * .46);height:calc(var(--head) * .46);font-s
   body.open-menu{overflow:hidden}
   aside.side.dragging{transition:none}
 }
+/* Une puce devant chaque ligne (Pour qui, L'essayer, réponses de Claude) */
+.facts dd p,.ask-ans .ans p{position:relative;padding-left:16px}
+.facts dd p::before,.ask-ans .ans p::before{content:"";position:absolute;left:2px;top:.62em;width:5px;height:5px;border-radius:50%;background:color-mix(in srgb,var(--fg) 35%,transparent)}
+.ask-ans .ans p::before{background:color-mix(in srgb,var(--accent) 70%,transparent)}
+.arr{color:var(--accent);font-weight:600;margin-right:2px}

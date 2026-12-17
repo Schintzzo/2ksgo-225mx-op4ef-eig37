@@ -93,7 +93,8 @@ function renderUpdated() {
   $("updated").textContent = "Mis à jour " + (diff <= 0 ? "à " : diff === 1 ? "hier à " : `le ${d.toLocaleDateString("fr-FR", { day: "numeric", month: "long" })} à `) + fmtTime(d);
 }
 // Une ligne par phrase, retour à la ligne après « : ».
-const lines = (txt) => txt.split(/(?<=[.!?…])\s+(?=[A-ZÀ-ÖØ-Þ«"(0-9])/).map((p) => `<p>${esc(p).replace(/\s:\s+/g, " :<br>")}</p>`).join("");
+// Après un « ; », la suite (souvent une précision) passe à la ligne avec une flèche.
+const lines = (txt) => txt.split(/(?<=[.!?…])\s+(?=[A-ZÀ-ÖØ-Þ«"(0-9])/).map((p) => `<p>${esc(p).replace(/\s:\s+/g, " :<br>").replace(/\s*;\s+/g, '<br><span class="arr">→</span> ')}</p>`).join("");
 // Quand l'IA est « Autre », on retrouve le vrai nom (marque) dans le titre ou le texte.
 const BRANDS = [
   ["Adobe", /adobe|photoshop|lightroom|firefly|premiere/i], ["Apple", /apple|iphone|ipad|ios \d|macos|siri/i],
