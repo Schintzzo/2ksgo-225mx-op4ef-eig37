@@ -84,7 +84,12 @@ try {
 const entry = (all.days[day] ??= { items: [] });
 entry.items.push(...items);
 entry.at = now.toISOString();
-for (const k of Object.keys(all.days).sort().slice(0, -60)) delete all.days[k]; // on garde 60 jours
+// On garde 60 jours ; au-delà, seules les suggestions en favori restent (jusqu'à ce qu'on les enlève).
+const favs = new Set(Object.entries(read("data/reading.json", { items: {} }).items ?? {}).filter(([, v]) => v?.s === "fav").map(([id]) => id));
+for (const k of Object.keys(all.days).sort().slice(0, -60)) {
+  all.days[k].items = (all.days[k].items ?? []).filter((i) => favs.has(i.id));
+  if (!all.days[k].items.length) delete all.days[k];
+}
 fs.writeFileSync(OUT, JSON.stringify(all, null, 1) + "\n");
 
 if (items.length) {

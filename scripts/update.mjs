@@ -253,7 +253,11 @@ async function main() {
     await consolidate(stories);
     const cutoff = daysAgo(CFG.retentionDays).toISOString();
     for (const [u, t] of Object.entries(state.seenUrls)) if (t < cutoff) delete state.seenUrls[u];
-    const kept = stories.filter((s) => s.date >= cutoff).sort((a, b) => b.date.localeCompare(a.date));
+    // Les favoris (data/reading.json, rempli par l'appli) ne sont jamais retirés : ils restent jusqu'à ce qu'on les enlève.
+    const reading = await readJSON(path.join(ROOT, "data/reading.json"), { items: {} });
+    const favs = new Set(Object.entries(reading.items ?? {}).filter(([, v]) => v?.s === "fav").map(([id]) => id));
+    const isFav = (s) => favs.has(s.id) || (s.aliases ?? []).some((a) => favs.has(a));
+    const kept = stories.filter((s) => s.date >= cutoff || isFav(s)).sort((a, b) => b.date.localeCompare(a.date));
     // Consommation cumulée par jour et par semaine (écran Paramètres de l'appli)
     const addUsage = (bucket, key, keep) => {
       state[bucket] ??= {};

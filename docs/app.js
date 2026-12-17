@@ -24,8 +24,8 @@ const SYNC_PATH = "data/reading.json";
 let RS = ls.get("readState", null);
 if (!RS) { RS = {}; READ.forEach((id) => (RS[id] = { s: "read", t: 1 })); FAV.forEach((id) => (RS[id] = { s: "fav", t: 1 })); ls.set("readState", RS); }
 const mergeRS = (a, b) => { const out = { ...a }; for (const [id, v] of Object.entries(b ?? {})) if (v && (!out[id] || v.t > out[id].t)) out[id] = v; return out; };
-// On oublie les changements de plus de 4 mois (les news ont disparu du fil depuis longtemps).
-const pruneRS = (m) => Object.fromEntries(Object.entries(m).filter(([, v]) => v.t === 1 || Date.now() - v.t < 120 * 864e5));
+// On oublie les changements de plus de 4 mois (les news ont disparu du fil depuis longtemps), sauf les favoris : gardés jusqu'à ce qu'on les enlève.
+const pruneRS = (m) => Object.fromEntries(Object.entries(m).filter(([, v]) => v.t === 1 || v.s === "fav" || Date.now() - v.t < 120 * 864e5));
 function applyRS() {
   READ.clear(); FAV.clear();
   for (const [id, v] of Object.entries(RS)) { if (v.s === "read") READ.add(id); if (v.s === "fav") FAV.add(id); }
