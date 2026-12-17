@@ -1,0 +1,71 @@
+/* ==========================================================================
+   Design « test » : plus éditorial, pour donner envie de lire.
+   Activé avec ?design=test (et désactivé avec ?design=normal). Ne s'applique que sous html.mag.
+   ========================================================================== */
+html.mag{--r:16px;--serif:ui-serif,"New York","Iowan Old Style",Georgia,serif}
+
+/* ---------- Fil ---------- */
+html.mag .top h1,html.mag #title{font-family:var(--serif);font-weight:700;letter-spacing:-.015em}
+html.mag .day{margin:34px 0 14px;font-family:var(--serif);font-size:20px;font-weight:700;letter-spacing:-.01em}
+html.mag .day:first-of-type{margin-top:20px}
+html.mag .day::after{opacity:.7}
+html.mag .aih{font-family:var(--serif)}
+html.mag .grid{grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:20px}
+
+html.mag .card{padding:16px;gap:10px;overflow:hidden;border-color:color-mix(in srgb,var(--line) 70%,transparent);box-shadow:0 1px 2px rgba(0,0,0,.04)}
+html.mag .card::after{display:none}
+html.mag .card:hover{border-color:var(--line);box-shadow:0 10px 30px -18px rgba(0,0,0,.45);transform:translateY(-2px)}
+html.mag .card{transition:transform .25s cubic-bezier(.2,.9,.2,1),box-shadow .25s,border-color .25s}
+html.mag .card.major{box-shadow:none;border-color:color-mix(in srgb,#e5484d 40%,var(--line))}
+
+/* La photo passe en haut, sur toute la largeur de la carte. */
+html.mag .card .main{display:contents}
+html.mag .card .thumb{order:-1;width:calc(100% + 32px);height:auto;aspect-ratio:16/9;margin:-16px -16px 2px;border-radius:0;align-self:auto;transition:transform .5s cubic-bezier(.2,.9,.2,1)}
+html.mag .card:hover .thumb{transform:scale(1.02)}
+html.mag .card .meta{padding:0}
+html.mag .card h3{margin:0 0 6px;font-family:var(--serif);font-size:18px;line-height:1.28;font-weight:700;letter-spacing:-.01em}
+html.mag .card .what{font-size:14px;line-height:1.55;-webkit-line-clamp:3}
+html.mag .card .foot{margin:auto -16px -16px;padding:10px 12px 10px 16px;background:none;border-top-color:color-mix(in srgb,var(--line) 70%,transparent)}
+
+/* La première news du jour (avec photo) : en grand, sur toute la ligne. */
+html.mag #feed>.day:first-child+.grid>.card:first-child:has(.thumb){grid-column:1/-1}
+html.mag #feed>.day:first-child+.grid>.card:first-child h3{font-size:24px;line-height:1.22}
+html.mag #feed>.day:first-child+.grid>.card:first-child .what{font-size:15px;-webkit-line-clamp:4}
+@media (min-width:760px){
+  html.mag #feed>.day:first-child+.grid>.card:first-child:has(.thumb){display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-rows:auto 1fr auto;column-gap:22px;row-gap:10px}
+  html.mag #feed>.day:first-child+.grid>.card:first-child .thumb{grid-column:1;grid-row:1/4;width:calc(100% + 16px);height:calc(100% + 32px);min-height:300px;aspect-ratio:auto;margin:-16px 0 -16px -16px}
+  html.mag #feed>.day:first-child+.grid>.card:first-child .meta{grid-column:2;grid-row:1;padding-top:6px}
+  html.mag #feed>.day:first-child+.grid>.card:first-child .txt{grid-column:2;grid-row:2;align-self:center}
+  html.mag #feed>.day:first-child+.grid>.card:first-child h3{font-size:28px}
+  html.mag #feed>.day:first-child+.grid>.card:first-child .foot{grid-column:2;grid-row:3;margin:0 -16px -16px 0;padding-left:0}
+}
+
+/* ---------- Lecture d'une news ---------- */
+html.mag .r-body{padding-top:0}
+html.mag .r-body>*:not(.r-media){max-width:660px;margin-left:auto;margin-right:auto}
+html.mag .r-media{margin:0 -26px 20px}
+html.mag .r-img,html.mag .r-media iframe,html.mag .r-media video{border-radius:0}
+html.mag .r-body .r-media .r-img{margin:0}
+html.mag .r-info{justify-content:flex-start;margin:18px 0 14px;font-size:12.5px}
+html.mag .r-body .r-media+.r-info{margin-top:0}
+html.mag .r-body h2{margin:12px 0 18px;font-family:var(--serif);font-size:30px;line-height:1.18;font-weight:700;letter-spacing:-.02em}
+html.mag .r-sec{margin-top:26px;padding:0;border:0;background:none;border-radius:0}
+html.mag .r-sec+.r-sec{margin-top:26px}
+html.mag .r-sec h4{gap:0;margin:0 0 10px;font-size:12px;font-weight:650;text-transform:uppercase;letter-spacing:.09em;color:var(--faint)}
+html.mag .r-sec h4 i{display:none}
+html.mag .r-sec p{font-size:17px;line-height:1.7;margin-bottom:12px}
+html.mag .r-sec p::before{top:.78em}
+html.mag .r-sec.you{padding:16px 20px 6px;border-left:3px solid var(--accent);border-radius:0 12px 12px 0;background:color-mix(in srgb,var(--accent) 7%,transparent)}
+html.mag .r-sec.you h4{color:var(--accent)}
+html.mag .facts{margin-top:26px;gap:0;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));border-top:1px solid var(--line)}
+html.mag .facts div{padding:16px 0 4px;border:0;border-radius:0;background:none}
+html.mag .facts div+div{padding-left:20px}
+html.mag .facts dd{font-size:15px;line-height:1.6}
+@media (max-width:759px){
+  html.mag .r-media{margin:0 -18px 18px}
+  html.mag .r-body h2{font-size:25px}
+  html.mag .r-sec p{font-size:16.5px}
+  html.mag .facts div+div{padding-left:0}
+  html.mag .card h3{font-size:18.5px}
+  html.mag #feed>.day:first-child+.grid>.card:first-child h3{font-size:23px}
+}

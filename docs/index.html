@@ -16,6 +16,9 @@
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <link rel="stylesheet" href="style.css?v=15">
+  <script>/* Design test : ?design=test pour l'essayer, ?design=normal pour revenir */
+    try { const d = new URLSearchParams(location.search).get("design"); if (d) localStorage.setItem("designTest", d === "test" ? "1" : "");
+      if (localStorage.getItem("designTest") === "1") { document.documentElement.classList.add("mag"); document.write('<link rel="stylesheet" href="style-test.css?v=1">'); } } catch (e) {}</script>
 </head>
 <body>
 
