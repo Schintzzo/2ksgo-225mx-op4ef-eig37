@@ -458,6 +458,7 @@ function media(s) {
   return img;
 }
 const known = (t) => t && !/^non précisé/i.test(t.trim());
+const R_FOOT = document.querySelector(".r-foot"); // gardé en mémoire : le contenu de la news est remplacé à chaque fois
 function fillReader() {
   const s = rList[rPos]; if (!s) return;
   const t = TH[s.theme] || { color: "#888", label: s.theme }, isRead = READ.has(s.id) && !FAV.has(s.id);
@@ -473,6 +474,8 @@ function fillReader() {
     <div class="r-sec you"><h4><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></i>Ce que ça change pour toi</h4>${lines(s.change)}</div>
     ${known(s.dispo) || known(s.essayer) ? `<dl class="facts">${known(s.dispo) ? `<div><dt>Pour qui</dt><dd>${lines(s.dispo)}</dd></div>` : ""}${known(s.essayer) ? `<div><dt>L'essayer</dt><dd>${lines(s.essayer)}</dd></div>` : ""}</dl>` : ""}
     <div class="ask" id="ask"></div>`;
+  // Les boutons Favori / Lu / Suivante sont tout en bas de la news (on les voit en descendant).
+  $("rBody").appendChild(R_FOOT);
   $("rBody").querySelectorAll(".r-media img").forEach((im) => (im.onerror = () => { if (!im.nextElementSibling) im.parentElement.remove(); }));
   const sb = $("srcBtn");
   if (sb) sb.onclick = () => { const open = $("rSrc").classList.toggle("open"); sb.setAttribute("aria-expanded", open); };
