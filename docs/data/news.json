@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-17T18:10:06.811Z",
+ "generatedAt": "2026-12-17T19:23:06.323Z",
  "themes": [
   {
    "id": "assistants",
@@ -407,7 +407,7 @@
    "name": "9to5Mac",
    "ok": true,
    "items": 100,
-   "kept": 25
+   "kept": 23
   },
   {
    "name": "Android Authority",
@@ -479,7 +479,7 @@
    "name": "MacRumors",
    "ok": true,
    "items": 20,
-   "kept": 1
+   "kept": 2
   },
   {
    "name": "Numerama",
@@ -521,7 +521,7 @@
    "name": "TestingCatalog",
    "ok": true,
    "items": 100,
-   "kept": 19
+   "kept": 20
   },
   {
    "name": "The Decoder",
@@ -539,29 +539,29 @@
    "name": "Wired – IA",
    "ok": true,
    "items": 10,
-   "kept": 7
+   "kept": 9
   }
  ],
  "lastSearchAt": "2026-12-17T17:16:57.002Z",
  "usageThisWeek": {
   "week": "2026-S51",
-  "runs": 10,
-  "calls": 89,
-  "input": 2468479,
-  "output": 281117,
+  "runs": 11,
+  "calls": 92,
+  "input": 2489191,
+  "output": 284241,
   "searches": 69,
-  "costEquivUsd": 1.917,
+  "costEquivUsd": 1.99,
   "capUsd": 12
  },
  "usage": {
   "weeks": {
    "2026-S51": {
-    "runs": 10,
-    "calls": 89,
-    "input": 2468479,
-    "output": 281117,
+    "runs": 11,
+    "calls": 92,
+    "input": 2489191,
+    "output": 284241,
     "searches": 69,
-    "costEquivUsd": 1.917
+    "costEquivUsd": 1.99
    }
   },
   "days": {
@@ -574,12 +574,12 @@
     "costEquivUsd": 0.441
    },
    "2026-12-17": {
-    "runs": 9,
-    "calls": 64,
-    "input": 1602899,
-    "output": 167433,
+    "runs": 10,
+    "calls": 67,
+    "input": 1623611,
+    "output": 170557,
     "searches": 46,
-    "costEquivUsd": 1.476
+    "costEquivUsd": 1.549
    }
   },
   "capUsd": 12
@@ -605,6 +605,36 @@
   ]
  },
  "stories": [
+  {
+   "id": "c8e41075ba2c",
+   "title": "Lovable peut maintenant créer des applications iPhone et Android à partir d'une consigne",
+   "theme": "assistants",
+   "ais": [
+    "autre"
+   ],
+   "status": "disponible",
+   "importance": 2,
+   "summary": {
+    "quoi": "Lovable est un outil qui crée une application à partir d'une consigne écrite ou dite à voix haute, sans savoir programmer. Il permet désormais de fabriquer de vraies applications pour iPhone et Android, et plus seulement des sites web. Il regroupe au même endroit la création de l'appli, ses tests et son envoi vers les boutiques d'applications.",
+    "change": "Avant, publier une appli demandait de gérer seul des étapes compliquées : certificats de signature, fiche avec captures d'écran, déclarations sur la vie privée, compte de test pour les relecteurs. Lovable signale maintenant les exigences des boutiques au fil du travail, et tu peux tester l'appli sur ton propre téléphone. Pour toi, c'est un moyen d'essayer une idée d'appli sans apprendre à programmer, mais l'article note que l'arrivée de nombreuses nouvelles apps pourrait ralentir les validations des boutiques.",
+    "dispo": "Offre : disponible sur toutes les formules d'abonnement Lovable (noms des formules non précisés). Gratuit pour une première appli mobile jusqu'à la fin de l'année (jusqu'à 20 crédits, une fois par compte) ; ensuite, la création mobile consomme les crédits habituels, comme sur le web. Plateformes : applis créées pour iPhone et Android ; appareil utilisé pour créer non précisé. Pays : non précisé.",
+    "essayer": "Non précisé."
+   },
+   "date": "2026-12-17T18:09:35.000Z",
+   "addedAt": "2026-12-17T19:23:04.697Z",
+   "image": "https://techcrunch.com/wp-content/uploads/2018/02/tc-backlight-e1689786273147.png?w=1200",
+   "video": null,
+   "sources": [
+    {
+     "name": "TechCrunch – IA",
+     "url": "https://techcrunch.com/2026/12/17/lovable-now-lets-you-vibe-code-native-ios-and-android-apps/",
+     "type": "media",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2026-12-17T19:23:04.697Z",
+   "checked": true
+  },
   {
    "id": "8de7e602403e",
    "title": "Perplexity ajoute un agent de programmation IA à son app Mac",
@@ -660,9 +690,27 @@
      "url": "https://techcrunch.com/2026/12/17/claude-will-now-let-you-trigger-tasks-and-write-emails-by-voice/",
      "type": "media",
      "origin": "rss"
+    },
+    {
+     "name": "Engadget – IA",
+     "url": "https://www.engadget.com/2349667/anthropic-adds-live-translation-and-more-voice-controls-to-its-ai-chatbot/",
+     "type": "media",
+     "origin": "rss"
+    },
+    {
+     "name": "9to5Mac",
+     "url": "https://9to5mac.com/2026/12/17/claude-dictation-mac-live-translation-iphone/",
+     "type": "media",
+     "origin": "rss"
+    },
+    {
+     "name": "The Verge – IA",
+     "url": "https://www.theverge.com/ai-artificial-intelligence/1058421/anthropic-claude-quick-write-dictation",
+     "type": "media",
+     "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-17T18:09:54.462Z",
+   "updatedAt": "2026-12-17T19:22:53.285Z",
    "checked": true
   },
   {
@@ -808,9 +856,21 @@
      "url": "https://www.numerama.com/tech/2403697-mistral-publie-deux-nouveaux-modeles-dia-en-torrent-258-go-et-63-go-a-telecharger.html",
      "type": "media",
      "origin": "rss"
+    },
+    {
+     "name": "Wired – IA",
+     "url": "https://www.wired.com/story/mistral-nano-flash-5-ai-models-china/",
+     "type": "media",
+     "origin": "rss"
+    },
+    {
+     "name": "TechCrunch – IA",
+     "url": "https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/",
+     "type": "media",
+     "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-17T17:17:38.613Z",
+   "updatedAt": "2026-12-17T19:22:53.284Z",
    "checked": true
   },
   {
@@ -1647,9 +1707,15 @@
      "url": "https://korben.info/gpt-6-3-astra-devine-votre-code-de-telephone-sans-voir-lecran.html?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=flux-principal",
      "type": "media",
      "origin": "rss"
+    },
+    {
+     "name": "The Verge – IA",
+     "url": "https://www.theverge.com/ai-artificial-intelligence/1058449/openai-gpt-astra-surveillance-machine",
+     "type": "media",
+     "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-17T14:39:02.361Z",
+   "updatedAt": "2026-12-17T19:22:53.284Z",
    "checked": true
   },
   {
@@ -2567,9 +2633,21 @@
      "url": "https://9to5mac.com/2026/12/15/everything-new-in-ios-27-4-beta-1-so-far/",
      "type": "media",
      "origin": "rss"
+    },
+    {
+     "name": "MacRumors",
+     "url": "https://www.macrumors.com/2026/12/17/apple-seeds-first-ios-27-4-public-beta/",
+     "type": "media",
+     "origin": "rss"
+    },
+    {
+     "name": "9to5Mac",
+     "url": "https://9to5mac.com/2026/12/17/apple-releases-first-ios-27-4-public-beta-with-image-search-in-safari-and-more/",
+     "type": "media",
+     "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-17T03:42:38.951Z",
+   "updatedAt": "2026-12-17T19:22:53.284Z",
    "checked": true
   },
   {

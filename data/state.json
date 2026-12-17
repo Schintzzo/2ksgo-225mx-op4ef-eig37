@@ -265,17 +265,29 @@
   "https://techcrunch.com/2026/12/17/nvidias-board-told-to-testify-publicly-about-chip-smuggling-next-year": "2026-12-17T18:10:05.116Z",
   "https://the-decoder.com/arm-and-anthropic-want-one-standard-for-ai-agents-in-robotics-and-industry": "2026-12-17T18:10:05.116Z",
   "https://frandroid.com/culture-tech/intelligence-artificielle/3369861_apres-la-box-internet-voici-la-box-ia-ces-mini-boitiers-veulent-remplacer-chatgpt-a-la-maison-sans-abonnement-ni-cloud": "2026-12-17T18:10:05.116Z",
-  "https://testingcatalog.com/openai-prepares-verified-caller-id-for-chatgpt-dots-calls": "2026-12-17T18:10:05.116Z"
+  "https://testingcatalog.com/openai-prepares-verified-caller-id-for-chatgpt-dots-calls": "2026-12-17T18:10:05.116Z",
+  "https://engadget.com/2349667/anthropic-adds-live-translation-and-more-voice-controls-to-its-ai-chatbot": "2026-12-17T19:23:04.697Z",
+  "https://theverge.com/ai-artificial-intelligence/1058449/openai-gpt-astra-surveillance-machine": "2026-12-17T19:23:04.697Z",
+  "https://wired.com/story/mistral-nano-flash-5-ai-models-china": "2026-12-17T19:23:04.697Z",
+  "https://the-decoder.com/anthropic-publishes-hundreds-of-ai-generated-biology-hypotheses": "2026-12-17T19:23:04.697Z",
+  "https://macrumors.com/2026/12/17/apple-seeds-first-ios-27-4-public-beta": "2026-12-17T19:23:04.697Z",
+  "https://9to5mac.com/2026/12/17/apple-releases-first-ios-27-4-public-beta-with-image-search-in-safari-and-more": "2026-12-17T19:23:04.697Z",
+  "https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models": "2026-12-17T19:23:04.697Z",
+  "https://wired.com/story/automated-auditing-research-ai-agents-hall-monitors": "2026-12-17T19:23:04.697Z",
+  "https://9to5mac.com/2026/12/17/claude-dictation-mac-live-translation-iphone": "2026-12-17T19:23:04.697Z",
+  "https://theverge.com/ai-artificial-intelligence/1058421/anthropic-claude-quick-write-dictation": "2026-12-17T19:23:04.697Z",
+  "https://testingcatalog.com/meta-releases-muse-realtime-voice-for-developers": "2026-12-17T19:23:04.697Z",
+  "https://techcrunch.com/2026/12/17/lovable-now-lets-you-vibe-code-native-ios-and-android-apps": "2026-12-17T19:23:04.697Z"
  },
  "lastSearchAt": "2026-12-17T17:16:57.002Z",
  "usageWeeks": {
   "2026-S51": {
-   "runs": 10,
-   "calls": 89,
-   "input": 2468479,
-   "output": 281117,
+   "runs": 11,
+   "calls": 92,
+   "input": 2489191,
+   "output": 284241,
    "searches": 69,
-   "costEquivUsd": 1.917
+   "costEquivUsd": 1.99
   }
  },
  "usageDays": {
@@ -288,13 +300,13 @@
    "costEquivUsd": 0.441
   },
   "2026-12-17": {
-   "runs": 9,
-   "calls": 64,
-   "input": 1602899,
-   "output": 167433,
+   "runs": 10,
+   "calls": 67,
+   "input": 1623611,
+   "output": 170557,
    "searches": 46,
-   "costEquivUsd": 1.476
+   "costEquivUsd": 1.549
   }
  },
- "lastSlot": "2026-12-17T19"
+ "lastSlot": "2026-12-17T20"
 }
