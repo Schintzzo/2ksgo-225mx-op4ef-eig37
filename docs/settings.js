@@ -23,9 +23,17 @@ function guessRepo() {
 export const repo = () => (ls.get("ghRepo", "") || guessRepo()).replace(/^https?:\/\/github\.com\//, "").replace(/\/$/, "");
 export const token = () => ls.get("ghToken", "");
 export const connected = () => !!(token() && repo());
+// Résumé affiché sous « Connexion GitHub » : état de la synchronisation des news lues / favoris sur cet appareil.
+export function syncSummary() {
+  if (!connected()) return "Non connecté · lues et favoris non synchronisés";
+  const i = ls.get("syncInfo", {});
+  if (i.err) return `Synchro en échec : ${i.err}`;
+  return i.ok ? `Connecté · synchronisé à ${new Date(i.ok).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}` : `Connecté à ${repo()}`;
+}
 
 export async function gh(path, opts = {}) {
   const res = await fetch(`https://api.github.com/repos/${repo()}${path}`, {
+    cache: "no-store", // sinon le navigateur peut renvoyer une ancienne version du fichier (et l'envoi échoue en conflit)
     ...opts,
     headers: { Accept: "application/vnd.github+json", Authorization: `Bearer ${token()}`, "X-GitHub-Api-Version": "2022-11-28", ...(opts.headers ?? {}) },
   });
@@ -133,7 +141,7 @@ function fillSettings() {
 function renderGh() {
   $("ghRepo").value = repo();
   $("ghToken").value = token();
-  $("sumGh").textContent = connected() ? `Connecté à ${repo()}` : "Non connecté";
+  $("sumGh").textContent = syncSummary();
 }
 
 // ---------- Consommation : juste du visuel ----------

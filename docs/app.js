@@ -1,5 +1,5 @@
 // Veille IA : fil des news, lecture, favoris / lues, filtres, onglet Sources.
-import { initSettings, ls, gh, repo, connected, readJson, updateJson } from "./settings.js?v=12";
+import { initSettings, ls, gh, repo, connected, readJson, updateJson, syncSummary } from "./settings.js?v=13";
 import { normalizeSettings, runHours } from "./schedule-core.js?v=8";
 
 const DATA_URL = "data/news.json";
@@ -37,18 +37,33 @@ function applyRS() {
   }
   saveRead(); saveFav();
 }
-function mark(id, s) { RS[id] = { s, t: Date.now() }; ls.set("readState", RS); schedulePush(); }
-let pushTimer = null;
-function schedulePush() { clearTimeout(pushTimer); if (connected()) pushTimer = setTimeout(pushSync, 2500); }
+function mark(id, s) {
+  RS[id] = { s, t: Date.now() }; ls.set("readState", RS); schedulePush();
+  if (!connected() && !warnedSync) { warnedSync = true; toast("Cet appareil n'est pas connecté à GitHub : tes news lues ne sont pas synchronisées (⚙︎ Paramètres)"); }
+}
+let pushTimer = null, retryDelay = 0, warnedSync = false, toldErr = "";
+function schedulePush(delay = 2500) { clearTimeout(pushTimer); if (connected()) pushTimer = setTimeout(pushSync, delay); }
+function syncInfo(err) {
+  ls.set("syncInfo", err ? { ...ls.get("syncInfo", {}), err } : { ok: Date.now() });
+  const el = $("sumGh"); if (el) el.textContent = syncSummary();
+}
 async function pushSync() {
+  pushTimer = null;
   if (!connected()) return;
   try {
     const next = await updateJson(SYNC_PATH, (remote) => ({ items: pruneRS(mergeRS(remote?.items ?? {}, RS)) }), "Lecture : news lues et favoris synchronisés");
+    retryDelay = 0; toldErr = ""; syncInfo();
     const before = JSON.stringify(RS);
     RS = mergeRS(RS, next.items); ls.set("readState", RS);
     if (JSON.stringify(RS) !== before) { applyRS(); refreshViews(); }
-  } catch { /* nouvel essai au prochain changement ou au prochain retour sur l'appli */ }
+  } catch (e) {
+    // Échec (réseau, conflit, jeton…) : on réessaie tout seul, de plus en plus espacé, et on le signale une fois.
+    const msg = e?.message || "réseau indisponible"; syncInfo(msg);
+    if (toldErr !== msg && (e?.status === 401 || e?.status === 403 || e?.status === 404)) { toldErr = msg; toast(`Synchro des news lues impossible : ${msg}`); }
+    retryDelay = Math.min((retryDelay || 15e3) * 2, 5 * 60e3); schedulePush(retryDelay);
+  }
 }
+const pending = (remote) => Object.entries(RS).some(([id, v]) => !remote[id] || remote[id].t < v.t);
 async function pullSync() {
   if (!connected()) return;
   try {
@@ -57,13 +72,15 @@ async function pullSync() {
     const before = JSON.stringify(RS);
     RS = mergeRS(RS, remote); ls.set("readState", RS);
     if (JSON.stringify(RS) !== before) { applyRS(); refreshViews(); }
-    if (Object.entries(RS).some(([id, v]) => !remote[id] || remote[id].t < v.t)) schedulePush(); // des changements d'ici pas encore envoyés
-  } catch (e) { if (e.status === 404) schedulePush(); }
+    if (pending(remote)) schedulePush(); else syncInfo(); // des changements d'ici pas encore envoyés
+  } catch (e) { if (e.status === 404) schedulePush(); else syncInfo(e?.message || "réseau indisponible"); }
 }
 // Avant de quitter l'appli, on envoie tout de suite les changements en attente.
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden" && NEWS.length) markSeen(); });
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden" && pushTimer) { clearTimeout(pushTimer); pushTimer = null; pushSync(); } });
 addEventListener("gh-connected", () => pullSync());
+// Appli laissée ouverte (ordinateur) : on récupère régulièrement ce qui a été lu ailleurs.
+setInterval(() => { if (document.visibilityState === "visible") pullSync(); }, 60e3);
 function refreshViews() { if (!DATA) return; renderNav(); render(false); if (document.body.classList.contains("open-reader")) fillReader(); }
 const state = { view: "feed", theme: "all", q: "", group: ls.get("group", "day"), ais: new Set(), statuses: new Set(), themes: new Set(), showOld: false };
 let SOURCES = ls.get("sourcesCache", null);
