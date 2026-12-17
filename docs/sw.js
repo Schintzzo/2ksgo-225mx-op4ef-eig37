@@ -1,6 +1,6 @@
 // Service worker : l'appli s'ouvre même hors ligne (dernières news gardées en cache).
-const CACHE = "veille-ia-v13";
-const SHELL = ["./", "index.html", "style.css?v=13", "app.js?v=13", "settings.js?v=12", "schedule-core.js?v=8", "manifest.webmanifest", "icons/icon.svg", "icons/icon-192.png"];
+const CACHE = "veille-ia-v14";
+const SHELL = ["./", "index.html", "style.css?v=14", "app.js?v=14", "settings.js?v=12", "schedule-core.js?v=8", "manifest.webmanifest", "icons/icon.svg", "icons/icon-192.png"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -27,4 +27,23 @@ self.addEventListener("fetch", (e) => {
       })
       .catch(() => caches.match(url.pathname.endsWith("news.json") ? new Request(url.pathname) : e.request))
   );
+});
+
+// Notifications envoyées par la mise à jour automatique (scripts/notify.mjs).
+self.addEventListener("push", (e) => {
+  let d = {};
+  try { d = e.data ? e.data.json() : {}; } catch { d = { body: e.data?.text() }; }
+  e.waitUntil(self.registration.showNotification(d.title || "Veille IA", {
+    body: d.body || "", tag: d.tag, icon: "icons/icon-192.png", badge: "icons/icon-192.png", data: { url: d.url || "./" },
+  }));
+});
+self.addEventListener("notificationclick", (e) => {
+  e.notification.close();
+  const url = new URL(e.notification.data?.url || "./", self.registration.scope);
+  e.waitUntil((async () => {
+    const wins = await clients.matchAll({ type: "window", includeUncontrolled: true });
+    const win = wins.find((c) => c.url.startsWith(self.registration.scope));
+    if (win) { await win.focus(); win.postMessage({ type: "open", hash: url.hash }); return; }
+    await clients.openWindow(url.href);
+  })());
 });

@@ -15,7 +15,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=13">
+  <link rel="stylesheet" href="style.css?v=14">
 </head>
 <body>
 
@@ -99,6 +99,11 @@
     <div class="panel usage" id="pUse"><div id="usageBox"></div></div>
   </section>
 
+  <section class="set">
+    <div class="row"><button class="set-t" data-open="pNotif"><span>Notifications<small id="sumNotif"></small></span><i class="chev">›</i></button><label class="sw"><input type="checkbox" id="sNotif"><span></span></label></div>
+    <div class="panel" id="pNotif"><p class="msg" id="notifMsg" role="status"></p></div>
+  </section>
+
   <section class="set" id="ghSet">
     <div class="row"><button class="set-t" data-open="pGh"><span>Connexion GitHub<small id="sumGh"></small></span><i class="chev">›</i></button></div>
     <div class="panel" id="pGh"><p class="hint">Nécessaire pour enregistrer les paramètres, ajouter des sources et lancer une mise à jour. Le jeton reste uniquement sur cet appareil.</p>
@@ -129,6 +134,6 @@
 
 <div class="toasts" id="toasts"></div>
 
-<script src="app.js?v=13" type="module"></script>
+<script src="app.js?v=14" type="module"></script>
 </body>
 </html>

@@ -67,11 +67,28 @@ jobs:
           node scripts/update.mjs
 
       - name: Publier les nouvelles news
+        id: pub
         if: steps.when.outputs.run == 'true'
         run: |
+          git show HEAD:docs/data/news.json > "$RUNNER_TEMP/prev.json" 2>/dev/null || echo '{}' > "$RUNNER_TEMP/prev.json"
           git config user.name "veille-ia-bot"
           git config user.email "veille-ia-bot@users.noreply.github.com"
           git add docs/data/news.json data/state.json
           git diff --cached --quiet && exit 0
           git commit -m "Veille IA : créneau ${{ steps.when.outputs.slot }}"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
+          echo "published=true" >> "$GITHUB_OUTPUT"
+
+      - name: Notifier les téléphones abonnés
+        if: steps.pub.outputs.published == 'true'
+        continue-on-error: true
+        env:
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+        run: |
+          [ -z "$VAPID_PRIVATE_KEY" ] && exit 0
+          sleep 70  # laisse GitHub Pages publier les news avant d'envoyer la notification
+          node scripts/notify.mjs "$RUNNER_TEMP/prev.json"
+          git add data/push.json 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -m "Notifications : appareils désabonnés retirés"
           for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done

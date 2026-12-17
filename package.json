@@ -12,6 +12,7 @@
   "type": "module",
   "dependencies": {
     "@anthropic-ai/sdk": "^1.22.0",
-    "fast-xml-parser": "^5.12.1"
+    "fast-xml-parser": "^5.12.1",
+    "web-push": "^3.6.7"
   }
 }

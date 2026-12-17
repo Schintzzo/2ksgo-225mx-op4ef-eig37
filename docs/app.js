@@ -613,7 +613,8 @@ function openHash() {
   const i = shown.findIndex((s) => s.id === id);
   if (i >= 0) return openReader(i);
   const s = NEWS.find((x) => x.id === id);
-  if (s) openReader(0, [s]);
+  if (s) return openReader(0, [s]);
+  if (!openHash.retried) { openHash.retried = true; load({ fresh: true }); } // news toute fraîche : on recharge une fois
 }
 addEventListener("hashchange", () => { if (!document.body.classList.contains("open-reader")) openHash(); });
 
@@ -727,6 +728,65 @@ $("refresh").onclick = () => { load({ fresh: true, quiet: false }); loadSources(
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && DATA) { load({ fresh: true }); fetchDetails().then(schedulePoll); pullSync(); } });
 fetch(`data/settings.json?t=${Date.now()}`, { cache: "no-store" }).then((r) => r.json()).then((j) => { S = normalizeSettings(j); ls.set("settingsCache", S); if (state.view === "sources") render(false); }).catch(() => {});
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
+
+// ---------- Notifications : une alerte sur cet appareil quand la mise à jour trouve de nouvelles news ----------
+const VAPID_PUBLIC = "BCsZ-Wu8_x3rRC31Dkyq6VESW5fp7zr5T6X1iFEvSJ3dipC3YYvQhE-5OILcQbCP-gnMzbBG-0hnBGu8RNGagvQ";
+const PUSH_PATH = "data/push.json";
+const pushOk = "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+const isIos = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const isApp = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+const keyBytes = (b64) => Uint8Array.from(atob((b64 + "=".repeat((4 - (b64.length % 4)) % 4)).replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
+const getSub = async () => (pushOk ? (await navigator.serviceWorker.ready).pushManager.getSubscription() : null);
+function notifMsg(t, err) {
+  const m = $("notifMsg"); m.textContent = t; m.className = "msg" + (err ? " gh-err" : "");
+  if (err) { document.querySelectorAll("#sheet .set.open").forEach((x) => x.classList.remove("open")); m.closest(".set").classList.add("open"); }
+}
+async function renderNotif() {
+  const sub = await getSub().catch(() => null), on = !!sub && Notification.permission === "granted";
+  $("sNotif").checked = on;
+  $("sumNotif").textContent = on ? "Activées sur cet appareil" : window.Notification?.permission === "denied" ? "Refusées dans les réglages" : "Désactivées";
+  if (!$("notifMsg").classList.contains("gh-err")) $("notifMsg").textContent = on ? "Une alerte dès que la mise à jour trouve de nouvelles news." : isIos && !isApp ? "Sur iPhone : ajoute d'abord l'app à l'écran d'accueil, puis active ici depuis l'icône." : "";
+}
+async function saveSub(sub, add) {
+  const ep = sub.endpoint;
+  await updateJson(PUSH_PATH, (j) => {
+    const subs = (j?.subs ?? []).filter((s) => s.endpoint !== ep);
+    if (add) subs.push({ ...sub.toJSON(), at: new Date().toISOString() });
+    return { subs };
+  }, add ? "Notifications : appareil ajouté" : "Notifications : appareil retiré");
+}
+$("sNotif").onchange = async (e) => {
+  const want = e.target.checked;
+  notifMsg("");
+  try {
+    if (want) {
+      if (isIos && !isApp) throw new Error("Sur iPhone, ajoute d'abord l'app à l'écran d'accueil (Partager → Sur l'écran d'accueil), puis ouvre-la depuis son icône.");
+      if (!pushOk) throw new Error("Ce navigateur ne gère pas les notifications.");
+      if (!connected()) throw new Error("Connecte d'abord GitHub (plus bas), puis réessaie.");
+      if ((await Notification.requestPermission()) !== "granted") throw new Error("Notifications refusées. Autorise-les dans Réglages → Notifications → Veille.");
+      const reg = await navigator.serviceWorker.ready;
+      const sub = (await reg.pushManager.getSubscription()) || (await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: keyBytes(VAPID_PUBLIC) }));
+      await saveSub(sub, true);
+      reg.showNotification("Notifications activées", { body: "Tu seras prévenu dès qu'il y a de nouvelles news.", icon: "icons/icon-192.png", tag: "veille-test" });
+      toast("✓ Notifications activées");
+    } else {
+      const sub = await getSub();
+      if (sub) { if (connected()) await saveSub(sub, false).catch(() => {}); await sub.unsubscribe(); }
+      toast("Notifications désactivées");
+    }
+  } catch (err) {
+    notifMsg(err.message, true);
+  }
+  renderNotif();
+};
+renderNotif();
+// Appui sur une notification alors que l'app est déjà ouverte : on ouvre la news.
+if ("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("message", (e) => {
+  if (e.data?.type !== "open") return;
+  const h = e.data.hash || "";
+  if (!h) return load({ fresh: true });
+  if (location.hash === h) { load({ fresh: true }); } else location.hash = h;
+});
 load({ fresh: true });
 loadSources();
 fetchDetails().then(schedulePoll);

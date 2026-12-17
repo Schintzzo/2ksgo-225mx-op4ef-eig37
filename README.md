@@ -35,6 +35,7 @@ Un passage sans nouvel article ne consomme rien. Un garde-fou suspend la recherc
 | Modèles | variables GitHub `MODEL_TRIAGE` (défaut `sonnet`), `MODEL_SUMMARY` et `MODEL_SEARCH` (défaut `haiku`), ou `CLAUDE_MODEL` pour tout |
 | Heures, fréquence, pause de nuit, arrêt des recherches, garde-fou | dans l'appli : ⚙︎ Paramètres (enregistré dans `docs/data/settings.json`) |
 | « Demander plus de détails » sur une news | dans l'appli : Claude répond en 1 à 3 min via `.github/workflows/details.yml` (réponses dans `docs/data/details.json`, modèle : variable `MODEL_DETAILS`, défaut `sonnet`) |
+| Notifications sur le téléphone | ⚙︎ Paramètres → Notifications (sur iPhone, depuis l'app ajoutée à l'écran d'accueil). Envoi par `scripts/notify.mjs` après chaque mise à jour qui trouve de nouvelles news ; clé privée dans le secret `VAPID_PRIVATE_KEY`, appareils dans `data/push.json` |
 
 ## Mise en ligne (une seule fois)
 
