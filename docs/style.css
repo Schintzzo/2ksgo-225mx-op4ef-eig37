@@ -485,3 +485,13 @@ header .logo{width:calc(var(--head) * .46);height:calc(var(--head) * .46);font-s
 .facts dd p::before,.ask-ans .ans p::before{content:"";position:absolute;left:2px;top:.62em;width:5px;height:5px;border-radius:50%;background:color-mix(in srgb,var(--fg) 35%,transparent)}
 .ask-ans .ans p::before{background:color-mix(in srgb,var(--accent) 70%,transparent)}
 .arr{color:var(--accent);font-weight:600;margin-right:2px}
+/* iPhone (appli sur l'écran d'accueil) : rien sous l'heure / l'encoche ni sous la barre du bas */
+header{height:calc(var(--head) + env(safe-area-inset-top));padding-top:env(safe-area-inset-top);
+  padding-left:max(clamp(12px,2vw,28px),env(safe-area-inset-left));padding-right:max(clamp(12px,2vw,28px),env(safe-area-inset-right))}
+.toasts{margin-bottom:env(safe-area-inset-bottom)}
+@media (max-width:759px){
+  .reader{top:max(5vh,calc(env(safe-area-inset-top) + 10px))}
+  .r-foot{padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+  .sheet{max-height:calc(100vh - env(safe-area-inset-top) - 10px);padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+  main{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+}

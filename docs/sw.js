@@ -1,6 +1,6 @@
 // Service worker : l'appli s'ouvre même hors ligne (dernières news gardées en cache).
-const CACHE = "veille-ia-v8";
-const SHELL = ["./", "index.html", "style.css?v=7", "app.js?v=8", "settings.js?v=8", "schedule-core.js?v=8", "manifest.webmanifest", "icons/icon.svg", "icons/icon-192.png"];
+const CACHE = "veille-ia-v9";
+const SHELL = ["./", "index.html", "style.css?v=9", "app.js?v=8", "settings.js?v=8", "schedule-core.js?v=8", "manifest.webmanifest", "icons/icon.svg", "icons/icon-192.png"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
