@@ -18,7 +18,7 @@ const FAV = new Set([...ls.get("fav", []), ...ls.get("favs", [])]); // Â« favs Â
 const saveRead = () => ls.set("read", [...READ]);
 const saveFav = () => ls.set("fav", [...FAV]);
 saveFav();
-const state = { view: "feed", theme: "all", q: "", group: ls.get("group", "day"), ais: new Set(), showOld: false };
+const state = { view: "feed", theme: "all", q: "", group: ls.get("group", "day"), ais: new Set(), statuses: new Set(), showOld: false };
 let SOURCES = ls.get("sourcesCache", null);
 let shown = [], rList = [], rPos = -1;
 let S = normalizeSettings(ls.get("settingsCache", {}));
@@ -186,21 +186,28 @@ const family = (s) => { const n = aiName(s.ais[0] ?? "Autre", s); return FAMILY[
 const fams = (s) => [...new Set(s.ais.map((a) => { const n = aiName(a, s); return FAMILY[n] || n; }))];
 const PRIO = ["Claude", "ChatGPT", "Gemini"], pr = (k) => (PRIO.includes(k) ? PRIO.indexOf(k) : 99);
 function renderFilter() {
+  const opt = (set, key, label, n, dot) => {
+    const b = document.createElement("button"); b.className = "fopt"; b.setAttribute("aria-pressed", set.has(key));
+    b.innerHTML = `<span class="box">${CHECK}</span>${dot ? `<span class="sdot ${dot}"></span>` : ""}${esc(label)}<span class="n">${n}</span>`;
+    b.onclick = (e) => { e.stopPropagation(); set.has(key) ? set.delete(key) : set.add(key); render(true); };
+    return b;
+  };
+  const label = (t) => { const h = document.createElement("div"); h.className = "fsec"; h.textContent = t; return h; };
+  const st = new Map();
+  NEWS.forEach((s) => st.set(s.status, (st.get(s.status) || 0) + 1));
   const counts = new Map();
   NEWS.forEach((s) => fams(s).forEach((f) => counts.set(f, (counts.get(f) || 0) + 1)));
   const names = [...counts.keys()].sort((a, b) => pr(a) - pr(b) || a.localeCompare(b));
-  $("fList").replaceChildren(...names.map((n) => {
-    const b = document.createElement("button"); b.className = "fopt"; b.setAttribute("aria-pressed", state.ais.has(n));
-    b.innerHTML = `<span class="box">${CHECK}</span>${esc(n)}<span class="n">${counts.get(n)}</span>`;
-    b.onclick = (e) => { e.stopPropagation(); state.ais.has(n) ? state.ais.delete(n) : state.ais.add(n); render(true); };
-    return b;
-  }));
-  $("fCount").textContent = state.ais.size || "";
-  $("fBtn").classList.toggle("on", state.ais.size > 0);
+  $("fList").replaceChildren(
+    label("Statut"), ...ORDER.filter((k) => st.has(k)).map((k) => opt(state.statuses, k, STATUS[k], st.get(k), k)),
+    label("IA"), ...names.map((n) => opt(state.ais, n, n, counts.get(n))));
+  const total = state.ais.size + state.statuses.size;
+  $("fCount").textContent = total || "";
+  $("fBtn").classList.toggle("on", total > 0);
   $("filt").style.display = state.view === "sources" ? "none" : "";
 }
 $("fBtn").onclick = (e) => { e.stopPropagation(); $("filt").classList.toggle("open"); };
-$("fClear").onclick = (e) => { e.stopPropagation(); state.ais.clear(); render(true); };
+$("fClear").onclick = (e) => { e.stopPropagation(); state.ais.clear(); state.statuses.clear(); render(true); };
 document.addEventListener("click", (e) => { if (!$("filt").contains(e.target)) $("filt").classList.remove("open"); });
 
 // ---------- Fil : par jour (disponible d'abord) ou par IA ----------
@@ -234,6 +241,7 @@ function render(animate) {
   const list = NEWS.filter((s) =>
     (favs ? FAV.has(s.id) : reading ? READ.has(s.id) && !FAV.has(s.id) && (inWeek(s) || state.showOld) : !READ.has(s.id) && !FAV.has(s.id) && inWeek(s) && (state.theme === "all" || s.theme === state.theme)) &&
     (!state.ais.size || fams(s).some((f) => state.ais.has(f))) &&
+    (!state.statuses.size || state.statuses.has(s.status)) &&
     (!q || [s.title, s.quoi, s.change, ...s.ais].join(" ").toLowerCase().includes(q)))
     .sort((a, b) => new Date(b.date) - new Date(a.date));
   $("title").textContent = favs ? "Favoris" : reading ? "News lues" : state.theme === "all" ? "Toutes les news" : TH[state.theme]?.label ?? "News";

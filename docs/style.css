@@ -462,3 +462,7 @@ header .logo{width:calc(var(--head) * .46);height:calc(var(--head) * .46);font-s
 .foot>span:not(.st){flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
 .foot .fav,.foot .mark{flex:0 0 auto}
 .card{min-width:0}
+.fsec{padding:8px 8px 4px;font-size:11px;font-weight:600;color:var(--faint);text-transform:uppercase;letter-spacing:.07em}
+.fsec:not(:first-child){margin-top:4px;border-top:1px solid var(--line);padding-top:10px}
+.fopt .sdot{margin-right:-2px}
+#fList{max-height:min(70vh,520px);overflow:auto}
