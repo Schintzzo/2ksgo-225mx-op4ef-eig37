@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-17T23:06:17.377Z",
+ "generatedAt": "2026-12-17T23:31:38.382Z",
  "themes": [
   {
    "id": "assistants",
@@ -81,6 +81,21 @@
      "id": "lumo",
      "name": "Lumo (Proton)",
      "maker": "Proton"
+    },
+    {
+     "id": "doubao",
+     "name": "Doubao",
+     "maker": "ByteDance"
+    },
+    {
+     "id": "glm",
+     "name": "GLM / Z.ai",
+     "maker": "Zhipu"
+    },
+    {
+     "id": "poe",
+     "name": "Poe",
+     "maker": "Quora"
     }
    ]
   },
@@ -388,6 +403,79 @@
      "maker": ""
     }
    ]
+  },
+  {
+   "id": "pro",
+   "label": "Travail",
+   "emoji": "💼",
+   "color": "#0ea5e9",
+   "ais": [
+    {
+     "id": "m365copilot",
+     "name": "Microsoft 365 Copilot",
+     "maker": "Microsoft"
+    },
+    {
+     "id": "workspacegemini",
+     "name": "Gemini pour Workspace",
+     "maker": "Google"
+    },
+    {
+     "id": "chatgptbiz",
+     "name": "ChatGPT Business / Enterprise",
+     "maker": "OpenAI"
+    },
+    {
+     "id": "claudework",
+     "name": "Claude Team / Enterprise / Cowork",
+     "maker": "Anthropic"
+    },
+    {
+     "id": "lechatpro",
+     "name": "Le Chat Pro / Entreprise",
+     "maker": "Mistral AI"
+    },
+    {
+     "id": "automation",
+     "name": "Zapier / Make",
+     "maker": "Divers"
+    },
+    {
+     "id": "pennylane",
+     "name": "Pennylane",
+     "maker": "Pennylane"
+    },
+    {
+     "id": "dext",
+     "name": "Dext",
+     "maker": "Dext"
+    },
+    {
+     "id": "sage",
+     "name": "Sage Copilot",
+     "maker": "Sage"
+    },
+    {
+     "id": "cegid",
+     "name": "Cegid (Pulse, IA)",
+     "maker": "Cegid"
+    },
+    {
+     "id": "quickbooks",
+     "name": "QuickBooks / Xero",
+     "maker": "Intuit / Xero"
+    },
+    {
+     "id": "juridique",
+     "name": "Lefebvre Dalloz / Doctrine",
+     "maker": "Divers"
+    },
+    {
+     "id": "bureau",
+     "name": "IA au bureau (Slack, Zoom, Notion, Acrobat…)",
+     "maker": "Divers"
+    }
+   ]
   }
  ],
  "feeds": [
@@ -416,6 +504,13 @@
    "kept": 10
   },
   {
+   "name": "Anthropic (page)",
+   "ok": true,
+   "items": 25,
+   "kept": 2,
+   "first": true
+  },
+  {
    "name": "Ars Technica",
    "ok": true,
    "items": 20,
@@ -426,6 +521,19 @@
    "ok": true,
    "items": 30,
    "kept": 5
+  },
+  {
+   "name": "Claude (articles)",
+   "ok": true,
+   "items": 45,
+   "kept": 5
+  },
+  {
+   "name": "ElevenLabs (page)",
+   "ok": true,
+   "items": 40,
+   "kept": 1,
+   "first": true
   },
   {
    "name": "Engadget – IA",
@@ -458,6 +566,18 @@
    "kept": 5
   },
   {
+   "name": "Google Workspace (blog)",
+   "ok": true,
+   "items": 20,
+   "kept": 1
+  },
+  {
+   "name": "Google Workspace Updates",
+   "ok": true,
+   "items": 25,
+   "kept": 5
+  },
+  {
    "name": "Hugging Face – Blog",
    "ok": true,
    "items": 944,
@@ -482,6 +602,26 @@
    "kept": 2
   },
   {
+   "name": "Meta AI (page)",
+   "ok": true,
+   "items": 10,
+   "kept": 0,
+   "first": true
+  },
+  {
+   "name": "Microsoft 365 Blog",
+   "ok": true,
+   "items": 10,
+   "kept": 0
+  },
+  {
+   "name": "Mistral AI (page)",
+   "ok": true,
+   "items": 40,
+   "kept": 1,
+   "first": true
+  },
+  {
    "name": "Numerama",
    "ok": true,
    "items": 15,
@@ -492,6 +632,13 @@
    "ok": true,
    "items": 1474,
    "kept": 8
+  },
+  {
+   "name": "Perplexity (page)",
+   "ok": true,
+   "items": 13,
+   "kept": 2,
+   "first": true
   },
   {
    "name": "Presse-citron",
@@ -509,7 +656,7 @@
    "name": "Simon Willison",
    "ok": true,
    "items": 30,
-   "kept": 14
+   "kept": 15
   },
   {
    "name": "TechCrunch – IA",
@@ -542,26 +689,26 @@
    "kept": 10
   }
  ],
- "lastSearchAt": "2026-12-17T17:16:57.002Z",
+ "lastSearchAt": "2026-12-17T23:30:03.154Z",
  "usageThisWeek": {
   "week": "2026-S51",
-  "runs": 13,
-  "calls": 98,
-  "input": 2546074,
-  "output": 290108,
-  "searches": 69,
-  "costEquivUsd": 2.151,
+  "runs": 14,
+  "calls": 111,
+  "input": 3553409,
+  "output": 360966,
+  "searches": 106,
+  "costEquivUsd": 2.753,
   "capUsd": 12
  },
  "usage": {
   "weeks": {
    "2026-S51": {
-    "runs": 13,
-    "calls": 98,
-    "input": 2546074,
-    "output": 290108,
-    "searches": 69,
-    "costEquivUsd": 2.151
+    "runs": 14,
+    "calls": 111,
+    "input": 3553409,
+    "output": 360966,
+    "searches": 106,
+    "costEquivUsd": 2.753
    }
   },
   "days": {
@@ -582,12 +729,12 @@
     "costEquivUsd": 1.629
    },
    "2026-12-18": {
-    "runs": 1,
-    "calls": 3,
-    "input": 29150,
-    "output": 3496,
-    "searches": 0,
-    "costEquivUsd": 0.081
+    "runs": 2,
+    "calls": 16,
+    "input": 1036485,
+    "output": 74354,
+    "searches": 37,
+    "costEquivUsd": 0.683
    }
   },
   "capUsd": 12
@@ -626,7 +773,11 @@
     "quoi": "Thinking Machines Lab a ouvert au public un espace d'essai gratuit (un « playground ») de son modèle Inkling Interaction. Ce modèle écoute, regarde une vidéo, parle et utilise des outils en même temps. Pendant la conversation, il peut aussi créer des schémas, diaporamas, tableurs, modèles 3D ou pages HTML, qui disparaissent à la fin de la session.",
     "change": "Il peut utiliser des outils pendant qu'il te parle, sans interrompre la conversation, mais le texte précise qu'il attend souvent que tu aies fini ta phrase et qu'il peine sur les longues chaînes d'outils. Limites de l'essai : 15 sessions de 6 minutes maximum par jour, et les fichiers créés ne peuvent pas être téléchargés. Pour toi, c'est pour l'instant un test réservé aux États-Unis, donc pas un outil du quotidien accessible depuis la France.",
     "dispo": "Gratuit dans le playground, réservé aux personnes de 18 ans ou plus résidant aux États-Unis, avec un compte Tinker et un moyen de paiement vérifié. France/Europe : non précisé (le texte ne parle que des États-Unis). Plateformes : non précisé. L'API pour les développeurs est en préversion sur liste d'attente.",
-    "essayer": "Non précisé : connecte-toi avec un compte Tinker et vérifie un moyen de paiement, puis ouvre le playground Inkling Interaction (l'adresse exacte n'est pas donnée dans la source)."
+    "essayer": "Non précisé : connecte-toi avec un compte Tinker et vérifie un moyen de paiement, puis ouvre le playground Inkling Interaction (l'adresse exacte n'est pas donnée dans la source).",
+    "intro": {
+     "ai": "Inkling Interaction",
+     "text": "Modèle d'IA de Thinking Machines Lab qui écoute, regarde une vidéo, parle et utilise des outils en même temps, comme dans une conversation en direct."
+    }
    },
    "date": "2026-12-17T22:02:23.000Z",
    "addedAt": "2026-12-17T23:06:15.264Z",
@@ -659,7 +810,8 @@
     "quoi": "Tu peux régler la vitesse de la voix de Gemini Live, pour la rendre plus rapide ou plus lente. Cette option est disponible sur Android et sur iOS. Google présente aussi une version améliorée, appelée « Gemini Live 1 », sortie 14 jours après son dernier modèle audio.",
     "change": "Si la voix te paraît trop rapide ou trop lente, tu peux l'ajuster à ta convenance pendant une conversation vocale. Ça peut t'aider à mieux suivre une réponse longue ou à aller plus vite quand tu connais déjà le sujet. Le texte ne précise pas les réglages exacts ni les limites de cette option.",
     "dispo": "Offre (gratuit, payant) : Non précisé. Plateformes : Android et iOS (pas de précision sur le web ni sur Mac/PC). Pays : Non précisé.",
-    "essayer": "Non précisé"
+    "essayer": "Non précisé",
+    "intro": null
    },
    "date": "2026-12-17T19:41:43.000Z",
    "addedAt": "2026-12-17T21:15:08.838Z",
@@ -689,7 +841,11 @@
     "quoi": "Lovable est un outil qui crée une application à partir d'une consigne écrite ou dite à voix haute, sans savoir programmer. Il permet désormais de fabriquer de vraies applications pour iPhone et Android, et plus seulement des sites web. Il regroupe au même endroit la création de l'appli, ses tests et son envoi vers les boutiques d'applications.",
     "change": "Avant, publier une appli demandait de gérer seul des étapes compliquées : certificats de signature, fiche avec captures d'écran, déclarations sur la vie privée, compte de test pour les relecteurs. Lovable signale maintenant les exigences des boutiques au fil du travail, et tu peux tester l'appli sur ton propre téléphone. Pour toi, c'est un moyen d'essayer une idée d'appli sans apprendre à programmer, mais l'article note que l'arrivée de nombreuses nouvelles apps pourrait ralentir les validations des boutiques.",
     "dispo": "Offre : disponible sur toutes les formules d'abonnement Lovable (noms des formules non précisés). Gratuit pour une première appli mobile jusqu'à la fin de l'année (jusqu'à 20 crédits, une fois par compte) ; ensuite, la création mobile consomme les crédits habituels, comme sur le web. Plateformes : applis créées pour iPhone et Android ; appareil utilisé pour créer non précisé. Pays : non précisé.",
-    "essayer": "Non précisé."
+    "essayer": "Non précisé.",
+    "intro": {
+     "ai": "Lovable",
+     "text": "Outil qui crée des applications à partir d'une consigne écrite ou vocale, sans avoir à programmer. Il sert à fabriquer des sites et maintenant des applis iPhone et Android."
+    }
    },
    "date": "2026-12-17T18:09:35.000Z",
    "addedAt": "2026-12-17T19:23:04.697Z",
@@ -719,13 +875,20 @@
     "quoi": "Perplexity, l'assistant IA de recherche, ajoute à son application pour Mac un « agent de programmation ». C'est une IA qui peut écrire et modifier du code informatique à ta place. D'après le titre de l'article, c'est le même agent que les ingénieurs de Perplexity utilisent eux-mêmes. Le détail de ses fonctions n'est pas précisé dans le texte fourni.",
     "change": "Le texte ne dit pas ce que l'agent sait faire concrètement, ni ses limites, ni son prix. Si tu n'écris pas de code, cette nouveauté ne te concerne probablement pas directement. Si tu programmes ou bricoles des petits scripts, elle peut te faire gagner du temps sur les tâches répétitives, à condition de vérifier le code produit.",
     "dispo": "Non précisé (le titre indique seulement que l'application Mac « reçoit » cet agent ; l'offre, les conditions et les pays ne sont pas précisés)",
-    "essayer": "Non précisé"
+    "essayer": "Non précisé",
+    "intro": null
    },
    "date": "2026-12-17T18:02:15.000Z",
    "addedAt": "2026-12-17T18:09:45.613Z",
    "image": "https://9to5mac.com/wp-content/uploads/sites/6/2026/05/perplexity-mac-app.webp?w=1600",
    "video": null,
    "sources": [
+    {
+     "name": "Perplexity",
+     "url": "https://www.perplexity.ai/hub/blog/introducing-perplexity-for-engineering",
+     "type": "officiel",
+     "origin": "page"
+    },
     {
      "name": "9to5Mac",
      "url": "https://9to5mac.com/2026/12/17/perplexity-for-engineering-mac-ai-coding-agent/",
@@ -739,7 +902,7 @@
      "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-17T23:06:03.680Z",
+   "updatedAt": "2026-12-17T23:30:11.070Z",
    "checked": true
   },
   {
@@ -755,13 +918,20 @@
     "quoi": "Tu peux demander à Claude, à la voix, de faire un travail concret : une présentation, un document ou la mise à jour d'un tableur. Il continue à te répondre pendant qu'il travaille sur la demande. La fonction Quick Write rédige un message à partir d'une commande vocale, par exemple une réponse à un e-mail, puis tu peux demander de changer le style ou de raccourcir le texte.",
     "change": "Avant, le mode voix de Claude servait surtout à discuter ; maintenant il peut exécuter des tâches. Tu peux dicter tes textes au lieu de les taper, en 60 langues, et parler en mode voix en 50 langues. Selon Anthropic, Claude ne prend pas de captures d'écran pour cette fonction, demande ta permission avant de lire du texte à l'écran, et aucun audio n'est stocké ni utilisé pour entraîner ses modèles.",
     "dispo": "Dictée : formules Free, Pro, Max et Ultra. Lancer des tâches par la voix : formules Pro, Max, Ultra et Team. Traduction en direct (Live Translate, en bêta) : abonnés Pro, Max et Ultra, sur Android et iOS. Pays : Non précisé.",
-    "essayer": "Non précisé"
+    "essayer": "Non précisé",
+    "intro": null
    },
    "date": "2026-12-17T18:00:08.000Z",
    "addedAt": "2026-12-17T18:09:54.462Z",
    "image": "https://techcrunch.com/wp-content/uploads/2026/12/Claude_Voice_Work.jpeg?resize=1200,675",
    "video": null,
    "sources": [
+    {
+     "name": "Claude (Anthropic)",
+     "url": "https://claude.com/resources/articles/talk-instead-of-type",
+     "type": "officiel",
+     "origin": "recherche"
+    },
     {
      "name": "TechCrunch – IA",
      "url": "https://techcrunch.com/2026/12/17/claude-will-now-let-you-trigger-tasks-and-write-emails-by-voice/",
@@ -793,7 +963,7 @@
      "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-17T21:15:02.659Z",
+   "updatedAt": "2026-12-17T23:30:11.070Z",
    "checked": true
   },
   {
@@ -809,7 +979,8 @@
     "quoi": "OpenAI teste auprès d'un petit groupe d'utilisateurs la possibilité pour les « dots » de ChatGPT d'appeler un commerce à ta place, par exemple pour demander les horaires d'ouverture ou réserver une table. Ils peuvent aussi appeler des agents vocaux de service client. Dans les réglages, une page « Phone » permet de vérifier ton numéro par SMS (la vérification dure 30 jours) et de choisir si le correspondant voit ton numéro ou celui de ChatGPT. Selon OpenAI, le dot indique toujours qu'il est un assistant IA, et les commerces peuvent demander à ne plus recevoir ces appels.",
     "change": "Aujourd'hui, c'est toi qui dois passer le coup de fil pour une réservation ou un horaire. Si la fonction s'ouvre, ton assistant pourrait s'en charger à ta place, ce qui fait gagner du temps sur les démarches simples. Tu gardes le choix d'afficher ton numéro ou celui de ChatGPT. Pour l'instant, rien n'est disponible en général, donc il faut surtout suivre la suite : l'article indique seulement que la sortie prévue serait limitée aux États-Unis.",
     "dispo": "Test limité à un petit groupe d'utilisateurs, sans prix précisé. Plateformes non précisées. Sortie prévue seulement aux États-Unis selon l'article ; France et Europe : non précisé.",
-    "essayer": "Non précisé : le test ne concerne qu'un petit groupe, et le réglage « Phone » (à l'adresse /settings/phone) n'est visible que pour les personnes qui y ont accès."
+    "essayer": "Non précisé : le test ne concerne qu'un petit groupe, et le réglage « Phone » (à l'adresse /settings/phone) n'est visible que pour les personnes qui y ont accès.",
+    "intro": null
    },
    "date": "2026-12-17T17:18:31.000Z",
    "addedAt": "2026-12-17T18:10:05.115Z",
@@ -842,7 +1013,11 @@
     "quoi": "Elyx est une application gratuite pour Mac qui sert à créer des designs avec l'IA. Elle vient d'être lancée par les cofondateurs de Sketch, le logiciel de design. Le texte source ne donne pas d'autres détails sur ce qu'elle fait.",
     "change": "Le texte ne détaille pas les fonctions d'Elyx, donc on ne sait pas encore ce qu'elle apporte de plus que les outils existants. Si tu fais des visuels, des maquettes ou des affiches sur Mac, c'est une option gratuite à tester. Pour la qualité des résultats et les limites, Non précisé.",
     "dispo": "Gratuit ; plateforme : Mac uniquement ; pays : Non précisé.",
-    "essayer": "Non précisé."
+    "essayer": "Non précisé.",
+    "intro": {
+     "ai": "Elyx",
+     "text": "Application gratuite pour Mac, lancée par les cofondateurs du logiciel de design Sketch, qui sert à créer des designs avec l'IA."
+    }
    },
    "date": "2026-12-17T17:10:24.000Z",
    "addedAt": "2026-12-17T17:17:24.157Z",
@@ -872,7 +1047,11 @@
     "quoi": "Google lance son application Google Finance sur iPhone, dans le monde entier. Elle affiche les cours en temps réel, les dernières infos de marché et des graphiques qui expliquent pourquoi une action a bougé. Tu peux aussi suivre ton portefeuille et poser une question à une IA, qui répond en donnant des liens vers des sites d'information.",
     "change": "Tes portefeuilles sont synchronisés automatiquement entre l'appli et le site web, donc tu retrouves les mêmes données partout. Tu vois d'un coup d'œil la répartition de tes placements, les risques de concentration (trop d'argent sur une même action) et les variations du jour. Tu peux demander à l'IA de comparer deux actions ou d'expliquer une tendance, mais vérifie toujours ses réponses à la source avant de décider quoi que ce soit.",
     "dispo": "Plateformes : iPhone (iOS, via l'App Store), et l'appli existe déjà sur Android depuis plus tôt cette année. Offre (gratuit ou payant) : Non précisé. Pays : lancement mondial annoncé par Google, France non citée nommément dans le texte.",
-    "essayer": "Télécharge l'application Google Finance depuis l'App Store, puis ouvre-la et crée ton portefeuille."
+    "essayer": "Télécharge l'application Google Finance depuis l'App Store, puis ouvre-la et crée ton portefeuille.",
+    "intro": {
+     "ai": "Google Finance",
+     "text": "Application de Google pour suivre les cours de bourse, les actualités de marché et son portefeuille. Elle propose aussi des réponses d'IA sur les placements."
+    }
    },
    "date": "2026-12-17T17:00:00.000Z",
    "addedAt": "2026-12-17T17:17:17.643Z",
@@ -911,7 +1090,11 @@
     "quoi": "Mistral a publié sans explication deux nouveaux modèles d'IA, NemoChonk Nano et NemoChonk Flash, sous forme de simples liens torrent (fichiers à télécharger entre particuliers). Nano compte 95 milliards de paramètres dont 7 milliards sont actifs à chaque mot produit, et Flash en compte 422 milliards dont 24 milliards actifs. Ces modèles fonctionnent avec un système de « mélange d'experts » : seule une petite partie du réseau travaille à chaque mot, ce qui leur permet de répondre vite malgré leur taille.",
     "change": "Tu peux, en théorie, télécharger le modèle et le faire tourner sur ta propre machine, sans passer par un site ou un abonnement. Mais le test du média Frandroid montre que le Nano (63,3 Go) ne tient pas dans un portable à 64 Go de mémoire, et qu'il faudrait viser 96 à 128 Go. Le Flash (258 Go) est réservé aux serveurs, donc pour la plupart des gens, cette nouveauté n'a pas d'effet concret pour l'instant.",
     "dispo": "Fichiers publiés le 17 décembre 2026 via les liens torrent du compte X de Mistral, donc gratuits au téléchargement. Pour le faire tourner chez toi, il faut un ordinateur très puissant (Windows testé par Frandroid). Accès par l'API Mistral : non confirmé officiellement, seuls des identifiants de modèles ont été repérés. Prix : Non précisé. Licence : Non précisé. Pays : Non précisé.",
-    "essayer": "Non précisé pour un usage simple ; pour les fichiers, les liens torrent se trouvent sur le compte X de Mistral, mais il faut une machine avec assez de mémoire."
+    "essayer": "Non précisé pour un usage simple ; pour les fichiers, les liens torrent se trouvent sur le compte X de Mistral, mais il faut une machine avec assez de mémoire.",
+    "intro": {
+     "ai": "NemoChonk",
+     "text": "Deux modèles d'IA libres (Nano et Flash) publiés par Mistral, l'entreprise française d'IA. Ils se téléchargent par torrent."
+    }
    },
    "date": "2026-12-17T15:43:12.000Z",
    "addedAt": "2026-12-17T17:17:38.613Z",
@@ -922,6 +1105,12 @@
     "url": "https://www.youtube.com/watch?v=nZyY923bCiM"
    },
    "sources": [
+    {
+     "name": "Mistral AI",
+     "url": "https://mistral.ai/news/mistral-5/",
+     "type": "officiel",
+     "origin": "page"
+    },
     {
      "name": "Frandroid",
      "url": "https://www.frandroid.com/culture-tech/intelligence-artificielle/3369491_ia-locale-sans-abonnement-mistral-et-nvidia-lachent-nemochonk-sur-bittorrent",
@@ -959,7 +1148,7 @@
      "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-17T21:15:02.659Z",
+   "updatedAt": "2026-12-17T23:30:11.070Z",
    "checked": true
   },
   {
@@ -975,7 +1164,8 @@
     "quoi": "Le titre de l'article indique qu'Apple a ajouté une nouvelle fonction à l'application Photos dans la mise à jour iOS 27.3. iOS est le système qui fait tourner les iPhone. Le texte fourni ne décrit pas ce que fait concrètement cette fonction.",
     "change": "Non précisé : le texte ne dit pas ce que la fonction apporte de plus par rapport à avant. Pour savoir si elle peut t'être utile au quotidien, il faudra lire l'article complet ou les notes de mise à jour d'Apple.",
     "dispo": "Plateforme : iPhone (iOS 27.3). Offre et pays : Non précisé.",
-    "essayer": "Non précisé"
+    "essayer": "Non précisé",
+    "intro": null
    },
    "date": "2026-12-17T15:21:38.000Z",
    "addedAt": "2026-12-17T15:30:53.745Z",
@@ -1013,7 +1203,11 @@
     "quoi": "Dream Lab, l'outil de création de Canva, qui ne faisait que des images, peut maintenant aussi générer des vidéos à partir d'un texte ou d'une image, ainsi que de la musique et des effets sonores. Tu règles la durée, la résolution et le format, et les options changent selon le modèle choisi. Un seul sélecteur regroupe plus de 15 modèles d'IA, venus de Canva et d'autres éditeurs comme ByteDance, Kling, OpenAI ou ElevenLabs.",
     "change": "Avant, Dream Lab ne servait qu'aux images. Tu peux maintenant lancer un même texte sur plusieurs modèles pour comparer les résultats côte à côte, et ajouter jusqu'à 16 images de référence pour garder un style cohérent. Un résultat s'ouvre en un clic dans l'éditeur Canva pour le monter ou appliquer ton kit de marque, ce qui évite de passer par un autre logiciel. Chaque création consomme le quota IA de ton compte, et son coût varie selon le modèle, la durée et la qualité.",
     "dispo": "Comptes Canva Free (gratuit), Pro et Business. Accès par le web (canva.com/dream-lab ou menu « Plus » de Canva). Applications iPhone et Android : Non précisé. Pays : Non précisé.",
-    "essayer": "Ouvre canva.com/dream-lab ou le menu « Plus » de Canva, puis choisis un modèle dans le sélecteur."
+    "essayer": "Ouvre canva.com/dream-lab ou le menu « Plus » de Canva, puis choisis un modèle dans le sélecteur.",
+    "intro": {
+     "ai": "Canva Dream Lab",
+     "text": "Outil de création de Canva qui génère des images, et maintenant des vidéos, de la musique et des effets sonores, en réunissant plusieurs modèles d'IA au même endroit."
+    }
    },
    "date": "2026-12-17T14:28:34.000Z",
    "addedAt": "2026-12-17T14:39:12.915Z",
@@ -1048,7 +1242,8 @@
     "quoi": "Dans l'application Gemini, tu peux régler l'appli pour qu'elle s'ouvre directement sur l'agent de Google, c'est-à-dire ta conversation continue avec lui, au lieu du chat Gemini classique. Cela se fait avec un interrupteur « Open agent on start » dans les réglages, sous Préférences. L'agent peut répondre à des questions rapides, prendre des tâches et t'envoyer des mises à jour sans que tu les demandes.",
     "change": "Avant, il fallait un tap de plus pour atteindre l'agent à chaque ouverture de l'appli. Maintenant, tu y arrives directement, et tu peux aussi garder l'ancienne façon de faire, l'option étant facultative. C'est pratique si tu veux suivre une même conversation pour y reprendre des tâches au fil de la journée.",
     "dispo": "Offre gratuite (la source parle d'un agent gratuit). Plateformes exactes non précisées. Pays : États-Unis, Canada, Australie et Corée du Sud seulement ; France et Europe non précisées, d'autres pays annoncés pour début 2027.",
-    "essayer": "Dans l'application Gemini, ouvre les réglages, va dans Préférences et active « Open agent on start », si l'option est visible chez toi."
+    "essayer": "Dans l'application Gemini, ouvre les réglages, va dans Préférences et active « Open agent on start », si l'option est visible chez toi.",
+    "intro": null
    },
    "date": "2026-12-17T08:10:22.000Z",
    "addedAt": "2026-12-17T08:41:11.072Z",
@@ -1082,7 +1277,8 @@
     "quoi": "À partir du 1er février 2027, les IA venues d'autres entreprises que Google, comme Claude, devront passer par les outils officiels de Google (les serveurs MCP ou le Workspace CLI) pour lire ou ranger tes e-mails et tes fichiers Drive. MCP est un standard qui permet à une IA de se connecter à d'autres services. Ces IA ne pourront pas garder plus de 30 jours ce qu'elles retiennent de tes e-mails et fichiers, ni s'en servir pour entraîner un modèle.",
     "change": "Aujourd'hui, Claude peut envoyer des e-mails et ranger des fichiers dans Drive dès que tu lui ouvres l'accès à ton compte Google. Avec cette règle, Google veut contrôler cette connexion et obliger les IA à effacer les données dès qu'on les déconnecte, ce qui limiterait ce qu'elles gardent de ta boîte mail. Le texte ne dit pas clairement si cela touche aussi les comptes personnels, ni si les connecteurs devront changer avant le 1er février.",
     "dispo": "Non précisé pour les particuliers : le texte vise les outils IA tiers qui se connectent à Gmail et Drive, et ne distingue pas clairement les comptes personnels des comptes professionnels. Plateformes et pays : non précisé. Pour les requêtes, la version gratuite (« Standard Tier ») est limitée à 5 000 requêtes par jour, par projet et par produit, à partir du 1er avril 2027, et une offre payante (« Scaled Tier ») prend le relais au-delà.",
-    "essayer": "Non précisé : il n'y a rien à essayer pour l'instant, la règle n'entrera en vigueur qu'en février 2027."
+    "essayer": "Non précisé : il n'y a rien à essayer pour l'instant, la règle n'entrera en vigueur qu'en février 2027.",
+    "intro": null
    },
    "date": "2026-12-17T07:52:30.000Z",
    "addedAt": "2026-12-17T08:41:22.107Z",
@@ -1118,7 +1314,8 @@
     "quoi": "Google prépare sur Android des fonctions qui permettraient à d'autres assistants comme ChatGPT ou Claude de lire le contenu de ton écran pour répondre à tes questions. Ces assistants pourraient aussi avoir les mêmes accès système que Gemini, et être lancés avec un mot d'activation proche de « Hey Google ». Ces éléments ont été repérés dans le code de la version beta d'Android 18, mais ils ne sont pas encore actifs et Google n'a rien annoncé.",
     "change": "Aujourd'hui, Gemini est l'assistant par défaut d'Android et a un accès privilégié à certaines fonctions du téléphone, alors que les autres assistants en ont moins. Si le changement arrive, tu pourrais utiliser ChatGPT ou Claude avec les mêmes facilités, par exemple pour leur demander ce qui est affiché à l'écran. Cela peut t'éviter de devoir passer par Gemini pour ce type de question.",
     "dispo": "Offre non précisée (gratuit ou payant). Plateforme : smartphones Android. Pays : Europe, car le changement découle d'une décision de la Commission européenne ; elle impose à Google de l'appliquer d'ici juillet 2027.",
-    "essayer": "Non précisé : rien n'est encore activé, et il faudra attendre une annonce de Google."
+    "essayer": "Non précisé : rien n'est encore activé, et il faudra attendre une annonce de Google.",
+    "intro": null
    },
    "date": "2026-12-17T07:00:34.000Z",
    "addedAt": "2026-12-17T08:41:31.515Z",
@@ -1149,7 +1346,11 @@
     "quoi": "ElevenLabs a sorti un connecteur, appelé ElevenCreative, qui relie ses outils de son et d'image à ChatGPT. Pendant que ChatGPT écrit le code d'une appli ou d'un jeu, tu peux lui demander dans le même chat de générer de la musique, des effets sonores, des voix de personnages et des images. Les fichiers apparaissent directement dans la conversation.",
     "change": "Avant, une appli ou un jeu créé avec une IA restait souvent muet, car les sons et les visuels devaient être faits ensuite avec d'autres outils. Ici, ils sont produits dans la même session que le code. Tout ce qui est créé est aussi rangé sur une sorte de tableau modifiable dans ElevenLabs, où chaque son ou image est un bloc à part : tu peux en refaire un seul sans toucher aux autres. Cela peut servir, par exemple, à accélérer une musique de jeu après l'avoir entendue.",
     "dispo": "Disponible maintenant dans ChatGPT, via son annuaire d'applications. Il faut un compte ElevenLabs, sans clé d'accès ni serveur à installer. Offre (gratuite ou payante), plateformes et pays : Non précisé.",
-    "essayer": "Dans ChatGPT, cherche « ElevenCreative » dans l'annuaire des applications, connecte-la, puis connecte-toi avec ton compte ElevenLabs."
+    "essayer": "Dans ChatGPT, cherche « ElevenCreative » dans l'annuaire des applications, connecte-la, puis connecte-toi avec ton compte ElevenLabs.",
+    "intro": {
+     "ai": "ElevenLabs",
+     "text": "Entreprise qui crée des IA de voix, de musique et d'effets sonores. Ses outils servent à générer des voix réalistes, des sons et de la musique à partir d'un texte."
+    }
    },
    "date": "2026-12-17T00:12:12.000Z",
    "addedAt": "2026-12-17T03:02:54.090Z",
@@ -1560,6 +1761,104 @@
     }
    ],
    "updatedAt": "2026-12-17T21:15:02.659Z",
+   "checked": true
+  },
+  {
+   "id": "0bb7759f1f2a",
+   "title": "Gemini agent dans Google Workspace Business : il agit dans Gmail, Docs et Drive",
+   "theme": "pro",
+   "ais": [
+    "workspacegemini",
+    "gemini"
+   ],
+   "status": "en_deploiement",
+   "importance": 2,
+   "summary": {
+    "quoi": "Google ajoute « Gemini for business » aux offres Google Workspace Business éligibles. C'est l'agent Gemini, un assistant qui enchaîne plusieurs étapes : il peut transformer des fils Gmail et des fichiers Drive en rapports, lancer une recherche approfondie (Deep Research) et créer des méthodes réutilisables (« skills »). Il travaille directement dans Gmail, Docs, Drive, Agenda et Chat.",
+    "change": "Au lieu de copier-coller des échanges ou des documents dans un chatbot séparé, tu peux demander à Gemini de résumer un fil de mails ou de mettre en forme des fichiers Drive sans quitter tes outils habituels. Les contenus de ton espace Workspace ne sont pas relus par des humains et ne servent pas à entraîner les modèles Google sans ton accord. Les limites d'utilisation sont incluses mais plafonnées, et les modèles tiers et les crédits payants restent désactivés par défaut.",
+    "dispo": "Offres Google Workspace Business Starter, Standard et Plus (plans éligibles uniquement). Accès sur web et mobile. Pays : Non précisé. Pour les clients existants, l'accès reste désactivé tant qu'un administrateur ne l'a pas activé ; pour les nouveaux clients directs, il est activé par défaut au fil du déploiement.",
+    "essayer": "Si tu es administrateur, connecte-toi sur admin.google.com puis va dans « IA et agents » > « Paramètres » > « Gemini for business » ; sinon, ouvre l'agent Gemini depuis le menu des applications Google une fois que ton administrateur l'a activé.",
+    "intro": null
+   },
+   "date": "2026-12-16T17:36:05.685Z",
+   "addedAt": "2026-12-17T23:30:21.644Z",
+   "image": "",
+   "video": null,
+   "sources": [
+    {
+     "name": "Google Workspace Updates",
+     "url": "http://workspaceupdates.googleblog.com/2026/12/bringing-gemini-agent-and-new-admin-controls-to-Google-Workspace-Business-plans.html",
+     "type": "officiel",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2026-12-17T23:30:21.644Z",
+   "checked": true
+  },
+  {
+   "id": "063456e38841",
+   "title": "Claude se dicte à la voix dans presque toutes les applications de ton ordinateur",
+   "theme": "voix",
+   "ais": [
+    "claude"
+   ],
+   "status": "disponible",
+   "importance": 2,
+   "summary": {
+    "quoi": "Tu peux dicter ton texte à voix haute dans presque toutes les applications de ton ordinateur, puis demander à Claude de t'aider à le rédiger. Il peut aussi traduire une conversation à voix haute. Cette fonction est étendue à davantage d'applications et de langues.",
+    "change": "Au lieu de taper chaque mail ou note, tu peux parler, ce qui va plus vite pour les longs textes. Tu peux aussi t'en servir pour traduire un échange oral avec un interlocuteur étranger. La qualité exacte de la reconnaissance vocale n'est pas précisée dans l'article.",
+    "dispo": "Les formules et les plateformes exactes ne sont pas précisées. Pays : Non précisé.",
+    "essayer": "Non précisé.",
+    "intro": null
+   },
+   "date": "2026-12-16T17:09:17.000Z",
+   "addedAt": "2026-12-17T23:30:45.969Z",
+   "image": "https://claude.com/fr/resources/articles/claude-for-microsoft-365-enterprise/opengraph-image/og",
+   "video": null,
+   "sources": [
+    {
+     "name": "Claude (articles)",
+     "url": "https://claude.com/resources/articles/claude-for-microsoft-365-enterprise",
+     "type": "officiel",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2026-12-17T23:30:45.969Z",
+   "checked": true
+  },
+  {
+   "id": "067d2d964575",
+   "title": "Google Vids : jusqu'à 25 vidéos IA gratuites jusqu'au 31 janvier",
+   "theme": "video",
+   "ais": [
+    "workspacegemini",
+    "lyria"
+   ],
+   "status": "disponible",
+   "importance": 2,
+   "summary": {
+    "quoi": "Jusqu'au 31 janvier 2027, Google permet de générer jusqu'à 25 vidéos IA dans Google Vids, avec les modèles Omni 2.1 Flash et Lyria 3.5 (ce dernier sert à la musique). Tu peux aussi combiner les modèles, les avatars personnels, les sous-titres et la musique pour construire ta vidéo.",
+    "change": "Avant, tu étais limité à 4 vidéos IA par mois, alors que là tu peux en faire beaucoup plus sur la période. Au bureau, ça permet de préparer tôt des contenus pour le cabinet, comme des vidéos promotionnelles ou un petit récapitulatif de fin d'année à partager. L'offre est temporaire : elle s'arrête après le 31 janvier 2027.",
+    "dispo": "Comptes Google personnels ou Google Workspace, en offre gratuite jusqu'au 31 janvier 2027. Plateformes et pays : Non précisé.",
+    "essayer": "Va sur vids.new et crée une vidéo avant le 31 janvier 2027.",
+    "intro": {
+     "ai": "Google Vids",
+     "text": "Google Vids est l'outil de création de vidéos de Google, inclus dans Google Workspace (la suite Google pour les entreprises). Il permet de fabriquer une vidéo à partir de modèles, d'avatars, de sous-titres et de musique, avec des fonctions de génération de vidéos par IA."
+    }
+   },
+   "date": "2026-12-16T17:00:00.000Z",
+   "addedAt": "2026-12-17T23:30:55.560Z",
+   "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/Keyword_Blog_Snippet.max-600x600.format-webp.webp",
+   "video": null,
+   "sources": [
+    {
+     "name": "Google Workspace (blog)",
+     "url": "https://blog.google/products-and-platforms/products/workspace/vids-25-videos-offer/",
+     "type": "officiel",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2026-12-17T23:30:55.560Z",
    "checked": true
   },
   {
@@ -2081,6 +2380,41 @@
    "checked": true
   },
   {
+   "id": "687f55b26701",
+   "title": "Gmail sur iPhone permet maintenant d'appeler un contact directement via Google Meet",
+   "theme": "pro",
+   "ais": [
+    "googleapps",
+    "workspacegemini"
+   ],
+   "status": "en_deploiement",
+   "importance": 2,
+   "summary": {
+    "quoi": "L'onglet Meet de l'application Gmail sur iPhone permet désormais de passer et de recevoir des appels à une seule personne. Il contient une recherche de contacts, un bouton « Nouvel appel » et l'historique de tes appels. Avant, cet onglet n'affichait que les réunions prévues dans Google Agenda.",
+    "change": "Avant, pour parler rapidement à un collègue ou à un client, il fallait passer par une autre application ou créer un lien de réunion. Maintenant, tu peux appeler directement depuis ta messagerie, et tu peux aussi enregistrer ton numéro de téléphone pour être joint par numéro ou par e-mail. Pour être sûr de pouvoir être appelé, il vaut mieux avoir déjà une conversation Google Chat avec la personne ou l'avoir enregistrée dans tes contacts.",
+    "dispo": "Réservé aux comptes Google Workspace (professionnels) qui ont accès à Gmail et Google Meet. Les comptes Google personnels ne sont pas concernés. Disponible maintenant sur iPhone ; Android arrive début 2027 ; version web annoncée « bientôt », sans date précise. Pays : Non précisé.",
+    "essayer": "Dans l'application Gmail sur iPhone, ouvre l'onglet Meet puis appuie sur le bouton « Nouvel appel ».",
+    "intro": {
+     "ai": "Google Meet dans Gmail",
+     "text": "Google Meet est l'outil de visioconférence et d'appels de Google, intégré à Gmail dans les offres professionnelles Google Workspace. Il sert à appeler ou à se réunir en ligne avec des collègues, des clients ou des partenaires, sans quitter sa messagerie."
+    }
+   },
+   "date": "2026-12-15T18:01:41.486Z",
+   "addedAt": "2026-12-17T23:31:05.957Z",
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiewuKXsknd1OwbEv6oPQOWriNHPJykcApFiZSIpPBHyZ5CVC8fSS9AMgknkM6KrvPIA-DxFQO0GhnfYgRdT7rZ0hlYWjvQyeZUcZP6mnUjzYSKb8TQECsJowZhnu5PJ8PFqcwaVfQkiF5wVHBwuTNZoMiv81PNy5M8BbiEtux_dbNuWmaI7y1BbzoXOYA/s72-w294-h640-c/Make%20and%20receive%201-1%20Google%20Meet%20calls%20in%20the%20Gmail%20iOS%20app%20-%207249.png",
+   "video": null,
+   "sources": [
+    {
+     "name": "Google Workspace Updates",
+     "url": "http://workspaceupdates.googleblog.com/2026/12/make-and-receive-1-1-calls-across-google-meet-in-gmail.html",
+     "type": "officiel",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2026-12-17T23:31:05.957Z",
+   "checked": true
+  },
+  {
    "id": "ae32fbd774cb",
    "title": "Lyria 4 : Google crée une chanson à partir de tes enregistrements et la retouche",
    "theme": "musique",
@@ -2191,6 +2525,45 @@
    "checked": true
   },
   {
+   "id": "84ec13387d6f",
+   "title": "Claude se connecte à Salesforce en bêta pour préparer tes rendez-vous clients",
+   "theme": "pro",
+   "ais": [
+    "claude",
+    "claudework"
+   ],
+   "status": "en_test",
+   "importance": 2,
+   "summary": {
+    "quoi": "Anthropic lance en bêta un module (plug-in) qui relie Claude à Salesforce, le logiciel de suivi des clients et des ventes. Claude peut résumer l'historique d'un client, préparer une réunion à partir de Salesforce, Slack et des e-mails, mettre à jour une affaire ou créer une tâche de suivi. Chaque matin, il prépare aussi une synthèse des rendez-vous du jour et des affaires à surveiller.",
+    "change": "D'habitude, le commercial rassemble à la main des infos éparpillées entre Salesforce, ses e-mails et Slack avant chaque rendez-vous. Ici, Claude fait ce travail et propose les mises à jour, que la personne doit approuver avant leur enregistrement. Il ne voit que ce que les droits Salesforce de la personne lui permettent. Pour toi, c'est utile seulement si ton cabinet suit ses clients ou ses prospects dans Salesforce ; sinon, la nouveauté ne te concerne pas directement.",
+    "dispo": "Bêta sur tous les plans Claude payants, avec un compte Salesforce et l'accord d'un administrateur Salesforce. Plateformes : application Claude (l'article mentionne aussi l'usage en déplacement, donc mobile). Pays : Non précisé.",
+    "essayer": "Le connecteur Salesforce se trouve dans la marketplace de Claude, et un administrateur Salesforce peut demander l'accès au plug-in complet via AgentExchange.",
+    "intro": {
+     "ai": "\"\"",
+     "text": "\"\""
+    }
+   },
+   "date": "2026-12-15T16:59:18.000Z",
+   "addedAt": "2026-12-17T23:31:19.437Z",
+   "image": "https://claude.com/fr/resources/articles/salesforce-in-claude/opengraph-image/og",
+   "video": {
+    "type": "youtube",
+    "id": "t6z0Ea0GwSk",
+    "url": "https://www.youtube.com/watch?v=t6z0Ea0GwSk"
+   },
+   "sources": [
+    {
+     "name": "Claude (articles)",
+     "url": "https://claude.com/resources/articles/salesforce-in-claude",
+     "type": "officiel",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2026-12-17T23:31:19.437Z",
+   "checked": true
+  },
+  {
    "id": "0a5db8de925e",
    "title": "ChatGPT Dots pourra envoyer des e-mails à ta place, selon OpenAI",
    "theme": "assistants",
@@ -2224,6 +2597,43 @@
     }
    ],
    "updatedAt": "2026-12-17T03:42:38.951Z",
+   "checked": true
+  },
+  {
+   "id": "a3e56ad4ab5f",
+   "title": "ElevenLabs sort Dubbing v2.5 : doublage plus naturel, chansons comprises",
+   "theme": "voix",
+   "ais": [
+    "elevenlabs"
+   ],
+   "status": "disponible",
+   "importance": 2,
+   "summary": {
+    "quoi": "Cet outil traduit une vidéo, un film, une pub ou un podcast dans plus de 90 langues en gardant la voix, l'émotion et le ton de la personne qui parle. Il sait aussi traiter les chansons : tu lui donnes le fichier complet (voix et musique), et il renvoie les voix chantées traduites, sans toucher à la musique.",
+    "change": "D'après les tests internes d'ElevenLabs, par rapport à la version précédente, les erreurs de mots baissent de 60 %, les passages qui restent dans la langue d'origine baissent de 64 %, et l'accent de la langue d'origine diminue de 51 %. Tu relis donc moins de corrections avant de diffuser. Cela peut servir, par exemple, à doubler une vidéo de formation ou de présentation pour un client ou un collaborateur étranger.",
+    "dispo": "Accessible via ElevenCreative, ElevenAPI (pour les développeurs) et ElevenMusic. Offre (gratuite ou payante), prix, plateformes mobiles et pays : Non précisé.",
+    "essayer": "Non précisé.",
+    "intro": {
+     "ai": "ElevenLabs",
+     "text": "ElevenLabs est une entreprise qui fournit des outils d'IA autour de la voix. Son outil de doublage traduit un contenu audio ou vidéo dans une autre langue en gardant la voix de la personne qui parle."
+    }
+   },
+   "date": "2026-12-15T12:00:00.000Z",
+   "addedAt": "2026-12-17T23:31:29.198Z",
+   "image": "https://eleven-public-cdn.elevenlabs.io/payloadcms/z7j25syff0s-Blog-cover.webp",
+   "video": {
+    "type": "mp4",
+    "url": "https://eleven-public-cdn.elevenlabs.io/payloadcms/video-derived/6b2038dcb02a2bf1a7c131b0/h264_720.mp4"
+   },
+   "sources": [
+    {
+     "name": "ElevenLabs",
+     "url": "https://elevenlabs.io/blog/eleven-dubbing-v2-5",
+     "type": "officiel",
+     "origin": "page"
+    }
+   ],
+   "updatedAt": "2026-12-17T23:31:29.198Z",
    "checked": true
   },
   {
@@ -2876,9 +3286,15 @@
      "url": "https://claude.com/changelog",
      "type": "officiel",
      "origin": "recherche"
+    },
+    {
+     "name": "Claude (articles)",
+     "url": "https://claude.com/resources/articles/connect-plugins-with-claude-account",
+     "type": "officiel",
+     "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-16T21:07:06.049Z",
+   "updatedAt": "2026-12-17T23:30:11.071Z",
    "checked": true
   },
   {
