@@ -344,3 +344,6 @@ html.v2{
   background:oklch(.13 .01 264 / .78);border-color:oklch(1 0 0 / .18);box-shadow:0 4px 14px -4px oklch(0 0 0 / .6)}
 .v2 .cover .thc svg{width:14px;height:14px}
 .v2 .cover .hot,.v2 .cover .vid{z-index:2}
+.v2 .fopt .dot{display:none}
+.v2 .fopt .nic{width:20px;height:20px;border-radius:6px}
+.v2 .fopt .nic svg{width:12px;height:12px}

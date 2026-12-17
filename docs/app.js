@@ -65,7 +65,7 @@ document.addEventListener("visibilitychange", () => { if (document.visibilitySta
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden" && pushTimer) { clearTimeout(pushTimer); pushTimer = null; pushSync(); } });
 addEventListener("gh-connected", () => pullSync());
 function refreshViews() { if (!DATA) return; renderNav(); render(false); if (document.body.classList.contains("open-reader")) fillReader(); }
-const state = { view: "feed", theme: "all", q: "", group: ls.get("group", "day"), ais: new Set(), statuses: new Set(), showOld: false };
+const state = { view: "feed", theme: "all", q: "", group: ls.get("group", "day"), ais: new Set(), statuses: new Set(), themes: new Set(), showOld: false };
 let SOURCES = ls.get("sourcesCache", null);
 let shown = [], rList = [], rPos = -1;
 let S = normalizeSettings(ls.get("settingsCache", {}));
@@ -295,9 +295,10 @@ const family = (s) => { const n = aiName(s.ais[0] ?? "Autre", s); return FAMILY[
 const fams = (s) => [...new Set(s.ais.map((a) => { const n = aiName(a, s); return FAMILY[n] || n; }))];
 const PRIO = ["Claude", "ChatGPT", "Gemini"], pr = (k) => (PRIO.includes(k) ? PRIO.indexOf(k) : 99);
 function renderFilter() {
-  const opt = (set, key, label, n, dot) => {
+  const opt = (set, key, label, n, dot, color) => {
     const b = document.createElement("button"); b.className = "fopt"; b.setAttribute("aria-pressed", set.has(key));
-    b.innerHTML = `<span class="box">${CHECK}</span>${dot ? `<span class="sdot ${dot}"></span>` : ""}${esc(label)}<span class="n">${n}</span>`;
+    if (color) b.dataset.th = key;
+    b.innerHTML = `<span class="box">${CHECK}</span>${dot ? `<span class="sdot ${dot}"></span>` : ""}${color ? `<span class="dot" style="--c:${esc(color)}"></span><span class="nic">${thIcon(key)}</span>` : ""}${esc(label)}<span class="n">${n}</span>`;
     b.onclick = (e) => { e.stopPropagation(); set.has(key) ? set.delete(key) : set.add(key); render(true); };
     return b;
   };
@@ -308,15 +309,16 @@ function renderFilter() {
   NEWS.forEach((s) => fams(s).forEach((f) => counts.set(f, (counts.get(f) || 0) + 1)));
   const names = [...counts.keys()].sort((a, b) => pr(a) - pr(b) || a.localeCompare(b));
   $("fList").replaceChildren(
+    label("Thème"), ...DATA.themes.filter((t) => NEWS.some((s) => s.theme === t.id)).map((t) => opt(state.themes, t.id, t.label, NEWS.filter((s) => s.theme === t.id).length, "", t.color)),
     label("Statut"), ...ORDER.filter((k) => st.has(k)).map((k) => opt(state.statuses, k, STATUS[k], st.get(k), k)),
     label("IA"), ...names.map((n) => opt(state.ais, n, n, counts.get(n))));
-  const total = state.ais.size + state.statuses.size;
+  const total = state.ais.size + state.statuses.size + state.themes.size;
   $("fCount").textContent = total || "";
   $("fBtn").classList.toggle("on", total > 0);
   $("filt").style.display = state.view === "sources" || state.view === "suggest" ? "none" : "";
 }
 $("fBtn").onclick = (e) => { e.stopPropagation(); $("filt").classList.toggle("open"); };
-$("fClear").onclick = (e) => { e.stopPropagation(); state.ais.clear(); state.statuses.clear(); render(true); };
+$("fClear").onclick = (e) => { e.stopPropagation(); state.ais.clear(); state.statuses.clear(); state.themes.clear(); render(true); };
 document.addEventListener("click", (e) => { if (!$("filt").contains(e.target)) $("filt").classList.remove("open"); });
 
 // ---------- Fil : par jour (disponible d'abord) ou par IA ----------
@@ -352,6 +354,7 @@ function render(animate) {
     (favs ? FAV.has(s.id) : reading ? READ.has(s.id) && !FAV.has(s.id) && (inWeek(s) || state.showOld) : !READ.has(s.id) && !FAV.has(s.id) && (state.theme === "all" || s.theme === state.theme)) &&
     (!state.ais.size || fams(s).some((f) => state.ais.has(f))) &&
     (!state.statuses.size || state.statuses.has(s.status)) &&
+    (!state.themes.size || state.themes.has(s.theme)) &&
     (!q || [s.title, s.quoi, s.change, ...s.ais].join(" ").toLowerCase().includes(q)))
     .sort((a, b) => new Date(b.date) - new Date(a.date));
   $("title").textContent = favs ? "Favoris" : reading ? "News lues" : state.theme === "all" ? "Toutes les news" : TH[state.theme]?.label ?? "News";
