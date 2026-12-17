@@ -1,6 +1,6 @@
 // Veille IA : fil des news, lecture, favoris / lues, filtres, onglet Sources.
-import { initSettings, ls, gh, repo, connected, readJson, updateJson } from "./settings.js";
-import { normalizeSettings, runHours } from "./schedule-core.js";
+import { initSettings, ls, gh, repo, connected, readJson, updateJson } from "./settings.js?v=5";
+import { normalizeSettings, runHours } from "./schedule-core.js?v=5";
 
 const DATA_URL = "data/news.json";
 const SOURCES_PATH = "config/sources.json";

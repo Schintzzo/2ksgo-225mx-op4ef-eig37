@@ -2,7 +2,7 @@
 // Les réglages sont enregistrés dans le dépôt GitHub (docs/data/settings.json) via l'API GitHub,
 // avec un jeton personnel gardé uniquement sur cet appareil. Le même accès sert à modifier
 // config/sources.json (onglet Sources) et à lancer une mise à jour.
-import { DEFAULT_SETTINGS, normalizeSettings, runHours, searchHoursActive, isQuiet } from "./schedule-core.js";
+import { DEFAULT_SETTINGS, normalizeSettings, runHours, searchHoursActive, isQuiet } from "./schedule-core.js?v=5";
 
 const $ = (id) => document.getElementById(id);
 const SETTINGS_PATH = "docs/data/settings.json";
