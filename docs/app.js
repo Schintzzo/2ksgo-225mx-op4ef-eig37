@@ -149,7 +149,7 @@ const thumbOf = (s) => (ytId(s) ? `https://i.ytimg.com/vi/${ytId(s)}/hqdefault.j
 
 // ---------- Barre latérale + pastilles mobile ----------
 function renderNav() {
-  const unread = NEWS.filter((s) => !READ.has(s.id) && !FAV.has(s.id) && inWeek(s));
+  const unread = NEWS.filter((s) => !READ.has(s.id) && !FAV.has(s.id));
   const items = [{ id: "all", label: "Toutes les news", n: unread.length },
     ...DATA.themes.map((t) => ({ id: t.id, label: t.label, color: t.color, n: unread.filter((s) => s.theme === t.id).length })).filter((t) => t.n)];
   const readItem = { id: "read", label: "Lues", n: NEWS.filter((s) => READ.has(s.id) && !FAV.has(s.id)).length, icon: CHECK };
@@ -277,10 +277,10 @@ function render(animate) {
   if (state.view === "sources") { $("weekinfo").innerHTML = ""; return renderSources(feed); }
   const q = state.q.trim().toLowerCase();
   const reading = state.view === "read", favs = state.view === "fav";
-  // Fil et « Lues » : seulement la semaine en cours (lundi → lundi). Favoris : sans limite.
+  // Fil : toutes les news pas encore lues, même anciennes. « Lues » : semaine en cours (les plus anciennes sur demande). Favoris : sans limite.
   const old = reading ? NEWS.filter((s) => READ.has(s.id) && !FAV.has(s.id) && !inWeek(s)) : [];
   const list = NEWS.filter((s) =>
-    (favs ? FAV.has(s.id) : reading ? READ.has(s.id) && !FAV.has(s.id) && (inWeek(s) || state.showOld) : !READ.has(s.id) && !FAV.has(s.id) && inWeek(s) && (state.theme === "all" || s.theme === state.theme)) &&
+    (favs ? FAV.has(s.id) : reading ? READ.has(s.id) && !FAV.has(s.id) && (inWeek(s) || state.showOld) : !READ.has(s.id) && !FAV.has(s.id) && (state.theme === "all" || s.theme === state.theme)) &&
     (!state.ais.size || fams(s).some((f) => state.ais.has(f))) &&
     (!state.statuses.size || state.statuses.has(s.status)) &&
     (!q || [s.title, s.quoi, s.change, ...s.ais].join(" ").toLowerCase().includes(q)))

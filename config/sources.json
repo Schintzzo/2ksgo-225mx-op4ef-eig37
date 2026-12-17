@@ -91,6 +91,90 @@
       "type": "media",
       "lang": "en",
       "aiFocused": true
+    },
+    {
+      "name": "The Decoder",
+      "url": "https://the-decoder.com/feed/",
+      "type": "media",
+      "lang": "en",
+      "aiFocused": true
+    },
+    {
+      "name": "TestingCatalog",
+      "url": "https://www.testingcatalog.com/rss/",
+      "type": "media",
+      "lang": "en",
+      "aiFocused": true
+    },
+    {
+      "name": "Hugging Face – Blog",
+      "url": "https://huggingface.co/blog/feed.xml",
+      "type": "officiel",
+      "lang": "en",
+      "aiFocused": true
+    },
+    {
+      "name": "Wired – IA",
+      "url": "https://www.wired.com/feed/tag/ai/latest/rss",
+      "type": "media",
+      "lang": "en",
+      "aiFocused": true
+    },
+    {
+      "name": "Engadget – IA",
+      "url": "https://www.engadget.com/rss.xml",
+      "type": "media",
+      "lang": "en",
+      "aiFocused": false
+    },
+    {
+      "name": "Ars Technica",
+      "url": "https://feeds.arstechnica.com/arstechnica/index",
+      "type": "media",
+      "lang": "en",
+      "aiFocused": false
+    },
+    {
+      "name": "Android Authority",
+      "url": "https://www.androidauthority.com/feed/",
+      "type": "media",
+      "lang": "en",
+      "aiFocused": false
+    },
+    {
+      "name": "MacRumors",
+      "url": "https://feeds.macrumors.com/MacRumors-All",
+      "type": "media",
+      "lang": "en",
+      "aiFocused": false
+    },
+    {
+      "name": "Presse-citron",
+      "url": "https://www.presse-citron.net/feed/",
+      "type": "media",
+      "lang": "fr",
+      "aiFocused": false
+    },
+    {
+      "name": "Siècle Digital",
+      "url": "https://siecledigital.fr/feed/",
+      "type": "media",
+      "lang": "fr",
+      "aiFocused": false
+    },
+    {
+      "name": "01net",
+      "url": "https://www.01net.com/feed/",
+      "type": "media",
+      "lang": "fr",
+      "aiFocused": false
+    },
+    {
+      "name": "Korben",
+      "url": "https://korben.info/feed",
+      "type": "media",
+      "lang": "fr",
+      "aiFocused": false
     }
   ],
   "search": {
@@ -106,7 +190,23 @@
       "runwayml.com/news",
       "suno.com/blog",
       "elevenlabs.io/blog",
-      "machinelearning.apple.com / apple.com/newsroom"
+      "machinelearning.apple.com / apple.com/newsroom",
+      "ai.meta.com/blog",
+      "blogs.microsoft.com (Copilot)",
+      "qwenlm.github.io / qwen.ai",
+      "moonshot.ai / kimi.com",
+      "api-docs.deepseek.com/news",
+      "manus.im/blog",
+      "blackforestlabs.ai (Flux)",
+      "ideogram.ai/blog",
+      "lumalabs.ai/news",
+      "pika.art",
+      "higgsfield.ai",
+      "hailuoai.video",
+      "notebooklm.google / blog.google (NotebookLM)",
+      "perplexity.ai/hub/blog",
+      "aboutamazon.com (Alexa+)",
+      "news.samsung.com (Galaxy AI)"
     ],
     "xAccounts": [
       "@OpenAI",
@@ -125,7 +225,21 @@
       "@SunoMusic",
       "@elevenlabsio",
       "@testingcatalog",
-      "@btibor91"
+      "@btibor91",
+      "@AIatMeta",
+      "@Alibaba_Qwen",
+      "@Kimi_Moonshot",
+      "@deepseek_ai",
+      "@ManusAI",
+      "@bfl_ml",
+      "@ideogram_ai",
+      "@LumaLabsAI",
+      "@pika_labs",
+      "@higgsfield_ai",
+      "@krea_ai",
+      "@NotebookLM",
+      "@hume_ai",
+      "@heygen_official"
     ]
   }
 }

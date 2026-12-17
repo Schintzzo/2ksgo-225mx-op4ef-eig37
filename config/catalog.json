@@ -7,15 +7,141 @@
       "emoji": "💬",
       "color": "#6366f1",
       "ais": [
-        { "id": "chatgpt", "name": "ChatGPT", "maker": "OpenAI", "keywords": ["chatgpt", "openai", "gpt-5", "gpt-6", "gpt 5", "gpt 6"] },
-        { "id": "claude", "name": "Claude", "maker": "Anthropic", "keywords": ["claude", "anthropic"] },
-        { "id": "gemini", "name": "Gemini", "maker": "Google", "keywords": ["gemini", "google ai", "deepmind"] },
-        { "id": "grok", "name": "Grok", "maker": "xAI", "keywords": ["grok", "xai"] },
-        { "id": "lechat", "name": "Le Chat", "maker": "Mistral AI", "keywords": ["mistral", "le chat"] },
-        { "id": "copilot", "name": "Copilot", "maker": "Microsoft", "keywords": ["copilot"] },
-        { "id": "perplexity", "name": "Perplexity", "maker": "Perplexity", "keywords": ["perplexity"] },
-        { "id": "metaai", "name": "Meta AI", "maker": "Meta", "keywords": ["meta ai", "llama"] },
-        { "id": "deepseek", "name": "DeepSeek", "maker": "DeepSeek", "keywords": ["deepseek"] }
+        {
+          "id": "chatgpt",
+          "name": "ChatGPT",
+          "maker": "OpenAI",
+          "keywords": [
+            "chatgpt",
+            "openai",
+            "gpt-5",
+            "gpt-6",
+            "gpt 5",
+            "gpt 6"
+          ]
+        },
+        {
+          "id": "claude",
+          "name": "Claude",
+          "maker": "Anthropic",
+          "keywords": [
+            "claude",
+            "anthropic"
+          ]
+        },
+        {
+          "id": "gemini",
+          "name": "Gemini",
+          "maker": "Google",
+          "keywords": [
+            "gemini",
+            "google ai",
+            "deepmind"
+          ]
+        },
+        {
+          "id": "grok",
+          "name": "Grok",
+          "maker": "xAI",
+          "keywords": [
+            "grok",
+            "xai"
+          ]
+        },
+        {
+          "id": "lechat",
+          "name": "Le Chat",
+          "maker": "Mistral AI",
+          "keywords": [
+            "mistral",
+            "le chat"
+          ]
+        },
+        {
+          "id": "copilot",
+          "name": "Copilot",
+          "maker": "Microsoft",
+          "keywords": [
+            "copilot"
+          ]
+        },
+        {
+          "id": "perplexity",
+          "name": "Perplexity",
+          "maker": "Perplexity",
+          "keywords": [
+            "perplexity"
+          ]
+        },
+        {
+          "id": "metaai",
+          "name": "Meta AI",
+          "maker": "Meta",
+          "keywords": [
+            "meta ai",
+            "llama"
+          ]
+        },
+        {
+          "id": "deepseek",
+          "name": "DeepSeek",
+          "maker": "DeepSeek",
+          "keywords": [
+            "deepseek"
+          ]
+        },
+        {
+          "id": "qwen",
+          "name": "Qwen",
+          "maker": "Alibaba",
+          "keywords": [
+            "qwen",
+            "alibaba"
+          ]
+        },
+        {
+          "id": "kimi",
+          "name": "Kimi",
+          "maker": "Moonshot AI",
+          "keywords": [
+            "kimi",
+            "moonshot"
+          ]
+        },
+        {
+          "id": "manus",
+          "name": "Manus",
+          "maker": "Manus",
+          "keywords": [
+            "manus"
+          ]
+        },
+        {
+          "id": "genspark",
+          "name": "Genspark",
+          "maker": "Genspark",
+          "keywords": [
+            "genspark"
+          ]
+        },
+        {
+          "id": "pi",
+          "name": "Character.AI",
+          "maker": "Character.AI",
+          "keywords": [
+            "character.ai",
+            "character ai"
+          ]
+        },
+        {
+          "id": "lumo",
+          "name": "Lumo (Proton)",
+          "maker": "Proton",
+          "keywords": [
+            "lumo",
+            "proton ai"
+          ]
+        }
       ]
     },
     {
@@ -24,12 +150,103 @@
       "emoji": "🎨",
       "color": "#ec4899",
       "ais": [
-        { "id": "gptimage", "name": "GPT Image", "maker": "OpenAI", "keywords": ["gpt image", "gpt-image", "dall-e", "dall·e"] },
-        { "id": "nanobanana", "name": "Nano Banana", "maker": "Google", "keywords": ["nano banana", "imagen"] },
-        { "id": "midjourney", "name": "Midjourney", "maker": "Midjourney", "keywords": ["midjourney"] },
-        { "id": "firefly", "name": "Adobe Firefly", "maker": "Adobe", "keywords": ["firefly"] },
-        { "id": "ideogram", "name": "Ideogram", "maker": "Ideogram", "keywords": ["ideogram"] },
-        { "id": "flux", "name": "Flux", "maker": "Black Forest Labs", "keywords": ["black forest labs", "flux.2", "flux 2", "flux kontext"] }
+        {
+          "id": "gptimage",
+          "name": "GPT Image",
+          "maker": "OpenAI",
+          "keywords": [
+            "gpt image",
+            "gpt-image",
+            "dall-e",
+            "dall·e"
+          ]
+        },
+        {
+          "id": "nanobanana",
+          "name": "Nano Banana",
+          "maker": "Google",
+          "keywords": [
+            "nano banana",
+            "imagen"
+          ]
+        },
+        {
+          "id": "midjourney",
+          "name": "Midjourney",
+          "maker": "Midjourney",
+          "keywords": [
+            "midjourney"
+          ]
+        },
+        {
+          "id": "firefly",
+          "name": "Adobe Firefly",
+          "maker": "Adobe",
+          "keywords": [
+            "firefly"
+          ]
+        },
+        {
+          "id": "ideogram",
+          "name": "Ideogram",
+          "maker": "Ideogram",
+          "keywords": [
+            "ideogram"
+          ]
+        },
+        {
+          "id": "flux",
+          "name": "Flux",
+          "maker": "Black Forest Labs",
+          "keywords": [
+            "black forest labs",
+            "flux.2",
+            "flux 2",
+            "flux kontext"
+          ]
+        },
+        {
+          "id": "recraft",
+          "name": "Recraft",
+          "maker": "Recraft",
+          "keywords": [
+            "recraft"
+          ]
+        },
+        {
+          "id": "krea",
+          "name": "Krea",
+          "maker": "Krea",
+          "keywords": [
+            "krea"
+          ]
+        },
+        {
+          "id": "leonardo",
+          "name": "Leonardo",
+          "maker": "Leonardo.ai",
+          "keywords": [
+            "leonardo.ai",
+            "leonardo ai"
+          ]
+        },
+        {
+          "id": "seedream",
+          "name": "Seedream",
+          "maker": "ByteDance",
+          "keywords": [
+            "seedream"
+          ]
+        },
+        {
+          "id": "qwenimage",
+          "name": "Qwen Image",
+          "maker": "Alibaba",
+          "keywords": [
+            "qwen image",
+            "qwen-image"
+          ]
+        }
       ]
     },
     {
@@ -38,14 +255,118 @@
       "emoji": "🎬",
       "color": "#f97316",
       "ais": [
-        { "id": "veo", "name": "Veo / Flow", "maker": "Google", "keywords": ["veo", "google flow"] },
-        { "id": "kling", "name": "Kling", "maker": "Kuaishou", "keywords": ["kling"] },
-        { "id": "seedance", "name": "Seedance", "maker": "ByteDance", "keywords": ["seedance", "dreamina"] },
-        { "id": "happywan", "name": "HappyWan", "maker": "Alibaba", "keywords": ["happywan", "happy horse", "wan 2", "wan 3"] },
-        { "id": "runway", "name": "Runway", "maker": "Runway", "keywords": ["runway"] },
-        { "id": "sora", "name": "Sora", "maker": "OpenAI", "keywords": ["sora"] },
-        { "id": "hailuo", "name": "Hailuo", "maker": "MiniMax", "keywords": ["hailuo", "minimax"] },
-        { "id": "luma", "name": "Luma", "maker": "Luma AI", "keywords": ["luma ai", "dream machine", "luma ray"] }
+        {
+          "id": "veo",
+          "name": "Veo / Flow",
+          "maker": "Google",
+          "keywords": [
+            "veo",
+            "google flow"
+          ]
+        },
+        {
+          "id": "kling",
+          "name": "Kling",
+          "maker": "Kuaishou",
+          "keywords": [
+            "kling"
+          ]
+        },
+        {
+          "id": "seedance",
+          "name": "Seedance",
+          "maker": "ByteDance",
+          "keywords": [
+            "seedance",
+            "dreamina"
+          ]
+        },
+        {
+          "id": "happywan",
+          "name": "HappyWan",
+          "maker": "Alibaba",
+          "keywords": [
+            "happywan",
+            "happy horse",
+            "wan 2",
+            "wan 3"
+          ]
+        },
+        {
+          "id": "runway",
+          "name": "Runway",
+          "maker": "Runway",
+          "keywords": [
+            "runway"
+          ]
+        },
+        {
+          "id": "sora",
+          "name": "Sora",
+          "maker": "OpenAI",
+          "keywords": [
+            "sora"
+          ]
+        },
+        {
+          "id": "hailuo",
+          "name": "Hailuo",
+          "maker": "MiniMax",
+          "keywords": [
+            "hailuo",
+            "minimax"
+          ]
+        },
+        {
+          "id": "luma",
+          "name": "Luma",
+          "maker": "Luma AI",
+          "keywords": [
+            "luma ai",
+            "dream machine",
+            "luma ray"
+          ]
+        },
+        {
+          "id": "pika",
+          "name": "Pika",
+          "maker": "Pika Labs",
+          "keywords": [
+            "pika"
+          ]
+        },
+        {
+          "id": "higgsfield",
+          "name": "Higgsfield",
+          "maker": "Higgsfield",
+          "keywords": [
+            "higgsfield"
+          ]
+        },
+        {
+          "id": "vidu",
+          "name": "Vidu",
+          "maker": "Shengshu",
+          "keywords": [
+            "vidu"
+          ]
+        },
+        {
+          "id": "heygen",
+          "name": "HeyGen",
+          "maker": "HeyGen",
+          "keywords": [
+            "heygen"
+          ]
+        },
+        {
+          "id": "midjourneyvideo",
+          "name": "Midjourney Vidéo",
+          "maker": "Midjourney",
+          "keywords": [
+            "midjourney video"
+          ]
+        }
       ]
     },
     {
@@ -54,10 +375,55 @@
       "emoji": "🎵",
       "color": "#14b8a6",
       "ais": [
-        { "id": "suno", "name": "Suno", "maker": "Suno", "keywords": ["suno"] },
-        { "id": "udio", "name": "Udio", "maker": "Udio", "keywords": ["udio"] },
-        { "id": "lyria", "name": "Lyria", "maker": "Google", "keywords": ["lyria"] },
-        { "id": "elevenmusic", "name": "Eleven Music", "maker": "ElevenLabs", "keywords": ["eleven music"] }
+        {
+          "id": "suno",
+          "name": "Suno",
+          "maker": "Suno",
+          "keywords": [
+            "suno"
+          ]
+        },
+        {
+          "id": "udio",
+          "name": "Udio",
+          "maker": "Udio",
+          "keywords": [
+            "udio"
+          ]
+        },
+        {
+          "id": "lyria",
+          "name": "Lyria",
+          "maker": "Google",
+          "keywords": [
+            "lyria"
+          ]
+        },
+        {
+          "id": "elevenmusic",
+          "name": "Eleven Music",
+          "maker": "ElevenLabs",
+          "keywords": [
+            "eleven music"
+          ]
+        },
+        {
+          "id": "stableaudio",
+          "name": "Stable Audio",
+          "maker": "Stability AI",
+          "keywords": [
+            "stable audio"
+          ]
+        },
+        {
+          "id": "producer",
+          "name": "Producer / Riffusion",
+          "maker": "Riffusion",
+          "keywords": [
+            "riffusion",
+            "producer.ai"
+          ]
+        }
       ]
     },
     {
@@ -66,10 +432,69 @@
       "emoji": "🎙️",
       "color": "#eab308",
       "ais": [
-        { "id": "elevenlabs", "name": "ElevenLabs", "maker": "ElevenLabs", "keywords": ["elevenlabs", "eleven labs"] },
-        { "id": "chatgptvoice", "name": "ChatGPT Voice", "maker": "OpenAI", "keywords": ["mode vocal", "advanced voice", "chatgpt voice"] },
-        { "id": "geminilive", "name": "Gemini Live", "maker": "Google", "keywords": ["gemini live"] },
-        { "id": "voxtral", "name": "Voxtral", "maker": "Mistral AI", "keywords": ["voxtral"] }
+        {
+          "id": "elevenlabs",
+          "name": "ElevenLabs",
+          "maker": "ElevenLabs",
+          "keywords": [
+            "elevenlabs",
+            "eleven labs"
+          ]
+        },
+        {
+          "id": "chatgptvoice",
+          "name": "ChatGPT Voice",
+          "maker": "OpenAI",
+          "keywords": [
+            "mode vocal",
+            "advanced voice",
+            "chatgpt voice"
+          ]
+        },
+        {
+          "id": "geminilive",
+          "name": "Gemini Live",
+          "maker": "Google",
+          "keywords": [
+            "gemini live"
+          ]
+        },
+        {
+          "id": "voxtral",
+          "name": "Voxtral",
+          "maker": "Mistral AI",
+          "keywords": [
+            "voxtral"
+          ]
+        },
+        {
+          "id": "hume",
+          "name": "Hume",
+          "maker": "Hume AI",
+          "keywords": [
+            "hume ai",
+            "hume evi"
+          ]
+        },
+        {
+          "id": "sesame",
+          "name": "Sesame",
+          "maker": "Sesame",
+          "keywords": [
+            "sesame ai",
+            "sesame"
+          ]
+        },
+        {
+          "id": "alexaplus",
+          "name": "Alexa+",
+          "maker": "Amazon",
+          "keywords": [
+            "alexa+",
+            "alexa plus",
+            "alexa"
+          ]
+        }
       ]
     },
     {
@@ -78,13 +503,148 @@
       "emoji": "🧰",
       "color": "#22c55e",
       "ais": [
-        { "id": "appleintelligence", "name": "Apple Intelligence / Siri", "maker": "Apple", "keywords": ["apple intelligence", "siri"] },
-        { "id": "galaxyai", "name": "Galaxy AI", "maker": "Samsung", "keywords": ["galaxy ai"] },
-        { "id": "googleapps", "name": "IA dans Google (Gmail, Lens, Chrome…)", "maker": "Google", "keywords": ["circle to search", "entourer pour chercher", "google lens", "ai mode", "mode ia"] },
-        { "id": "navigateurs", "name": "Navigateurs IA (Atlas, Comet…)", "maker": "Divers", "keywords": ["chatgpt atlas", "comet", "navigateur ia", "ai browser"] },
-        { "id": "deepl", "name": "DeepL", "maker": "DeepL", "keywords": ["deepl"] },
-        { "id": "canva", "name": "Canva IA", "maker": "Canva", "keywords": ["canva"] },
-        { "id": "notion", "name": "Notion AI", "maker": "Notion", "keywords": ["notion ai"] }
+        {
+          "id": "appleintelligence",
+          "name": "Apple Intelligence / Siri",
+          "maker": "Apple",
+          "keywords": [
+            "apple intelligence",
+            "siri"
+          ]
+        },
+        {
+          "id": "galaxyai",
+          "name": "Galaxy AI",
+          "maker": "Samsung",
+          "keywords": [
+            "galaxy ai"
+          ]
+        },
+        {
+          "id": "googleapps",
+          "name": "IA dans Google (Gmail, Lens, Chrome…)",
+          "maker": "Google",
+          "keywords": [
+            "circle to search",
+            "entourer pour chercher",
+            "google lens",
+            "ai mode",
+            "mode ia"
+          ]
+        },
+        {
+          "id": "navigateurs",
+          "name": "Navigateurs IA (Atlas, Comet…)",
+          "maker": "Divers",
+          "keywords": [
+            "chatgpt atlas",
+            "comet",
+            "navigateur ia",
+            "ai browser"
+          ]
+        },
+        {
+          "id": "deepl",
+          "name": "DeepL",
+          "maker": "DeepL",
+          "keywords": [
+            "deepl"
+          ]
+        },
+        {
+          "id": "canva",
+          "name": "Canva IA",
+          "maker": "Canva",
+          "keywords": [
+            "canva"
+          ]
+        },
+        {
+          "id": "notion",
+          "name": "Notion AI",
+          "maker": "Notion",
+          "keywords": [
+            "notion ai"
+          ]
+        },
+        {
+          "id": "notebooklm",
+          "name": "NotebookLM",
+          "maker": "Google",
+          "keywords": [
+            "notebooklm"
+          ]
+        },
+        {
+          "id": "gamma",
+          "name": "Gamma",
+          "maker": "Gamma",
+          "keywords": [
+            "gamma app",
+            "gamma.app"
+          ]
+        },
+        {
+          "id": "granola",
+          "name": "Granola",
+          "maker": "Granola",
+          "keywords": [
+            "granola"
+          ]
+        },
+        {
+          "id": "dia",
+          "name": "Dia / Arc",
+          "maker": "The Browser Company",
+          "keywords": [
+            "dia browser",
+            "navigateur dia",
+            "browser company"
+          ]
+        },
+        {
+          "id": "operaneon",
+          "name": "Opera Neon",
+          "maker": "Opera",
+          "keywords": [
+            "opera neon"
+          ]
+        },
+        {
+          "id": "grammarly",
+          "name": "Grammarly",
+          "maker": "Grammarly",
+          "keywords": [
+            "grammarly",
+            "superhuman"
+          ]
+        },
+        {
+          "id": "duolingo",
+          "name": "Duolingo",
+          "maker": "Duolingo",
+          "keywords": [
+            "duolingo"
+          ]
+        },
+        {
+          "id": "spotifyai",
+          "name": "Spotify IA",
+          "maker": "Spotify",
+          "keywords": [
+            "spotify dj",
+            "spotify ai"
+          ]
+        },
+        {
+          "id": "photosai",
+          "name": "Photos IA (Google Photos, Apple Photos)",
+          "maker": "",
+          "keywords": [
+            "google photos",
+            "apple photos"
+          ]
+        }
       ]
     }
   ]

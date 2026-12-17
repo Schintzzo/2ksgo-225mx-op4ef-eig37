@@ -4,7 +4,7 @@
 // 2. Sur l'écran d'accueil : ajoute un widget Scriptable (petit, moyen ou grand), choisis ce script.
 //    Facultatif : dans « Parameter », mets un thème (assistants, images, video, musique, voix, quotidien).
 //
-// Mêmes couleurs que l'appli. N'affiche que les news de la semaine qui ne sont ni lues ni en favori
+// Mêmes couleurs que l'appli. N'affiche que les news qui ne sont ni lues ni en favori
 // (d'après la synchronisation de l'appli, si elle est activée).
 
 const APP_URL = "https://schintzzo.github.io/2ksgo-225mx-op4ef-eig37/";
@@ -59,7 +59,6 @@ const BRANDS = [
 
 const startOfDay = (d) => { const x = new Date(d); x.setHours(0, 0, 0, 0); return x; };
 const dayDiff = (iso) => Math.round((startOfDay(new Date()) - startOfDay(new Date(iso))) / 864e5);
-const weekStart = (() => { const d = startOfDay(new Date()); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return d; })();
 const hhmm = (d) => `${d.getHours()}:${String(d.getMinutes()).padStart(2, "0")}`;
 function when(iso) {
   const n = dayDiff(iso);
@@ -79,7 +78,7 @@ if (data) {
     if (n) return n;
     return (BRANDS.find(([, re]) => re.test(s.title)) || BRANDS.find(([, re]) => re.test(s.summary?.quoi ?? "")) || ["IA"])[0];
   };
-  const all = data.stories.filter((s) => SHOWN.includes(s.status) && new Date(s.date) >= weekStart && !done.has(s.id) && (!themeFilter || s.theme === themeFilter));
+  const all = data.stories.filter((s) => SHOWN.includes(s.status) && !done.has(s.id) && (!themeFilter || s.theme === themeFilter));
   fresh = all.filter((s) => dayDiff(s.date) <= 0).length;
   // Les plus récentes d'abord ; dans un même jour, « Disponible » avant « En déploiement ».
   stories = all.sort((a, b) => dayDiff(a.date) - dayDiff(b.date) || ORDER[a.status] - ORDER[b.status] || new Date(b.date) - new Date(a.date));

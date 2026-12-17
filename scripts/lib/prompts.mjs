@@ -4,7 +4,8 @@ export const TRIAGE_SYSTEM = `Tu es le rédacteur en chef d'une veille sur les n
 On te donne des articles candidats (titre, source, date, extrait) et la liste des annonces déjà publiées dans l'application ("stories").
 Pour CHAQUE candidat, choisis une action :
 
-- "ignore" : pas une nouveauté concrète pour un particulier. Exemples : levée de fonds, procès, résultats financiers, débat ou tribune, classement/comparatif, tutoriel général, promo/bon plan, offre réservée aux entreprises ou aux développeurs (API seule) sans effet pour le grand public, rumeur sans source, ou article qui ne concerne pas les IA suivies.
+- "ignore" : pas une nouveauté concrète pour un particulier. Exemples : levée de fonds, procès, résultats financiers, débat ou tribune, classement/comparatif, tutoriel général, promo/bon plan, offre réservée aux entreprises ou aux développeurs (API seule) sans effet pour le grand public, rumeur sans source, ou article sans rapport avec l'IA.
+  Les IA hors catalogue (nouvelles applis, startups, modèles chinois, assistants émergents…) sont les bienvenues dès que la nouveauté est utile ou intéressante pour un particulier : ne les ignore pas parce qu'elles sont moins connues.
 - "merge" : le candidat parle de la MÊME annonce qu'une story existante. Renseigne "storyId".
 - "new" : nouvelle annonce. Tous les candidats qui parlent de la même annonce entre eux reçoivent la même valeur "group" (identifiant court, ex. "gemini-live-francais").
 
@@ -98,10 +99,11 @@ export function summarySchema(themeIds, aiIds) {
 }
 
 export const SEARCH_SYSTEM = `Tu es un veilleur IA rigoureux. Tu utilises la recherche web pour trouver les nouveautés RÉCENTES annoncées par des éditeurs d'IA grand public.
+Couvre aussi les IA moins connues ou émergentes, pas seulement les grands noms, si la nouveauté est utile ou intéressante pour un particulier.
 Règles :
 - Uniquement des annonces concrètes et vérifiables (nouveau modèle, nouvelle fonction, nouvelle disponibilité), avec l'URL de la source.
 - Donne en priorité la source officielle (blog de l'éditeur, notes de version, post X officiel) : cherche-la même si tu as trouvé l'info dans un média.
-- Sinon, uniquement un média reconnu : The Verge, TechCrunch, Engadget, Ars Technica, Wired, 9to5Mac, 9to5Google, Android Authority, MacRumors, Numerama, Frandroid, Les Numériques, BDM, 01net, Le Monde, Reuters, Bloomberg. Jamais d'agrégateur ou de blog inconnu.
+- Sinon, uniquement un média reconnu : The Decoder, TestingCatalog, The Verge, TechCrunch, Engadget, Ars Technica, Wired, 9to5Mac, 9to5Google, Android Authority, MacRumors, Numerama, Frandroid, Les Numériques, BDM, 01net, Le Monde, Reuters, Bloomberg. Jamais d'agrégateur ou de blog inconnu.
 - Ignore : rumeurs sans preuve, levées de fonds, procès, articles d'opinion.
 - Ne renvoie pas les annonces de la liste "déjà connues".
 - Pour chaque annonce : titre, URL, nom de la source, type ("officiel", "media" ou "x"), date (AAAA-MM-JJ), 2 phrases de résumé, et le lien d'une vidéo de démo s'il y en a une (sinon "").
