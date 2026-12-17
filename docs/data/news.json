@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-16T23:08:32.186Z",
+ "generatedAt": "2026-12-17T03:04:07.254Z",
  "themes": [
   {
    "id": "assistants",
@@ -51,6 +51,36 @@
      "id": "deepseek",
      "name": "DeepSeek",
      "maker": "DeepSeek"
+    },
+    {
+     "id": "qwen",
+     "name": "Qwen",
+     "maker": "Alibaba"
+    },
+    {
+     "id": "kimi",
+     "name": "Kimi",
+     "maker": "Moonshot AI"
+    },
+    {
+     "id": "manus",
+     "name": "Manus",
+     "maker": "Manus"
+    },
+    {
+     "id": "genspark",
+     "name": "Genspark",
+     "maker": "Genspark"
+    },
+    {
+     "id": "pi",
+     "name": "Character.AI",
+     "maker": "Character.AI"
+    },
+    {
+     "id": "lumo",
+     "name": "Lumo (Proton)",
+     "maker": "Proton"
     }
    ]
   },
@@ -89,6 +119,31 @@
      "id": "flux",
      "name": "Flux",
      "maker": "Black Forest Labs"
+    },
+    {
+     "id": "recraft",
+     "name": "Recraft",
+     "maker": "Recraft"
+    },
+    {
+     "id": "krea",
+     "name": "Krea",
+     "maker": "Krea"
+    },
+    {
+     "id": "leonardo",
+     "name": "Leonardo",
+     "maker": "Leonardo.ai"
+    },
+    {
+     "id": "seedream",
+     "name": "Seedream",
+     "maker": "ByteDance"
+    },
+    {
+     "id": "qwenimage",
+     "name": "Qwen Image",
+     "maker": "Alibaba"
     }
    ]
   },
@@ -137,6 +192,31 @@
      "id": "luma",
      "name": "Luma",
      "maker": "Luma AI"
+    },
+    {
+     "id": "pika",
+     "name": "Pika",
+     "maker": "Pika Labs"
+    },
+    {
+     "id": "higgsfield",
+     "name": "Higgsfield",
+     "maker": "Higgsfield"
+    },
+    {
+     "id": "vidu",
+     "name": "Vidu",
+     "maker": "Shengshu"
+    },
+    {
+     "id": "heygen",
+     "name": "HeyGen",
+     "maker": "HeyGen"
+    },
+    {
+     "id": "midjourneyvideo",
+     "name": "Midjourney Vidéo",
+     "maker": "Midjourney"
     }
    ]
   },
@@ -165,6 +245,16 @@
      "id": "elevenmusic",
      "name": "Eleven Music",
      "maker": "ElevenLabs"
+    },
+    {
+     "id": "stableaudio",
+     "name": "Stable Audio",
+     "maker": "Stability AI"
+    },
+    {
+     "id": "producer",
+     "name": "Producer / Riffusion",
+     "maker": "Riffusion"
     }
    ]
   },
@@ -193,6 +283,21 @@
      "id": "voxtral",
      "name": "Voxtral",
      "maker": "Mistral AI"
+    },
+    {
+     "id": "hume",
+     "name": "Hume",
+     "maker": "Hume AI"
+    },
+    {
+     "id": "sesame",
+     "name": "Sesame",
+     "maker": "Sesame"
+    },
+    {
+     "id": "alexaplus",
+     "name": "Alexa+",
+     "maker": "Amazon"
     }
    ]
   },
@@ -236,27 +341,96 @@
      "id": "notion",
      "name": "Notion AI",
      "maker": "Notion"
+    },
+    {
+     "id": "notebooklm",
+     "name": "NotebookLM",
+     "maker": "Google"
+    },
+    {
+     "id": "gamma",
+     "name": "Gamma",
+     "maker": "Gamma"
+    },
+    {
+     "id": "granola",
+     "name": "Granola",
+     "maker": "Granola"
+    },
+    {
+     "id": "dia",
+     "name": "Dia / Arc",
+     "maker": "The Browser Company"
+    },
+    {
+     "id": "operaneon",
+     "name": "Opera Neon",
+     "maker": "Opera"
+    },
+    {
+     "id": "grammarly",
+     "name": "Grammarly",
+     "maker": "Grammarly"
+    },
+    {
+     "id": "duolingo",
+     "name": "Duolingo",
+     "maker": "Duolingo"
+    },
+    {
+     "id": "spotifyai",
+     "name": "Spotify IA",
+     "maker": "Spotify"
+    },
+    {
+     "id": "photosai",
+     "name": "Photos IA (Google Photos, Apple Photos)",
+     "maker": ""
     }
    ]
   }
  ],
  "feeds": [
   {
+   "name": "01net",
+   "ok": true,
+   "items": 30,
+   "kept": 3
+  },
+  {
    "name": "9to5Google",
    "ok": true,
    "items": 100,
-   "kept": 11
+   "kept": 13
   },
   {
    "name": "9to5Mac",
    "ok": true,
    "items": 100,
-   "kept": 24
+   "kept": 25
+  },
+  {
+   "name": "Android Authority",
+   "ok": true,
+   "items": 80,
+   "kept": 13
+  },
+  {
+   "name": "Ars Technica",
+   "ok": true,
+   "items": 20,
+   "kept": 2
   },
   {
    "name": "BDM (Blog du Modérateur)",
    "ok": true,
    "items": 30,
+   "kept": 5
+  },
+  {
+   "name": "Engadget – IA",
+   "ok": true,
+   "items": 20,
    "kept": 5
   },
   {
@@ -284,10 +458,28 @@
    "kept": 5
   },
   {
+   "name": "Hugging Face – Blog",
+   "ok": true,
+   "items": 941,
+   "kept": 7
+  },
+  {
+   "name": "Korben",
+   "ok": true,
+   "items": 49,
+   "kept": 5
+  },
+  {
    "name": "Les Numériques",
    "ok": true,
    "items": 40,
    "kept": 3
+  },
+  {
+   "name": "MacRumors",
+   "ok": true,
+   "items": 20,
+   "kept": 2
   },
   {
    "name": "Numerama",
@@ -299,13 +491,25 @@
    "name": "OpenAI",
    "ok": true,
    "items": 1472,
-   "kept": 13
+   "kept": 10
+  },
+  {
+   "name": "Presse-citron",
+   "ok": true,
+   "items": 30,
+   "kept": 3
+  },
+  {
+   "name": "Siècle Digital",
+   "ok": true,
+   "items": 20,
+   "kept": 8
   },
   {
    "name": "Simon Willison",
    "ok": true,
    "items": 30,
-   "kept": 12
+   "kept": 13
   },
   {
    "name": "TechCrunch – IA",
@@ -314,32 +518,50 @@
    "kept": 20
   },
   {
+   "name": "TestingCatalog",
+   "ok": true,
+   "items": 100,
+   "kept": 16
+  },
+  {
+   "name": "The Decoder",
+   "ok": true,
+   "items": 10,
+   "kept": 10
+  },
+  {
    "name": "The Verge – IA",
    "ok": true,
    "items": 10,
    "kept": 10
+  },
+  {
+   "name": "Wired – IA",
+   "ok": true,
+   "items": 10,
+   "kept": 8
   }
  ],
  "lastSearchAt": "2026-12-16T21:04:09.396Z",
  "usageThisWeek": {
   "week": "2026-S51",
-  "runs": 2,
-  "calls": 32,
-  "input": 896639,
-  "output": 124636,
+  "runs": 3,
+  "calls": 49,
+  "input": 1006968,
+  "output": 156189,
   "searches": 23,
-  "costEquivUsd": 0.529,
+  "costEquivUsd": 0.71,
   "capUsd": 12
  },
  "usage": {
   "weeks": {
    "2026-S51": {
-    "runs": 2,
-    "calls": 32,
-    "input": 896639,
-    "output": 124636,
+    "runs": 3,
+    "calls": 49,
+    "input": 1006968,
+    "output": 156189,
     "searches": 23,
-    "costEquivUsd": 0.529
+    "costEquivUsd": 0.71
    }
   },
   "days": {
@@ -352,12 +574,12 @@
     "costEquivUsd": 0.441
    },
    "2026-12-17": {
-    "runs": 1,
-    "calls": 7,
-    "input": 31059,
-    "output": 10952,
+    "runs": 2,
+    "calls": 24,
+    "input": 141388,
+    "output": 42505,
     "searches": 0,
-    "costEquivUsd": 0.088
+    "costEquivUsd": 0.269
    }
   },
   "capUsd": 12
@@ -384,6 +606,145 @@
  },
  "stories": [
   {
+   "id": "a18299d9cb2a",
+   "title": "ChatGPT peut créer musiques, sons, voix et images grâce à ElevenLabs",
+   "theme": "assistants",
+   "ais": [
+    "chatgpt",
+    "elevenlabs"
+   ],
+   "status": "disponible",
+   "importance": 2,
+   "summary": {
+    "quoi": "ElevenLabs a sorti un connecteur, appelé ElevenCreative, qui relie ses outils de son et d'image à ChatGPT. Pendant que ChatGPT écrit le code d'une appli ou d'un jeu, tu peux lui demander dans le même chat de générer de la musique, des effets sonores, des voix de personnages et des images. Les fichiers apparaissent directement dans la conversation.",
+    "change": "Avant, une appli ou un jeu créé avec une IA restait souvent muet, car les sons et les visuels devaient être faits ensuite avec d'autres outils. Ici, ils sont produits dans la même session que le code. Tout ce qui est créé est aussi rangé sur une sorte de tableau modifiable dans ElevenLabs, où chaque son ou image est un bloc à part : tu peux en refaire un seul sans toucher aux autres. Cela peut servir, par exemple, à accélérer une musique de jeu après l'avoir entendue.",
+    "dispo": "Disponible maintenant dans ChatGPT, via son annuaire d'applications. Il faut un compte ElevenLabs, sans clé d'accès ni serveur à installer. Offre (gratuite ou payante), plateformes et pays : Non précisé.",
+    "essayer": "Dans ChatGPT, cherche « ElevenCreative » dans l'annuaire des applications, connecte-la, puis connecte-toi avec ton compte ElevenLabs."
+   },
+   "date": "2026-12-17T00:12:12.000Z",
+   "addedAt": "2026-12-17T03:02:54.090Z",
+   "image": "https://storage.ghost.io/c/2a/1b/2a1b1782-8506-4d7d-bf53-ad3fb52e2a0f/content/images/2026/12/ElevenLabs.webp",
+   "video": {
+    "type": "mp4",
+    "url": "https://storage.ghost.io/c/2a/1b/2a1b1782-8506-4d7d-bf53-ad3fb52e2a0f/content/media/2026/12/neon-runner-elevencreative.mp4"
+   },
+   "sources": [
+    {
+     "name": "TestingCatalog",
+     "url": "https://www.testingcatalog.com/elevenlabs-launches-elevencreative-mcp-for-chatgpt/",
+     "type": "media",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2026-12-17T03:02:54.090Z",
+   "checked": true
+  },
+  {
+   "id": "27f3435a2ec7",
+   "title": "Gemini agent arrive gratuitement dans 4 pays, et Gemini Live se met à jour",
+   "theme": "assistants",
+   "ais": [
+    "gemini",
+    "geminilive"
+   ],
+   "status": "en_deploiement",
+   "importance": 2,
+   "summary": {
+    "quoi": "Google déploie largement son « agent » Gemini dans quatre pays, gratuitement. Le texte ne dit pas ce que cet agent sait faire. Google a aussi lancé une version améliorée de Gemini Live, la fonction vocale de Gemini, seulement 14 jours après son dernier modèle audio.",
+    "change": "Non précisé : la source ne dit pas ce que l'agent apporte de plus par rapport à Gemini classique, ni ce qui change dans Gemini Live. Si tu utilises déjà Gemini, surveille l'arrivée de ces nouveautés dans l'application.",
+    "dispo": "Gratuit (d'après le titre). Pays : quatre pays, lesquels non précisés, France non précisée. Plateformes : non précisées.",
+    "essayer": "Non précisé."
+   },
+   "date": "2026-12-16T23:23:50.000Z",
+   "addedAt": "2026-12-17T03:03:01.743Z",
+   "image": "https://9to5google.com/wp-content/uploads/sites/4/2026/12/Gemini-agent-cover-2.jpg?quality=82&strip=all&w=1600",
+   "video": null,
+   "sources": [
+    {
+     "name": "9to5Google",
+     "url": "https://9to5google.com/2026/12/16/gemini-agent-rollout/",
+     "type": "media",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2026-12-17T03:03:01.743Z",
+   "checked": true
+  },
+  {
+   "id": "d7a9cc80fbdc",
+   "title": "Antigravity prépare un onglet pour publier jusqu'à 10 apps gratuites",
+   "theme": "assistants",
+   "ais": [
+    "autre"
+   ],
+   "status": "en_test",
+   "importance": 1,
+   "summary": {
+    "quoi": "Google prépare un nouvel onglet « Apps » dans Antigravity. Tu y connecterais ton projet Google Cloud (un espace d'hébergement de Google) pour mettre en ligne, depuis le chat, des applications accessibles avec un lien web. Ces apps incluraient un hébergement, une base de données et une connexion par compte.",
+    "change": "Aujourd'hui, AI Studio, l'outil de Google pour créer des apps, permet déjà de les publier, et cette nouveauté ferait la même chose dans Antigravity. Selon l'article, tu pourrais publier jusqu'à 10 apps sans payer et sans carte bancaire, au lieu de passer par un hébergement payant. C'est pratique si tu veux montrer un petit outil ou une appli à d'autres personnes via un simple lien.",
+    "dispo": "Pas encore disponible : la fonction a été repérée dans une version de test. Selon l'article, les comptes Pro et les autres utilisateurs pourraient publier 10 apps gratuitement, sans carte. Plateformes : Non précisé. Pays : Non précisé.",
+    "essayer": "Non précisé."
+   },
+   "date": "2026-12-16T22:57:38.000Z",
+   "addedAt": "2026-12-17T03:03:12.081Z",
+   "image": "https://storage.ghost.io/c/2a/1b/2a1b1782-8506-4d7d-bf53-ad3fb52e2a0f/content/images/2026/12/Screenshot-2026-12-16-at-21.35.09.png",
+   "video": {
+    "type": "x",
+    "url": "https://x.com/GoogleAIStudio/status/2132928835847168097"
+   },
+   "sources": [
+    {
+     "name": "TestingCatalog",
+     "url": "https://www.testingcatalog.com/google-will-let-users-publish-10-apps-for-free-via-antigravity/",
+     "type": "media",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2026-12-17T03:03:12.081Z",
+   "checked": true
+  },
+  {
+   "id": "9c9a7a4a948b",
+   "title": "Meta lance Muse Image 2 et Muse Video 2 pour créer images et vidéos dans l'app Muse",
+   "theme": "video",
+   "ais": [
+    "autre",
+    "runway",
+    "firefly"
+   ],
+   "status": "en_deploiement",
+   "importance": 2,
+   "summary": {
+    "quoi": "Meta a sorti deux nouveaux modèles d'IA. Muse Image 2 crée des images à partir d'un texte ou de photos de référence, et permet de les corriger étape par étape. Muse Video 2 crée des vidéos avec son de 4 à 30 secondes en 720p, à partir d'un texte, d'images ou de vidéos de référence, et peut modifier une vidéo existante.",
+    "change": "Les modifications ne touchent que ce que tu demandes : le reste de l'image ou de la vidéo reste identique. Les personnages gardent leur apparence d'une image ou d'un plan à l'autre, et tu peux enchaîner plusieurs plans pour faire une histoire plus longue, même si un clip seul ne dépasse pas 30 secondes. Ça peut servir à faire une affiche, une petite vidéo à partager ou une publicité simple, ce que Meta présente d'ailleurs comme un outil pour les petites entreprises et les créateurs.",
+    "dispo": "Gratuit ou payant : Non précisé. Plateformes : application Muse (le texte ne précise pas iPhone, Android ou web) ; accès développeurs via l'API de Meta et Muse Code. Pays : Non précisé. Runway dit que les modèles sont déjà disponibles chez lui, et Adobe prévoit de les ajouter à Firefly bientôt.",
+    "essayer": "Ouvre l'application Muse et demande-lui de créer une image ou une vidéo en décrivant la scène, si la fonction est déjà visible chez toi (le déploiement est progressif)."
+   },
+   "date": "2026-12-16T22:43:33.000Z",
+   "addedAt": "2026-12-17T03:02:46.235Z",
+   "image": "https://techcrunch.com/wp-content/uploads/2026/09/muse-ai-meta.jpg?w=1200",
+   "video": {
+    "type": "x",
+    "url": "https://x.com/finkd/status/2133321305361613137"
+   },
+   "sources": [
+    {
+     "name": "TechCrunch – IA",
+     "url": "https://techcrunch.com/2026/12/16/metas-muse-can-now-make-images-and-videos-so-brace-for-holiday-ai-slop/",
+     "type": "media",
+     "origin": "rss"
+    },
+    {
+     "name": "TestingCatalog",
+     "url": "https://www.testingcatalog.com/meta-releases-muse-image-2-and-muse-video-2-on-muse-and-apis/",
+     "type": "media",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2026-12-17T03:02:46.235Z",
+   "checked": true
+  },
+  {
    "id": "403b79ce7ae0",
    "title": "Gemini pour la maison : réponses plus courtes et affichages plus visuels sur Nest Hub",
    "theme": "assistants",
@@ -408,9 +769,15 @@
      "url": "https://9to5google.com/2026/12/16/gemini-for-home-concise/",
      "type": "media",
      "origin": "rss"
+    },
+    {
+     "name": "Android Authority",
+     "url": "https://www.androidauthority.com/google-home-smart-display-dec-update-3747361/",
+     "type": "media",
+     "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-16T21:07:51.151Z",
+   "updatedAt": "2026-12-17T03:01:51.293Z",
    "checked": true
   },
   {
@@ -451,9 +818,15 @@
      "url": "https://9to5google.com/2026/12/16/gemini-live-duplex-1/",
      "type": "media",
      "origin": "rss"
+    },
+    {
+     "name": "TestingCatalog",
+     "url": "https://www.testingcatalog.com/google-releases-gemini-live-duplex-1-and-gemini-live-1/",
+     "type": "media",
+     "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-16T21:04:41.792Z",
+   "updatedAt": "2026-12-17T03:01:51.293Z",
    "checked": true
   },
   {
@@ -493,9 +866,15 @@
      "url": "https://www.theverge.com/ai-artificial-intelligence/1057612/meta-ray-ban-ai-glasses-muse",
      "type": "media",
      "origin": "rss"
+    },
+    {
+     "name": "Engadget – IA",
+     "url": "https://www.engadget.com/2348587/muse-is-starting-to-roll-out-to-meta-smart-glasses/",
+     "type": "media",
+     "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-16T21:07:43.643Z",
+   "updatedAt": "2026-12-17T03:01:51.293Z",
    "checked": true
   },
   {
@@ -523,9 +902,92 @@
      "url": "https://9to5google.com/2026/12/16/gemini-notebook-immersive-audio-overviews/",
      "type": "media",
      "origin": "rss"
+    },
+    {
+     "name": "Android Authority",
+     "url": "https://www.androidauthority.com/immersive-audio-overviews-gemini-notebook-rollout-3747370/",
+     "type": "media",
+     "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-16T21:08:02.140Z",
+   "updatedAt": "2026-12-17T03:01:51.293Z",
+   "checked": true
+  },
+  {
+   "id": "88a82b58fe76",
+   "title": "Gemini for Home : appels du Père Noël, blagues de fêtes et suivi de Noël",
+   "theme": "assistants",
+   "ais": [
+    "gemini"
+   ],
+   "status": "en_deploiement",
+   "importance": 1,
+   "summary": {
+    "quoi": "Gemini for Home, l'assistant de Gemini pour la maison, va recevoir des fonctions de Noël : des appels du Père Noël, des blagues de saison et un suivi du passage du Père Noël la veille de Noël. L'article source est très court et ne détaille pas comment ces fonctions marchent.",
+    "change": "Non précisé. L'article ne dit pas quelles différences ces fonctions apportent par rapport à l'assistant actuel. C'est surtout une nouveauté festive et amusante, sans gain de temps annoncé pour le quotidien.",
+    "dispo": "Non précisé. L'article ne précise ni l'offre concernée, ni les appareils, ni les pays.",
+    "essayer": "Non précisé."
+   },
+   "date": "2026-12-16T18:00:04.000Z",
+   "addedAt": "2026-12-17T03:03:26.843Z",
+   "image": "https://www.androidauthority.com/wp-content/uploads/2026/06/Google-Home-Speaker-AA-2-scaled.jpg",
+   "video": null,
+   "sources": [
+    {
+     "name": "Android Authority",
+     "url": "https://www.androidauthority.com/gemini-for-home-santa-voice-christmas-3746644/",
+     "type": "media",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2026-12-17T03:03:26.843Z",
+   "checked": true
+  },
+  {
+   "id": "b90e886ad2e1",
+   "title": "Google va permettre aux écoles et aux parents de retirer les IA de la recherche",
+   "theme": "quotidien",
+   "ais": [
+    "gemini",
+    "googleapps"
+   ],
+   "status": "bientot",
+   "importance": 2,
+   "summary": {
+    "quoi": "Google a accepté de payer 1 milliard de dollars pour régler une affaire avec la FTC, le gendarme américain de la concurrence et de la consommation, qui lui reprochait d'avoir proposé ses IA aux enfants sans l'accord des parents. En échange, Google va proposer une version de la recherche sans les AI Overviews (les résumés générés par IA), sans le mode IA et sans Lens. Il sera aussi possible de désactiver complètement Gemini, selon le New York Times.",
+    "change": "Jusqu'ici, les écoles qui coupaient les fonctions IA pour les élèves perdaient l'accès à la recherche Google. Avec ce changement, elles pourront choisir une recherche classique, avec les onglets Web, Images, Vidéos, Actualités et Livres. Les parents auront des options similaires pour les comptes de leurs enfants. Pour toi, cela ne change rien tant que la fonction n'est pas en place, et cela ne concerne pas directement un usage adulte.",
+    "dispo": "Non précisé. La mesure vise les écoles (administrateurs) et les comptes des enfants ; les plateformes, les pays et la date d'arrivée ne sont pas précisés. Google a dit qu'elle arriverait \"bientôt\".",
+    "essayer": "Non précisé."
+   },
+   "date": "2026-12-16T17:39:53.000Z",
+   "addedAt": "2026-12-17T03:03:19.938Z",
+   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/09/STK483_EDUCATION_D.jpg?quality=90&strip=all&crop=0,0,100,100",
+   "video": {
+    "type": "youtube",
+    "id": "kSLgtIxtcv4",
+    "url": "https://www.youtube.com/watch?v=kSLgtIxtcv4"
+   },
+   "sources": [
+    {
+     "name": "The Verge – IA",
+     "url": "https://www.theverge.com/policy/1057620/google-search-ai-schools-ftc",
+     "type": "media",
+     "origin": "rss"
+    },
+    {
+     "name": "Engadget – IA",
+     "url": "https://www.engadget.com/2348265/google-has-agreed-to-play-1-billion-to-settle-ftc-case-involving-ai-and-child-privacy/",
+     "type": "media",
+     "origin": "rss"
+    },
+    {
+     "name": "TechCrunch – IA",
+     "url": "https://techcrunch.com/2026/12/16/google-will-let-schools-switch-off-ai-in-search-after-1b-ftc-settlement/",
+     "type": "media",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2026-12-17T03:03:19.938Z",
    "checked": true
   },
   {
@@ -556,6 +1018,156 @@
     }
    ],
    "updatedAt": "2026-12-16T21:08:07.988Z",
+   "checked": true
+  },
+  {
+   "id": "fbfc33598e6f",
+   "title": "Apple repousse Siri Recap et Live Rewind sur l'Apple Watch",
+   "theme": "quotidien",
+   "ais": [
+    "appleintelligence"
+   ],
+   "status": "en_test",
+   "importance": 2,
+   "summary": {
+    "quoi": "Siri Recap et Live Rewind sont deux fonctions de l'Apple Watch qui transcrivent en texte les conversations que la montre entend autour de toi. Elles devaient arriver le 14 décembre avec watchOS 27.3, mais Apple repousse leur sortie publique. Pour l'instant, elles restent en bêta, c'est-à-dire en phase de test.",
+    "change": "Pour toi, rien ne change pour le moment, puisque la sortie est reportée. Un journaliste de 404 Media a obtenu le résumé de discussions de clients d'un café, ce qui montre que les conversations des gens autour de toi peuvent être captées, un point à garder en tête pour ta vie privée. Non précisé : les usages prévus une fois la fonction disponible et le gain de temps réel.",
+    "dispo": "Offre : Non précisé. Plateforme : Apple Watch (fonctions liées à watchOS 27.3). Pays : Non précisé. Nouvelle date de sortie : Non précisé.",
+    "essayer": "Non précisé."
+   },
+   "date": "2026-12-16T16:36:56.000Z",
+   "addedAt": "2026-12-17T03:03:33.977Z",
+   "image": "https://korben.info/apple-reporte-les-fonctions-de-sa-watch-qui-ecoutent-aussi-les-voisins/apple-reporte-les-fonctions-de-sa-watch-qui-ecoutent-aussi-les-voisins-1.webp",
+   "video": null,
+   "sources": [
+    {
+     "name": "Korben",
+     "url": "https://korben.info/apple-reporte-les-fonctions-de-sa-watch-qui-ecoutent-aussi-les-voisins.html?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=flux-principal",
+     "type": "media",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2026-12-17T03:03:33.977Z",
+   "checked": true
+  },
+  {
+   "id": "23695ecd0b83",
+   "title": "Gemini Titanium, une IA de cyberdéfense réservée à des partenaires validés par Google",
+   "theme": "assistants",
+   "ais": [
+    "gemini"
+   ],
+   "status": "en_deploiement",
+   "importance": 2,
+   "summary": {
+    "quoi": "Google annonce Gemini Titanium, un modèle d'IA conçu pour la cybersécurité. Il sert à repérer des failles dans les logiciels, à vérifier si elles sont réellement exploitables, à proposer des correctifs et à aider les équipes de sécurité à analyser des alertes et des logiciels malveillants. Google indique qu'il obtient de meilleurs résultats que ses modèles précédents sur plusieurs tests de sécurité.",
+    "change": "Pour toi, rien ne change directement : tu ne peux pas utiliser Gemini Titanium. Google dit l'utiliser pour renforcer ses propres systèmes, dont le navigateur Chrome, ce qui peut indirectement rendre les produits que tu utilises plus sûrs. Il n'est pas précisé si cela se verra concrètement sur tes appareils.",
+    "dispo": "Accès restreint. Il est réservé aux partenaires validés dans le programme Fairwind (niveau « Fairwind Beacon ») : opérateurs d'infrastructures critiques, gouvernements alliés et entreprises de tests de sécurité. Il est accessible via l'API Gemini pour entreprises et via l'outil CodeMender, facturé 6 $ par million de « tokens » en entrée et 30 $ en sortie (un token est un petit morceau de texte). Pas d'application grand public. Disponibilité en France/Europe : Non précisé.",
+    "essayer": "Non précisé : l'accès est réservé aux partenaires validés, donc tu ne peux pas l'essayer pour l'instant."
+   },
+   "date": "2026-12-16T16:00:00.000Z",
+   "addedAt": "2026-12-17T03:02:02.233Z",
+   "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini-titanium__blog-cover__16-9.width-1300.png",
+   "video": null,
+   "sources": [
+    {
+     "name": "Google DeepMind",
+     "url": "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/",
+     "type": "officiel",
+     "origin": "rss"
+    },
+    {
+     "name": "Google – Gemini",
+     "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+     "type": "officiel",
+     "origin": "rss"
+    },
+    {
+     "name": "TechCrunch – IA",
+     "url": "https://techcrunch.com/2026/12/16/google-launches-titanium-its-first-dedicated-frontier-cyber-model/",
+     "type": "media",
+     "origin": "rss"
+    },
+    {
+     "name": "The Decoder",
+     "url": "https://the-decoder.com/google-deepmind-bringt-gemini-titanium-neues-cybersecurity-modell-findet-uber-100-zero-days-in-48-stunden/",
+     "type": "media",
+     "origin": "rss"
+    },
+    {
+     "name": "9to5Google",
+     "url": "https://9to5google.com/2026/12/16/gemini-titanium/",
+     "type": "media",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2026-12-17T03:02:02.234Z",
+   "checked": true
+  },
+  {
+   "id": "37f2d6fb367a",
+   "title": "Meta Muse, l'agent IA de Meta, arrive sur PC Windows",
+   "theme": "assistants",
+   "ais": [
+    "metaai"
+   ],
+   "status": "disponible",
+   "importance": 2,
+   "summary": {
+    "quoi": "Muse est un agent IA de Meta : tu peux lui confier des tâches du quotidien, comme prendre un rendez-vous à ta place ou remplir des formulaires. Une grande partie du travail se fait dans le cloud, c'est-à-dire sur les serveurs de Meta et non sur ton ordinateur. Muse existait déjà sur iPhone, Android, Mac et le web, il est maintenant aussi disponible sur Windows.",
+    "change": "Avant, il fallait utiliser Muse sur un téléphone, un Mac ou dans le navigateur ; tu peux désormais l'utiliser directement sur ton PC Windows. Pour un usage quotidien, cela permet de lui déléguer des démarches répétitives, comme les formulaires ou la prise de rendez-vous. Le journal précise que Muse te demande toujours ton accord avant de finaliser un achat, et qu'il peut accéder à tes fichiers si tu le lui autorises, donc vérifie bien les autorisations que tu accordes.",
+    "dispo": "Application gratuite. Sur Windows, il faut Windows 10 version 19041.0 ou plus récent, environ 340 Mo d'espace libre, un processeur x64 ou ARM64, et un compte Meta. Un même compte Microsoft peut installer Muse sur 10 appareils au maximum. Disponible sur Windows, iPhone, Android, Mac et web. Pays : Non précisé.",
+    "essayer": "Ouvre le Microsoft Store sur ton PC, cherche « Muse from Meta », clique sur « Obtenir », puis connecte-toi avec ton compte Meta."
+   },
+   "date": "2026-12-16T15:19:27.000Z",
+   "addedAt": "2026-12-17T03:03:42.606Z",
+   "image": "https://siecledigital.fr/wp-content/uploads/2026/12/7608653723-600x350.jpg",
+   "video": {
+    "type": "x",
+    "url": "https://x.com/Muse/status/2132871658432233952"
+   },
+   "sources": [
+    {
+     "name": "Siècle Digital",
+     "url": "https://siecledigital.fr/2026/12/16/meta-deploie-son-agent-ia-muse-sur-windows-pour-prendre-en-charge-les-taches-du-quotidien/",
+     "type": "media",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2026-12-17T03:03:42.606Z",
+   "checked": true
+  },
+  {
+   "id": "cf9c16c52680",
+   "title": "Seedance 2.6, le nouveau générateur de vidéos de ByteDance, arrive bientôt sur CapCut",
+   "theme": "video",
+   "ais": [
+    "seedance"
+   ],
+   "status": "bientot",
+   "importance": 2,
+   "summary": {
+    "quoi": "ByteDance, la maison mère de TikTok, a présenté Seedance 2.6, un modèle d'IA qui crée des vidéos. Il existe en deux versions : Flagship, pour les plans finis (720p, 1080p et 4K natif), et Flash, pour les brouillons rapides (720p et 1080p). Selon CapCut, il gère mieux les scènes d'action, garde les personnages cohérents d'un style visuel à l'autre et offre un meilleur contrôle de la caméra.",
+    "change": "Par rapport à Seedance 2.5 (sorti en juillet), Volcano Engine affirme que la version 2.6 est meilleure sur plusieurs critères, selon ses propres tests internes, sans avoir publié de chiffres détaillés. Tu pourras, si tu y as accès, utiliser Flash pour tester une idée vite et Flagship pour la version finale en 4K. Les prix et les limites d'utilisation n'ont pas encore été publiés, donc tu ne peux pas savoir pour l'instant ce que ça coûtera.",
+    "dispo": "Non précisé pour l'offre (gratuite ou payante) et pour les pays. Sortie annoncée d'abord sur CapCut (web, ordinateur et mobile), sans date. L'accès par programmation (API) est annoncé \"bientôt\", sans date non plus.",
+    "essayer": "Non précisé : CapCut n'a pas encore donné de date, donc il faut attendre l'arrivée du modèle dans l'application ou sur le site de CapCut."
+   },
+   "date": "2026-12-16T14:39:35.000Z",
+   "addedAt": "2026-12-17T03:03:51.111Z",
+   "image": "https://storage.ghost.io/c/2a/1b/2a1b1782-8506-4d7d-bf53-ad3fb52e2a0f/content/images/2026/12/capcut.jpg",
+   "video": {
+    "type": "x",
+    "url": "https://x.com/xiaohu/status/2133054023091757178"
+   },
+   "sources": [
+    {
+     "name": "TestingCatalog",
+     "url": "https://www.testingcatalog.com/capcut-says-bytedances-seedance-2-6-is-coming-soon/",
+     "type": "media",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2026-12-17T03:03:51.111Z",
    "checked": true
   },
   {
@@ -595,6 +1207,53 @@
    "checked": true
   },
   {
+   "id": "74775ddbd21f",
+   "title": "Un test affirme que GPT-6.3 Astra peut deviner un code d'iPhone à partir d'une vidéo (non vérifié)",
+   "theme": "assistants",
+   "ais": [
+    "chatgpt",
+    "gemini",
+    "claude"
+   ],
+   "status": "en_test",
+   "importance": 2,
+   "summary": {
+    "quoi": "La start-up Intelligence dit avoir filmé cinq fois un iPhone dont l'écran était caché, avec seulement la main qui tape un code à quatre chiffres. Selon elle, GPT-6.3 Astra a trouvé le bon code dans quatre vidéos sur cinq en dix essais, en analysant la course du pouce et les petits mouvements du téléphone. Gemini 4 Neon n'en a trouvé qu'un sur cinq, et Claude Opus 5.5 a refusé l'exercice.",
+    "change": "Le test ne repose que sur cinq vidéos, et la start-up n'a publié ni sa méthode ni ses consignes, donc personne ne peut vérifier le résultat. Un cas proche, sur les frappes au clavier, avait été ramené à la bande sonore après analyse, ce qui invite à la prudence. En attendant, ça vaut la peine de protéger ton téléphone : en public, préfère Face ID ou l'empreinte digitale, cache ta main et ton écran, et passe à un code plus long. Tu peux aussi activer l'option iPhone qui efface les données après dix codes erronés.",
+    "dispo": "Le test ne concerne pas une fonction accessible au public. Le modèle GPT-6.3 Astra a été lancé le 11 décembre 2026 ; ses offres, plateformes et pays de disponibilité ne sont pas précisés dans l'article.",
+    "essayer": "Non précisé : aucun test grand public n'est indiqué, mais tu peux dès maintenant activer l'effacement après dix codes erronés dans les réglages de l'iPhone (menu exact non précisé)."
+   },
+   "date": "2026-12-16T11:40:11.000Z",
+   "addedAt": "2026-12-17T03:04:02.511Z",
+   "image": "https://cdn.lesnumeriques.com/optim/news/26/269709/8537cd9c-chatgpt-gpt-6-3-astra-a-perce-4-codes-d-iphone-sur-5-avec-une-simple-webcam-ecran-masque__1200_678__7-0-2135-1199.jpg",
+   "video": {
+    "type": "x",
+    "url": "https://x.com/Intelligence_ai/status/2132995321836052915"
+   },
+   "sources": [
+    {
+     "name": "Les Numériques",
+     "url": "https://www.lesnumeriques.com/intelligence-artificielle/chatgpt-gpt-6-3-astra-peut-deviner-le-code-de-votre-smartphone-meme-si-l-ecran-est-cache-n269709.html",
+     "type": "media",
+     "origin": "rss"
+    },
+    {
+     "name": "9to5Mac",
+     "url": "https://9to5mac.com/2026/12/16/ai-model-used-macbook-webcam-to-work-out-iphone-passcodes-from-thumb-movements/",
+     "type": "media",
+     "origin": "rss"
+    },
+    {
+     "name": "Presse-citron",
+     "url": "https://www.presse-citron.net/voler-code-smartphone-nouvelle-ia-chatgpt/",
+     "type": "media",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2026-12-17T03:04:02.511Z",
+   "checked": true
+  },
+  {
    "id": "69595733d577",
    "title": "Gemini peut faire des tâches à ta place sur ton Mac, sans abonnement",
    "theme": "assistants",
@@ -625,9 +1284,15 @@
      "url": "https://9to5google.com/2026/12/15/gemini-mac-messages-mail/",
      "type": "media",
      "origin": "rss"
+    },
+    {
+     "name": "Siècle Digital",
+     "url": "https://siecledigital.fr/2026/12/16/gemini-franchit-un-nouveau-cap-et-devient-un-veritable-assistant-personnel-capable-dagir-en-toute-autonomie/",
+     "type": "media",
+     "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-16T23:07:44.347Z",
+   "updatedAt": "2026-12-17T03:01:51.293Z",
    "checked": true
   },
   {
@@ -843,6 +1508,102 @@
    "checked": true
   },
   {
+   "id": "e04ac360ed23",
+   "title": "Gemini Decision 2 : un modèle qui répond à tes questions sur texte, image, audio et vidéo",
+   "theme": "assistants",
+   "ais": [
+    "gemini"
+   ],
+   "status": "disponible",
+   "importance": 1,
+   "summary": {
+    "quoi": "Gemini Decision 2 est un nouveau modèle de Google conçu pour juger un contenu, pas pour l'écrire. Tu lui donnes un texte, une image, un audio, une vidéo ou un PDF avec une liste de questions (oui/non, choix multiple, note sur une échelle), et il renvoie directement un score de probabilité pour chaque réponse. Google indique qu'il peut poser des centaines de questions sur une même entrée en quelques millisecondes.",
+    "change": "Pour toi, particulier, ça ne change rien directement : le texte décrit un outil pour développeurs et entreprises, et aucune application grand public n'est annoncée. Google annonce qu'il est plus rapide que Gemini Decision 1, avec une précision améliorée, et au même prix (0,10 $ par million de tokens en entrée, 0 $ en sortie). Si un jour une application que tu utilises s'appuie dessus, elle pourrait trier des documents ou des messages plus vite.",
+    "dispo": "Accès pour les développeurs via Google AI Studio et l'API Gemini, avec un palier sans frais pour tester (prototypage). Version en aperçu public pour les entreprises avec Gemini for business sur Google Cloud. Plateformes (iPhone, Android, web) : Non précisé. Pays : Non précisé.",
+    "essayer": "Crée une clé API dans Google AI Studio, puis teste tes questions dans le Decisions API Playground (le texte ne précise pas le chemin exact dans le menu)."
+   },
+   "date": "2026-12-15T09:55:26.000Z",
+   "addedAt": "2026-12-17T03:02:13.730Z",
+   "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini-decision-2__key-artlocku.max-600x600.format-webp.webp",
+   "video": null,
+   "sources": [
+    {
+     "name": "Google – Gemini",
+     "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
+     "type": "officiel",
+     "origin": "rss"
+    },
+    {
+     "name": "Google DeepMind",
+     "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+     "type": "officiel",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2026-12-17T03:02:13.730Z",
+   "checked": true
+  },
+  {
+   "id": "1c1029e3ac6a",
+   "title": "Hugging Face présente Diffusers.js : images, vidéos et musique dans ton navigateur",
+   "theme": "images",
+   "ais": [
+    "autre"
+   ],
+   "status": "disponible",
+   "importance": 1,
+   "summary": {
+    "quoi": "Hugging Face, une plateforme qui partage des modèles d'IA, présente Diffusers.js. D'après le titre de l'annonce, cette bibliothèque (un ensemble d'outils de programmation) permet de générer des images, des vidéos et de la musique directement dans le navigateur, sur ton propre appareil. Le texte fourni ne donne pas plus de détails sur le fonctionnement.",
+    "change": "Le texte fourni ne précise ni les limites, ni la qualité des créations, ni le temps de génération, ni le prix. Ce type d'outil s'adresse surtout aux développeurs qui veulent intégrer la création de contenu dans leur site ou leur application, donc tu n'en profiteras pas directement sans passer par une appli ou un site qui l'utilise.",
+    "dispo": "Non précisé. Le texte ne dit ni l'offre, ni les plateformes, ni les pays concernés.",
+    "essayer": "Non précisé."
+   },
+   "date": "2026-12-15T00:00:00.000Z",
+   "addedAt": "2026-12-17T03:02:23.084Z",
+   "image": "https://huggingface.co/blog/assets/diffusersjs/thumbnail.png",
+   "video": null,
+   "sources": [
+    {
+     "name": "Hugging Face – Blog",
+     "url": "https://huggingface.co/blog/diffusersjs",
+     "type": "officiel",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2026-12-17T03:02:23.084Z",
+   "checked": true
+  },
+  {
+   "id": "a914997cff1f",
+   "title": "Phonon : trois modèles de synthèse vocale open source, de 12 à 22 Mo",
+   "theme": "voix",
+   "ais": [
+    "autre"
+   ],
+   "status": "disponible",
+   "importance": 1,
+   "summary": {
+    "quoi": "Hugging Face, la plateforme qui héberge des modèles d'IA, annonce la publication en libre accès de trois modèles de synthèse vocale (text-to-speech), c'est-à-dire des modèles qui transforment un texte écrit en voix parlée. Leur taille est indiquée entre 12 et 22 Mo (mégaoctets), ce qui est très léger pour ce type de modèle. Le texte source ne précise pas les langues, la qualité sonore ni les usages prévus.",
+    "change": "Pour toi, cela ne change rien d'immédiat : ces modèles s'adressent surtout à des personnes qui veulent les installer et les utiliser elles-mêmes. Être « open source » veut dire que le code et les modèles sont publics, mais la licence d'utilisation n'est pas précisée dans la source. Non précisé : la qualité de la voix, les langues disponibles et les usages concrets au quotidien.",
+    "dispo": "Modèles publiés en libre accès (open source) ; offre, plateformes et pays non précisés dans la source.",
+    "essayer": "Non précisé"
+   },
+   "date": "2026-12-15T00:00:00.000Z",
+   "addedAt": "2026-12-17T03:02:34.410Z",
+   "image": "https://huggingface.co/blog/assets/phonon-small/thumbnail.png",
+   "video": null,
+   "sources": [
+    {
+     "name": "Hugging Face – Blog",
+     "url": "https://huggingface.co/blog/phonon-small",
+     "type": "officiel",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2026-12-17T03:02:34.410Z",
+   "checked": true
+  },
+  {
    "id": "596894ac2d3e",
    "title": "ChatGPT s'invite dans « NORAD Tracks Santa » avec 3 activités de Noël en famille",
    "theme": "assistants",
@@ -966,9 +1727,15 @@
      "url": "https://9to5mac.com/2026/12/14/claude-custom-iphone-home-screen-widgets/",
      "type": "media",
      "origin": "rss"
+    },
+    {
+     "name": "Frandroid",
+     "url": "https://www.frandroid.com/culture-tech/intelligence-artificielle/3368007_jai-cree-trois-widgets-android-sur-mesure-avec-claude-en-45-minutes-ce-qui-marche-et-ce-qui-coince",
+     "type": "media",
+     "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-16T23:08:11.857Z",
+   "updatedAt": "2026-12-17T03:01:51.293Z",
    "checked": true
   },
   {
