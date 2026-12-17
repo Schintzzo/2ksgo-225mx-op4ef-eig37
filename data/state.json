@@ -217,17 +217,32 @@
   "https://wired.com/story/these-couples-therapists-are-embracing-ai-to-help-resolve-relationship-conflicts": "2026-12-17T10:34:01.649Z",
   "https://the-decoder.com/meta-launches-muse-video-2-and-muse-image-2-ai-models": "2026-12-17T10:34:01.649Z",
   "https://presse-citron.net/revolut-metal-combien-pourriez-vous-economiser-en-regroupant-vos-abonnements": "2026-12-17T10:34:01.649Z",
-  "https://01net.com/actualites/gpt-6-3-astra-devine-code-pin-smartphone-sans-voir-ecran.html": "2026-12-17T10:34:01.649Z"
+  "https://01net.com/actualites/gpt-6-3-astra-devine-code-pin-smartphone-sans-voir-ecran.html": "2026-12-17T10:34:01.649Z",
+  "https://blog.google/innovation-and-ai/technology/ai/ai-creativity-artists-lessons-2026": "2026-12-17T14:39:12.915Z",
+  "https://techcrunch.com/2026/12/17/lutnick-testifies-on-megaspeed-delay-as-senators-ask-who-knew-what-and-when": "2026-12-17T14:39:12.915Z",
+  "https://blogdumoderateur.com/canva-dream-lab-genere-desormais-videos-audio-15-modeles-ia": "2026-12-17T14:39:12.915Z",
+  "https://theverge.com/report/1057810/ai-agents-liability-banking-shopping-law": "2026-12-17T14:39:12.915Z",
+  "https://engadget.com/2348841/apple-new-products-services-2027": "2026-12-17T14:39:12.915Z",
+  "https://frandroid.com/marques/google/3368899_musique-bruitages-et-jusqua-dix-voix-gemini-notebook-passe-au-podcast-immersif": "2026-12-17T14:39:12.915Z",
+  "https://the-decoder.com/gpt-6-3-astra-helps-a-tsinghua-researcher-build-a-theoretical-attack-on-widely-used-web-and-bitcoin-encryption": "2026-12-17T14:39:12.915Z",
+  "https://androidauthority.com/one-ui-9-5-beta-3-ai-agent-live-updates-apk-teardown-3695857": "2026-12-17T14:39:12.915Z",
+  "https://testingcatalog.com/openai-works-on-new-social-features-for-chatgpt-profiles": "2026-12-17T14:39:12.915Z",
+  "https://the-decoder.com/openais-dynamic-weird-machine-programming-lets-ai-adapt-cyberattacks-in-real-time": "2026-12-17T14:39:12.915Z",
+  "https://the-decoder.com/google-releases-gemini-live-1-and-gemini-live-duplex-1-for-voice-and-video-conversations": "2026-12-17T14:39:12.915Z",
+  "https://wired.com/story/meet-the-nigerian-creators-posting-fake-celebrity-ai-gossip-for-rage-clicks": "2026-12-17T14:39:12.915Z",
+  "https://korben.info/gpt-6-3-astra-devine-votre-code-de-telephone-sans-voir-lecran.html?amp%3Butm_medium=feed&amp%3Butm_campaign=flux-principal": "2026-12-17T14:39:12.915Z",
+  "https://the-decoder.com/google-pays-1-billion-and-finally-lets-schools-opt-out-of-ai-search-after-ftc-privacy-settlement": "2026-12-17T14:39:12.915Z",
+  "https://presse-citron.net/google-gemini-titanium-ia-empecher-cyberattaques": "2026-12-17T14:39:12.915Z"
  },
  "lastSearchAt": "2026-12-17T10:33:41.043Z",
  "usageWeeks": {
   "2026-S51": {
-   "runs": 6,
-   "calls": 70,
-   "input": 1782270,
-   "output": 227582,
+   "runs": 7,
+   "calls": 73,
+   "input": 1809447,
+   "output": 231455,
    "searches": 48,
-   "costEquivUsd": 1.341
+   "costEquivUsd": 1.421
   }
  },
  "usageDays": {
@@ -240,13 +255,13 @@
    "costEquivUsd": 0.441
   },
   "2026-12-17": {
-   "runs": 5,
-   "calls": 45,
-   "input": 916690,
-   "output": 113898,
+   "runs": 6,
+   "calls": 48,
+   "input": 943867,
+   "output": 117771,
    "searches": 25,
-   "costEquivUsd": 0.9
+   "costEquivUsd": 0.98
   }
  },
- "lastSlot": "2026-12-17T12"
+ "lastSlot": "2026-12-17T16"
 }

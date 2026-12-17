@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-17T10:34:03.444Z",
+ "generatedAt": "2026-12-17T14:39:14.943Z",
  "themes": [
   {
    "id": "assistants",
@@ -395,7 +395,7 @@
    "name": "01net",
    "ok": true,
    "items": 30,
-   "kept": 2
+   "kept": 1
   },
   {
    "name": "9to5Google",
@@ -413,7 +413,7 @@
    "name": "Android Authority",
    "ok": true,
    "items": 80,
-   "kept": 13
+   "kept": 12
   },
   {
    "name": "Ars Technica",
@@ -425,7 +425,7 @@
    "name": "BDM (Blog du Modérateur)",
    "ok": true,
    "items": 30,
-   "kept": 4
+   "kept": 5
   },
   {
    "name": "Engadget – IA",
@@ -437,19 +437,19 @@
    "name": "Frandroid",
    "ok": true,
    "items": 15,
-   "kept": 0
+   "kept": 1
   },
   {
    "name": "Google – Blog IA",
    "ok": true,
    "items": 20,
-   "kept": 5
+   "kept": 6
   },
   {
    "name": "Google – Gemini",
    "ok": true,
    "items": 20,
-   "kept": 8
+   "kept": 9
   },
   {
    "name": "Google DeepMind",
@@ -466,14 +466,14 @@
   {
    "name": "Korben",
    "ok": true,
-   "items": 47,
-   "kept": 4
+   "items": 49,
+   "kept": 5
   },
   {
    "name": "Les Numériques",
    "ok": true,
    "items": 40,
-   "kept": 2
+   "kept": 1
   },
   {
    "name": "MacRumors",
@@ -491,7 +491,7 @@
    "name": "OpenAI",
    "ok": true,
    "items": 1473,
-   "kept": 11
+   "kept": 10
   },
   {
    "name": "Presse-citron",
@@ -503,7 +503,7 @@
    "name": "Siècle Digital",
    "ok": true,
    "items": 20,
-   "kept": 8
+   "kept": 6
   },
   {
    "name": "Simon Willison",
@@ -539,29 +539,29 @@
    "name": "Wired – IA",
    "ok": true,
    "items": 10,
-   "kept": 9
+   "kept": 7
   }
  ],
  "lastSearchAt": "2026-12-17T10:33:41.043Z",
  "usageThisWeek": {
   "week": "2026-S51",
-  "runs": 6,
-  "calls": 70,
-  "input": 1782270,
-  "output": 227582,
+  "runs": 7,
+  "calls": 73,
+  "input": 1809447,
+  "output": 231455,
   "searches": 48,
-  "costEquivUsd": 1.341,
+  "costEquivUsd": 1.421,
   "capUsd": 12
  },
  "usage": {
   "weeks": {
    "2026-S51": {
-    "runs": 6,
-    "calls": 70,
-    "input": 1782270,
-    "output": 227582,
+    "runs": 7,
+    "calls": 73,
+    "input": 1809447,
+    "output": 231455,
     "searches": 48,
-    "costEquivUsd": 1.341
+    "costEquivUsd": 1.421
    }
   },
   "days": {
@@ -574,12 +574,12 @@
     "costEquivUsd": 0.441
    },
    "2026-12-17": {
-    "runs": 5,
-    "calls": 45,
-    "input": 916690,
-    "output": 113898,
+    "runs": 6,
+    "calls": 48,
+    "input": 943867,
+    "output": 117771,
     "searches": 25,
-    "costEquivUsd": 0.9
+    "costEquivUsd": 0.98
    }
   },
   "capUsd": 12
@@ -605,6 +605,48 @@
   ]
  },
  "stories": [
+  {
+   "id": "930332d7308c",
+   "title": "Canva Dream Lab crée maintenant des vidéos et de l'audio, avec plus de 15 modèles d'IA",
+   "theme": "video",
+   "ais": [
+    "canva",
+    "seedance",
+    "kling",
+    "gptimage",
+    "seedream",
+    "ideogram",
+    "krea",
+    "leonardo",
+    "elevenmusic"
+   ],
+   "status": "disponible",
+   "importance": 2,
+   "summary": {
+    "quoi": "Dream Lab, l'outil de création de Canva, qui ne faisait que des images, peut maintenant aussi générer des vidéos à partir d'un texte ou d'une image, ainsi que de la musique et des effets sonores. Tu règles la durée, la résolution et le format, et les options changent selon le modèle choisi. Un seul sélecteur regroupe plus de 15 modèles d'IA, venus de Canva et d'autres éditeurs comme ByteDance, Kling, OpenAI ou ElevenLabs.",
+    "change": "Avant, Dream Lab ne servait qu'aux images. Tu peux maintenant lancer un même texte sur plusieurs modèles pour comparer les résultats côte à côte, et ajouter jusqu'à 16 images de référence pour garder un style cohérent. Un résultat s'ouvre en un clic dans l'éditeur Canva pour le monter ou appliquer ton kit de marque, ce qui évite de passer par un autre logiciel. Chaque création consomme le quota IA de ton compte, et son coût varie selon le modèle, la durée et la qualité.",
+    "dispo": "Comptes Canva Free (gratuit), Pro et Business. Accès par le web (canva.com/dream-lab ou menu « Plus » de Canva). Applications iPhone et Android : Non précisé. Pays : Non précisé.",
+    "essayer": "Ouvre canva.com/dream-lab ou le menu « Plus » de Canva, puis choisis un modèle dans le sélecteur."
+   },
+   "date": "2026-12-17T14:28:34.000Z",
+   "addedAt": "2026-12-17T14:39:12.915Z",
+   "image": "https://f.hellowork.com/blogdumoderateur/2026/12/Canva-Dream-Lab-2026-294x172.jpg",
+   "video": {
+    "type": "youtube",
+    "id": "_ef7EFUN0x8",
+    "url": "https://www.youtube.com/watch?v=_ef7EFUN0x8"
+   },
+   "sources": [
+    {
+     "name": "BDM (Blog du Modérateur)",
+     "url": "https://www.blogdumoderateur.com/canva-dream-lab-genere-desormais-videos-audio-15-modeles-ia/",
+     "type": "media",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2026-12-17T14:39:12.915Z",
+   "checked": true
+  },
   {
    "id": "46531074dd33",
    "title": "Gemini peut maintenant s'ouvrir directement sur son agent",
@@ -937,9 +979,15 @@
      "url": "https://www.testingcatalog.com/google-releases-gemini-live-duplex-1-and-gemini-live-1/",
      "type": "media",
      "origin": "rss"
+    },
+    {
+     "name": "The Decoder",
+     "url": "https://the-decoder.com/google-releases-gemini-live-1-and-gemini-live-duplex-1-for-voice-and-video-conversations/",
+     "type": "media",
+     "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-17T03:01:51.293Z",
+   "updatedAt": "2026-12-17T14:39:02.361Z",
    "checked": true
   },
   {
@@ -1027,9 +1075,15 @@
      "url": "https://www.testingcatalog.com/google-prepares-immersive-audio-overviews-on-gemini-notebook/",
      "type": "media",
      "origin": "rss"
+    },
+    {
+     "name": "Frandroid",
+     "url": "https://www.frandroid.com/marques/google/3368899_musique-bruitages-et-jusqua-dix-voix-gemini-notebook-passe-au-podcast-immersif",
+     "type": "media",
+     "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-17T03:42:38.951Z",
+   "updatedAt": "2026-12-17T14:39:02.361Z",
    "checked": true
   },
   {
@@ -1104,9 +1158,15 @@
      "url": "https://techcrunch.com/2026/12/16/google-will-let-schools-switch-off-ai-in-search-after-1b-ftc-settlement/",
      "type": "media",
      "origin": "rss"
+    },
+    {
+     "name": "The Decoder",
+     "url": "https://the-decoder.com/google-pays-1-billion-and-finally-lets-schools-opt-out-of-ai-search-after-ftc-privacy-settlement/",
+     "type": "media",
+     "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-17T03:03:19.938Z",
+   "updatedAt": "2026-12-17T14:39:02.361Z",
    "checked": true
   },
   {
@@ -1343,9 +1403,15 @@
      "url": "https://www.01net.com/actualites/gpt-6-3-astra-devine-code-pin-smartphone-sans-voir-ecran.html",
      "type": "media",
      "origin": "rss"
+    },
+    {
+     "name": "Korben",
+     "url": "https://korben.info/gpt-6-3-astra-devine-votre-code-de-telephone-sans-voir-lecran.html?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=flux-principal",
+     "type": "media",
+     "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-17T10:33:47.699Z",
+   "updatedAt": "2026-12-17T14:39:02.361Z",
    "checked": true
   },
   {
