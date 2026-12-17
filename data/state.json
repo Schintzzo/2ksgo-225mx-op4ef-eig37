@@ -232,17 +232,23 @@
   "https://wired.com/story/meet-the-nigerian-creators-posting-fake-celebrity-ai-gossip-for-rage-clicks": "2026-12-17T14:39:12.915Z",
   "https://korben.info/gpt-6-3-astra-devine-votre-code-de-telephone-sans-voir-lecran.html?amp%3Butm_medium=feed&amp%3Butm_campaign=flux-principal": "2026-12-17T14:39:12.915Z",
   "https://the-decoder.com/google-pays-1-billion-and-finally-lets-schools-opt-out-of-ai-search-after-ftc-privacy-settlement": "2026-12-17T14:39:12.915Z",
-  "https://presse-citron.net/google-gemini-titanium-ia-empecher-cyberattaques": "2026-12-17T14:39:12.915Z"
+  "https://presse-citron.net/google-gemini-titanium-ia-empecher-cyberattaques": "2026-12-17T14:39:12.915Z",
+  "https://huggingface.co/blog/smolswarm": "2026-12-17T15:30:53.745Z",
+  "https://9to5mac.com/2026/12/17/ios-27-3-adds-new-apple-photos-feature-thats-an-instant-favorite": "2026-12-17T15:30:53.745Z",
+  "https://techcrunch.com/2026/12/17/frontier-labs-arent-opening-up-ai-chatbots-for-user-safety-testing": "2026-12-17T15:30:53.745Z",
+  "https://the-decoder.com/ai-models-uncover-earliest-known-shakespeare-court-document-from-1593-in-digitized-legal-records": "2026-12-17T15:30:53.745Z",
+  "https://the-decoder.com/physical-intelligence-reveals-new-robotic-model-%cf%801-hitting-a-nearly-seven-minute-task-horizon": "2026-12-17T15:30:53.745Z",
+  "https://theverge.com/podcast/1057751/signal-meredith-whittaker-privacy-ai-cybersecurity-post-quantum-encryption": "2026-12-17T15:30:53.745Z"
  },
  "lastSearchAt": "2026-12-17T10:33:41.043Z",
  "usageWeeks": {
   "2026-S51": {
-   "runs": 7,
-   "calls": 73,
-   "input": 1809447,
-   "output": 231455,
+   "runs": 8,
+   "calls": 76,
+   "input": 1832064,
+   "output": 233776,
    "searches": 48,
-   "costEquivUsd": 1.421
+   "costEquivUsd": 1.475
   }
  },
  "usageDays": {
@@ -255,13 +261,13 @@
    "costEquivUsd": 0.441
   },
   "2026-12-17": {
-   "runs": 6,
-   "calls": 48,
-   "input": 943867,
-   "output": 117771,
+   "runs": 7,
+   "calls": 51,
+   "input": 966484,
+   "output": 120092,
    "searches": 25,
-   "costEquivUsd": 0.98
+   "costEquivUsd": 1.034
   }
  },
- "lastSlot": "2026-12-17T16"
+ "lastSlot": "2026-12-17T17"
 }

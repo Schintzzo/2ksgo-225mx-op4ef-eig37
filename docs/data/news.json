@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-17T14:39:14.943Z",
+ "generatedAt": "2026-12-17T15:30:56.087Z",
  "themes": [
   {
    "id": "assistants",
@@ -413,7 +413,7 @@
    "name": "Android Authority",
    "ok": true,
    "items": 80,
-   "kept": 12
+   "kept": 11
   },
   {
    "name": "Ars Technica",
@@ -460,8 +460,8 @@
   {
    "name": "Hugging Face – Blog",
    "ok": true,
-   "items": 941,
-   "kept": 7
+   "items": 942,
+   "kept": 8
   },
   {
    "name": "Korben",
@@ -503,7 +503,7 @@
    "name": "Siècle Digital",
    "ok": true,
    "items": 20,
-   "kept": 6
+   "kept": 5
   },
   {
    "name": "Simon Willison",
@@ -545,23 +545,23 @@
  "lastSearchAt": "2026-12-17T10:33:41.043Z",
  "usageThisWeek": {
   "week": "2026-S51",
-  "runs": 7,
-  "calls": 73,
-  "input": 1809447,
-  "output": 231455,
+  "runs": 8,
+  "calls": 76,
+  "input": 1832064,
+  "output": 233776,
   "searches": 48,
-  "costEquivUsd": 1.421,
+  "costEquivUsd": 1.475,
   "capUsd": 12
  },
  "usage": {
   "weeks": {
    "2026-S51": {
-    "runs": 7,
-    "calls": 73,
-    "input": 1809447,
-    "output": 231455,
+    "runs": 8,
+    "calls": 76,
+    "input": 1832064,
+    "output": 233776,
     "searches": 48,
-    "costEquivUsd": 1.421
+    "costEquivUsd": 1.475
    }
   },
   "days": {
@@ -574,12 +574,12 @@
     "costEquivUsd": 0.441
    },
    "2026-12-17": {
-    "runs": 6,
-    "calls": 48,
-    "input": 943867,
-    "output": 117771,
+    "runs": 7,
+    "calls": 51,
+    "input": 966484,
+    "output": 120092,
     "searches": 25,
-    "costEquivUsd": 0.98
+    "costEquivUsd": 1.034
    }
   },
   "capUsd": 12
@@ -605,6 +605,36 @@
   ]
  },
  "stories": [
+  {
+   "id": "f57d17109476",
+   "title": "iOS 27.3 ajoute une nouvelle fonction à Apple Photos",
+   "theme": "quotidien",
+   "ais": [
+    "photosai"
+   ],
+   "status": "disponible",
+   "importance": 1,
+   "summary": {
+    "quoi": "Le titre de l'article indique qu'Apple a ajouté une nouvelle fonction à l'application Photos dans la mise à jour iOS 27.3. iOS est le système qui fait tourner les iPhone. Le texte fourni ne décrit pas ce que fait concrètement cette fonction.",
+    "change": "Non précisé : le texte ne dit pas ce que la fonction apporte de plus par rapport à avant. Pour savoir si elle peut t'être utile au quotidien, il faudra lire l'article complet ou les notes de mise à jour d'Apple.",
+    "dispo": "Plateforme : iPhone (iOS 27.3). Offre et pays : Non précisé.",
+    "essayer": "Non précisé"
+   },
+   "date": "2026-12-17T15:21:38.000Z",
+   "addedAt": "2026-12-17T15:30:53.745Z",
+   "image": "https://9to5mac.com/wp-content/uploads/sites/6/2026/08/apple-photos-app-icon-ios-27-colors.jpg?quality=82&strip=all&w=1600",
+   "video": null,
+   "sources": [
+    {
+     "name": "9to5Mac",
+     "url": "https://9to5mac.com/2026/12/17/ios-27-3-adds-new-apple-photos-feature-thats-an-instant-favorite/",
+     "type": "media",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2026-12-17T15:30:53.745Z",
+   "checked": true
+  },
   {
    "id": "930332d7308c",
    "title": "Canva Dream Lab crée maintenant des vidéos et de l'audio, avec plus de 15 modèles d'IA",
