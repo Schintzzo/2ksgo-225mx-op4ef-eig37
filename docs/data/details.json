@@ -1,1 +1,23 @@
-{}
+{
+ "0bac878ef342": [
+  {
+   "rid": "mxrtrdasgut21",
+   "topics": [
+    "Comparer avec les autres IA"
+   ],
+   "question": "Compare le rendu avec d'autrezs IA et dis moi si elle a des qualités ou bien elle est moins bonne que les autres IA",
+   "at": "2026-12-17T17:20:25.759Z",
+   "answer": "Je n'ai trouvé aucun test ni comparatif de rendu. Elyx vient juste de sortir de bêta, donc je ne peux pas dire si elle est meilleure ou moins bonne que les autres IA.\n\nElyx n'est pas un générateur d'images comme Midjourney ou DALL·E. C'est un outil de design où tu sélectionnes un élément, tu appuies sur Commande-J et tu décris la modification voulue. L'IA qui fait le travail est celle de ton abonnement ChatGPT ou Claude. Le rendu dépend donc surtout de ce modèle, pas d'Elyx.\n\nSes points forts, d'après l'article: les designs sont enregistrés dans un fichier texte .elyx, que tu peux versionner avec Git. Des plugins gratuits permettent aussi à Claude Code et à Codex de lire et de modifier ton design. L'éditeur affirme que ça marche avec n'importe quel agent, sans verrouillage. C'est son propre discours, pas une preuve.\n\nSes limites: la version gratuite n'utilise qu'un seul agent à la fois. Tu paies quand même ton abonnement IA. Sur Mac, il faut une puce Apple silicon et macOS Tahoe 26 ou plus récent. L'article indique aussi des versions Windows et Linux, alors que ta news disait Mac uniquement.\n\nEn résumé, Elyx vise surtout les designers qui travaillent avec du code. Pour du visuel pur, attends des tests indépendants.",
+   "sources": [
+    {
+     "name": "9to5Mac",
+     "url": "https://9to5mac.com/2026/12/17/elyx-for-mac-sketch-creators/"
+    },
+    {
+     "name": "Tenet - Elyx design tool",
+     "url": "https://www.wearetenet.com/updates/elyx-design-tool-ai-era"
+    }
+   ]
+  }
+ ]
+}
