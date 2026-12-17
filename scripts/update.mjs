@@ -6,6 +6,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { fetchFeed } from "./lib/rss.mjs";
 import { fetchArticle, videoFromUrl } from "./lib/article.mjs";
+import { fetchPages } from "./lib/pages.mjs";
 import { canonicalUrl, hash, tokens, jaccard, escapeRegex, daysAgo, log } from "./lib/util.mjs";
 import { loadSettings } from "./schedule.mjs";
 import { runHours, searchHoursActive } from "../docs/schedule-core.js";
@@ -82,12 +83,18 @@ async function main() {
   );
   log(`RSS : ${rssItems.length} articles IA récents sur ${sources.rss.length} flux`);
 
+  // ---------- 1b. Pages officielles sans flux RSS (lecture directe, gratuite) ----------
+  const pages = await fetchPages(sources.pages ?? [], state, since);
+  const pageItems = pages.items.filter((it) => it.aiFocused || keywordRe.test(`${it.title} ${it.description}`));
+  for (const s of pages.status) feedStatus.push({ ...s, name: `${s.name} (page)` });
+  log(`Pages officielles : ${pageItems.length} nouveaux articles sur ${(sources.pages ?? []).length} pages${pages.status.filter((s) => !s.ok).map((s) => ` · ⚠️ ${s.name} : ${s.error}`).join("")}`);
+
   // ---------- 2. Recherche web autonome (comptes X, sites sans RSS) ----------
   const searchItems = [];
   const weekSoFar = state.usageWeeks?.[isoWeek(new Date())]?.costEquivUsd ?? 0;
   if (CFG.doSearch && weekSoFar >= CFG.weeklyCapUsd) log(`⏸️  Recherche web suspendue : repère hebdo atteint (${weekSoFar.toFixed(2)} / ${CFG.weeklyCapUsd} $)`);
   if (CFG.doSearch && weekSoFar < CFG.weeklyCapUsd) {
-    const groups = [["assistants"], ["images", "video"], ["musique", "voix", "quotidien"]];
+    const groups = [["assistants"], ["images", "video"], ["musique", "voix", "quotidien"], ["pro"]];
     const sinceSearch = state.lastSearchAt ? new Date(state.lastSearchAt) : daysAgo(2);
     let okCount = 0;
     for (const g of groups) {
@@ -132,7 +139,7 @@ async function main() {
 
   // ---------- 3a. Anti-doublons, étape 1 : URL déjà vue ----------
   const byUrl = new Map();
-  for (const it of [...rssItems, ...searchItems]) {
+  for (const it of [...rssItems, ...pageItems, ...searchItems]) {
     const key = canonicalUrl(it.url);
     if (knownUrls.has(key)) continue;
     const prev = byUrl.get(key);

@@ -46,6 +46,23 @@ export function videoFromUrl(url) {
   return null;
 }
 
+/** Date de publication indiquée dans la page (balises meta, <time>, JSON-LD), ou null. */
+export function pageDate(html) {
+  const cands = [
+    meta(html, "article:published_time"),
+    meta(html, "og:published_time"),
+    meta(html, "datePublished"),
+    meta(html, "date"),
+    html.match(/"datePublished"\s*:\s*"([^"]+)"/)?.[1],
+    html.match(/<time[^>]+datetime=["']([^"']+)["']/i)?.[1],
+  ];
+  for (const c of cands) {
+    const d = c ? new Date(c) : null;
+    if (d && !isNaN(d) && d.getFullYear() > 2015 && d <= new Date(Date.now() + 86400000)) return d.toISOString();
+  }
+  return null;
+}
+
 /** Télécharge un article et en extrait le texte principal, l'image et une éventuelle vidéo. */
 export async function fetchArticle(url) {
   const { text: html, finalUrl } = await fetchText(url, { accept: "text/html,*/*" });
@@ -61,6 +78,8 @@ export async function fetchArticle(url) {
   return {
     url: finalUrl,
     title: meta(html, "og:title"),
+    description: meta(html, "og:description") || meta(html, "description"),
+    date: pageDate(html),
     text,
     truncated,
     image: meta(html, "og:image") || meta(html, "twitter:image"),

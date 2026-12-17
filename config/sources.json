@@ -9,6 +9,13 @@
       "aiFocused": true
     },
     {
+      "name": "Claude (articles)",
+      "url": "https://claude.com/resources/articles/rss.xml",
+      "type": "officiel",
+      "lang": "en",
+      "aiFocused": true
+    },
+    {
       "name": "Google – Blog IA",
       "url": "https://blog.google/technology/ai/rss/",
       "type": "officiel",
@@ -175,6 +182,34 @@
       "type": "media",
       "lang": "fr",
       "aiFocused": false
+    },
+    {
+      "name": "Microsoft 365 Blog",
+      "url": "https://www.microsoft.com/en-us/microsoft-365/blog/feed/",
+      "type": "officiel",
+      "lang": "en",
+      "aiFocused": false
+    },
+    {
+      "name": "Google Workspace Updates",
+      "url": "https://workspaceupdates.googleblog.com/feeds/posts/default",
+      "type": "officiel",
+      "lang": "en",
+      "aiFocused": false
+    },
+    {
+      "name": "Google Workspace (blog)",
+      "url": "https://blog.google/products/workspace/rss/",
+      "type": "officiel",
+      "lang": "en",
+      "aiFocused": false
+    },
+    {
+      "name": "Le Monde du Chiffre / Compta Online",
+      "url": "https://www.compta-online.com/rss.xml",
+      "type": "media",
+      "lang": "fr",
+      "aiFocused": false
     }
   ],
   "search": {
@@ -206,7 +241,12 @@
       "notebooklm.google / blog.google (NotebookLM)",
       "perplexity.ai/hub/blog",
       "aboutamazon.com (Alexa+)",
-      "news.samsung.com (Galaxy AI)"
+      "news.samsung.com (Galaxy AI)",
+      "Microsoft 365 Copilot (techcommunity.microsoft.com, notes de version)",
+      "Google Workspace Updates",
+      "Pennylane, Dext, Sage, Cegid, QuickBooks, Xero (nouveautés IA)",
+      "Lefebvre Dalloz, Doctrine (IA juridique et fiscale)",
+      "Zapier / Make (agents)"
     ],
     "xAccounts": [
       "@OpenAI",
@@ -243,7 +283,57 @@
       "@Google",
       "@sundarpichai",
       "@demishassabis",
-      "@sama"
+      "@sama",
+      "@Microsoft365",
+      "@Copilot",
+      "@GoogleWorkspace",
+      "@ClaudeDevs"
     ]
-  }
+  },
+  "pages": [
+    {
+      "name": "Anthropic",
+      "url": "https://www.anthropic.com/news",
+      "match": "^/news/(?!announcements$|features$|policy$|product$|research$|societal-impacts$)[a-z0-9-]+/?$",
+      "lang": "en"
+    },
+    {
+      "name": "Mistral AI",
+      "url": "https://mistral.ai/news",
+      "match": "^/(fr/)?news/[a-z0-9-]+/?$",
+      "lang": "en"
+    },
+    {
+      "name": "xAI (Grok)",
+      "url": "https://x.ai/news",
+      "match": "^/news/[a-z0-9-]+/?$",
+      "lang": "en"
+    },
+    {
+      "name": "Meta AI",
+      "url": "https://ai.meta.com/blog/",
+      "match": "^/blog/[a-z0-9-]+/?$",
+      "lang": "en"
+    },
+    {
+      "name": "Perplexity",
+      "url": "https://www.perplexity.ai/hub/blog",
+      "match": "^/hub/blog/[a-z0-9-]+/?$",
+      "lang": "en"
+    },
+    {
+      "name": "ElevenLabs",
+      "url": "https://elevenlabs.io/blog",
+      "match": "^/blog/[a-z0-9-]+/?$",
+      "lang": "en"
+    },
+    {
+      "name": "Pennylane",
+      "url": "https://www.pennylane.com/fr/blog",
+      "match": "^/fr/(blog|fiches-pratiques)/[a-z0-9-]+/?$",
+      "lang": "fr",
+      "aiFocused": false,
+      "type": "officiel"
+    }
+  ]
 }

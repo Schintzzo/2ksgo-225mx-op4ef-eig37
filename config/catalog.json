@@ -141,6 +141,33 @@
             "lumo",
             "proton ai"
           ]
+        },
+        {
+          "id": "doubao",
+          "name": "Doubao",
+          "maker": "ByteDance",
+          "keywords": [
+            "doubao"
+          ]
+        },
+        {
+          "id": "glm",
+          "name": "GLM / Z.ai",
+          "maker": "Zhipu",
+          "keywords": [
+            "z.ai",
+            "zhipu",
+            "chatglm"
+          ]
+        },
+        {
+          "id": "poe",
+          "name": "Poe",
+          "maker": "Quora",
+          "keywords": [
+            "poe app",
+            "poe.com"
+          ]
         }
       ]
     },
@@ -643,6 +670,163 @@
           "keywords": [
             "google photos",
             "apple photos"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pro",
+      "label": "Travail",
+      "emoji": "💼",
+      "color": "#0ea5e9",
+      "ais": [
+        {
+          "id": "m365copilot",
+          "name": "Microsoft 365 Copilot",
+          "maker": "Microsoft",
+          "keywords": [
+            "microsoft 365 copilot",
+            "m365 copilot",
+            "copilot studio",
+            "copilot in excel",
+            "copilot dans excel",
+            "copilot in word",
+            "copilot in outlook",
+            "copilot in teams",
+            "copilot pour excel"
+          ]
+        },
+        {
+          "id": "workspacegemini",
+          "name": "Gemini pour Workspace",
+          "maker": "Google",
+          "keywords": [
+            "google workspace",
+            "gemini in gmail",
+            "gemini in sheets",
+            "gemini dans gmail",
+            "gemini enterprise",
+            "notebooklm enterprise"
+          ]
+        },
+        {
+          "id": "chatgptbiz",
+          "name": "ChatGPT Business / Enterprise",
+          "maker": "OpenAI",
+          "keywords": [
+            "chatgpt business",
+            "chatgpt enterprise",
+            "chatgpt team",
+            "chatgpt agent",
+            "company knowledge",
+            "chatgpt connectors"
+          ]
+        },
+        {
+          "id": "claudework",
+          "name": "Claude Team / Enterprise / Cowork",
+          "maker": "Anthropic",
+          "keywords": [
+            "claude team",
+            "claude enterprise",
+            "claude cowork",
+            "cowork",
+            "claude for excel",
+            "claude in excel",
+            "claude for financial services",
+            "claude skills"
+          ]
+        },
+        {
+          "id": "lechatpro",
+          "name": "Le Chat Pro / Entreprise",
+          "maker": "Mistral AI",
+          "keywords": [
+            "le chat pro",
+            "le chat enterprise",
+            "le chat entreprise",
+            "mistral agents",
+            "mistral ai studio"
+          ]
+        },
+        {
+          "id": "automation",
+          "name": "Zapier / Make",
+          "maker": "Divers",
+          "keywords": [
+            "zapier",
+            "make.com",
+            "zapier agents"
+          ]
+        },
+        {
+          "id": "pennylane",
+          "name": "Pennylane",
+          "maker": "Pennylane",
+          "keywords": [
+            "pennylane"
+          ]
+        },
+        {
+          "id": "dext",
+          "name": "Dext",
+          "maker": "Dext",
+          "keywords": [
+            "dext"
+          ]
+        },
+        {
+          "id": "sage",
+          "name": "Sage Copilot",
+          "maker": "Sage",
+          "keywords": [
+            "sage copilot",
+            "sage ai"
+          ]
+        },
+        {
+          "id": "cegid",
+          "name": "Cegid (Pulse, IA)",
+          "maker": "Cegid",
+          "keywords": [
+            "cegid"
+          ]
+        },
+        {
+          "id": "quickbooks",
+          "name": "QuickBooks / Xero",
+          "maker": "Intuit / Xero",
+          "keywords": [
+            "intuit assist",
+            "quickbooks",
+            "xero jax",
+            "xero ai"
+          ]
+        },
+        {
+          "id": "juridique",
+          "name": "Lefebvre Dalloz / Doctrine",
+          "maker": "Divers",
+          "keywords": [
+            "lefebvre dalloz",
+            "genia-l",
+            "doctrine.fr",
+            "doctrine ia",
+            "navis",
+            "harvey ai"
+          ]
+        },
+        {
+          "id": "bureau",
+          "name": "IA au bureau (Slack, Zoom, Notion, Acrobat…)",
+          "maker": "Divers",
+          "keywords": [
+            "slack ai",
+            "zoom ai companion",
+            "notion ai",
+            "notion agent",
+            "acrobat ai assistant",
+            "adobe acrobat ai"
           ]
         }
       ]
