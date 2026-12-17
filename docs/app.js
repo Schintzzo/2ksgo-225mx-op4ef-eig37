@@ -79,8 +79,9 @@ async function pullSync() {
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden" && NEWS.length) markSeen(); });
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden" && pushTimer) { clearTimeout(pushTimer); pushTimer = null; pushSync(); } });
 addEventListener("gh-connected", () => pullSync());
-// Appli laissée ouverte (ordinateur) : on récupère régulièrement ce qui a été lu ailleurs.
-setInterval(() => { if (document.visibilityState === "visible") pullSync(); }, 60e3);
+// Ordinateur : revenir sur la fenêtre de l'appli compte comme une ouverture (au plus une fois par minute).
+let lastFocusPull = 0;
+addEventListener("focus", () => { if (Date.now() - lastFocusPull > 60e3) { lastFocusPull = Date.now(); pullSync(); } });
 function refreshViews() { if (!DATA) return; renderNav(); render(false); if (document.body.classList.contains("open-reader")) fillReader(); }
 const state = { view: "feed", theme: "all", q: "", group: ls.get("group", "day"), ais: new Set(), statuses: new Set(), themes: new Set(), showOld: false };
 let SOURCES = ls.get("sourcesCache", null);
