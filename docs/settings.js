@@ -2,7 +2,7 @@
 // Les réglages sont enregistrés dans le dépôt GitHub (docs/data/settings.json) via l'API GitHub,
 // avec un jeton personnel gardé uniquement sur cet appareil. Le même accès sert à modifier
 // config/sources.json (onglet Sources) et à lancer une mise à jour.
-import { DEFAULT_SETTINGS, normalizeSettings, runHours, searchHoursActive, isQuiet } from "./schedule-core.js?v=5";
+import { DEFAULT_SETTINGS, normalizeSettings, runHours, searchHoursActive, isQuiet } from "./schedule-core.js?v=8";
 
 const $ = (id) => document.getElementById(id);
 const SETTINGS_PATH = "docs/data/settings.json";
@@ -48,7 +48,8 @@ export async function readJson(path) {
 /** Modifie un fichier JSON du dépôt : change(json) renvoie le nouveau contenu. Relit le fichier en cas de conflit. */
 export async function updateJson(path, change, message) {
   for (let attempt = 0; attempt < 2; attempt++) {
-    const { json, sha } = await readJson(path);
+    let json = null, sha;
+    try { ({ json, sha } = await readJson(path)); } catch (e) { if (e.status !== 404) throw e; } // fichier pas encore créé
     const next = change(json);
     try {
       await gh(`/contents/${path}`, { method: "PUT", body: JSON.stringify({ message, content: b64encode(JSON.stringify(next, null, 2) + "\n"), sha }) });
@@ -265,6 +266,7 @@ export function initSettings({ getData, toast, onSaved }) {
       if (!r.permissions?.push) throw new Error("le jeton ne peut pas modifier ce dépôt");
       await gh(`/actions/workflows/${WORKFLOW}`);
       msg.className = "msg gh-ok"; msg.textContent = `✓ Connecté à ${r.full_name}`;
+      dispatchEvent(new Event("gh-connected"));
       renderGh();
       S = await loadSettings(); fillSettings();
     } catch (e) {

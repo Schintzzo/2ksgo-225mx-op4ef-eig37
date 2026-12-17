@@ -1,6 +1,6 @@
 // Veille IA : fil des news, lecture, favoris / lues, filtres, onglet Sources.
-import { initSettings, ls, gh, repo, connected, readJson, updateJson } from "./settings.js?v=5";
-import { normalizeSettings, runHours } from "./schedule-core.js?v=5";
+import { initSettings, ls, gh, repo, connected, readJson, updateJson } from "./settings.js?v=8";
+import { normalizeSettings, runHours } from "./schedule-core.js?v=8";
 
 const DATA_URL = "data/news.json";
 const SOURCES_PATH = "config/sources.json";
@@ -18,6 +18,46 @@ const FAV = new Set([...ls.get("fav", []), ...ls.get("favs", [])]); // « favs �
 const saveRead = () => ls.set("read", [...READ]);
 const saveFav = () => ls.set("fav", [...FAV]);
 saveFav();
+// ---------- Synchronisation des news lues / favoris entre appareils (via GitHub : data/reading.json) ----------
+// Chaque news a un état (« read », « fav » ou « feed ») et l'heure du dernier changement : le plus récent gagne.
+const SYNC_PATH = "data/reading.json";
+let RS = ls.get("readState", null);
+if (!RS) { RS = {}; READ.forEach((id) => (RS[id] = { s: "read", t: 1 })); FAV.forEach((id) => (RS[id] = { s: "fav", t: 1 })); ls.set("readState", RS); }
+const mergeRS = (a, b) => { const out = { ...a }; for (const [id, v] of Object.entries(b ?? {})) if (v && (!out[id] || v.t > out[id].t)) out[id] = v; return out; };
+// On oublie les changements de plus de 4 mois (les news ont disparu du fil depuis longtemps).
+const pruneRS = (m) => Object.fromEntries(Object.entries(m).filter(([, v]) => v.t === 1 || Date.now() - v.t < 120 * 864e5));
+function applyRS() {
+  READ.clear(); FAV.clear();
+  for (const [id, v] of Object.entries(RS)) { if (v.s === "read") READ.add(id); if (v.s === "fav") FAV.add(id); }
+  saveRead(); saveFav();
+}
+function mark(id, s) { RS[id] = { s, t: Date.now() }; ls.set("readState", RS); schedulePush(); }
+let pushTimer = null;
+function schedulePush() { clearTimeout(pushTimer); if (connected()) pushTimer = setTimeout(pushSync, 2500); }
+async function pushSync() {
+  if (!connected()) return;
+  try {
+    const next = await updateJson(SYNC_PATH, (remote) => ({ items: pruneRS(mergeRS(remote?.items ?? {}, RS)) }), "Lecture : news lues et favoris synchronisés");
+    const before = JSON.stringify(RS);
+    RS = mergeRS(RS, next.items); ls.set("readState", RS);
+    if (JSON.stringify(RS) !== before) { applyRS(); refreshViews(); }
+  } catch { /* nouvel essai au prochain changement ou au prochain retour sur l'appli */ }
+}
+async function pullSync() {
+  if (!connected()) return;
+  try {
+    const { json } = await readJson(SYNC_PATH);
+    const remote = json?.items ?? {};
+    const before = JSON.stringify(RS);
+    RS = mergeRS(RS, remote); ls.set("readState", RS);
+    if (JSON.stringify(RS) !== before) { applyRS(); refreshViews(); }
+    if (Object.entries(RS).some(([id, v]) => !remote[id] || remote[id].t < v.t)) schedulePush(); // des changements d'ici pas encore envoyés
+  } catch (e) { if (e.status === 404) schedulePush(); }
+}
+// Avant de quitter l'appli, on envoie tout de suite les changements en attente.
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden" && pushTimer) { clearTimeout(pushTimer); pushTimer = null; pushSync(); } });
+addEventListener("gh-connected", () => pullSync());
+function refreshViews() { if (!DATA) return; renderNav(); render(false); if (document.body.classList.contains("open-reader")) fillReader(); }
 const state = { view: "feed", theme: "all", q: "", group: ls.get("group", "day"), ais: new Set(), statuses: new Set(), showOld: false };
 let SOURCES = ls.get("sourcesCache", null);
 let shown = [], rList = [], rPos = -1;
@@ -139,13 +179,13 @@ function moveNews(s, to, card) {
   READ.delete(s.id); FAV.delete(s.id);
   if (to === "read") READ.add(s.id);
   if (to === "fav") FAV.add(s.id);
-  saveRead(); saveFav();
+  saveRead(); saveFav(); mark(s.id, to);
   const done = () => { renderNav(); render(false); if (document.body.classList.contains("open-reader")) fillReader(); };
   if (card) { card.classList.add("leaving"); setTimeout(done, 250); } else done();
   const msg = { read: "Ajoutée aux news lues", fav: "Ajoutée aux favoris", feed: "Remise dans les news à lire" }[to];
   toast(msg, { label: "Annuler", fn: () => {
     READ.delete(s.id); FAV.delete(s.id); if (prev.r) READ.add(s.id); if (prev.f) FAV.add(s.id);
-    saveRead(); saveFav(); renderNav(); render(false); if (document.body.classList.contains("open-reader")) fillReader();
+    saveRead(); saveFav(); mark(s.id, prev.f ? "fav" : prev.r ? "read" : "feed"); renderNav(); render(false); if (document.body.classList.contains("open-reader")) fillReader();
   } });
 }
 
@@ -647,11 +687,12 @@ const settings = initSettings({
   toast,
   onSaved: (s) => { S = s; if (state.view === "sources") render(false); },
 });
-$("refresh").onclick = () => { load({ fresh: true, quiet: false }); loadSources(); };
+$("refresh").onclick = () => { load({ fresh: true, quiet: false }); loadSources(); pullSync(); };
 // Recharge à chaque retour sur l'appli (iPhone : appli rouverte depuis l'écran d'accueil)
-document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && DATA) { load({ fresh: true }); fetchDetails().then(schedulePoll); } });
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && DATA) { load({ fresh: true }); fetchDetails().then(schedulePoll); pullSync(); } });
 fetch(`data/settings.json?t=${Date.now()}`, { cache: "no-store" }).then((r) => r.json()).then((j) => { S = normalizeSettings(j); ls.set("settingsCache", S); if (state.view === "sources") render(false); }).catch(() => {});
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
 load({ fresh: true });
 loadSources();
 fetchDetails().then(schedulePoll);
+pullSync();
