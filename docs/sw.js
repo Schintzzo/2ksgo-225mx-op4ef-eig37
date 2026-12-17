@@ -1,6 +1,6 @@
 // Service worker : l'appli s'ouvre même hors ligne (dernières news gardées en cache).
-const CACHE = "veille-ia-v42";
-const SHELL = ["./", "index.html", "style.css?v=27", "app.js?v=34", "v2.css?v=4", "settings.js?v=14", "schedule-core.js?v=8", "manifest.webmanifest", "icons/logo2-64.png", "icons/logo2-192.png"];
+const CACHE = "veille-ia-v43";
+const SHELL = ["./", "index.html", "style.css?v=27", "app.js?v=35", "v2.css?v=4", "settings.js?v=14", "schedule-core.js?v=8", "manifest.webmanifest", "icons/logo3-64.png", "icons/logo3-192.png"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -34,7 +34,7 @@ self.addEventListener("push", (e) => {
   let d = {};
   try { d = e.data ? e.data.json() : {}; } catch { d = { body: e.data?.text() }; }
   e.waitUntil(self.registration.showNotification(d.title || "Veille IA", {
-    body: d.body || "", tag: d.tag, icon: "icons/logo2-192.png", badge: "icons/logo2-192.png", data: { url: d.url || "./" },
+    body: d.body || "", tag: d.tag, icon: "icons/logo3-192.png", badge: "icons/logo3-192.png", data: { url: d.url || "./" },
   }));
 });
 self.addEventListener("notificationclick", (e) => {

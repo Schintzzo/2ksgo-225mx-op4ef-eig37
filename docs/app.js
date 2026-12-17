@@ -64,12 +64,19 @@ async function pushSync() {
   }
 }
 const pending = (remote) => Object.entries(RS).some(([id, v]) => !remote[id] || remote[id].t < v.t);
+// Lecture de l'état partagé : par l'API GitHub si l'appareil est connecté, sinon (ou si l'API refuse, par ex. trop
+// de requêtes depuis le même réseau mobile) par le lien direct du fichier, qui n'a pas de limite.
+async function readReading() {
+  if (connected()) try { return (await readJson(SYNC_PATH)).json; } catch (e) { if (e.status === 404) throw e; }
+  const res = await fetch(`https://raw.githubusercontent.com/${repo()}/main/${SYNC_PATH}?t=${Date.now()}`, { cache: "no-store" });
+  if (!res.ok) throw Object.assign(new Error(`erreur ${res.status}`), { status: res.status });
+  return res.json();
+}
 async function pullSync() {
   // Le dépôt est public : même sans connexion GitHub, l'appareil récupère ce qui a été lu ailleurs (seul l'envoi a besoin du jeton).
   if (!repo()) return;
   try {
-    const { json } = await readJson(SYNC_PATH);
-    const remote = json?.items ?? {};
+    const remote = (await readReading())?.items ?? {};
     const before = JSON.stringify(RS);
     RS = mergeRS(RS, remote); ls.set("readState", RS);
     if (JSON.stringify(RS) !== before) { applyRS(); refreshViews(); }
@@ -82,7 +89,7 @@ document.addEventListener("visibilitychange", () => { if (document.visibilitySta
 addEventListener("gh-connected", () => pullSync());
 // Ordinateur : revenir sur la fenêtre de l'appli compte comme une ouverture (au plus une fois par minute).
 let lastFocusPull = 0;
-addEventListener("focus", () => { if (Date.now() - lastFocusPull > 60e3) { lastFocusPull = Date.now(); pullSync(); } });
+addEventListener("focus", () => { if (DATA && Date.now() - lastFocusPull > 60e3) { lastFocusPull = Date.now(); load({ fresh: true }); pullSync(); } });
 function refreshViews() { if (!DATA) return; renderNav(); render(false); if (document.body.classList.contains("open-reader")) fillReader(); }
 const state = { view: "feed", theme: "all", q: "", group: ls.get("group", "day"), ais: new Set(), statuses: new Set(), themes: new Set(), showOld: false };
 let SOURCES = ls.get("sourcesCache", null);
@@ -1221,7 +1228,7 @@ $("sNotif").onchange = async (e) => {
       const reg = await navigator.serviceWorker.ready;
       const sub = (await reg.pushManager.getSubscription()) || (await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: keyBytes(VAPID_PUBLIC) }));
       await saveSub(sub, true);
-      reg.showNotification("Notifications activées", { body: "Tu seras prévenu dès qu'il y a de nouvelles news.", icon: "icons/logo2-192.png", tag: "veille-test" });
+      reg.showNotification("Notifications activées", { body: "Tu seras prévenu dès qu'il y a de nouvelles news.", icon: "icons/logo3-192.png", tag: "veille-test" });
       toast("✓ Notifications activées");
     } else {
       const sub = await getSub();
