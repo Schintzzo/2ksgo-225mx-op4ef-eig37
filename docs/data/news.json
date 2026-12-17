@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-17T17:17:39.996Z",
+ "generatedAt": "2026-12-17T18:10:06.811Z",
  "themes": [
   {
    "id": "assistants",
@@ -437,7 +437,7 @@
    "name": "Frandroid",
    "ok": true,
    "items": 15,
-   "kept": 1
+   "kept": 2
   },
   {
    "name": "Google – Blog IA",
@@ -460,8 +460,8 @@
   {
    "name": "Hugging Face – Blog",
    "ok": true,
-   "items": 943,
-   "kept": 9
+   "items": 944,
+   "kept": 10
   },
   {
    "name": "Korben",
@@ -490,8 +490,8 @@
   {
    "name": "OpenAI",
    "ok": true,
-   "items": 1473,
-   "kept": 10
+   "items": 1474,
+   "kept": 9
   },
   {
    "name": "Presse-citron",
@@ -521,7 +521,7 @@
    "name": "TestingCatalog",
    "ok": true,
    "items": 100,
-   "kept": 18
+   "kept": 19
   },
   {
    "name": "The Decoder",
@@ -545,23 +545,23 @@
  "lastSearchAt": "2026-12-17T17:16:57.002Z",
  "usageThisWeek": {
   "week": "2026-S51",
-  "runs": 9,
-  "calls": 84,
-  "input": 2432840,
-  "output": 274661,
+  "runs": 10,
+  "calls": 89,
+  "input": 2468479,
+  "output": 281117,
   "searches": 69,
-  "costEquivUsd": 1.841,
+  "costEquivUsd": 1.917,
   "capUsd": 12
  },
  "usage": {
   "weeks": {
    "2026-S51": {
-    "runs": 9,
-    "calls": 84,
-    "input": 2432840,
-    "output": 274661,
+    "runs": 10,
+    "calls": 89,
+    "input": 2468479,
+    "output": 281117,
     "searches": 69,
-    "costEquivUsd": 1.841
+    "costEquivUsd": 1.917
    }
   },
   "days": {
@@ -574,12 +574,12 @@
     "costEquivUsd": 0.441
    },
    "2026-12-17": {
-    "runs": 8,
-    "calls": 59,
-    "input": 1567260,
-    "output": 160977,
+    "runs": 9,
+    "calls": 64,
+    "input": 1602899,
+    "output": 167433,
     "searches": 46,
-    "costEquivUsd": 1.4
+    "costEquivUsd": 1.476
    }
   },
   "capUsd": 12
@@ -605,6 +605,99 @@
   ]
  },
  "stories": [
+  {
+   "id": "8de7e602403e",
+   "title": "Perplexity ajoute un agent de programmation IA à son app Mac",
+   "theme": "assistants",
+   "ais": [
+    "perplexity"
+   ],
+   "status": "disponible",
+   "importance": 2,
+   "summary": {
+    "quoi": "Perplexity, l'assistant IA de recherche, ajoute à son application pour Mac un « agent de programmation ». C'est une IA qui peut écrire et modifier du code informatique à ta place. D'après le titre de l'article, c'est le même agent que les ingénieurs de Perplexity utilisent eux-mêmes. Le détail de ses fonctions n'est pas précisé dans le texte fourni.",
+    "change": "Le texte ne dit pas ce que l'agent sait faire concrètement, ni ses limites, ni son prix. Si tu n'écris pas de code, cette nouveauté ne te concerne probablement pas directement. Si tu programmes ou bricoles des petits scripts, elle peut te faire gagner du temps sur les tâches répétitives, à condition de vérifier le code produit.",
+    "dispo": "Non précisé (le titre indique seulement que l'application Mac « reçoit » cet agent ; l'offre, les conditions et les pays ne sont pas précisés)",
+    "essayer": "Non précisé"
+   },
+   "date": "2026-12-17T18:02:15.000Z",
+   "addedAt": "2026-12-17T18:09:45.613Z",
+   "image": "https://9to5mac.com/wp-content/uploads/sites/6/2026/05/perplexity-mac-app.webp?w=1600",
+   "video": null,
+   "sources": [
+    {
+     "name": "9to5Mac",
+     "url": "https://9to5mac.com/2026/12/17/perplexity-for-engineering-mac-ai-coding-agent/",
+     "type": "media",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2026-12-17T18:09:45.613Z",
+   "checked": true
+  },
+  {
+   "id": "b7179f5afc54",
+   "title": "Claude accepte maintenant des tâches à la voix et rédige tes messages",
+   "theme": "voix",
+   "ais": [
+    "claude"
+   ],
+   "status": "disponible",
+   "importance": 2,
+   "summary": {
+    "quoi": "Tu peux demander à Claude, à la voix, de faire un travail concret : une présentation, un document ou la mise à jour d'un tableur. Il continue à te répondre pendant qu'il travaille sur la demande. La fonction Quick Write rédige un message à partir d'une commande vocale, par exemple une réponse à un e-mail, puis tu peux demander de changer le style ou de raccourcir le texte.",
+    "change": "Avant, le mode voix de Claude servait surtout à discuter ; maintenant il peut exécuter des tâches. Tu peux dicter tes textes au lieu de les taper, en 60 langues, et parler en mode voix en 50 langues. Selon Anthropic, Claude ne prend pas de captures d'écran pour cette fonction, demande ta permission avant de lire du texte à l'écran, et aucun audio n'est stocké ni utilisé pour entraîner ses modèles.",
+    "dispo": "Dictée : formules Free, Pro, Max et Ultra. Lancer des tâches par la voix : formules Pro, Max, Ultra et Team. Traduction en direct (Live Translate, en bêta) : abonnés Pro, Max et Ultra, sur Android et iOS. Pays : Non précisé.",
+    "essayer": "Non précisé"
+   },
+   "date": "2026-12-17T18:00:08.000Z",
+   "addedAt": "2026-12-17T18:09:54.462Z",
+   "image": "https://techcrunch.com/wp-content/uploads/2026/12/Claude_Voice_Work.jpeg?resize=1200,675",
+   "video": null,
+   "sources": [
+    {
+     "name": "TechCrunch – IA",
+     "url": "https://techcrunch.com/2026/12/17/claude-will-now-let-you-trigger-tasks-and-write-emails-by-voice/",
+     "type": "media",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2026-12-17T18:09:54.462Z",
+   "checked": true
+  },
+  {
+   "id": "069ebf3d0d27",
+   "title": "ChatGPT teste des appels téléphoniques passés par ses « dots » pour toi",
+   "theme": "assistants",
+   "ais": [
+    "chatgpt"
+   ],
+   "status": "en_test",
+   "importance": 1,
+   "summary": {
+    "quoi": "OpenAI teste auprès d'un petit groupe d'utilisateurs la possibilité pour les « dots » de ChatGPT d'appeler un commerce à ta place, par exemple pour demander les horaires d'ouverture ou réserver une table. Ils peuvent aussi appeler des agents vocaux de service client. Dans les réglages, une page « Phone » permet de vérifier ton numéro par SMS (la vérification dure 30 jours) et de choisir si le correspondant voit ton numéro ou celui de ChatGPT. Selon OpenAI, le dot indique toujours qu'il est un assistant IA, et les commerces peuvent demander à ne plus recevoir ces appels.",
+    "change": "Aujourd'hui, c'est toi qui dois passer le coup de fil pour une réservation ou un horaire. Si la fonction s'ouvre, ton assistant pourrait s'en charger à ta place, ce qui fait gagner du temps sur les démarches simples. Tu gardes le choix d'afficher ton numéro ou celui de ChatGPT. Pour l'instant, rien n'est disponible en général, donc il faut surtout suivre la suite : l'article indique seulement que la sortie prévue serait limitée aux États-Unis.",
+    "dispo": "Test limité à un petit groupe d'utilisateurs, sans prix précisé. Plateformes non précisées. Sortie prévue seulement aux États-Unis selon l'article ; France et Europe : non précisé.",
+    "essayer": "Non précisé : le test ne concerne qu'un petit groupe, et le réglage « Phone » (à l'adresse /settings/phone) n'est visible que pour les personnes qui y ont accès."
+   },
+   "date": "2026-12-17T17:18:31.000Z",
+   "addedAt": "2026-12-17T18:10:05.115Z",
+   "image": "https://storage.ghost.io/c/2a/1b/2a1b1782-8506-4d7d-bf53-ad3fb52e2a0f/content/images/2026/12/Screenshot-2026-12-17-at-00.53.01.png",
+   "video": {
+    "type": "x",
+    "url": "https://x.com/OpenAI/status/2128136924430991456"
+   },
+   "sources": [
+    {
+     "name": "TestingCatalog",
+     "url": "https://www.testingcatalog.com/openai-prepares-verified-caller-id-for-chatgpt-dots-calls/",
+     "type": "media",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2026-12-17T18:10:05.116Z",
+   "checked": true
+  },
   {
    "id": "0bac878ef342",
    "title": "Elyx, une application Mac gratuite pour créer des designs avec l'IA",
