@@ -52,9 +52,60 @@
       "name": "Mac4Ever",
       "url": "https://www.mac4ever.com/auto/195315-ios-26-4-toutes-les-nouveautes-de-carplay"
      }
+    },
+    {
+     "id": "2026-12-17-mxr0wsqo-0",
+     "domain": "pc",
+     "title": "Windows 11 : active la nouvelle boîte Exécuter (Win + R) avec mode sombre",
+     "why": "La mise à jour de décembre 2026 modernise la fenêtre Exécuter, que tu utilises pour lancer vite un programme ou un dossier. Elle est plus lisible et s'accorde au mode sombre.",
+     "steps": [
+      "Installe la mise à jour Windows de décembre (Paramètres > Windows Update).",
+      "Ouvre Paramètres > Système > Avancé.",
+      "Active l'option de la nouvelle boîte de dialogue Exécuter.",
+      "Appuie sur Win + R pour essayer. Si l'option n'apparaît pas encore, c'est normal : le déploiement se fait par vagues."
+     ],
+     "importance": 1,
+     "source": {
+      "name": "LeCrabeInfo – Windows 11 KB5135566",
+      "url": "https://lecrabeinfo.net/mises-a-jour-windows/windows-11-kb5135566-decembre-2026/"
+     }
+    },
+    {
+     "id": "2026-12-17-mxr0wsqo-1",
+     "domain": "pc",
+     "title": "Windows 11 : sous-titres en direct du son du PC, du micro, ou des deux",
+     "why": "Tu peux maintenant choisir ce que les sous-titres en direct transcrivent. C'est pratique pour une visio ou une vidéo sans son clair.",
+     "steps": [
+      "Installe la mise à jour Windows de décembre (KB5135566).",
+      "Active les sous-titres en direct avec Win + Ctrl + L.",
+      "Ouvre les réglages des sous-titres et choisis la source audio : son du PC, micro, ou les deux.",
+      "Si le choix n'apparaît pas, attends : la fonction arrive progressivement."
+     ],
+     "importance": 1,
+     "source": {
+      "name": "LeCrabeInfo – Windows 11 KB5135566",
+      "url": "https://lecrabeinfo.net/mises-a-jour-windows/windows-11-kb5135566-decembre-2026/"
+     }
+    },
+    {
+     "id": "2026-12-17-mxr0wsqo-2",
+     "domain": "iphone",
+     "title": "iPhone : envoie un fichier en AirDrop à un inconnu avec un code temporaire",
+     "why": "Avec iOS 26.2, tu peux échanger par AirDrop avec quelqu'un qui n'est pas dans tes contacts, grâce à un code. Tu n'as plus besoin de lui donner ton numéro ni de régler AirDrop sur « Tout le monde ».",
+     "steps": [
+      "Mets ton iPhone à jour vers iOS 26.2 ou plus (Réglages > Général > Mise à jour logicielle).",
+      "Ouvre Réglages > Général > AirDrop.",
+      "Choisis l'option des codes AirDrop pour les contacts inconnus.",
+      "Donne le code à la personne : vos échanges sont alors autorisés pendant 30 jours."
+     ],
+     "importance": 2,
+     "source": {
+      "name": "iGen – iOS 26.2 : toutes les nouveautés",
+      "url": "https://www.igen.fr/ios/2025/12/ios-262-disponible-en-version-finale-toutes-les-nouveautes-de-cette-mise-jour-pas-si-anodine-153795"
+     }
     }
    ],
-   "at": "2026-12-17T02:39:54.971Z"
+   "at": "2026-12-17T03:51:59.386Z"
   }
  }
 }
