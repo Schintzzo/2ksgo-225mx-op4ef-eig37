@@ -1,5 +1,5 @@
 // Veille IA : fil des news, lecture, favoris / lues, filtres, onglet Sources.
-import { initSettings, ls, gh, repo, connected, readJson, updateJson, syncSummary } from "./settings.js?v=13";
+import { initSettings, ls, gh, repo, connected, readJson, updateJson, syncSummary } from "./settings.js?v=14";
 import { normalizeSettings, runHours } from "./schedule-core.js?v=8";
 
 const DATA_URL = "data/news.json";
@@ -65,7 +65,8 @@ async function pushSync() {
 }
 const pending = (remote) => Object.entries(RS).some(([id, v]) => !remote[id] || remote[id].t < v.t);
 async function pullSync() {
-  if (!connected()) return;
+  // Le dépôt est public : même sans connexion GitHub, l'appareil récupère ce qui a été lu ailleurs (seul l'envoi a besoin du jeton).
+  if (!repo()) return;
   try {
     const { json } = await readJson(SYNC_PATH);
     const remote = json?.items ?? {};

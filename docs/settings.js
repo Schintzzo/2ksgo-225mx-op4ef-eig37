@@ -35,7 +35,7 @@ export async function gh(path, opts = {}) {
   const res = await fetch(`https://api.github.com/repos/${repo()}${path}`, {
     cache: "no-store", // sinon le navigateur peut renvoyer une ancienne version du fichier (et l'envoi échoue en conflit)
     ...opts,
-    headers: { Accept: "application/vnd.github+json", Authorization: `Bearer ${token()}`, "X-GitHub-Api-Version": "2022-11-28", ...(opts.headers ?? {}) },
+    headers: { Accept: "application/vnd.github+json", ...(token() ? { Authorization: `Bearer ${token()}` } : {}), "X-GitHub-Api-Version": "2022-11-28", ...(opts.headers ?? {}) },
   });
   if (!res.ok) {
     const msg = { 401: "jeton invalide ou expiré", 403: "le jeton n'a pas les droits nécessaires", 404: "dépôt introuvable (vérifie le nom et les droits du jeton)" }[res.status] ?? `erreur ${res.status}`;
