@@ -576,3 +576,10 @@ header{height:calc(var(--head) + env(safe-area-inset-top));padding-top:env(safe-
 /* ---------- Cartes : seulement le titre (le résumé reste dans la lecture) ---------- */
 .card .what{display:none}
 .card h3{margin-bottom:0}
+
+/* ---------- Statut en couleur : disponible en vert, en déploiement en orange foncé ---------- */
+:root{--deploy:#e8590c}
+@media (prefers-color-scheme:light){:root{--deploy:#c2410c}}
+.sdot.en_deploiement{background:var(--deploy);box-shadow:none}
+.foot .st:has(.sdot.disponible){color:var(--ok);font-weight:550}
+.foot .st:has(.sdot.en_deploiement){color:var(--deploy);font-weight:550}
