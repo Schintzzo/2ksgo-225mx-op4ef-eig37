@@ -511,3 +511,14 @@ header{height:calc(var(--head) + env(safe-area-inset-top));padding-top:env(safe-
 .weeks i{display:block;width:100%;max-width:26px;border-radius:5px 5px 2px 2px;background:var(--accent)}
 .weeks i.high{background:#e8930c}.weeks i.full{background:#e5484d}
 .weeks small{font-size:10.5px;color:var(--faint)}
+
+/* ---------- News majeure : contour rouge complet ---------- */
+.card.major{border-color:color-mix(in srgb,#e5484d 60%,var(--line));box-shadow:0 0 0 1px color-mix(in srgb,#e5484d 25%,transparent)}
+.card.major:hover{border-color:#e5484d}
+
+/* ---------- Lecture : image sur toute la largeur, infos alignées à gauche juste dessous ---------- */
+.r-body .r-media:not(.x):first-child{margin:-22px -26px 18px;border-radius:0}
+.r-body .r-media .r-img,.r-body .r-media img,.r-body .r-media iframe,.r-body .r-media video{border-radius:0;margin:0}
+.r-body .r-media+.r-info{margin-top:0}
+.r-info{justify-content:flex-start;margin:4px 0 14px;font-size:12.5px}
+@media (max-width:759px){.r-body .r-media:not(.x):first-child{margin:-18px -18px 16px}}

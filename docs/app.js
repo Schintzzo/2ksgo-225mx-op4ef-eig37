@@ -58,7 +58,6 @@ async function pullSync() {
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden" && pushTimer) { clearTimeout(pushTimer); pushTimer = null; pushSync(); } });
 addEventListener("gh-connected", () => pullSync());
 function refreshViews() { if (!DATA) return; renderNav(); render(false); if (document.body.classList.contains("open-reader")) fillReader(); }
-const MAG = document.documentElement.classList.contains("mag"); // design test
 const state = { view: "feed", theme: "all", q: "", group: ls.get("group", "day"), ais: new Set(), statuses: new Set(), showOld: false };
 let SOURCES = ls.get("sourcesCache", null);
 let shown = [], rList = [], rPos = -1;
@@ -209,13 +208,7 @@ function card(s, i) {
     <div class="foot"><span class="st"><span class="sdot ${esc(s.status)}"></span>${STATUS[s.status]}</span><span title="${sources(s)}">${s.n} source${s.n > 1 ? "s" : ""}</span>
       <button class="fav${isFav ? " on" : ""}" title="${isFav ? "Retirer des favoris" : "Mettre en favori (à revoir plus tard)"}">${isFav ? STAR_ON : STAR}</button>
       <button class="mark ${isRead || isFav ? "undo" : "do"}" title="${isRead ? "Remettre dans les news à lire" : "Marquer comme lue"}">${isRead ? UNDO + "Non lu" : CHECK + "Lu"}</button></div>`;
-  const img = c.querySelector(".thumb"); if (img) img.onerror = () => { img.remove(); c.classList.remove("has-img"); };
-  if (MAG) {
-    c.style.setProperty("--tc", t.color);
-    if (img) c.classList.add("has-img");
-    if (isNew(s) && !isRead && !isFav) c.classList.add("is-new");
-    if (img) img.style.viewTransitionName = "";
-  }
+  const img = c.querySelector(".thumb"); if (img) img.onerror = () => img.remove();
   c.querySelector(".fav").onclick = (e) => { e.stopPropagation(); moveNews(s, isFav ? "feed" : "fav", c); };
   c.querySelector(".mark").onclick = (e) => { e.stopPropagation(); moveNews(s, isRead ? "feed" : "read", c); };
   c.onclick = () => openReader(i);
@@ -270,17 +263,9 @@ function sortDay(items) {
     || pr(family(a)) - pr(family(b)) || n(b) - n(a) || family(a).localeCompare(family(b))
     || new Date(b.date) - new Date(a.date));
 }
-// Design test : les cartes apparaissent en douceur quand elles arrivent à l'écran.
-const revealIO = "IntersectionObserver" in window ? new IntersectionObserver((es) => es.forEach((e) => {
-  if (!e.isIntersecting) return;
-  const el = e.target, row = [...el.parentElement.children].filter((x) => x.classList.contains("rv") && !x.classList.contains("on"));
-  el.style.setProperty("--d", Math.min(row.indexOf(el), 4) * 70 + "ms");
-  el.classList.add("on"); revealIO.unobserve(el);
-}), { rootMargin: "0px 0px -6% 0px" }) : null;
-function reveal(c) { if (!revealIO || matchMedia("(prefers-reduced-motion: reduce)").matches) return; c.classList.add("rv"); revealIO.observe(c); }
 function grid(feed, items, animate) {
   const g = document.createElement("div"); g.className = "grid";
-  items.forEach((s) => { const c = card(s, shown.length); shown.push(s); if (MAG) reveal(c); else if (animate) c.classList.add("in"); g.appendChild(c); });
+  items.forEach((s) => { const c = card(s, shown.length); shown.push(s); if (animate) c.classList.add("in"); g.appendChild(c); });
   feed.appendChild(g);
 }
 function render(animate) {
@@ -325,9 +310,7 @@ function render(animate) {
     return;
   }
   byDay(list).forEach((items) => {
-    const h = document.createElement("div"); h.className = "day"; h.textContent = dayLabel(items[0].date);
-    if (MAG) h.insertAdjacentHTML("beforeend", `<span class="c">${items.length} news</span>`);
-    feed.appendChild(h);
+    const h = document.createElement("div"); h.className = "day"; h.textContent = dayLabel(items[0].date); feed.appendChild(h);
     grid(feed, sortDay(items), animate);
   });
 }
@@ -462,24 +445,9 @@ addEventListener("keydown", (e) => {
 
 // ---------- Lecture d'une news ----------
 function openReader(i, list) {
-  const doOpen = () => {
-    rList = list ?? shown.slice(); rPos = i; fillReader(); $("rBody").scrollTop = 0;
-    document.body.classList.add("open-reader");
-    history.replaceState(null, "", "#" + rList[rPos].id);
-  };
-  // Design test : la photo de la carte « s'envole » jusqu'en haut de la news.
-  const from = MAG && !list && document.startViewTransition && !document.body.classList.contains("open-reader") && !matchMedia("(prefers-reduced-motion: reduce)").matches
-    ? document.querySelector(`#s-${CSS.escape(shown[i]?.id ?? "")} .thumb`) : null;
-  if (!from) return doOpen();
-  from.style.viewTransitionName = "news-img";
-  document.body.classList.add("vt");
-  const vt = document.startViewTransition(() => {
-    from.style.viewTransitionName = "";
-    doOpen();
-    const to = $("rBody").querySelector(".r-media img");
-    if (to) to.style.viewTransitionName = "news-img";
-  });
-  vt.finished.finally(() => { document.body.classList.remove("vt"); const to = $("rBody").querySelector(".r-media img"); if (to) to.style.viewTransitionName = ""; });
+  rList = list ?? shown.slice(); rPos = i; fillReader(); $("rBody").scrollTop = 0;
+  document.body.classList.add("open-reader");
+  history.replaceState(null, "", "#" + rList[rPos].id);
 }
 function media(s) {
   const yt = ytId(s), v = s.video;
@@ -508,11 +476,6 @@ function fillReader() {
     <div class="ask" id="ask"></div>`;
   // Les boutons Favori / Lu / Suivante sont tout en bas de la news (on les voit en descendant).
   $("rBody").appendChild(R_FOOT);
-  if (MAG) {
-    const words = [s.quoi, s.change, s.dispo, s.essayer].join(" ").split(/\s+/).length;
-    $("rBody").querySelector(".r-info")?.insertAdjacentHTML("afterbegin", `<span class="rt">${Math.max(1, Math.round(words / 200))} min de lecture</span><span class="sep">·</span>`);
-    $("rBody").querySelectorAll(".r-sec").forEach((x, k) => { x.style.setProperty("--n", `"${k + 1}"`); x.classList.toggle("first", !k); });
-  }
   $("rBody").querySelectorAll(".r-media img").forEach((im) => (im.onerror = () => { if (!im.nextElementSibling) im.parentElement.remove(); }));
   const sb = $("srcBtn");
   if (sb) sb.onclick = () => { const open = $("rSrc").classList.toggle("open"); sb.setAttribute("aria-expanded", open); };
@@ -766,16 +729,6 @@ document.addEventListener("visibilitychange", () => { if (document.visibilitySta
 fetch(`data/settings.json?t=${Date.now()}`, { cache: "no-store" }).then((r) => r.json()).then((j) => { S = normalizeSettings(j); ls.set("settingsCache", S); if (state.view === "sources") render(false); }).catch(() => {});
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
 
-// ---------- Choix du design (test magazine ou classique) ----------
-{
-  const on = document.documentElement.classList.contains("mag");
-  $("sDesign").checked = on; $("sumDesign").textContent = on ? "Activé" : "Désactivé";
-  $("sDesign").onchange = (e) => {
-    try { localStorage.setItem("designTest", e.target.checked ? "1" : ""); } catch {}
-    const u = new URL(location.href); u.searchParams.delete("design"); location.replace(u.href);
-  };
-}
-
 // ---------- Notifications : une alerte sur cet appareil quand la mise à jour trouve de nouvelles news ----------
 const VAPID_PUBLIC = "BCsZ-Wu8_x3rRC31Dkyq6VESW5fp7zr5T6X1iFEvSJ3dipC3YYvQhE-5OILcQbCP-gnMzbBG-0hnBGu8RNGagvQ";
 const PUSH_PATH = "data/push.json";
@@ -834,43 +787,7 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("mess
   if (!h) return load({ fresh: true });
   if (location.hash === h) { load({ fresh: true }); } else location.hash = h;
 });
-// ---------- Design test : accueil animé + barre de progression de lecture ----------
-if (MAG) {
-  const prog = document.createElement("div"); prog.className = "r-prog"; $("reader").querySelector(".r-head").appendChild(prog);
-  $("rBody").addEventListener("scroll", () => {
-    const b = $("rBody"), max = b.scrollHeight - b.clientHeight;
-    prog.style.transform = `scaleX(${max > 0 ? Math.min(1, b.scrollTop / max) : 0})`;
-  }, { passive: true });
-}
-const hello = (() => {
-  let shown = false;
-  try { shown = sessionStorage.getItem("hello") === "1"; sessionStorage.setItem("hello", "1"); } catch {}
-  if (!MAG || shown || location.hash.length > 1 || matchMedia("(prefers-reduced-motion: reduce)").matches) return null;
-  const h = new Date().getHours(), d = new Date();
-  const el = document.createElement("div"); el.id = "hello";
-  el.innerHTML = `<div class="h-in"><p class="h-date">${d.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" })}</p>
-    <h1>${h >= 18 || h < 5 ? "Bonsoir" : "Bonjour"}</h1><p class="h-sub" id="helloSub">&nbsp;</p></div>`;
-  document.body.appendChild(el);
-  document.body.classList.add("hello-on");
-  const t0 = Date.now(); let gone = false;
-  const close = () => {
-    if (gone) return; gone = true;
-    el.classList.add("out"); document.body.classList.remove("hello-on");
-    setTimeout(() => el.remove(), 700);
-  };
-  el.onclick = close;
-  setTimeout(close, 4000); // au pire, on n'attend pas plus
-  return {
-    ready() {
-      const last = ls.get("lastVisit", 0), unread = NEWS.filter((s) => !READ.has(s.id) && !FAV.has(s.id));
-      const fresh = last ? unread.filter((s) => new Date(s.date).getTime() > last).length : 0;
-      $("helloSub").innerHTML = fresh ? `<b>${fresh}</b> nouvelle${fresh > 1 ? "s" : ""} news depuis ta dernière visite` : unread.length ? `<b>${unread.length}</b> news à lire` : "Tout est lu";
-      $("helloSub").classList.add("show");
-      setTimeout(close, Math.max(700, 1900 - (Date.now() - t0)));
-    },
-  };
-})();
-load({ fresh: true }).then(() => { hello?.ready(); ls.set("lastVisit", Date.now()); });
+load({ fresh: true });
 loadSources();
 fetchDetails().then(schedulePoll);
 pullSync();
