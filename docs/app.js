@@ -234,9 +234,9 @@ function moveNews(s, to, card, quiet) {
 // ---------- Cartes ----------
 function cardV2(s, i) {
   const t = TH[s.theme] || { label: s.theme };
-  const isRead = READ.has(s.id) && !FAV.has(s.id), isFav = FAV.has(s.id), todo = !READ.has(s.id) && !isFav;
+  const isRead = READ.has(s.id) && !FAV.has(s.id), isFav = FAV.has(s.id);
   const c = document.createElement("article");
-  c.className = "card c2" + (s.importance >= 3 ? " major" : "") + (todo && isFresh(s) ? " is-new" : "");
+  c.className = "card c2" + (s.importance >= 3 ? " major" : "");
   c.id = `s-${s.id}`; c.tabIndex = 0; c.dataset.th = s.theme;
   c.style.setProperty("--i", Math.min(i, 20));
   const th = thumbOf(s), f0 = family(s);
@@ -244,7 +244,7 @@ function cardV2(s, i) {
   c.innerHTML = `
     <div class="cover${th ? "" : " gen"}" style="--h:${hueOf(f0)}">${th ? `<img loading="lazy" alt="" src="${safeUrl(th)}">` : gen}
       <span class="thc">${thIcon(s.theme)}${esc(t.label)}</span>${s.importance >= 3 ? '<span class="hot">Majeur</span>' : ""}${ytId(s) ? '<span class="vid">▶ Vidéo</span>' : ""}</div>
-    <div class="c2-body"><div class="c2-meta">${aiChips(s)}${todo && isFresh(s) ? '<span class="newt">Nouveau</span>' : ""}<span class="time">${esc(shortWhen(s))}</span></div>
+    <div class="c2-body"><div class="c2-meta">${aiChips(s)}<span class="time">${esc(shortWhen(s))}</span></div>
       <h3>${esc(s.title)}</h3></div>
     <div class="foot">${stPill(s.status)}<span class="srcn" title="${sources(s)}">${SRC_IC}${s.n}</span>
       <button class="fav${isFav ? " on" : ""}" title="${isFav ? "Retirer des favoris" : "Mettre en favori"}">${isFav ? STAR_ON : STAR}</button>
