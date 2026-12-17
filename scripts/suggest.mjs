@@ -1,0 +1,92 @@
+// « Suggestions du jour » : chaque matin (workflow suggest.yml), Claude cherche 0 à 3 conseils vraiment utiles
+// dans les domaines choisis dans l'appli (config/suggestions.json). Résultat : docs/data/suggestions.json.
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { detailsJSON, usage } from "./lib/claude.mjs";
+import { sendPush } from "./lib/push.mjs";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const OUT = path.join(ROOT, "docs/data/suggestions.json");
+const read = (p, d) => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, p), "utf8")); } catch { return d; } };
+
+const catalog = read("docs/data/suggest-domains.json", []);
+const cfg = read("config/suggestions.json", { domains: [] });
+const domains = catalog.filter((d) => (cfg.domains ?? []).includes(d.id));
+if (!domains.length) { console.log("Aucun domaine choisi : rien à faire."); process.exit(0); }
+
+const all = read("docs/data/suggestions.json", { days: {} });
+all.days ??= {};
+const now = new Date();
+const day = now.toLocaleDateString("sv-SE", { timeZone: "Europe/Paris" }); // AAAA-MM-JJ, heure de Paris
+const past = Object.entries(all.days).sort().slice(-45).flatMap(([, d]) => (d.items ?? []).map((i) => `- ${i.title}`));
+const MORE = process.env.MORE === "1"; // demandé depuis l'appli : on en veut au moins une
+
+const SYSTEM = `Tu prépares les « suggestions du jour » d'un particulier français (iPhone, PC Windows, voiture avec CarPlay).
+Il veut des conseils importants ou vraiment utiles pour sa vie de tous les jours : une optimisation, un réglage, une nouveauté à connaître, une échéance, une astuce qui fait gagner du temps ou de l'argent.
+Règles :
+- Uniquement dans les domaines demandés. Privilégie ce qui est récent (nouvelle fonction, changement de règle, échéance proche) ou une astuce concrète peu connue.
+- Qualité avant quantité : ${MORE ? "donne au moins 1 suggestion, au plus 3" : "0 à 3 suggestions ; s'il n'y a rien d'assez utile aujourd'hui, renvoie une liste vide"}.
+- Vérifie avec la recherche web (sources fiables : sites officiels, service-public.fr, impots.gouv.fr, Apple, Microsoft, médias reconnus). N'invente rien.
+- Ne répète pas une suggestion déjà donnée (liste fournie).
+- En français, en tutoyant, simple, sans jargon. Pas de Markdown.
+- Pour chaque suggestion : domain (identifiant du domaine), title (court et concret, max 90 caractères), why (1 à 2 phrases : pourquoi c'est utile pour lui), steps (2 à 5 étapes courtes pour le faire), importance (1 = sympa, 2 = utile, 3 = important / à ne pas rater), source (nom + URL vraiment consultée).
+- Sois économe : au maximum 6 recherches web et 4 pages ouvertes au total, puis réponds.`;
+
+const schema = {
+  type: "object",
+  properties: {
+    items: {
+      type: "array",
+      items: {
+        type: "object",
+        properties: {
+          domain: { type: "string", enum: domains.map((d) => d.id) },
+          title: { type: "string" }, why: { type: "string" },
+          steps: { type: "array", items: { type: "string" } },
+          importance: { type: "integer", enum: [1, 2, 3] },
+          source: { type: "object", properties: { name: { type: "string" }, url: { type: "string" } }, required: ["name", "url"] },
+        },
+        required: ["domain", "title", "why", "steps", "importance", "source"],
+      },
+    },
+  },
+  required: ["items"],
+};
+
+const user = [
+  `Date : ${now.toLocaleDateString("fr-FR", { timeZone: "Europe/Paris", weekday: "long", day: "numeric", month: "long", year: "numeric" })}`,
+  "Domaines :", ...domains.map((d) => `- ${d.id} = ${d.label} (${d.hint})`),
+  cfg.note ? `Précision de sa part : ${String(cfg.note).slice(0, 400)}` : "",
+  "", "Déjà suggéré (ne pas répéter) :", past.length ? past.join("\n") : "(rien)",
+].filter((l, i, a) => l || a[i - 1]).join("\n");
+
+let items = [];
+try {
+  const r = await detailsJSON({ system: SYSTEM, user, schema });
+  const seen = new Set((all.days[day]?.items ?? []).map((i) => i.title.toLowerCase()));
+  items = (r.items ?? [])
+    .filter((i) => i.title && !seen.has(i.title.toLowerCase()))
+    .slice(0, 3)
+    .map((i, k) => ({
+      id: `${day}-${Date.now().toString(36)}-${k}`,
+      domain: i.domain, title: i.title.trim(), why: i.why.trim(),
+      steps: (i.steps ?? []).map((s) => s.trim()).filter(Boolean).slice(0, 6),
+      importance: i.importance ?? 2,
+      source: /^https?:\/\//.test(i.source?.url ?? "") ? { name: i.source.name, url: i.source.url } : null,
+    }));
+  console.log(`${items.length} suggestion(s) (${usage.calls} appel, repère ${usage.costEquivUsd.toFixed(3)})`);
+} catch (e) {
+  console.error("Échec :", e.message);
+}
+
+const entry = (all.days[day] ??= { items: [] });
+entry.items.push(...items);
+entry.at = now.toISOString();
+for (const k of Object.keys(all.days).sort().slice(0, -60)) delete all.days[k]; // on garde 60 jours
+fs.writeFileSync(OUT, JSON.stringify(all, null, 1) + "\n");
+
+if (items.length) {
+  const top = [...items].sort((a, b) => b.importance - a.importance)[0];
+  await sendPush({ title: "Suggestion du jour", body: top.title + (items.length > 1 ? ` (+${items.length - 1})` : ""), url: "./#suggestions", tag: "suggest-" + day });
+}

@@ -1,0 +1,56 @@
+name: Suggestions du jour
+
+# Chaque matin vers 7 h (heure de Paris), Claude prépare 0 à 3 conseils utiles dans les domaines
+# choisis dans l'appli (onglet Suggestions). Aussi lancé depuis l'appli (« Nouvelle suggestion »).
+on:
+  schedule:
+    - cron: "12 6 * * *"
+  workflow_dispatch:
+    inputs:
+      more:
+        description: "Demandé depuis l'appli : au moins une suggestion"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: veille-ia-suggest
+  cancel-in-progress: false
+
+jobs:
+  suggest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Installer les dépendances et Claude Code
+        run: |
+          npm ci
+          npm install -g @anthropic-ai/claude-code
+
+      - name: Préparer les suggestions (avec l'abonnement Claude)
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+          MORE: ${{ inputs.more && '1' || '0' }}
+          MODEL_DETAILS: ${{ vars.MODEL_DETAILS }}
+          CLAUDE_MODEL: ${{ vars.CLAUDE_MODEL }}
+        run: node scripts/suggest.mjs
+
+      - name: Publier
+        run: |
+          git config user.name "veille-ia-bot"
+          git config user.email "veille-ia-bot@users.noreply.github.com"
+          git add docs/data/suggestions.json
+          git add data/push.json 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -m "Suggestions du jour"
+          for i in 1 2 3 4; do git pull --rebase -q && git push -q && break; sleep 5; done

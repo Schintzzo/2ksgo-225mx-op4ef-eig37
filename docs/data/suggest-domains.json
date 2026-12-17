@@ -1,0 +1,22 @@
+[
+  { "id": "comptabilite", "label": "Comptabilité & gestion", "hint": "outils, astuces, réglementation française (facturation électronique, TVA, clôture…), IA pour la compta" },
+  { "id": "excel", "label": "Excel & tableurs", "hint": "formules, fonctions récentes, automatisations, Copilot dans Excel, Google Sheets" },
+  { "id": "voiture", "label": "Voiture & CarPlay", "hint": "réglages et nouveautés CarPlay, applis de conduite, navigation, recharge, entretien" },
+  { "id": "iphone", "label": "iPhone & iOS", "hint": "réglages utiles, fonctions cachées, nouveautés iOS, batterie, raccourcis" },
+  { "id": "pc", "label": "PC Windows", "hint": "réglages, raccourcis, performance, nouveautés Windows, logiciels utiles" },
+  { "id": "ia", "label": "L'IA au quotidien", "hint": "usages concrets de ChatGPT, Claude, Gemini… pour gagner du temps" },
+  { "id": "argent", "label": "Argent, banque & impôts", "hint": "impôts, aides, épargne, frais bancaires, échéances à ne pas rater (France)" },
+  { "id": "admin", "label": "Démarches administratives", "hint": "démarches en ligne, changements de règles, documents, droits (France)" },
+  { "id": "securite", "label": "Sécurité & vie privée", "hint": "arnaques en cours, mots de passe, réglages de confidentialité, sauvegardes" },
+  { "id": "productivite", "label": "Productivité & organisation", "hint": "méthodes, applis, automatisations, gestion des mails et du temps" },
+  { "id": "travail", "label": "Travail & carrière", "hint": "droit du travail, formation (CPF), outils pro, négociation" },
+  { "id": "energie", "label": "Énergie & factures", "hint": "électricité, gaz, carburant, abonnements, économies sur les factures" },
+  { "id": "conso", "label": "Droits du consommateur", "hint": "garanties, remboursements, résiliations, litiges" },
+  { "id": "maison", "label": "Maison connectée", "hint": "domotique, HomeKit, Google Home, Alexa, box internet, Wi-Fi" },
+  { "id": "sante", "label": "Santé & sport", "hint": "applis santé, Apple Santé, sommeil, activité, prévention" },
+  { "id": "voyage", "label": "Voyages & transports", "hint": "billets, applis de voyage, transports, droits des passagers" },
+  { "id": "photo", "label": "Photo & vidéo", "hint": "astuces photo sur smartphone, retouche, montage, stockage" },
+  { "id": "apprendre", "label": "Apprendre & langues", "hint": "applis et méthodes pour apprendre, langues, cours gratuits" },
+  { "id": "abonnements", "label": "Abonnements & streaming", "hint": "offres, hausses de prix, astuces pour payer moins, nouveautés" },
+  { "id": "cuisine", "label": "Cuisine & courses", "hint": "applis de courses, anti-gaspi, idées de repas, économies" }
+]

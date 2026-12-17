@@ -155,7 +155,8 @@ function renderNav() {
   const readItem = { id: "read", label: "Lues", n: NEWS.filter((s) => READ.has(s.id) && !FAV.has(s.id)).length, icon: CHECK };
   const favItem = { id: "fav", label: "Favoris", n: NEWS.filter((s) => FAV.has(s.id)).length, icon: STAR_ON.replace("<svg", '<svg class="star-ic"') };
   const srcItem = { id: "sources", label: "Sources", n: srcTotal(), icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg>' };
-  const special = (id) => ["read", "sources", "fav"].includes(id);
+  const sugItem = { id: "suggest", label: "Suggestions", n: sugToday().length || "", icon: BULB };
+  const special = (id) => ["read", "sources", "fav", "suggest"].includes(id);
   const isOn = (it) => (special(it.id) ? state.view === it.id : state.view === "feed" && state.theme === it.id);
   const go = (it) => { if (special(it.id)) state.view = it.id; else { state.view = "feed"; state.theme = it.id; } setMenu(false); renderNav(); render(true); scrollTo({ top: 0 }); };
   const btn = (it, cls) => {
@@ -166,10 +167,10 @@ function renderNav() {
     return b;
   };
   const side = $("themes"); side.innerHTML = "";
-  items.forEach((it) => { side.appendChild(btn(it, "nav")); if (it.id === "all") { const s = document.createElement("div"); s.className = "nav-sep"; side.appendChild(s); } });
+  items.forEach((it) => { side.appendChild(btn(it, "nav")); if (it.id === "all") { side.appendChild(btn(sugItem, "nav")); const s = document.createElement("div"); s.className = "nav-sep"; side.appendChild(s); } });
   $("readNav").replaceChildren(btn(favItem, "nav"), btn(readItem, "nav"));
   $("srcNav").replaceChildren(btn(srcItem, "nav"));
-  $("chips").replaceChildren(...items.map((it) => btn(it, "chip")), btn(favItem, "chip"), btn(readItem, "chip"), btn(srcItem, "chip"));
+  $("chips").replaceChildren(...items.map((it) => btn(it, "chip")), btn(sugItem, "chip"), btn(favItem, "chip"), btn(readItem, "chip"), btn(srcItem, "chip"));
 }
 
 // ---------- Lu / Favori ----------
@@ -245,7 +246,7 @@ function renderFilter() {
   const total = state.ais.size + state.statuses.size;
   $("fCount").textContent = total || "";
   $("fBtn").classList.toggle("on", total > 0);
-  $("filt").style.display = state.view === "sources" ? "none" : "";
+  $("filt").style.display = state.view === "sources" || state.view === "suggest" ? "none" : "";
 }
 $("fBtn").onclick = (e) => { e.stopPropagation(); $("filt").classList.toggle("open"); };
 $("fClear").onclick = (e) => { e.stopPropagation(); state.ais.clear(); state.statuses.clear(); render(true); };
@@ -271,10 +272,11 @@ function grid(feed, items, animate) {
 function render(animate) {
   if (!DATA) return;
   const feed = $("feed"); feed.innerHTML = ""; shown = [];
-  $("seg").style.display = state.view === "sources" ? "none" : "";
+  $("seg").style.display = state.view === "sources" || state.view === "suggest" ? "none" : "";
   $("seg").querySelectorAll("button").forEach((b) => b.classList.toggle("on", b.dataset.g === state.group));
   renderFilter();
   if (state.view === "sources") { $("weekinfo").innerHTML = ""; return renderSources(feed); }
+  if (state.view === "suggest") { $("weekinfo").innerHTML = ""; return renderSuggest(feed); }
   const q = state.q.trim().toLowerCase();
   const reading = state.view === "read", favs = state.view === "fav";
   // Fil : toutes les news pas encore lues, même anciennes. « Lues » : semaine en cours (les plus anciennes sur demande). Favoris : sans limite.
@@ -315,6 +317,88 @@ function render(animate) {
   });
 }
 $("seg").querySelectorAll("button").forEach((b) => (b.onclick = () => { state.group = b.dataset.g; ls.set("group", state.group); render(true); }));
+
+// ---------- Onglet « Suggestions du jour » (docs/data/suggestions.json, préparé chaque matin par suggest.yml) ----------
+const BULB = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2V17h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"/></svg>';
+const SUG_CFG = "config/suggestions.json", SUG_DATA = "docs/data/suggestions.json";
+let SUG = ls.get("sugCache", null), SUGCFG = ls.get("sugCfg", null), SUGDOM = ls.get("sugDom", null), sugOpen = false, sugTimer = null;
+const parisDay = () => new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Paris" });
+const sugToday = () => SUG?.days?.[parisDay()]?.items ?? [];
+async function loadSuggest(fromApi = false) {
+  try {
+    SUG = fromApi && connected() ? (await readJson(SUG_DATA)).json : await (await fetch(`data/suggestions.json?t=${Date.now()}`, { cache: "no-store" })).json();
+    ls.set("sugCache", SUG);
+  } catch { /* on garde la dernière version */ }
+  try { if (!SUGDOM) { SUGDOM = await (await fetch("data/suggest-domains.json")).json(); ls.set("sugDom", SUGDOM); } } catch {}
+  try {
+    SUGCFG = connected() ? (await readJson(SUG_CFG)).json
+      : await (await fetch(`https://raw.githubusercontent.com/${repo()}/main/${SUG_CFG}?t=${Date.now()}`, { cache: "no-store" })).json();
+    ls.set("sugCfg", SUGCFG);
+  } catch {}
+  if (DATA) { renderNav(); if (state.view === "suggest") render(false); }
+}
+// Après « Nouvelle suggestion » : on regarde toutes les 15 s si Claude a répondu (10 min max).
+function sugPoll() {
+  clearTimeout(sugTimer);
+  const p = ls.get("sugPending", 0);
+  if (!p) return;
+  if (Date.now() - p > 10 * 60 * 1000) { ls.set("sugPending", 0); toast("Pas de réponse de Claude pour l'instant, réessaie plus tard"); if (state.view === "suggest") render(false); return; }
+  sugTimer = setTimeout(async () => {
+    await loadSuggest(true);
+    const at = Date.parse(SUG?.days?.[parisDay()]?.at ?? 0);
+    if (at > p) { ls.set("sugPending", 0); toast("✓ Nouvelle suggestion", { label: "Voir", fn: () => { state.view = "suggest"; renderNav(); render(true); } }); if (state.view === "suggest") render(false); }
+    else sugPoll();
+  }, 15000);
+}
+function renderSuggest(feed) {
+  const today = sugToday(), dom = Object.fromEntries((SUGDOM ?? []).map((d) => [d.id, d.label]));
+  const chosen = new Set(SUGCFG?.domains ?? []), pending = !!ls.get("sugPending", 0);
+  $("title").textContent = "Suggestions du jour";
+  $("sum").innerHTML = today.length ? `<span class="dash">—</span><b class="fresh">${today.length} aujourd'hui</b>` : "";
+  const days = Object.entries(SUG?.days ?? {}).sort((a, b) => b[0].localeCompare(a[0])).slice(0, 14);
+  const card = (i) => `<article class="sg${i.importance >= 3 ? " imp" : ""}">
+      <div class="sg-top"><span class="sg-dom">${esc(dom[i.domain] ?? i.domain)}</span>${i.importance >= 3 ? '<span class="hot">Important</span>' : ""}</div>
+      <h3>${esc(i.title)}</h3><p class="sg-why">${esc(i.why)}</p>
+      ${i.steps?.length ? `<ol class="sg-steps">${i.steps.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>` : ""}
+      ${i.source ? `<a class="sg-src" href="${safeUrl(i.source.url)}" target="_blank" rel="noopener">${esc(i.source.name)}<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>` : ""}
+    </article>`;
+  const todayKey = parisDay();
+  feed.innerHTML = `
+    <div class="sg-bar">
+      <button class="btn${sugOpen ? " on" : ""}" id="sgDom" aria-expanded="${sugOpen}">Mes domaines<span class="n">${chosen.size}</span></button>
+      <button class="btn" id="sgMore"${pending ? " disabled" : ""}>${pending ? "Claude cherche…" : "Nouvelle suggestion"}</button>
+    </div>
+    <div class="sg-pick${sugOpen ? " open" : ""}" id="sgPick">
+      <div class="sg-chips">${(SUGDOM ?? []).map((d) => `<button class="topic" data-id="${esc(d.id)}" aria-pressed="${chosen.has(d.id)}" title="${esc(d.hint)}">${esc(d.label)}</button>`).join("")}</div>
+      <input id="sgNote" type="text" maxlength="300" placeholder="Une précision ? (ex. : je travaille en cabinet comptable)" value="${esc(SUGCFG?.note ?? "")}">
+      <div class="ask-row"><button class="uv" id="sgSave">Enregistrer</button></div>
+    </div>
+    ${pending ? '<div class="sg-wait">Claude prépare une suggestion, ça prend 1 à 3 minutes.</div>' : ""}
+    ${days.length && days[0][0] === todayKey ? "" : '<div class="empty sg-empty">Les suggestions arrivent chaque matin vers 7 h.</div>'}
+    ${days.map(([k, d]) => `<div class="day">${dayLabel(k + "T12:00:00")}</div>
+      ${d.items?.length ? `<div class="sg-grid">${[...d.items].sort((a, b) => b.importance - a.importance).map(card).join("")}</div>` : '<div class="sg-none">Rien d\'assez utile ce jour-là.</div>'}`).join("")}`;
+  $("sgDom").onclick = () => { sugOpen = !sugOpen; render(false); };
+  feed.querySelectorAll("#sgPick .topic").forEach((b) => (b.onclick = () => b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true")));
+  $("sgSave").onclick = async () => {
+    if (!connected()) { $("openSettings").click(); settings.openGh(); toast("Connecte d'abord GitHub pour enregistrer tes domaines"); return; }
+    const domains = [...feed.querySelectorAll("#sgPick .topic[aria-pressed=true]")].map((b) => b.dataset.id);
+    if (!domains.length) { toast("Choisis au moins un domaine"); return; }
+    const note = $("sgNote").value.trim();
+    try {
+      SUGCFG = await updateJson(SUG_CFG, (j) => ({ ...(j ?? {}), domains, note }), "Suggestions : domaines choisis dans l'appli");
+      ls.set("sugCfg", SUGCFG); sugOpen = false; render(false);
+      toast("✓ Domaines enregistrés");
+    } catch (e) { toast(`Échec : ${e.message}`); }
+  };
+  $("sgMore").onclick = async () => {
+    if (!connected()) { $("openSettings").click(); settings.openGh(); toast("Connecte d'abord GitHub pour demander à Claude"); return; }
+    try {
+      await gh("/actions/workflows/suggest.yml/dispatches", { method: "POST", body: JSON.stringify({ ref: "main", inputs: { more: true } }) });
+      ls.set("sugPending", Date.now()); render(false); sugPoll();
+      toast("Demande envoyée à Claude, réponse dans 1 à 3 minutes");
+    } catch (e) { toast(e.status === 404 ? "Échec : le jeton GitHub doit avoir le droit « Actions »" : `Échec : ${e.message}`); }
+  };
+}
 
 // ---------- Onglet Sources (config/sources.json dans le dépôt) ----------
 const srcTotal = () => (SOURCES ? SOURCES.rss.length + SOURCES.search.officialSitesWithoutRss.length + SOURCES.search.xAccounts.length : "");
@@ -610,6 +694,7 @@ addEventListener("keydown", (e) => {
 function openHash() {
   const id = decodeURIComponent(location.hash.slice(1));
   if (!id || !DATA) return;
+  if (id === "suggestions") { state.view = "suggest"; renderNav(); render(true); history.replaceState(null, "", location.pathname + location.search); loadSuggest(); return; }
   const i = shown.findIndex((s) => s.id === id);
   if (i >= 0) return openReader(i);
   const s = NEWS.find((x) => x.id === id);
@@ -789,5 +874,6 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("mess
 });
 load({ fresh: true });
 loadSources();
+loadSuggest(); sugPoll();
 fetchDetails().then(schedulePoll);
 pullSync();
