@@ -61,6 +61,7 @@ async function pullSync() {
   } catch (e) { if (e.status === 404) schedulePush(); }
 }
 // Avant de quitter l'appli, on envoie tout de suite les changements en attente.
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden" && NEWS.length) markSeen(); });
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden" && pushTimer) { clearTimeout(pushTimer); pushTimer = null; pushSync(); } });
 addEventListener("gh-connected", () => pullSync());
 function refreshViews() { if (!DATA) return; renderNav(); render(false); if (document.body.classList.contains("open-reader")) fillReader(); }
@@ -99,6 +100,7 @@ async function load({ fresh = false, quiet = true } = {}) {
     AI = Object.fromEntries(DATA.themes.flatMap((t) => t.ais.map((a) => [a.id, a.name])));
     NEWS = DATA.stories.filter((s) => ORDER.includes(s.status)).map(adapt);
     applyRS();
+    if (!SEEN.size) markSeen();
     if (DATA.schedule && !ls.get("settingsCache", null)) S = normalizeSettings(DATA.schedule);
     renderUpdated();
     renderNav();
@@ -155,6 +157,34 @@ const sources = (s) => `${s.n} source${s.n > 1 ? "s" : ""}${s.off ? " · officie
 const ytId = (s) => (s.video?.type === "youtube" && /^[\w-]{11}$/.test(s.video.id) ? s.video.id : null);
 const thumbOf = (s) => (ytId(s) ? `https://i.ytimg.com/vi/${ytId(s)}/hqdefault.jpg` : s.img);
 
+// ---------- Nouveau design (test, désactivable dans Paramètres) ----------
+const V2 = () => document.documentElement.classList.contains("v2");
+const SVG = (paths, w = 2) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${paths}</svg>`;
+const TH_IC = {
+  assistants: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/>',
+  images: '<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="m21 16-5-5-9 9"/>',
+  video: '<rect x="2.5" y="5" width="14" height="14" rx="3"/><path d="m16.5 10 5-3v10l-5-3"/>',
+  musique: '<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',
+  voix: '<path d="M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4"/>',
+  quotidien: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.8-.7-.7-2.8z"/>',
+};
+const thIcon = (id) => SVG(TH_IC[id] ?? TH_IC.assistants);
+// Une teinte fixe par IA (même lettre, même couleur partout) pour les distinguer d'un coup d'œil.
+const AI_HUE = { ChatGPT: 165, OpenAI: 165, Claude: 38, Anthropic: 38, Gemini: 255, Google: 255, "Google Flow": 255, Meta: 232, "Meta AI": 232, Apple: 300, Microsoft: 205, Copilot: 205,
+  Mistral: 55, Grok: 0, xAI: 0, Adobe: 18, "Adobe Firefly": 18, ElevenLabs: 280, Perplexity: 190, Midjourney: 325, Runway: 140, Suno: 30, Kling: 100, DeepSeek: 245, Samsung: 225, Amazon: 70, Canva: 185, CapCut: 350 };
+const hueOf = (n) => AI_HUE[n] ?? [...String(n)].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 360, 7);
+const aiChips = (s, max = 3) => [...new Set(s.ais.map((a) => aiName(a, s)))].slice(0, max).map((n) => `<span class="ai2" style="--h:${hueOf(FAMILY[n] || n)}"><i>${esc(n[0])}</i>${esc(n)}</span>`).join("");
+const ST_IC = { disponible: '<path d="M20 6 9 17l-5-5"/>', en_deploiement: '<path d="M4 12h12M12 6l6 6-6 6"/><path d="M21 5v14" opacity=".5"/>', bientot: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>' };
+const stPill = (st) => `<span class="stp ${esc(st)}">${SVG(ST_IC[st] ?? "", 2.4)}${STATUS[st] ?? ""}</span>`;
+const SRC_IC = SVG('<path d="M10 14a3.5 3.5 0 0 0 5 0l3.5-3.5a3.5 3.5 0 0 0-5-5L12 7"/><path d="M14 10a3.5 3.5 0 0 0-5 0L5.5 13.5a3.5 3.5 0 0 0 5 5L12 17"/>');
+const readMin = (s) => Math.max(1, Math.round([s.quoi, s.change, s.dispo, s.essayer].join(" ").split(/\s+/).length / 200));
+const shortWhen = (s) => { const d = dayDiff(s.date); if (d <= 0) return noTime(s) ? "Aujourd'hui" : fmtTime(new Date(s.date)); if (d === 1) return "Hier"; return new Date(s.date).toLocaleDateString("fr-FR", { weekday: "short", day: "numeric" }); };
+// « Nouveau depuis ta dernière visite » : les news pas encore vues sur cet appareil.
+const SEEN = new Set(ls.get("seenIds", []));
+const isFresh = (s) => SEEN.size > 0 && !SEEN.has(s.id);
+function markSeen() { NEWS.forEach((s) => SEEN.add(s.id)); ls.set("seenIds", [...SEEN].slice(-800)); }
+const sentences = (t, n) => String(t ?? "").split(/(?<=[.!?…])\s+(?=[A-ZÀ-ÖØ-Þ«"(0-9])/).slice(0, n).join(" ").trim();
+
 // ---------- Barre latérale + pastilles mobile ----------
 function renderNav() {
   const unread = NEWS.filter((s) => !READ.has(s.id) && !FAV.has(s.id));
@@ -170,7 +200,8 @@ function renderNav() {
   const btn = (it, cls) => {
     const b = document.createElement("button");
     b.className = cls + (isOn(it) ? " on" : "");
-    b.innerHTML = (it.color ? `<span class="dot" style="--c:${esc(it.color)}"></span>` : it.icon || "") + esc(cls === "chip" && it.id === "all" ? "Tout" : it.label) + `<span class="n">${it.n}</span>`;
+    if (it.color) b.dataset.th = it.id;
+    b.innerHTML = (it.color ? `<span class="dot" style="--c:${esc(it.color)}"></span><span class="nic">${thIcon(it.id)}</span>` : it.icon || "") + esc(cls === "chip" && it.id === "all" ? "Tout" : it.label) + `<span class="n">${it.n}</span>`;
     b.onclick = () => go(it);
     return b;
   };
@@ -179,11 +210,12 @@ function renderNav() {
   $("readNav").replaceChildren(btn(favItem, "nav"), btn(readItem, "nav"));
   $("srcNav").replaceChildren(btn(srcItem, "nav"));
   $("chips").replaceChildren(...items.map((it) => btn(it, "chip")), btn(sugItem, "chip"), btn(favItem, "chip"), btn(readItem, "chip"), btn(srcItem, "chip"));
+  renderRail();
 }
 
 // ---------- Lu / Favori ----------
 // Une news est « à lire », « lue » ou « en favori » (favori = gardée à part, sans limite de temps).
-function moveNews(s, to, card) {
+function moveNews(s, to, card, quiet) {
   const prev = { r: READ.has(s.id), f: FAV.has(s.id) };
   READ.delete(s.id); FAV.delete(s.id);
   if (to === "read") READ.add(s.id);
@@ -191,6 +223,7 @@ function moveNews(s, to, card) {
   saveRead(); saveFav(); mark(s.id, to);
   const done = () => { renderNav(); render(false); if (document.body.classList.contains("open-reader")) fillReader(); };
   if (card) { card.classList.add("leaving"); setTimeout(done, 250); } else done();
+  if (quiet) return;
   const msg = (s.sug ? { read: "Suggestion marquée comme lue", fav: "Suggestion ajoutée aux favoris", feed: "Suggestion remise à lire" } : { read: "Ajoutée aux news lues", fav: "Ajoutée aux favoris", feed: "Remise dans les news à lire" })[to];
   toast(msg, { label: "Annuler", fn: () => {
     READ.delete(s.id); FAV.delete(s.id); if (prev.r) READ.add(s.id); if (prev.f) FAV.add(s.id);
@@ -199,7 +232,33 @@ function moveNews(s, to, card) {
 }
 
 // ---------- Cartes ----------
+function cardV2(s, i) {
+  const t = TH[s.theme] || { label: s.theme };
+  const isRead = READ.has(s.id) && !FAV.has(s.id), isFav = FAV.has(s.id), todo = !READ.has(s.id) && !isFav;
+  const c = document.createElement("article");
+  c.className = "card c2" + (s.importance >= 3 ? " major" : "") + (todo && isFresh(s) ? " is-new" : "");
+  c.id = `s-${s.id}`; c.tabIndex = 0; c.dataset.th = s.theme;
+  c.style.setProperty("--i", Math.min(i, 20));
+  const th = thumbOf(s), f0 = family(s);
+  const gen = `<span class="gen-ic">${thIcon(s.theme)}</span><span class="gen-t">${esc(f0)}</span>`;
+  c.innerHTML = `
+    <div class="cover${th ? "" : " gen"}" style="--h:${hueOf(f0)}">${th ? `<img loading="lazy" alt="" src="${safeUrl(th)}">` : gen}
+      <span class="thc">${thIcon(s.theme)}${esc(t.label)}</span>${s.importance >= 3 ? '<span class="hot">Majeur</span>' : ""}${ytId(s) ? '<span class="vid">▶ Vidéo</span>' : ""}</div>
+    <div class="c2-body"><div class="c2-meta">${aiChips(s)}${todo && isFresh(s) ? '<span class="newt">Nouveau</span>' : ""}<span class="time">${esc(shortWhen(s))}</span></div>
+      <h3>${esc(s.title)}</h3></div>
+    <div class="foot">${stPill(s.status)}<span class="srcn" title="${sources(s)}">${SRC_IC}${s.n}</span>
+      <button class="fav${isFav ? " on" : ""}" title="${isFav ? "Retirer des favoris" : "Mettre en favori"}">${isFav ? STAR_ON : STAR}</button>
+      <button class="mark ${isRead || isFav ? "undo" : "do"}" title="${isRead ? "Remettre dans les news à lire" : "Marquer comme lue"}">${isRead ? UNDO + "Non lu" : CHECK + "Lu"}</button></div>`;
+  const img = c.querySelector(".cover img");
+  if (img) img.onerror = () => { const cv = img.parentElement; img.remove(); cv.classList.add("gen"); cv.insertAdjacentHTML("afterbegin", gen); };
+  c.querySelector(".fav").onclick = (e) => { e.stopPropagation(); moveNews(s, isFav ? "feed" : "fav", c); };
+  c.querySelector(".mark").onclick = (e) => { e.stopPropagation(); moveNews(s, isRead ? "feed" : "read", c); };
+  c.onclick = () => openReader(i);
+  c.onkeydown = (e) => { if (e.target === c && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openReader(i); } };
+  return c;
+}
 function card(s, i) {
+  if (V2()) return cardV2(s, i);
   const t = TH[s.theme] || { color: "#888", label: s.theme };
   const isRead = READ.has(s.id) && !FAV.has(s.id), isFav = FAV.has(s.id);
   const c = document.createElement("article");
@@ -296,6 +355,13 @@ function render(animate) {
     (!q || [s.title, s.quoi, s.change, ...s.ais].join(" ").toLowerCase().includes(q)))
     .sort((a, b) => new Date(b.date) - new Date(a.date));
   $("title").textContent = favs ? "Favoris" : reading ? "News lues" : state.theme === "all" ? "Toutes les news" : TH[state.theme]?.label ?? "News";
+  if (V2() && !favs && !reading && list.length && !q) {
+    const fr = list.filter(isFresh).length, mins = list.reduce((a, x) => a + readMin(x), 0);
+    const b = document.createElement("div"); b.className = "brief";
+    b.innerHTML = `<div class="brief-t"><b>${list.length}</b> à lire<span>≈ ${mins} min</span>${fr ? `<span class="brief-new">${fr} nouvelle${fr > 1 ? "s" : ""} depuis ta dernière visite</span>` : ""}</div><button class="tri-go">${SVG('<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>')}Tri express</button>`;
+    b.querySelector(".tri-go").onclick = openTri;
+    feed.appendChild(b);
+  }
   const fresh = favs || reading ? 0 : list.filter(isNew).length;
   // Un seul nombre : les nouvelles (en couleur) s'il y en a, sinon le total.
   $("sum").innerHTML = `<span class="dash">—</span>${fresh ? `<b class="fresh">${fresh} nouvelle${fresh > 1 ? "s" : ""}</b>` : `${list.length} news`}`;
@@ -313,7 +379,7 @@ function render(animate) {
     const groups = new Map();
     list.forEach((s) => { const k = family(s); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(s); });
     [...groups.entries()].sort((a, b) => pr(a[0]) - pr(b[0]) || b[1].length - a[1].length || a[0].localeCompare(b[0])).forEach(([k, items]) => {
-      const h = document.createElement("div"); h.className = "aih"; h.textContent = k; feed.appendChild(h);
+      const h = document.createElement("div"); h.className = "aih"; h.textContent = k; if (V2()) { h.innerHTML = `<span class="aih-i" style="--h:${hueOf(k)}">${esc(k[0])}</span>${esc(k)}<span class="c">${items.length}</span>`; } feed.appendChild(h);
       byDay(items).forEach((di) => {
         const sd = document.createElement("div"); sd.className = "subday"; sd.textContent = dayLabel(di[0].date); feed.appendChild(sd);
         grid(feed, di.sort(byStatusThenDate), animate);
@@ -323,7 +389,9 @@ function render(animate) {
     return;
   }
   byDay(list).forEach((items) => {
-    const h = document.createElement("div"); h.className = "day"; h.textContent = dayLabel(items[0].date); feed.appendChild(h);
+    const h = document.createElement("div"); h.className = "day"; h.textContent = dayLabel(items[0].date);
+    if (V2()) h.insertAdjacentHTML("beforeend", `<span class="c">${items.length} news</span>`);
+    feed.appendChild(h);
     grid(feed, sortDay(items), animate);
   });
   sugFavs();
@@ -619,15 +687,17 @@ const known = (t) => t && !/^non précisé/i.test(t.trim());
 const R_FOOT = document.querySelector(".r-foot"); // gardé en mémoire : le contenu de la news est remplacé à chaque fois
 function fillReader() {
   const s = rList[rPos]; if (!s) return;
-  if (s.sug) return fillSug(s);
+  if (s.sug) { $("reader").dataset.th = ""; return fillSug(s); }
   const t = TH[s.theme] || { color: "#888", label: s.theme }, isRead = READ.has(s.id) && !FAV.has(s.id);
   $("rPos").textContent = `${rPos + 1} / ${rList.length}`;
   $("rPrev").disabled = rPos === 0; $("rNext").disabled = rPos === rList.length - 1;
+  $("reader").dataset.th = s.theme;
   $("rBody").innerHTML = `
     ${media(s)}
-    <div class="r-info"><span class="sdot ${esc(s.status)}"></span>${STATUS[s.status]} · ${esc(t.label)} · ${when(s)} · ${s.srcs.length ? `<button class="srcbtn" id="srcBtn" aria-expanded="false" title="Voir les sources">${sources(s)}<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>` : sources(s)}${s.importance >= 3 ? ' <span class="hot">Majeur</span>' : ""}</div>
+    <div class="r-top2 v2only">${stPill(s.status)}<span class="thc">${thIcon(s.theme)}${esc(t.label)}</span><span>${readMin(s)} min de lecture</span>${s.importance >= 3 ? '<span class="hot">Majeur</span>' : ""}${"speechSynthesis" in window ? `<button class="listen" id="rListen" title="Écouter la news à voix haute">${SVG('<path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>')}<span>Écouter</span></button>` : ""}</div>
+    <div class="r-info"><span class="ri-a"><span class="sdot ${esc(s.status)}"></span>${STATUS[s.status]} · ${esc(t.label)} · </span>${when(s)} · ${s.srcs.length ? `<button class="srcbtn" id="srcBtn" aria-expanded="false" title="Voir les sources">${sources(s)}<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>` : sources(s)}${s.importance >= 3 ? ' <span class="hot">Majeur</span>' : ""}</div>
     ${s.srcs.length ? `<div class="r-src" id="rSrc"><div class="links">${s.srcs.map((x) => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}<small>${esc(SRC_TYPE[x.type] ?? "")}</small><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>`).join("")}</div></div>` : ""}
-    <div class="ais">${aiPills(s)}</div>
+    <div class="ais">${V2() ? aiChips(s, 6) : aiPills(s)}</div>
     <h2>${esc(s.title)}</h2>
     <div class="r-sec"><h4><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></i>Ce que ça fait</h4>${lines(s.quoi)}</div>
     <div class="r-sec you"><h4><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></i>Ce que ça change pour toi</h4>${lines(s.change)}</div>
@@ -646,6 +716,7 @@ function fillReader() {
     play.parentElement.replaceChildren(f);
   };
   renderAsk(s);
+  if ($("rListen")) $("rListen").onclick = () => speak(s);
   const m = $("rMark");
   m.innerHTML = isRead ? UNDO + '<span class="l">Marquer comme non lue</span><span class="s">Non lu</span>' : CHECK + '<span class="l">Marquer comme lue</span><span class="s">Lu</span>';
   m.onclick = () => (isRead ? moveNews(s, "feed") : readNext(s));
@@ -781,14 +852,25 @@ function readNext(s) {
 }
 const go = (d) => { const n = rPos + d; if (n >= 0 && n < rList.length) { rPos = n; fillReader(); $("rBody").scrollTop = 0; history.replaceState(null, "", "#" + rList[rPos].id); } };
 const closeAll = () => {
-  if (document.body.classList.contains("open-reader")) history.replaceState(null, "", location.pathname + location.search);
-  document.body.classList.remove("open-reader", "open-sheet", "open-menu");
+  const b = document.body.classList;
+  if (b.contains("open-reader")) {
+    history.replaceState(null, "", location.pathname + location.search);
+    if (b.contains("open-tri")) { b.remove("open-reader"); renderTri(); return; } // on revient au Tri express
+  }
+  b.remove("open-reader", "open-sheet", "open-menu", "open-tri");
 };
 $("rPrev").onclick = () => go(-1);
 $("rNext").onclick = $("rNext2").onclick = () => go(1);
 $("rClose").onclick = closeAll;
 $("close").onclick = $("scrim").onclick = closeAll;
 addEventListener("keydown", (e) => {
+  const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName);
+  if (document.body.classList.contains("open-tri") && !document.body.classList.contains("open-reader") && !typing) {
+    const k = { ArrowRight: "read", ArrowLeft: "skip", ArrowUp: "fav", Enter: "open" }[e.key];
+    if (k) { e.preventDefault(); return triAct(k); }
+    if (e.key === "Backspace" || e.key === "z") { e.preventDefault(); return triUndo(); }
+  }
+  if (V2() && !typing && (e.key === "t" || e.key === "T") && !e.metaKey && !e.ctrlKey && !document.body.matches(".open-tri,.open-reader,.open-sheet")) { e.preventDefault(); return openTri(); }
   if (e.key === "Escape") { closeAll(); $("filt").classList.remove("open"); }
   if (document.body.classList.contains("open-reader") && !/INPUT|TEXTAREA/.test(document.activeElement?.tagName)) {
     if (e.key === "ArrowLeft") go(-1);
@@ -909,6 +991,158 @@ resizer($("sideRz"), "--side", "sideW", 228, 180, () => 420, false);
 resizer($("sheetRz"), "--sheet-w", "sheetW", 380, 340, () => Math.min(760, innerWidth - 120), true);
 resizer($("headRz"), "--head", "headH", 56, 44, () => 96, false, true);
 resizer($("readerRz"), "--reader-w", "readerW", 600, 420, () => innerWidth - 120, true);
+
+// ---------- Écouter une news (synthèse vocale du navigateur, en français) ----------
+function speak(s) {
+  const synth = window.speechSynthesis, btn = $("rListen");
+  if (synth.speaking) { synth.cancel(); return; }
+  const u = new SpeechSynthesisUtterance([s.title, "Ce que ça fait.", s.quoi, "Ce que ça change pour toi.", s.change].filter(Boolean).join(" "));
+  u.lang = "fr-FR"; u.rate = 1.03;
+  const v = synth.getVoices().filter((x) => x.lang?.startsWith("fr"));
+  u.voice = v.find((x) => /Amélie|Thomas|Audrey|Google/.test(x.name)) || v[0] || null;
+  const set = (on) => { if (btn?.isConnected) { btn.classList.toggle("on", on); btn.querySelector("span").textContent = on ? "Arrêter" : "Écouter"; } };
+  u.onend = u.onerror = () => set(false);
+  synth.speak(u); set(true);
+}
+// On coupe la voix quand on change de news ou qu'on ferme.
+const stopSpeak = () => { if (window.speechSynthesis?.speaking) speechSynthesis.cancel(); };
+document.addEventListener("click", (e) => { if (e.target.closest("#rPrev,#rNext,#rNext2,#rClose,#rMark,.scrim")) stopSpeak(); }, true);
+
+// ---------- Tableau de bord (colonne de droite, grands écrans) ----------
+function renderRail() {
+  const rail = $("rail");
+  if (!rail || !V2() || !DATA) return;
+  const unread = NEWS.filter((s) => !READ.has(s.id) && !FAV.has(s.id));
+  const done = NEWS.filter((s) => (READ.has(s.id) || FAV.has(s.id)) && dayDiff(s.date) <= 7).length;
+  const pool = unread.length + done, pct = pool ? done / pool : 1;
+  const mins = unread.reduce((a, s) => a + readMin(s), 0), fresh = unread.filter(isFresh).length, major = unread.filter((s) => s.importance >= 3).length;
+  const C = 2 * Math.PI * 34;
+  const themes = DATA.themes.map((t) => ({ ...t, n: unread.filter((s) => s.theme === t.id).length, all: NEWS.filter((s) => s.theme === t.id && dayDiff(s.date) <= 7).length })).filter((t) => t.all);
+  const maxT = Math.max(1, ...themes.map((t) => t.all));
+  const cnt = new Map();
+  NEWS.filter((s) => dayDiff(s.date) <= 7).forEach((s) => fams(s).forEach((f) => cnt.set(f, (cnt.get(f) || 0) + 1)));
+  const top = [...cnt.entries()].filter(([n]) => n !== "Autre").sort((a, b) => b[1] - a[1] || pr(a[0]) - pr(b[0])).slice(0, 6), maxA = Math.max(1, ...top.map((x) => x[1]));
+  const hrs = runHours(S), now = new Date(), h = now.getHours();
+  const nextH = hrs.find((x) => x > h), next = nextH ?? hrs[0];
+  const inMin = next == null ? null : ((nextH ?? next + 24) * 60 - (h * 60 + now.getMinutes()));
+  const sug = sugToday().find((i) => !READ.has(i.id) && !FAV.has(i.id));
+  rail.innerHTML = `
+    <section class="rc rc-prog">
+      <div class="ring"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" class="trk"/><circle cx="40" cy="40" r="34" class="val" style="stroke-dasharray:${C};stroke-dashoffset:${C * (1 - pct)}"/></svg><b>${unread.length}</b><small>à lire</small></div>
+      <div class="rc-txt"><h4>${unread.length ? `≈ ${mins} min de lecture` : "Tout est lu"}</h4>
+        <p>${fresh ? `<span class="dotn"></span>${fresh} nouvelle${fresh > 1 ? "s" : ""} depuis ta visite` : "Rien de neuf depuis ta visite"}</p>
+        ${major ? `<p class="maj">${major} majeure${major > 1 ? "s" : ""} à ne pas rater</p>` : ""}
+        ${done ? `<p class="pc">${Math.round(pct * 100)} % traité sur 7 jours</p>` : ""}</div>
+      ${unread.length ? `<button class="tri-go wide" id="railTri">${SVG('<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>')}Tri express<kbd>T</kbd></button>` : ""}
+    </section>
+    <section class="rc"><h5>Par thème <span>7 jours</span></h5>
+      ${themes.map((t) => `<button class="rt" data-t="${esc(t.id)}" data-th="${esc(t.id)}"><span class="nic">${thIcon(t.id)}</span><span class="rt-l">${esc(t.label)}</span><span class="bar"><i style="width:${(t.all / maxT) * 100}%"></i><i class="u" style="width:${(t.n / maxT) * 100}%"></i></span><span class="rt-n">${t.n ? `<b>${t.n}</b>/` : ""}${t.all}</span></button>`).join("")}
+    </section>
+    <section class="rc"><h5>IA les plus actives <span>7 jours</span></h5>
+      ${top.map(([n, k]) => `<button class="ra" data-ai="${esc(n)}"><span class="ai2" style="--h:${hueOf(n)}"><i>${esc(n[0])}</i>${esc(n)}</span><span class="bar"><i style="width:${(k / maxA) * 100}%;background:oklch(var(--chip-l) .14 ${hueOf(n)})"></i></span><span class="rt-n">${k}</span></button>`).join("")}
+    </section>
+    ${sug ? `<section class="rc rc-sug" id="railSug"><h5>${BULB} Suggestion du jour</h5><p>${esc(sug.title)}</p><small>${esc(sgDomLabel(sug.domain))}</small></section>` : ""}
+    <section class="rc rc-up"><span class="live"></span><div><b>${inMin == null ? "Mises à jour en pause" : `Prochaine mise à jour à ${next} h`}</b><small>${inMin == null ? "" : `dans ${inMin >= 60 ? Math.floor(inMin / 60) + " h " : ""}${inMin % 60} min · `}${esc($("updated").textContent || "")}</small></div></section>`;
+  if ($("railTri")) $("railTri").onclick = openTri;
+  rail.querySelectorAll(".rt").forEach((b) => (b.onclick = () => { state.view = "feed"; state.theme = b.dataset.t; renderNav(); render(true); scrollTo({ top: 0 }); }));
+  rail.querySelectorAll(".ra").forEach((b) => (b.onclick = () => { state.view = "feed"; state.theme = "all"; state.ais = new Set([b.dataset.ai]); renderNav(); render(true); scrollTo({ top: 0 }); }));
+  if ($("railSug")) $("railSug").onclick = () => openReader(0, [{ ...sug, day: parisDay(), sug: true }]);
+}
+
+// ---------- Tri express : une news à la fois, on décide d'un geste ----------
+let TRI = { list: [], pos: 0, hist: [], n: { read: 0, fav: 0, skip: 0 } };
+function openTri() {
+  const list = NEWS.filter((s) => !READ.has(s.id) && !FAV.has(s.id) && (state.view !== "feed" || state.theme === "all" || s.theme === state.theme))
+    .sort((a, b) => (b.importance >= 3) - (a.importance >= 3) || new Date(b.date) - new Date(a.date));
+  if (!list.length) return toast("Tout est lu 🎉");
+  TRI = { list, pos: 0, hist: [], n: { read: 0, fav: 0, skip: 0 } };
+  document.body.classList.add("open-tri");
+  renderTri();
+}
+function triCard(s, k) {
+  const th = thumbOf(s), f0 = family(s), t = TH[s.theme] || { label: s.theme };
+  return `<article class="tc" data-k="${k}" data-th="${esc(s.theme)}">
+    <div class="cover${th ? "" : " gen"}" style="--h:${hueOf(f0)}">${th ? `<img alt="" src="${safeUrl(th)}">` : `<span class="gen-ic">${thIcon(s.theme)}</span><span class="gen-t">${esc(f0)}</span>`}
+      <span class="thc">${thIcon(s.theme)}${esc(t.label)}</span>${s.importance >= 3 ? '<span class="hot">Majeur</span>' : ""}</div>
+    <div class="tc-body"><div class="c2-meta">${aiChips(s, 4)}<span class="time">${esc(shortWhen(s))}</span></div>
+      <h3>${esc(s.title)}</h3>
+      <div class="tc-line">${stPill(s.status)}<span>${readMin(s)} min</span><span>${sources(s)}</span></div>
+      <p class="tc-what">${esc(sentences(s.quoi, 2))}</p>
+      ${s.change ? `<p class="tc-you"><b>Pour toi</b>${esc(sentences(s.change, 1))}</p>` : ""}</div>
+    <span class="stamp st-read">Lu</span><span class="stamp st-skip">Plus tard</span><span class="stamp st-fav">Favori</span></article>`;
+}
+function renderTri() {
+  if (!document.body.classList.contains("open-tri")) return;
+  while (TRI.list[TRI.pos] && (READ.has(TRI.list[TRI.pos].id) || FAV.has(TRI.list[TRI.pos].id)) && !TRI.hist.some((h) => h.i === TRI.pos)) { TRI.n.read++; TRI.pos++; }
+  const st = $("triStack"), rest = TRI.list.slice(TRI.pos, TRI.pos + 3);
+  $("triPos").innerHTML = rest.length ? `<span class="tp-bar"><i style="width:${(TRI.pos / TRI.list.length) * 100}%"></i></span>${TRI.pos + 1} / ${TRI.list.length}${TRI.hist.length ? '<button class="tri-undo" id="triUndo" title="Annuler (Retour arrière)">↶ Annuler</button>' : ""}` : "";
+  if ($("triUndo")) $("triUndo").onclick = triUndo;
+  $("triActs").hidden = !rest.length;
+  if (!rest.length) {
+    st.innerHTML = `<div class="tri-end"><div class="tri-ok">${SVG('<path d="M20 6 9 17l-5-5"/>', 2.6)}</div><h3>Tri terminé</h3>
+      <p><b>${TRI.n.read}</b> lue${TRI.n.read > 1 ? "s" : ""} · <b>${TRI.n.fav}</b> en favori · <b>${TRI.n.skip}</b> pour plus tard</p>
+      <div class="tri-end-b">${TRI.hist.length ? '<button class="btn" id="triBack">↶ Annuler la dernière</button>' : ""}<button class="uv" id="triDone">Fermer</button></div></div>`;
+    $("triDone").onclick = closeAll;
+    if ($("triBack")) $("triBack").onclick = triUndo;
+    return;
+  }
+  st.innerHTML = rest.map((s, k) => triCard(s, k)).reverse().join("");
+  st.querySelectorAll(".cover img").forEach((im) => (im.onerror = () => { const cv = im.parentElement, k = im.closest(".tc"); im.remove(); cv.classList.add("gen"); cv.insertAdjacentHTML("afterbegin", `<span class="gen-ic">${thIcon(k.dataset.th)}</span>`); }));
+  swipeTri(st.querySelector('.tc[data-k="0"]'));
+}
+function triAct(a) {
+  const s = TRI.list[TRI.pos];
+  if (!s) return;
+  if (a === "open") { openReader(0, [s]); return; }
+  const top = $("triStack").querySelector('.tc[data-k="0"]');
+  TRI.hist.push({ i: TRI.pos, s, a, r: READ.has(s.id), f: FAV.has(s.id) });
+  TRI.n[a]++;
+  if (a !== "skip") moveNews(s, a, null, true);
+  top?.classList.add("fly-" + a);
+  setTimeout(() => { TRI.pos++; renderTri(); }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 260);
+}
+function triUndo() {
+  const h = TRI.hist.pop();
+  if (!h) return;
+  TRI.n[h.a]--;
+  if (h.a !== "skip") moveNews(h.s, h.f ? "fav" : h.r ? "read" : "feed", null, true);
+  TRI.pos = h.i;
+  renderTri();
+}
+function swipeTri(el) {
+  if (!el) return;
+  let x0 = null, y0 = 0, dx = 0, dy = 0, id = null;
+  el.onpointerdown = (e) => { if (e.button > 0 || e.target.closest("a,button")) return; x0 = e.clientX; y0 = e.clientY; dx = dy = 0; id = e.pointerId; el.setPointerCapture(id); el.classList.add("drag"); };
+  el.onpointermove = (e) => {
+    if (x0 === null) return;
+    dx = e.clientX - x0; dy = e.clientY - y0;
+    el.style.transform = `translate(${dx}px,${Math.min(dy, 40)}px) rotate(${dx / 18}deg)`;
+    const k = dy < -70 && Math.abs(dy) > Math.abs(dx) ? "fav" : dx > 50 ? "read" : dx < -50 ? "skip" : "";
+    el.dataset.hint = k;
+  };
+  const up = () => {
+    if (x0 === null) return;
+    x0 = null; el.classList.remove("drag");
+    const k = dy < -110 && Math.abs(dy) > Math.abs(dx) ? "fav" : dx > 110 ? "read" : dx < -110 ? "skip" : "";
+    if (k) { el.style.transform = ""; el.dataset.hint = ""; triAct(k); }
+    else if (Math.abs(dx) < 6 && Math.abs(dy) < 6) { el.style.transform = ""; triAct("open"); }
+    else { el.style.transform = ""; el.dataset.hint = ""; }
+  };
+  el.onpointerup = up; el.onpointercancel = up;
+}
+$("triBtn").onclick = openTri;
+$("triClose").onclick = closeAll;
+$("triActs").querySelectorAll("button").forEach((b) => (b.onclick = () => triAct(b.dataset.a)));
+
+// ---------- Interrupteur « Nouveau design (test) » ----------
+function renderLook() { $("sLook").checked = V2(); $("sumLook").textContent = V2() ? "Activé" : "Design classique"; }
+$("sLook").onchange = (e) => {
+  document.documentElement.classList.toggle("v2", e.target.checked);
+  ls.set("design", e.target.checked ? "v2" : "classic");
+  renderLook(); if (DATA) { renderNav(); render(true); }
+  toast(e.target.checked ? "Nouveau design activé" : "Retour au design classique");
+};
+renderLook();
 
 // ---------- Démarrage ----------
 const settings = initSettings({

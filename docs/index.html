@@ -15,17 +15,21 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=25">
+  <script>try{if(localStorage.getItem("design")!=='"classic"')document.documentElement.classList.add("v2")}catch(e){document.documentElement.classList.add("v2")}</script>
+  <link rel="stylesheet" href="style.css?v=26">
+  <link rel="stylesheet" href="v2.css?v=1">
 </head>
 <body>
 
 <header>
   <button class="ib menu-btn" id="menuBtn" title="Menu" aria-label="Ouvrir le menu"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="brand v2only" href="./" title="Veille IA"><img src="icons/icon.svg" alt=""><span>Veille IA</span></a>
   <div class="search" id="search">
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
     <input id="q" type="search" placeholder="Rechercher…" autocomplete="off">
     <kbd>/</kbd><button class="clr" id="qClr" type="button" title="Effacer">✕</button>
   </div>
+  <button class="tri-btn v2only" id="triBtn" title="Tri express : décide en un geste pour chaque news (T)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span>Tri express</span></button>
   <span class="updated" id="updated"></span>
   <button class="ib" id="refresh" title="Actualiser">
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>
@@ -57,6 +61,7 @@
     <div class="chips" id="chips"></div>
     <div id="feed"><div class="loading">Chargement des news…</div></div>
   </main>
+  <aside class="rail v2only" id="rail" aria-label="Tableau de bord"></aside>
 </div>
 
 <div class="scrim" id="scrim"></div>
@@ -64,6 +69,11 @@
   <div class="rz rz-panel" id="sheetRz" title="Glisser pour élargir · double-clic pour revenir"></div>
   <div class="s-head"><h2>Paramètres</h2><button class="ib" id="close" title="Fermer (Échap)">✕</button></div>
   <p class="sub" id="setSub">Enregistrés dans ton dépôt GitHub : pris en compte dès la prochaine mise à jour.</p>
+
+  <section class="set">
+    <div class="row"><button class="set-t" data-open="pLook"><span>Nouveau design (test)<small id="sumLook"></small></span><i class="chev">›</i></button><label class="sw"><input type="checkbox" id="sLook"><span></span></label></div>
+    <div class="panel" id="pLook"><p class="hint">Désactive pour revenir au design classique. Le choix reste sur cet appareil.</p></div>
+  </section>
 
   <section class="set">
     <div class="row"><button class="set-t" data-open="pAuto"><span>Mises à jour automatiques<small id="sumAuto"></small></span><i class="chev">›</i></button><label class="sw"><input type="checkbox" id="sAuto"><span></span></label></div>
@@ -132,8 +142,20 @@
   <div class="r-foot"><button class="btn" id="rFav"></button><button class="btn" id="rMark"></button><button class="btn" id="rNext2">Suivante →</button></div>
 </div>
 
+<div class="tri" id="tri" role="dialog" aria-label="Tri express">
+  <div class="tri-top"><b><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Tri express</b><span id="triPos"></span><button class="ib" id="triClose" title="Fermer (Échap)">✕</button></div>
+  <div class="tri-stack" id="triStack"></div>
+  <div class="tri-acts" id="triActs">
+    <button data-a="skip" title="Plus tard (←)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg><span>Plus tard</span></button>
+    <button data-a="fav" title="Favori (↑)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><span>Favori</span></button>
+    <button data-a="open" title="Lire en entier (Entrée)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Lire</span></button>
+    <button data-a="read" title="Lu (→)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Lu</span></button>
+  </div>
+  <p class="tri-hint">Glisse la carte : → lu · ← plus tard · ↑ favori</p>
+</div>
+
 <div class="toasts" id="toasts"></div>
 
-<script src="app.js?v=25" type="module"></script>
+<script src="app.js?v=26" type="module"></script>
 </body>
 </html>
