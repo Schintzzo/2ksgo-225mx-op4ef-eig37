@@ -661,6 +661,38 @@ setMenu(false);
     if (locked) setMenu(mode === "open" ? dx > 60 : dx > -60);
   });
 })();
+// ---------- Lecture sur téléphone : glisser vers le bas depuis le haut de la news pour la fermer ----------
+(() => {
+  const rd = $("reader"), body = $("rBody"), sheetMq = matchMedia("(max-width: 759px)");
+  let sy = null, sx = 0, dy = 0, t0 = 0, drag = false;
+  rd.addEventListener("touchstart", (e) => {
+    if (!sheetMq.matches || e.touches.length > 1 || e.target.closest("iframe,video,input,textarea")) return;
+    if (body.scrollTop > 0 && !e.target.closest(".r-head")) return;
+    const t = e.touches[0]; sy = t.clientY; sx = t.clientX; dy = 0; t0 = Date.now(); drag = false;
+  }, { passive: true });
+  rd.addEventListener("touchmove", (e) => {
+    if (sy === null) return;
+    const t = e.touches[0]; dy = t.clientY - sy;
+    if (!drag) {
+      if (dy < 0 || Math.abs(t.clientX - sx) > Math.abs(dy)) { sy = null; return; } // vers le haut ou de côté : défilement normal
+      if (dy < 8) return;
+      if (body.scrollTop > 0 && !e.target.closest(".r-head")) { sy = null; return; }
+      drag = true; rd.classList.add("dragging");
+    }
+    e.preventDefault();
+    rd.style.transform = `translateY(${Math.max(0, dy)}px)`;
+  }, { passive: false });
+  const end = () => {
+    if (sy === null) return;
+    sy = null;
+    if (!drag) return;
+    rd.classList.remove("dragging"); rd.style.transform = "";
+    const fast = dy > 40 && dy / Math.max(1, Date.now() - t0) > 0.6;
+    if (dy > 110 || fast) closeAll();
+  };
+  rd.addEventListener("touchend", end);
+  rd.addEventListener("touchcancel", end);
+})();
 const root = document.documentElement.style;
 function setSide(off) { document.body.classList.toggle("side-off", off); ls.set("sideOff", off); }
 $("sideTg").onclick = () => (mobile.matches ? setMenu(false) : setSide(true));

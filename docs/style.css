@@ -103,6 +103,8 @@ main{min-width:0;padding:20px clamp(12px,2vw,28px) 100px}
 @media (min-width:760px){.reader{top:0;right:0;bottom:0;width:min(var(--reader-w,600px),100vw);border-radius:16px 0 0 16px;transform:translateX(105%)}}
 @media (max-width:759px){.reader{left:0;right:0;bottom:0;top:5vh;border-radius:18px 18px 0 0;transform:translateY(105%)}}
 .open-reader .reader{transform:none}
+.reader.dragging{transition:none}
+@media (max-width:759px){.r-head{position:relative;padding-top:16px}.r-head::before{content:"";position:absolute;top:6px;left:50%;width:36px;height:4px;margin-left:-18px;border-radius:2px;background:var(--line)}}
 .open-reader .scrim{opacity:1;pointer-events:auto}
 .open-reader,.open-sheet{overflow:hidden}
 .r-head{display:flex;align-items:center;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line)}
