@@ -29,7 +29,7 @@ html.v2{
 }}
 .v2 [data-th]{--th:oklch(var(--th-l) var(--th-c) var(--thh,264))}
 .v2 [data-th=assistants]{--thh:277}.v2 [data-th=images]{--thh:350}.v2 [data-th=video]{--thh:45}
-.v2 [data-th=musique]{--thh:182}.v2 [data-th=voix]{--thh:86}.v2 [data-th=quotidien]{--thh:145}
+.v2 [data-th=musique]{--thh:182}.v2 [data-th=voix]{--thh:86}.v2 [data-th=quotidien]{--thh:145}.v2 [data-th=pro]{--thh:215}
 .v2 body{font-size:14.5px;letter-spacing:-.003em}
 .v2 ::selection{background:color-mix(in oklch,var(--accent) 35%,transparent)}
 
@@ -349,3 +349,6 @@ html.v2{
 .v2 .fopt .nic svg{width:12px;height:12px}
 .v2 .c2-meta .ai2{min-width:0;flex:0 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .v2 .c2-meta .ai2 i{flex:none}
+.v2 .r-sec.intro{background:color-mix(in oklch,var(--accent) 6%,var(--card));border-color:color-mix(in oklch,var(--accent) 22%,var(--line))}
+.v2 .r-sec.intro h4 i{background:color-mix(in oklch,var(--accent) 16%,transparent);color:var(--accent)}
+.v2 .r-sec.intro p::before{background:var(--accent)}

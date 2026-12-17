@@ -582,3 +582,10 @@ header{height:calc(var(--head) + env(safe-area-inset-top));padding-top:env(safe-
 .sdot.en_deploiement{background:var(--deploy);box-shadow:none}
 .foot .st:has(.sdot.disponible){color:var(--ok);font-weight:550}
 .foot .st:has(.sdot.en_deploiement){color:var(--deploy);font-weight:550}
+
+/* Présentation d'une IA peu connue + case « Je connais » */
+.r-sec.intro{transition:opacity .3s,transform .3s}
+.r-sec.intro.gone{opacity:0;transform:translateY(-4px)}
+.know{display:flex;align-items:center;gap:10px;margin:2px 0 12px;padding-top:12px;border-top:1px solid var(--line);font-size:14px;color:var(--muted);cursor:pointer;user-select:none}
+.know input{width:18px;height:18px;margin:0;accent-color:var(--accent);cursor:pointer;flex:none}
+.know:hover{color:var(--fg)}

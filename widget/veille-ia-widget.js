@@ -2,7 +2,7 @@
 // 1. Installe Scriptable (App Store), crée un nouveau script, colle ce fichier (ou widget/loader-scriptable.js,
 //    qui télécharge toujours la dernière version de ce widget).
 // 2. Sur l'écran d'accueil : ajoute un widget Scriptable (petit, moyen ou grand), choisis ce script.
-//    Facultatif : dans « Parameter », mets un thème (assistants, images, video, musique, voix, quotidien).
+//    Facultatif : dans « Parameter », mets un thème (assistants, images, video, musique, voix, quotidien, pro).
 //
 // Mêmes couleurs que le nouveau design de l'appli (thèmes, IA, statuts). N'affiche que les news qui ne sont ni lues ni en favori
 // (d'après la synchronisation de l'appli, si elle est activée).
@@ -32,7 +32,7 @@ function oklch(L, Cc, h) {
 }
 const hueColor = (h) => C(oklch(0.55, 0.15, h), oklch(0.78, 0.13, h));
 const hueTint = (h) => C(oklch(0.93, 0.04, h), oklch(0.27, 0.05, h));
-const TH = { assistants: [277, "bubble.left.fill"], images: [350, "photo.fill"], video: [45, "video.fill"], musique: [182, "music.note"], voix: [86, "waveform"], quotidien: [145, "wrench.and.screwdriver.fill"] };
+const TH = { assistants: [277, "bubble.left.fill"], images: [350, "photo.fill"], video: [45, "video.fill"], musique: [182, "music.note"], voix: [86, "waveform"], quotidien: [145, "wrench.and.screwdriver.fill"], pro: [215, "briefcase.fill"] };
 const AI_HUE = { ChatGPT: 165, OpenAI: 165, Claude: 38, Anthropic: 38, Gemini: 255, Google: 255, Meta: 232, Apple: 300, Microsoft: 205, Copilot: 205, Mistral: 55, Grok: 0, xAI: 0, Adobe: 18,
   ElevenLabs: 280, Perplexity: 190, Midjourney: 325, Runway: 140, Suno: 30, Kling: 100, DeepSeek: 245, Samsung: 225, Amazon: 70, Canva: 185, CapCut: 350 };
 const hueOf = (n) => AI_HUE[n] ?? AI_HUE[Object.keys(AI_HUE).find((k) => n.startsWith(k))] ?? [...String(n)].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 360, 7);

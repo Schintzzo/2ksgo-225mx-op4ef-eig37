@@ -25,7 +25,10 @@ let RS = ls.get("readState", null);
 if (!RS) { RS = {}; READ.forEach((id) => (RS[id] = { s: "read", t: 1 })); FAV.forEach((id) => (RS[id] = { s: "fav", t: 1 })); ls.set("readState", RS); }
 const mergeRS = (a, b) => { const out = { ...a }; for (const [id, v] of Object.entries(b ?? {})) if (v && (!out[id] || v.t > out[id].t)) out[id] = v; return out; };
 // On oublie les changements de plus de 4 mois (les news ont disparu du fil depuis longtemps), sauf les favoris : gardés jusqu'à ce qu'on les enlève.
-const pruneRS = (m) => Object.fromEntries(Object.entries(m).filter(([, v]) => v.t === 1 || v.s === "fav" || Date.now() - v.t < 120 * 864e5));
+const pruneRS = (m) => Object.fromEntries(Object.entries(m).filter(([, v]) => v.t === 1 || v.s === "fav" || v.s === "known" || Date.now() - v.t < 120 * 864e5));
+// IA peu connues : une fois cochée « Je connais », sa présentation n'est plus affichée (synchronisé comme les news lues).
+const aiKey = (name) => "ai:" + name.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const knowsAi = (name) => RS[aiKey(name)]?.s === "known";
 function applyRS() {
   READ.clear(); FAV.clear();
   for (const [id, v] of Object.entries(RS)) { if (v.s === "read") READ.add(id); if (v.s === "fav") FAV.add(id); }
@@ -113,6 +116,7 @@ function adapt(s) {
     n: (s.sources ?? []).length, off: (s.sources ?? []).some((x) => x.type === "officiel"),
     ais: s.ais.map((id) => AI[id] ?? (id === "autre" ? "Autre" : id)),
     aliases: s.aliases ?? [],
+    intro: s.summary?.intro?.ai && s.summary?.intro?.text ? s.summary.intro : null,
   };
 }
 
@@ -192,6 +196,7 @@ const TH_IC = {
   video: '<rect x="2.5" y="5" width="14" height="14" rx="3"/><path d="m16.5 10 5-3v10l-5-3"/>',
   musique: '<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',
   voix: '<path d="M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4"/>',
+  pro: '<rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 13h18"/>',
   quotidien: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.8-.7-.7-2.8z"/>',
 };
 const thIcon = (id) => SVG(TH_IC[id] ?? TH_IC.assistants);
@@ -727,6 +732,7 @@ function fillReader() {
     ${s.srcs.length ? `<div class="r-src" id="rSrc"><div class="links">${s.srcs.map((x) => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}<small>${esc(SRC_TYPE[x.type] ?? "")}</small><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>`).join("")}</div></div>` : ""}
     <div class="ais">${V2() ? aiChips(s, 6) : aiPills(s)}</div>
     <h2>${esc(s.title)}</h2>
+    ${s.intro && !knowsAi(s.intro.ai) ? `<div class="r-sec intro" id="rIntro"><h4><i>${SVG('<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5h.01"/>')}</i>C'est quoi, ${esc(s.intro.ai)} ?</h4>${lines(s.intro.text)}<label class="know"><input type="checkbox" id="rKnow"><span>Je connais ${esc(s.intro.ai)}, ne plus l'expliquer</span></label></div>` : ""}
     <div class="r-sec"><h4><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></i>Ce que ça fait</h4>${lines(s.quoi)}</div>
     <div class="r-sec you"><h4><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></i>Ce que ça change pour toi</h4>${lines(s.change)}</div>
     ${known(s.dispo) || known(s.essayer) ? `<dl class="facts">${known(s.dispo) ? `<div><dt>Pour qui</dt><dd>${lines(s.dispo)}</dd></div>` : ""}${known(s.essayer) ? `<div><dt>L'essayer</dt><dd>${lines(s.essayer)}</dd></div>` : ""}</dl>` : ""}
@@ -734,6 +740,13 @@ function fillReader() {
   // Les boutons Favori / Lu / Suivante sont tout en bas de la news (on les voit en descendant).
   $("rBody").appendChild(R_FOOT);
   $("rBody").querySelectorAll(".r-media img").forEach((im) => (im.onerror = () => { if (!im.nextElementSibling) im.parentElement.remove(); }));
+  const kn = $("rKnow");
+  if (kn) kn.onchange = () => {
+    const name = s.intro.ai, key = aiKey(name);
+    mark(key, "known");
+    $("rIntro").classList.add("gone"); setTimeout(() => $("rIntro")?.remove(), 350);
+    toast(`${name} ne sera plus expliqué`, { label: "Annuler", fn: () => { mark(key, "unknown"); if (rList[rPos] === s) fillReader(); } });
+  };
   const sb = $("srcBtn");
   if (sb) sb.onclick = () => { const open = $("rSrc").classList.toggle("open"); sb.setAttribute("aria-expanded", open); };
   const play = $("rBody").querySelector(".play");

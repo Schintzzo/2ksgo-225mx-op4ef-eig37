@@ -203,13 +203,6 @@
       "type": "officiel",
       "lang": "en",
       "aiFocused": false
-    },
-    {
-      "name": "Le Monde du Chiffre / Compta Online",
-      "url": "https://www.compta-online.com/rss.xml",
-      "type": "media",
-      "lang": "fr",
-      "aiFocused": false
     }
   ],
   "search": {
@@ -304,12 +297,6 @@
       "lang": "en"
     },
     {
-      "name": "xAI (Grok)",
-      "url": "https://x.ai/news",
-      "match": "^/news/[a-z0-9-]+/?$",
-      "lang": "en"
-    },
-    {
       "name": "Meta AI",
       "url": "https://ai.meta.com/blog/",
       "match": "^/blog/[a-z0-9-]+/?$",
@@ -326,14 +313,6 @@
       "url": "https://elevenlabs.io/blog",
       "match": "^/blog/[a-z0-9-]+/?$",
       "lang": "en"
-    },
-    {
-      "name": "Pennylane",
-      "url": "https://www.pennylane.com/fr/blog",
-      "match": "^/fr/(blog|fiches-pratiques)/[a-z0-9-]+/?$",
-      "lang": "fr",
-      "aiFocused": false,
-      "type": "officiel"
     }
   ]
 }

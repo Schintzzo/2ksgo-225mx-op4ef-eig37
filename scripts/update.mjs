@@ -12,7 +12,7 @@ import { loadSettings } from "./schedule.mjs";
 import { runHours, searchHoursActive } from "../docs/schedule-core.js";
 
 const SETTINGS = loadSettings();
-import { CONSOLIDATE_SYSTEM, consolidateSchema, TRIAGE_SYSTEM, triageSchema, SUMMARY_SYSTEM, summarySchema, SEARCH_SYSTEM, searchSchema, searchPrompt } from "./lib/prompts.mjs";
+import { CONSOLIDATE_SYSTEM, consolidateSchema, TRIAGE_SYSTEM, triageSchema, SUMMARY_SYSTEM, summarySchema, SEARCH_SYSTEM, searchSchema, searchPrompt, INTRO_SYSTEM, introSchema } from "./lib/prompts.mjs";
 import { redFlag, safeLink } from "./lib/security.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -228,7 +228,7 @@ async function main() {
     ].join("\n");
     try {
       const s = await ai.callJSON({ system: SUMMARY_SYSTEM, user, schema: summarySchema(themeIds, aiIds), effort: "medium" });
-      const flag = redFlag(s.title, s.quoi, s.change, s.dispo, s.essayer);
+      const flag = redFlag(s.title, s.quoi, s.change, s.dispo, s.essayer, s.presentation);
       if (flag) { log(`🛡️  Fiche écartée (${flag}) : « ${group[0].title} »`); continue; } // source probablement piégée
       const dates = group.map((c) => c.date).filter(Boolean).sort();
       const story = {
@@ -238,7 +238,7 @@ async function main() {
         ais: [...new Set(s.ais)],
         status: s.status,
         importance: s.importance,
-        summary: { quoi: s.quoi, change: s.change, dispo: s.dispo, essayer: s.essayer },
+        summary: { quoi: s.quoi, change: s.change, dispo: s.dispo, essayer: s.essayer, intro: makeIntro(s.presentationIa, s.presentation) },
         date: dates[0] ?? new Date().toISOString(),
         addedAt: new Date().toISOString(),
         image,
@@ -262,6 +262,7 @@ async function main() {
 
   async function finish() {
     await consolidate(stories);
+    await backfillIntros(stories, allAis);
     const cutoff = daysAgo(CFG.retentionDays).toISOString();
     for (const [u, t] of Object.entries(state.seenUrls)) if (t < cutoff) delete state.seenUrls[u];
     // Les favoris (data/reading.json, rempli par l'appli) ne sont jamais retirés : ils restent jusqu'à ce qu'on les enlève.
@@ -307,6 +308,35 @@ async function main() {
 // ---------- Anti-doublons, étape 4 : contrôle final ----------
 // Une fois les fiches écrites, Claude relit les nouvelles fiches à côté des news récentes
 // et fusionne celles qui parlent de la même annonce (ex. deux articles écrits différemment).
+// Présentation d'une IA peu connue ({ ai, text }), ou null pour une IA très connue.
+function makeIntro(name, text) {
+  name = String(name ?? "").trim().slice(0, 40);
+  text = String(text ?? "").trim().slice(0, 400);
+  return name && text ? { ai: name, text } : null;
+}
+
+// News publiées avant la fonction « C'est quoi ? » : présentation ajoutée par lots de 15 (un petit appel par passage).
+async function backfillIntros(stories, allAis) {
+  const nameOf = Object.fromEntries(allAis.map((a) => [a.id, a.name]));
+  const todo = stories.filter((s) => s.summary && s.summary.intro === undefined).slice(0, 15);
+  if (!todo.length) return;
+  try {
+    const user = todo.map((s) => `- id: ${s.id}\n  titre: ${s.title}\n  IA: ${s.ais.map((id) => nameOf[id] ?? id).join(", ")}\n  résumé: ${String(s.summary.quoi).slice(0, 300)}`).join("\n");
+    const out = await ai.callJSON({ system: INTRO_SYSTEM, user, schema: introSchema, effort: "low" });
+    const byId = new Map((out?.items ?? []).map((x) => [x.id, x]));
+    let n = 0;
+    for (const s of todo) {
+      const x = byId.get(s.id);
+      if (!x) continue;
+      s.summary.intro = redFlag(x.presentationIa, x.presentation) ? null : makeIntro(x.presentationIa, x.presentation);
+      if (s.summary.intro) n++;
+    }
+    log(`Présentations ajoutées aux anciennes news : ${n} sur ${todo.length}`);
+  } catch (e) {
+    log(`⚠️  Présentations : ${e.message}`);
+  }
+}
+
 async function consolidate(stories) {
   const fresh = stories.filter((s) => !s.checked);
   if (!fresh.length) return;

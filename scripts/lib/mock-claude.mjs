@@ -7,6 +7,8 @@ export const estimateCost = () => 0;
 export async function callJSON({ user, schema }) {
   usage.calls++;
   if (schema.properties.duplicates) return { duplicates: [] };
+  if (schema.properties.items) // rattrapage des présentations : une IA sur deux est « peu connue »
+    return { items: [...user.matchAll(/- id: (\w+)\n  titre: .*\n  IA: ([^,\n]*)/g)].map((m, i) => ({ id: m[1], presentationIa: i % 2 ? "" : m[2], presentation: i % 2 ? "" : `${m[2]} est un outil d'IA (texte de test).` })) };
   if (schema.properties.decisions) {
     const blocks = [...user.matchAll(/### (\d+)\nTitre : (.*)/g)].map((m) => ({ i: Number(m[1]), t: tokens(m[2]) }));
     const existing = [...user.matchAll(/- \[(\w+)\] [^·]+· [^·]+· (.*)/g)].map((m) => ({ id: m[1], t: tokens(m[2]) }));
@@ -37,6 +39,8 @@ export async function callJSON({ user, schema }) {
     ais: [ai],
     status: "disponible",
     importance: 2,
+    presentationIa: "",
+    presentation: "",
   };
 }
 

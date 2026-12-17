@@ -72,6 +72,10 @@ export const consolidateSchema = {
   additionalProperties: false,
 };
 
+const INTRO_RULE = `- presentationIa et presentation : présentation rapide de l'IA (ou de l'outil) au cœur de la news, pour quelqu'un qui ne la connaît pas.
+  · Si c'est une IA très connue du grand public (ChatGPT, Claude, Gemini, Copilot, Le Chat, Grok, Meta AI, Perplexity, Midjourney, DALL-E, Sora, Siri, Alexa, Google Assistant, DeepL, Canva, Notion, NotebookLM), laisse les deux champs vides ("").
+  · Sinon : presentationIa = son nom court tel qu'on le connaît (ex. "Pennylane", "Kling", "ElevenLabs") ; presentation = 1 à 2 phrases simples : ce que c'est, qui la fait, et à quoi elle sert concrètement. Pas de jugement, pas de prix.`;
+
 export const SUMMARY_SYSTEM = `Tu rédiges les fiches d'une application de veille IA pour un utilisateur français qui s'en sert à titre personnel et au travail dans un cabinet d'expertise comptable. Tu le tutoies.
 Pour un outil pro, explique simplement à quoi ça sert concrètement au bureau, sans jargon technique.
 Écris en français simple, concret, sans jargon (explique un terme technique s'il est indispensable). Pas de superlatifs marketing.
@@ -86,7 +90,8 @@ Champs :
 - theme : le thème principal.
 - ais : identifiants des IA concernées (au moins une ; "autre" si aucune ne correspond).
 - status : "disponible" (utilisable maintenant), "en_deploiement" (arrive progressivement), "bientot" (annoncé, pas encore là), "en_test" (bêta, test limité, fuite).
-- importance : 3 = majeur (nouveau modèle phare, fonction très attendue), 2 = utile, 1 = mineur.`;
+- importance : 3 = majeur (nouveau modèle phare, fonction très attendue), 2 = utile, 1 = mineur.
+${INTRO_RULE}`;
 
 export function summarySchema(themeIds, aiIds) {
   return {
@@ -101,8 +106,10 @@ export function summarySchema(themeIds, aiIds) {
       ais: { type: "array", items: { type: "string", enum: [...aiIds, "autre"] } },
       status: { type: "string", enum: ["disponible", "en_deploiement", "bientot", "en_test"] },
       importance: { type: "integer", enum: [1, 2, 3] },
+      presentationIa: { type: "string" },
+      presentation: { type: "string" },
     },
-    required: ["title", "quoi", "change", "dispo", "essayer", "theme", "ais", "status", "importance"],
+    required: ["title", "quoi", "change", "dispo", "essayer", "theme", "ais", "status", "importance", "presentationIa", "presentation"],
     additionalProperties: false,
   };
 }
@@ -159,3 +166,27 @@ Sources à vérifier en priorité (elles n'ont pas de flux RSS) :
 Annonces déjà connues (ne pas renvoyer) :
 ${known.length ? known.map((k) => `- ${k}`).join("\n") : "- (aucune)"}`;
 }
+
+// Rattrapage : présentation des IA peu connues pour les news publiées avant cette fonction.
+export const INTRO_SYSTEM = `Tu aides une application de veille IA destinée à un utilisateur français (usage perso + cabinet d'expertise comptable, pas développeur). Tu le tutoies.
+Pour chaque news fournie (id, titre, IA citées, résumé), donne la présentation rapide de l'IA au cœur de la news.
+${INTRO_RULE}
+N'invente rien : si tu ne sais pas avec certitude ce qu'est l'outil, laisse les deux champs vides.
+Réponds pour TOUTES les news fournies, avec leur id.`;
+
+export const introSchema = {
+  type: "object",
+  properties: {
+    items: {
+      type: "array",
+      items: {
+        type: "object",
+        properties: { id: { type: "string" }, presentationIa: { type: "string" }, presentation: { type: "string" } },
+        required: ["id", "presentationIa", "presentation"],
+        additionalProperties: false,
+      },
+    },
+  },
+  required: ["items"],
+  additionalProperties: false,
+};
