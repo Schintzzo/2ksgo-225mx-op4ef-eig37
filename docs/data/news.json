@@ -1051,60 +1051,6 @@
    "checked": true
   },
   {
-   "id": "23695ecd0b83",
-   "title": "Gemini Titanium, une IA de cyberdéfense réservée à des partenaires validés par Google",
-   "theme": "assistants",
-   "ais": [
-    "gemini"
-   ],
-   "status": "en_deploiement",
-   "importance": 2,
-   "summary": {
-    "quoi": "Google annonce Gemini Titanium, un modèle d'IA conçu pour la cybersécurité. Il sert à repérer des failles dans les logiciels, à vérifier si elles sont réellement exploitables, à proposer des correctifs et à aider les équipes de sécurité à analyser des alertes et des logiciels malveillants. Google indique qu'il obtient de meilleurs résultats que ses modèles précédents sur plusieurs tests de sécurité.",
-    "change": "Pour toi, rien ne change directement : tu ne peux pas utiliser Gemini Titanium. Google dit l'utiliser pour renforcer ses propres systèmes, dont le navigateur Chrome, ce qui peut indirectement rendre les produits que tu utilises plus sûrs. Il n'est pas précisé si cela se verra concrètement sur tes appareils.",
-    "dispo": "Accès restreint. Il est réservé aux partenaires validés dans le programme Fairwind (niveau « Fairwind Beacon ») : opérateurs d'infrastructures critiques, gouvernements alliés et entreprises de tests de sécurité. Il est accessible via l'API Gemini pour entreprises et via l'outil CodeMender, facturé 6 $ par million de « tokens » en entrée et 30 $ en sortie (un token est un petit morceau de texte). Pas d'application grand public. Disponibilité en France/Europe : Non précisé.",
-    "essayer": "Non précisé : l'accès est réservé aux partenaires validés, donc tu ne peux pas l'essayer pour l'instant."
-   },
-   "date": "2026-12-16T16:00:00.000Z",
-   "addedAt": "2026-12-17T03:02:02.233Z",
-   "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini-titanium__blog-cover__16-9.width-1300.png",
-   "video": null,
-   "sources": [
-    {
-     "name": "Google DeepMind",
-     "url": "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/",
-     "type": "officiel",
-     "origin": "rss"
-    },
-    {
-     "name": "Google – Gemini",
-     "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
-     "type": "officiel",
-     "origin": "rss"
-    },
-    {
-     "name": "TechCrunch – IA",
-     "url": "https://techcrunch.com/2026/12/16/google-launches-titanium-its-first-dedicated-frontier-cyber-model/",
-     "type": "media",
-     "origin": "rss"
-    },
-    {
-     "name": "The Decoder",
-     "url": "https://the-decoder.com/google-deepmind-bringt-gemini-titanium-neues-cybersecurity-modell-findet-uber-100-zero-days-in-48-stunden/",
-     "type": "media",
-     "origin": "rss"
-    },
-    {
-     "name": "9to5Google",
-     "url": "https://9to5google.com/2026/12/16/gemini-titanium/",
-     "type": "media",
-     "origin": "rss"
-    }
-   ],
-   "updatedAt": "2026-12-17T03:02:02.234Z",
-   "checked": true
-  },
-  {
    "id": "37f2d6fb367a",
    "title": "Meta Muse, l'agent IA de Meta, arrive sur PC Windows",
    "theme": "assistants",
