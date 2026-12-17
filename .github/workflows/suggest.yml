@@ -1,10 +1,8 @@
 name: Suggestions du jour
 
-# Chaque matin vers 7 h (heure de Paris), Claude prépare 0 à 3 conseils utiles dans les domaines
-# choisis dans l'appli (onglet Suggestions). Aussi lancé depuis l'appli (« Nouvelle suggestion »).
+# Lancé depuis l'appli (« Nouvelle suggestion »). Les suggestions automatiques sont préparées
+# à chaque mise à jour des news, aux mêmes horaires (workflow update.yml).
 on:
-  schedule:
-    - cron: "12 6 * * *"
   workflow_dispatch:
     inputs:
       more:

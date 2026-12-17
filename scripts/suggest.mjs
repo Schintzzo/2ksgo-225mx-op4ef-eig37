@@ -1,4 +1,4 @@
-// « Suggestions du jour » : chaque matin (workflow suggest.yml), Claude cherche 0 à 3 conseils vraiment utiles
+// Suggestions : à chaque mise à jour des news (workflow update.yml, même horaires), Claude cherche 0 à 3 conseils vraiment utiles
 // dans les domaines choisis dans l'appli (config/suggestions.json). Résultat : docs/data/suggestions.json.
 import fs from "node:fs";
 import path from "node:path";
@@ -94,5 +94,5 @@ fs.writeFileSync(OUT, JSON.stringify(all, null, 1) + "\n");
 
 if (items.length) {
   const top = [...items].sort((a, b) => b.importance - a.importance)[0];
-  await sendPush({ title: "Suggestion du jour", body: top.title + (items.length > 1 ? ` (+${items.length - 1})` : ""), url: "./#suggestions", tag: "suggest-" + day });
+  await sendPush({ title: "Nouvelle suggestion", body: top.title + (items.length > 1 ? ` (+${items.length - 1})` : ""), url: "./#suggestions", tag: "suggest-" + day });
 }

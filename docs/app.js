@@ -203,7 +203,6 @@ const aiChips = (s, max = 3) => [...new Set(s.ais.map((a) => aiName(a, s)))].sli
 const ST_IC = { disponible: '<path d="M20 6 9 17l-5-5"/>', en_deploiement: '<path d="M4 12h12M12 6l6 6-6 6"/><path d="M21 5v14" opacity=".5"/>', bientot: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>' };
 const stPill = (st) => `<span class="stp ${esc(st)}">${SVG(ST_IC[st] ?? "", 2.4)}${STATUS[st] ?? ""}</span>`;
 const SRC_IC = SVG('<path d="M10 14a3.5 3.5 0 0 0 5 0l3.5-3.5a3.5 3.5 0 0 0-5-5L12 7"/><path d="M14 10a3.5 3.5 0 0 0-5 0L5.5 13.5a3.5 3.5 0 0 0 5 5L12 17"/>');
-const readMin = (s) => Math.max(1, Math.round([s.quoi, s.change, s.dispo, s.essayer].join(" ").split(/\s+/).length / 200));
 const shortWhen = (s) => { const d = dayDiff(s.date); if (d <= 0) return noTime(s) ? "Aujourd'hui" : fmtTime(new Date(s.date)); if (d === 1) return "Hier"; return new Date(s.date).toLocaleDateString("fr-FR", { weekday: "short", day: "numeric" }); };
 // « Nouveau depuis ta dernière visite » : les news pas encore vues sur cet appareil.
 const SEEN = new Set(ls.get("seenIds", []));
@@ -385,9 +384,9 @@ function render(animate) {
     .sort((a, b) => new Date(b.date) - new Date(a.date));
   $("title").textContent = favs ? "Favoris" : reading ? "News lues" : state.theme === "all" ? "Toutes les news" : TH[state.theme]?.label ?? "News";
   if (V2() && !favs && !reading && list.length && !q) {
-    const fr = list.filter(isFresh).length, mins = list.reduce((a, x) => a + readMin(x), 0);
+    const fr = list.filter(isFresh).length;
     const b = document.createElement("div"); b.className = "brief";
-    b.innerHTML = `<div class="brief-t"><b>${list.length}</b> à lire<span>≈ ${mins} min</span>${fr ? `<span class="brief-new">${fr} nouvelle${fr > 1 ? "s" : ""} depuis ta dernière visite</span>` : ""}</div><button class="tri-go">${SVG('<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>')}Tri express</button>`;
+    b.innerHTML = `<div class="brief-t"><b>${list.length}</b> à lire${fr ? `<span class="brief-new">${fr} nouvelle${fr > 1 ? "s" : ""} depuis ta dernière visite</span>` : ""}</div><button class="tri-go">${SVG('<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>')}Tri express</button>`;
     b.querySelector(".tri-go").onclick = openTri;
     feed.appendChild(b);
   }
@@ -427,7 +426,7 @@ function render(animate) {
 }
 $("seg").querySelectorAll("button").forEach((b) => (b.onclick = () => { state.group = b.dataset.g; ls.set("group", state.group); render(true); }));
 
-// ---------- Onglet « Suggestions du jour » (docs/data/suggestions.json, préparé chaque matin par suggest.yml) ----------
+// ---------- Onglet « Suggestions du jour » (docs/data/suggestions.json, préparé à chaque mise à jour des news) ----------
 const BULB = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2V17h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"/></svg>';
 const SUG_CFG = "config/suggestions.json", SUG_DATA = "docs/data/suggestions.json";
 let SUG = ls.get("sugCache", null), SUGCFG = ls.get("sugCfg", null), SUGDOM = ls.get("sugDom", null), sugOpen = false, sugShowDone = false, sugTimer = null;
@@ -526,7 +525,7 @@ function renderSuggest(feed, animate) {
       <div class="ask-row"><button class="uv" id="sgSave">Enregistrer</button></div>
     </div>
     ${pending ? '<div class="sg-wait"><span class="ld"></span>Claude prépare une suggestion, ça prend 1 à 3 minutes.</div>' : ""}
-    ${items.length ? "" : `<div class="empty">${t?.items?.length || done.length ? "Tout est lu 🎉" : t ? "Rien d'assez utile aujourd'hui." : "Ta suggestion arrive chaque matin vers 7 h."}</div>`}`;
+    ${items.length ? "" : `<div class="empty">${t?.items?.length || done.length ? "Tout est lu 🎉" : t ? "Rien d'assez utile aujourd'hui." : "Les suggestions arrivent en même temps que les news."}</div>`}`;
   sgGrids(feed, items, animate);
   if (done.length) {
     const w = document.createElement("div"); w.className = "sg-done";
@@ -723,7 +722,7 @@ function fillReader() {
   $("reader").dataset.th = s.theme;
   $("rBody").innerHTML = `
     ${media(s)}
-    <div class="r-top2 v2only">${stPill(s.status)}<span class="thc">${thIcon(s.theme)}${esc(t.label)}</span><span>${readMin(s)} min de lecture</span>${s.importance >= 3 ? '<span class="hot">Majeur</span>' : ""}${"speechSynthesis" in window ? `<button class="listen" id="rListen" title="Écouter la news à voix haute">${SVG('<path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>')}<span>Écouter</span></button>` : ""}</div>
+    <div class="r-top2 v2only">${stPill(s.status)}<span class="thc">${thIcon(s.theme)}${esc(t.label)}</span>${s.importance >= 3 ? '<span class="hot">Majeur</span>' : ""}${"speechSynthesis" in window ? `<button class="listen" id="rListen" title="Écouter la news à voix haute">${SVG('<path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>')}<span>Écouter</span></button>` : ""}</div>
     <div class="r-info"><span class="ri-a"><span class="sdot ${esc(s.status)}"></span>${STATUS[s.status]} · ${esc(t.label)} · </span>${when(s)} · ${s.srcs.length ? `<button class="srcbtn" id="srcBtn" aria-expanded="false" title="Voir les sources">${sources(s)}<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>` : sources(s)}${s.importance >= 3 ? ' <span class="hot">Majeur</span>' : ""}</div>
     ${s.srcs.length ? `<div class="r-src" id="rSrc"><div class="links">${s.srcs.map((x) => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}<small>${esc(SRC_TYPE[x.type] ?? "")}</small><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>`).join("")}</div></div>` : ""}
     <div class="ais">${V2() ? aiChips(s, 6) : aiPills(s)}</div>
@@ -1042,7 +1041,7 @@ function renderRail() {
   const unread = NEWS.filter((s) => !READ.has(s.id) && !FAV.has(s.id));
   const done = NEWS.filter((s) => (READ.has(s.id) || FAV.has(s.id)) && dayDiff(s.date) <= 7).length;
   const pool = unread.length + done, pct = pool ? done / pool : 1;
-  const mins = unread.reduce((a, s) => a + readMin(s), 0), fresh = unread.filter(isFresh).length, major = unread.filter((s) => s.importance >= 3).length;
+  const fresh = unread.filter(isFresh).length, major = unread.filter((s) => s.importance >= 3).length;
   const C = 2 * Math.PI * 34;
   const themes = DATA.themes.map((t) => ({ ...t, n: unread.filter((s) => s.theme === t.id).length, all: NEWS.filter((s) => s.theme === t.id && dayDiff(s.date) <= 7).length })).filter((t) => t.all);
   const maxT = Math.max(1, ...themes.map((t) => t.all));
@@ -1057,7 +1056,7 @@ function renderRail() {
     <button class="side-tg rail-tg" id="railTg" title="Masquer le tableau de bord"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M15 4v16"/><path d="m8 10 2 2-2 2"/></svg><span>Masquer le tableau de bord</span></button>
     <section class="rc rc-prog">
       <div class="ring"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" class="trk"/><circle cx="40" cy="40" r="34" class="val" style="stroke-dasharray:${C};stroke-dashoffset:${C * (1 - pct)}"/></svg><b>${unread.length}</b><small>à lire</small></div>
-      <div class="rc-txt"><h4>${unread.length ? `≈ ${mins} min de lecture` : "Tout est lu"}</h4>
+      <div class="rc-txt"><h4>${unread.length ? `${unread.length} news à lire` : "Tout est lu"}</h4>
         <p>${fresh ? `<span class="dotn"></span>${fresh} nouvelle${fresh > 1 ? "s" : ""} depuis ta visite` : "Rien de neuf depuis ta visite"}</p>
         ${major ? `<p class="maj">${major} majeure${major > 1 ? "s" : ""} à ne pas rater</p>` : ""}
         ${done ? `<p class="pc">${Math.round(pct * 100)} % traité sur 7 jours</p>` : ""}</div>
@@ -1069,7 +1068,7 @@ function renderRail() {
     <section class="rc"><h5>IA les plus actives <span>7 jours</span></h5>
       ${top.map(([n, k]) => `<button class="ra" data-ai="${esc(n)}"><span class="ai2" style="--h:${hueOf(n)}"><i>${esc(n[0])}</i>${esc(n)}</span><span class="bar"><i style="width:${(k / maxA) * 100}%;background:oklch(var(--chip-l) .14 ${hueOf(n)})"></i></span><span class="rt-n">${k}</span></button>`).join("")}
     </section>
-    ${sug ? `<section class="rc rc-sug" id="railSug"><h5>${BULB} Suggestion du jour</h5><p>${esc(sug.title)}</p><small>${esc(sgDomLabel(sug.domain))}</small></section>` : ""}
+    ${sug ? `<section class="rc rc-sug" id="railSug"><h5>${BULB} Suggestion</h5><p>${esc(sug.title)}</p><small>${esc(sgDomLabel(sug.domain))}</small></section>` : ""}
     <section class="rc rc-up"><span class="live"></span><div><b>${inMin == null ? "Mises à jour en pause" : `Prochaine mise à jour à ${next} h`}</b><small>${inMin == null ? "" : `dans ${inMin >= 60 ? Math.floor(inMin / 60) + " h " : ""}${inMin % 60} min · `}${esc($("updated").textContent || "")}</small></div></section>`;
   $("railTg").onclick = () => setRail(true);
   if ($("railTri")) $("railTri").onclick = openTri;
@@ -1100,7 +1099,7 @@ function triCard(s, k) {
       <span class="thc">${thIcon(s.theme)}${esc(t.label)}</span>${s.importance >= 3 ? '<span class="hot">Majeur</span>' : ""}</div>
     <div class="tc-body"><div class="c2-meta">${aiChips(s, 4)}<span class="time">${esc(shortWhen(s))}</span></div>
       <h3>${esc(s.title)}</h3>
-      <div class="tc-line">${stPill(s.status)}<span>${readMin(s)} min</span><span>${sources(s)}</span></div>
+      <div class="tc-line">${stPill(s.status)}<span>${sources(s)}</span></div>
       <p class="tc-what">${esc(sentences(s.quoi, 2))}</p>
       ${s.change ? `<p class="tc-you"><b>Pour toi</b>${esc(sentences(s.change, 1))}</p>` : ""}</div>
     <span class="stamp st-read">Lu</span><span class="stamp st-skip">Plus tard</span><span class="stamp st-fav">Favori</span></article>`;
