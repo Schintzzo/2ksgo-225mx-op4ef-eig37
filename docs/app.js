@@ -640,7 +640,7 @@ function fillReader() {
   renderAsk(s);
   const m = $("rMark");
   m.innerHTML = isRead ? UNDO + '<span class="l">Marquer comme non lue</span><span class="s">Non lu</span>' : CHECK + '<span class="l">Marquer comme lue</span><span class="s">Lu</span>';
-  m.onclick = () => moveNews(s, isRead ? "feed" : "read");
+  m.onclick = () => (isRead ? moveNews(s, "feed") : readNext(s));
   const f = $("rFav"), isFav = FAV.has(s.id);
   f.classList.toggle("on", isFav);
   f.innerHTML = isFav ? STAR_ON + '<span class="l">En favori</span><span class="s">Favori</span>' : STAR + '<span class="l">Garder en favori</span><span class="s">Favori</span>';
@@ -663,7 +663,7 @@ function fillSug(s) {
   $("rBody").appendChild(R_FOOT);
   const m = $("rMark");
   m.innerHTML = isRead ? UNDO + '<span class="l">Marquer comme non lue</span><span class="s">Non lu</span>' : CHECK + '<span class="l">Marquer comme lue</span><span class="s">Lu</span>';
-  m.onclick = () => moveNews(s, isRead ? "feed" : "read");
+  m.onclick = () => (isRead ? moveNews(s, "feed") : readNext(s));
   const f = $("rFav");
   f.classList.toggle("on", isFav);
   f.innerHTML = isFav ? STAR_ON + '<span class="l">En favori</span><span class="s">Favori</span>' : STAR + '<span class="l">Garder en favori</span><span class="s">Favori</span>';
@@ -762,6 +762,14 @@ function renderAsk(s) {
       toast(e.status === 404 ? "Échec : le jeton GitHub doit avoir le droit « Actions »" : `Échec : ${e.message}`);
     }
   };
+}
+// « Marquer comme lue » dans la lecture : la news part des « à lire » et la suivante s'affiche tout de suite.
+function readNext(s) {
+  moveNews(s, "read");
+  rList.splice(rPos, 1);
+  if (!rList.length) return closeAll();
+  rPos = Math.min(rPos, rList.length - 1); fillReader(); $("rBody").scrollTop = 0;
+  history.replaceState(null, "", "#" + rList[rPos].id);
 }
 const go = (d) => { const n = rPos + d; if (n >= 0 && n < rList.length) { rPos = n; fillReader(); $("rBody").scrollTop = 0; history.replaceState(null, "", "#" + rList[rPos].id); } };
 const closeAll = () => {
