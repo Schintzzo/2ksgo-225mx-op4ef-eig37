@@ -4,7 +4,7 @@
 // 2. Sur l'écran d'accueil : ajoute un widget Scriptable (petit, moyen ou grand), choisis ce script.
 //    Facultatif : dans « Parameter », mets un thème (assistants, images, video, musique, voix, quotidien).
 //
-// Mêmes couleurs que l'appli. N'affiche que les news qui ne sont ni lues ni en favori
+// Mêmes couleurs que le nouveau design de l'appli (thèmes, IA, statuts). N'affiche que les news qui ne sont ni lues ni en favori
 // (d'après la synchronisation de l'appli, si elle est activée).
 
 const APP_URL = "https://schintzzo.github.io/2ksgo-225mx-op4ef-eig37/";
@@ -12,19 +12,31 @@ const READING_URL = "https://raw.githubusercontent.com/Schintzzo/2ksgo-225mx-op4
 
 const family = config.widgetFamily ?? "large";
 const themeFilter = (args.widgetParameter ?? "").trim().toLowerCase();
-const MAX = { small: 1, medium: 3, large: 5, extraLarge: 7 }[family] ?? 5;
+const MAX = { small: 1, medium: 3, large: 6, extraLarge: 8 }[family] ?? 5;
 
-// ---------- Couleurs (clair / sombre), comme l'appli ----------
+// ---------- Couleurs (clair / sombre) : celles du nouveau design de l'appli ----------
 const C = (light, dark) => Color.dynamic(new Color(light), new Color(dark));
-const bg = C("#ffffff", "#10141c");
-const fg = C("#141a24", "#e8edf5");
-const muted = C("#5f6b7d", "#8a94a6");
-const faint = C("#9aa5b5", "#586274");
-const line = C("#e1e6ee", "#222a38");
-const pill = C("#eef2f8", "#1a2130");
-const accent = C("#1f7ae0", "#5aa9ff");
-const ok = new Color("#3fb27f");
-const red = new Color("#e5484d");
+const bg = C("#f4f6f9", "#0d1016");
+const tile = C("#e9ecf3", "#181c24");
+const fg = C("#181d27", "#f2f3f7");
+const muted = C("#555b66", "#a9aeb8");
+const faint = C("#7b808a", "#757a84");
+const accent = C("#236ade", "#66a5ff");
+const red = C("#db2b33", "#f85452");
+// Couleur d'une teinte (OKLCH → hex), même luminosité pour toutes : comme les thèmes et les IA dans l'appli.
+function oklch(L, Cc, h) {
+  h *= Math.PI / 180; const a = Cc * Math.cos(h), b = Cc * Math.sin(h);
+  const l = (L + 0.3963377774 * a + 0.2158037573 * b) ** 3, m = (L - 0.1055613458 * a - 0.0638541728 * b) ** 3, s = (L - 0.0894841775 * a - 1.291485548 * b) ** 3;
+  const f = (x) => { x = Math.max(0, Math.min(1, x)); x = x <= 0.0031308 ? 12.92 * x : 1.055 * x ** (1 / 2.4) - 0.055; return Math.round(x * 255).toString(16).padStart(2, "0"); };
+  return "#" + f(4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s) + f(-1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s) + f(-0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s);
+}
+const hueColor = (h) => C(oklch(0.55, 0.15, h), oklch(0.78, 0.13, h));
+const hueTint = (h) => C(oklch(0.93, 0.04, h), oklch(0.27, 0.05, h));
+const TH = { assistants: [277, "bubble.left.fill"], images: [350, "photo.fill"], video: [45, "video.fill"], musique: [182, "music.note"], voix: [86, "waveform"], quotidien: [145, "wrench.and.screwdriver.fill"] };
+const ST = { disponible: ["Disponible", "checkmark", C("#008942", "#55d180")], en_deploiement: ["En déploiement", "arrow.right", C("#ce5600", "#f88a3d")], bientot: ["Bientôt", "clock", C("#7358c2", "#b3a3f7")] };
+const AI_HUE = { ChatGPT: 165, OpenAI: 165, Claude: 38, Anthropic: 38, Gemini: 255, Google: 255, Meta: 232, Apple: 300, Microsoft: 205, Copilot: 205, Mistral: 55, Grok: 0, xAI: 0, Adobe: 18,
+  ElevenLabs: 280, Perplexity: 190, Midjourney: 325, Runway: 140, Suno: 30, Kling: 100, DeepSeek: 245, Samsung: 225, Amazon: 70, Canva: 185, CapCut: 350 };
+const hueOf = (n) => AI_HUE[n] ?? AI_HUE[Object.keys(AI_HUE).find((k) => n.startsWith(k))] ?? [...String(n)].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 360, 7);
 
 // ---------- Données ----------
 const fm = FileManager.local();
@@ -40,16 +52,6 @@ async function loadJSON(url, name, timeout = 15) {
     return fm.fileExists(cache) ? JSON.parse(fm.readString(cache)) : null;
   }
 }
-async function loadImage(url) {
-  try {
-    const req = new Request(url);
-    req.timeoutInterval = 8;
-    return await req.loadImage();
-  } catch (e) {
-    return null;
-  }
-}
-
 const SHOWN = ["disponible", "en_deploiement", "bientot"];
 const ORDER = { disponible: 0, en_deploiement: 1, bientot: 2 };
 const BRANDS = [
@@ -88,133 +90,97 @@ if (data) {
 }
 
 // ---------- Widget ----------
+const big = family === "large" || family === "extraLarge";
 const w = new ListWidget();
 w.backgroundColor = bg;
-w.setPadding(14, 14, 12, 14);
+w.setPadding(big ? 15 : 12, 15, big ? 15 : 12, 15);
 w.url = APP_URL;
 w.refreshAfterDate = new Date(Date.now() + 30 * 60 * 1000);
 
-// En-tête : « Veille » + nombre de nouvelles du jour (en bleu) ou de news à lire
+function sym(stack, name, size, color) {
+  const i = stack.addImage(SFSymbol.named(name).image);
+  i.imageSize = new Size(size, size);
+  i.tintColor = color;
+  return i;
+}
+function text(stack, str, font, color, lines = 1) {
+  const t = stack.addText(str);
+  t.font = font; t.textColor = color; t.lineLimit = lines;
+  return t;
+}
+// Pastille du thème : carré teinté avec son icône
+function themeTile(stack, s, size) {
+  const [h, icon] = TH[s.theme] ?? [264, "sparkles"];
+  const t = stack.addStack();
+  t.size = new Size(size, size);
+  t.cornerRadius = size * 0.28;
+  t.backgroundColor = hueTint(h);
+  t.centerAlignContent();
+  t.layoutHorizontally();
+  t.addSpacer();
+  sym(t, icon, size * 0.48, hueColor(h));
+  t.addSpacer();
+}
+// Ligne d'infos : IA (dans sa couleur) · statut (icône colorée) · heure
+function meta(stack, s, size) {
+  const m = stack.addStack();
+  m.centerAlignContent();
+  const ai = aiName(s).replace(/\s*\(.*\)$/, ""); // « Photos IA (Google Photos, Apple Photos) » → « Photos IA »
+  text(m, ai, Font.semiboldSystemFont(size), hueColor(hueOf(ai)));
+  const st = ST[s.status];
+  if (st) { m.addSpacer(6); sym(m, st[1], size - 1, st[2]); }
+  if (s.importance >= 3) { m.addSpacer(6); text(m, "Majeur", Font.boldSystemFont(size), red); }
+  m.addSpacer();
+  text(m, when(s.date), Font.mediumSystemFont(size), faint);
+}
+
+// En-tête : « Veille IA » + nombre de news à lire
 const head = w.addStack();
 head.centerAlignContent();
-const brand = head.addText("Veille");
-brand.font = Font.boldSystemFont(family === "small" ? 13 : 14);
-brand.textColor = fg;
-head.addSpacer(5);
-const ia = head.addStack();
-ia.borderWidth = 1;
-ia.borderColor = muted;
-ia.cornerRadius = 4;
-ia.setPadding(0, 3, 0, 3);
-const iat = ia.addText("IA");
-iat.font = Font.heavySystemFont(8);
-iat.textColor = muted;
+text(head, "Veille IA", Font.boldSystemFont(family === "small" ? 13 : 14), fg);
 head.addSpacer();
-if (data) {
-  const n = fresh ? `${fresh} nouvelle${fresh > 1 ? "s" : ""}` : stories.total ? `${stories.total} à lire` : "";
-  if (n) {
-    const c = head.addText(n);
-    c.font = Font.semiboldSystemFont(11);
-    c.textColor = fresh ? accent : muted;
-  }
+if (data && stories.total) {
+  const p = head.addStack();
+  p.backgroundColor = accent;
+  p.cornerRadius = 8;
+  p.setPadding(2, 7, 2, 7);
+  text(p, family === "small" ? String(stories.total) : `${stories.total} à lire`, Font.boldSystemFont(11), C("#ffffff", "#0d1016"));
 }
-w.addSpacer(family === "small" ? 8 : 10);
+w.addSpacer(big ? 13 : 9);
 
 function empty(msg) {
   w.addSpacer();
-  const t = w.addText(msg);
-  t.font = Font.mediumSystemFont(13);
-  t.textColor = muted;
+  const t = text(w, msg, Font.mediumSystemFont(13), muted);
   t.centerAlignText();
   w.addSpacer();
 }
 
-// Petite pastille avec le nom de l'IA
-function aiPill(stack, s, size) {
-  const p = stack.addStack();
-  p.backgroundColor = pill;
-  p.cornerRadius = 5;
-  p.setPadding(1, 6, 1, 6);
-  const t = p.addText(aiName(s));
-  t.font = Font.boldSystemFont(size);
-  t.textColor = fg;
-  t.lineLimit = 1;
-}
-function statusDot(stack, s) {
-  const d = stack.addText(s.status === "disponible" ? "●" : "○");
-  d.font = Font.systemFont(8);
-  d.textColor = s.status === "disponible" ? ok : faint;
-}
-
 if (!data) empty("Impossible de charger les news.");
-else if (!stories.length) empty("Tout est lu 🎉");
+else if (!stories.length) empty("Tout est lu");
 else if (family === "small") {
-  // Petit widget : la dernière news, en grand
+  // Petit widget : la news la plus récente
   const s = stories[0];
   w.url = `${APP_URL}#${s.id}`;
-  const meta = w.addStack();
-  meta.centerAlignContent();
-  aiPill(meta, s, 10);
-  meta.addSpacer(5);
-  statusDot(meta, s);
-  if (s.importance >= 3) { meta.addSpacer(3); const m = meta.addText("●"); m.font = Font.systemFont(8); m.textColor = red; }
-  w.addSpacer(6);
-  const t = w.addText(s.title);
-  t.font = Font.semiboldSystemFont(13);
-  t.textColor = fg;
-  t.lineLimit = 4;
+  themeTile(w, s, 28);
+  w.addSpacer(8);
+  text(w, s.title, Font.semiboldSystemFont(13.5), fg, 4);
   w.addSpacer();
-  const tm = w.addText(when(s.date));
-  tm.font = Font.mediumSystemFont(10);
-  tm.textColor = faint;
+  meta(w, s, 10.5);
 } else {
-  // Moyen / grand : une ligne par news, avec sa miniature
-  const thumb = family === "medium" ? 34 : 40;
-  const imgs = await Promise.all(stories.map((s) => {
-    const yt = s.video?.type === "youtube" && /^[\w-]{11}$/.test(s.video.id) ? `https://i.ytimg.com/vi/${s.video.id}/mqdefault.jpg` : null;
-    const url = yt || (/^https:\/\//.test(s.image ?? "") ? s.image : null);
-    return url ? loadImage(url) : null;
-  }));
+  // Moyen / grand : une ligne par news
+  const gap = big ? 11 : 7;
   stories.forEach((s, i) => {
-    if (i) {
-      w.addSpacer(family === "medium" ? 5 : 7);
-      const sep = w.addStack();
-      sep.size = new Size(0, 1);
-      sep.backgroundColor = line;
-      w.addSpacer(family === "medium" ? 5 : 7);
-    }
+    if (i) w.addSpacer(gap);
     const row = w.addStack();
     row.url = `${APP_URL}#${s.id}`;
     row.centerAlignContent();
+    themeTile(row, s, big ? 34 : 28);
+    row.addSpacer(10);
     const col = row.addStack();
     col.layoutVertically();
-    const meta = col.addStack();
-    meta.centerAlignContent();
-    aiPill(meta, s, 10);
-    meta.addSpacer(5);
-    statusDot(meta, s);
-    if (s.importance >= 3) {
-      meta.addSpacer(4);
-      const m = meta.addText("Majeur");
-      m.font = Font.boldSystemFont(9);
-      m.textColor = red;
-    }
-    meta.addSpacer();
-    const tm = meta.addText(when(s.date));
-    tm.font = Font.mediumSystemFont(10);
-    tm.textColor = faint;
-    col.addSpacer(3);
-    const t = col.addText(s.title);
-    t.font = Font.semiboldSystemFont(family === "medium" ? 12 : 12.5);
-    t.textColor = fg;
-    t.lineLimit = family === "medium" ? 1 : 2;
-    if (imgs[i]) {
-      row.addSpacer(8);
-      const im = row.addImage(imgs[i]);
-      im.imageSize = new Size(thumb, thumb);
-      im.cornerRadius = 7;
-      im.applyFillingContentMode();
-    }
+    text(col, s.title, Font.semiboldSystemFont(big ? 13 : 12.5), fg, big ? 2 : 1);
+    col.addSpacer(2);
+    meta(col, s, big ? 10.5 : 10);
   });
   w.addSpacer();
 }
