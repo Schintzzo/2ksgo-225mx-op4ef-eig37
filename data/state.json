@@ -287,17 +287,27 @@
   "https://techcrunch.com/2026/12/17/lutnick-says-he-will-require-tech-to-brick-chips-and-gpus-smuggled-into-china": "2026-12-17T21:15:08.838Z",
   "https://9to5google.com/2026/12/17/gemini-live-voice-speed": "2026-12-17T21:15:08.838Z",
   "https://techcrunch.com/2026/12/17/small-pipes-could-be-a-big-business-if-autofac-can-automate-it": "2026-12-17T21:15:08.838Z",
-  "https://the-decoder.com/suspected-ai-powered-cyberattacks-continue-to-hit-the-private-sector-and-us-government": "2026-12-17T21:15:08.838Z"
+  "https://the-decoder.com/suspected-ai-powered-cyberattacks-continue-to-hit-the-private-sector-and-us-government": "2026-12-17T21:15:08.838Z",
+  "https://huggingface.co/blog/nvidia/nemotron-decide-handoff": "2026-12-17T23:06:15.264Z",
+  "https://techcrunch.com/2026/12/17/grok-offered-suicide-advice-to-a-man-who-gambled-away-his-savings-lawsuit-says": "2026-12-17T23:06:15.264Z",
+  "https://testingcatalog.com/thinking-machines-opens-inkling-interaction-playground": "2026-12-17T23:06:15.264Z",
+  "https://theverge.com/policy/1058656/commerce-secretary-howard-lutnick-senate-hearing": "2026-12-17T23:06:15.264Z",
+  "https://arstechnica.com/gadgets/2026/12/openai-reportedly-delays-smart-speaker-as-it-mulls-potential-business-use": "2026-12-17T23:06:15.264Z",
+  "https://wired.com/story/uncanny-valley-podcast-why-do-feds-care-about-ai-researchers-sex-lives": "2026-12-17T23:06:15.264Z",
+  "https://testingcatalog.com/perplexity-turns-into-coding-agent-perplexity-for-engineering": "2026-12-17T23:06:15.264Z",
+  "https://simonwillison.net/2026/Dec/17/datasette-paper": "2026-12-17T23:06:15.264Z",
+  "https://simonwillison.net/2026/Dec/17/datasette-enrichments-re2": "2026-12-17T23:06:15.264Z",
+  "https://simonwillison.net/2026/Dec/17/re2-pyodide": "2026-12-17T23:06:15.264Z"
  },
  "lastSearchAt": "2026-12-17T17:16:57.002Z",
  "usageWeeks": {
   "2026-S51": {
-   "runs": 12,
-   "calls": 95,
-   "input": 2516924,
-   "output": 286612,
+   "runs": 13,
+   "calls": 98,
+   "input": 2546074,
+   "output": 290108,
    "searches": 69,
-   "costEquivUsd": 2.07
+   "costEquivUsd": 2.151
   }
  },
  "usageDays": {
@@ -316,7 +326,15 @@
    "output": 172928,
    "searches": 46,
    "costEquivUsd": 1.629
+  },
+  "2026-12-18": {
+   "runs": 1,
+   "calls": 3,
+   "input": 29150,
+   "output": 3496,
+   "searches": 0,
+   "costEquivUsd": 0.081
   }
  },
- "lastSlot": "2026-12-17T22"
+ "lastSlot": "2026-12-18T00"
 }

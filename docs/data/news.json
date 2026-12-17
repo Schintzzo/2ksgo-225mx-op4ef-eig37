@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-17T21:15:10.434Z",
+ "generatedAt": "2026-12-17T23:06:17.377Z",
  "themes": [
   {
    "id": "assistants",
@@ -419,7 +419,7 @@
    "name": "Ars Technica",
    "ok": true,
    "items": 20,
-   "kept": 1
+   "kept": 2
   },
   {
    "name": "BDM (Blog du Modérateur)",
@@ -466,7 +466,7 @@
   {
    "name": "Korben",
    "ok": true,
-   "items": 50,
+   "items": 51,
    "kept": 4
   },
   {
@@ -497,7 +497,7 @@
    "name": "Presse-citron",
    "ok": true,
    "items": 30,
-   "kept": 6
+   "kept": 5
   },
   {
    "name": "Siècle Digital",
@@ -509,7 +509,7 @@
    "name": "Simon Willison",
    "ok": true,
    "items": 30,
-   "kept": 13
+   "kept": 14
   },
   {
    "name": "TechCrunch – IA",
@@ -521,7 +521,7 @@
    "name": "TestingCatalog",
    "ok": true,
    "items": 100,
-   "kept": 19
+   "kept": 17
   },
   {
    "name": "The Decoder",
@@ -539,29 +539,29 @@
    "name": "Wired – IA",
    "ok": true,
    "items": 10,
-   "kept": 9
+   "kept": 10
   }
  ],
  "lastSearchAt": "2026-12-17T17:16:57.002Z",
  "usageThisWeek": {
   "week": "2026-S51",
-  "runs": 12,
-  "calls": 95,
-  "input": 2516924,
-  "output": 286612,
+  "runs": 13,
+  "calls": 98,
+  "input": 2546074,
+  "output": 290108,
   "searches": 69,
-  "costEquivUsd": 2.07,
+  "costEquivUsd": 2.151,
   "capUsd": 12
  },
  "usage": {
   "weeks": {
    "2026-S51": {
-    "runs": 12,
-    "calls": 95,
-    "input": 2516924,
-    "output": 286612,
+    "runs": 13,
+    "calls": 98,
+    "input": 2546074,
+    "output": 290108,
     "searches": 69,
-    "costEquivUsd": 2.07
+    "costEquivUsd": 2.151
    }
   },
   "days": {
@@ -580,6 +580,14 @@
     "output": 172928,
     "searches": 46,
     "costEquivUsd": 1.629
+   },
+   "2026-12-18": {
+    "runs": 1,
+    "calls": 3,
+    "input": 29150,
+    "output": 3496,
+    "searches": 0,
+    "costEquivUsd": 0.081
    }
   },
   "capUsd": 12
@@ -605,6 +613,39 @@
   ]
  },
  "stories": [
+  {
+   "id": "dfe384851a7e",
+   "title": "Inkling Interaction : une IA qui parle et regarde en direct, test gratuit aux États-Unis",
+   "theme": "assistants",
+   "ais": [
+    "autre"
+   ],
+   "status": "disponible",
+   "importance": 2,
+   "summary": {
+    "quoi": "Thinking Machines Lab a ouvert au public un espace d'essai gratuit (un « playground ») de son modèle Inkling Interaction. Ce modèle écoute, regarde une vidéo, parle et utilise des outils en même temps. Pendant la conversation, il peut aussi créer des schémas, diaporamas, tableurs, modèles 3D ou pages HTML, qui disparaissent à la fin de la session.",
+    "change": "Il peut utiliser des outils pendant qu'il te parle, sans interrompre la conversation, mais le texte précise qu'il attend souvent que tu aies fini ta phrase et qu'il peine sur les longues chaînes d'outils. Limites de l'essai : 15 sessions de 6 minutes maximum par jour, et les fichiers créés ne peuvent pas être téléchargés. Pour toi, c'est pour l'instant un test réservé aux États-Unis, donc pas un outil du quotidien accessible depuis la France.",
+    "dispo": "Gratuit dans le playground, réservé aux personnes de 18 ans ou plus résidant aux États-Unis, avec un compte Tinker et un moyen de paiement vérifié. France/Europe : non précisé (le texte ne parle que des États-Unis). Plateformes : non précisé. L'API pour les développeurs est en préversion sur liste d'attente.",
+    "essayer": "Non précisé : connecte-toi avec un compte Tinker et vérifie un moyen de paiement, puis ouvre le playground Inkling Interaction (l'adresse exacte n'est pas donnée dans la source)."
+   },
+   "date": "2026-12-17T22:02:23.000Z",
+   "addedAt": "2026-12-17T23:06:15.264Z",
+   "image": "https://storage.ghost.io/c/2a/1b/2a1b1782-8506-4d7d-bf53-ad3fb52e2a0f/content/images/2026/12/Interaction-Playground-12-17-2026_10_58_PM.jpg",
+   "video": {
+    "type": "x",
+    "url": "https://x.com/thinkymachines/status/2133649998873292857"
+   },
+   "sources": [
+    {
+     "name": "TestingCatalog",
+     "url": "https://www.testingcatalog.com/thinking-machines-opens-inkling-interaction-playground/",
+     "type": "media",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2026-12-17T23:06:15.264Z",
+   "checked": true
+  },
   {
    "id": "33862944ff90",
    "title": "Gemini Live peut maintenant accélérer ou ralentir sa voix sur Android et iOS",
@@ -690,9 +731,15 @@
      "url": "https://9to5mac.com/2026/12/17/perplexity-for-engineering-mac-ai-coding-agent/",
      "type": "media",
      "origin": "rss"
+    },
+    {
+     "name": "TestingCatalog",
+     "url": "https://www.testingcatalog.com/perplexity-turns-into-coding-agent-perplexity-for-engineering/",
+     "type": "media",
+     "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-17T18:09:45.613Z",
+   "updatedAt": "2026-12-17T23:06:03.680Z",
    "checked": true
   },
   {
