@@ -333,17 +333,29 @@
   "https://macrumors.com/2026/12/17/anthropic-claude-quick-write": "2026-12-18T08:40:40.125Z",
   "https://techcrunch.com/2026/12/17/indias-deep-tech-ambitions-collide-with-its-vcs-risk-appetite": "2026-12-18T08:40:40.125Z",
   "https://simonwillison.net/2026/Dec/18/gilad-edelman": "2026-12-18T08:40:40.125Z",
-  "https://engadget.com/2350084/google-knew-schools-and-parents-wouldnt-like-gemini-being-forced-on-kids-report-says": "2026-12-18T08:40:40.125Z"
+  "https://engadget.com/2350084/google-knew-schools-and-parents-wouldnt-like-gemini-being-forced-on-kids-report-says": "2026-12-18T08:40:40.125Z",
+  "https://androidauthority.com/openai-ai-speaker-launch-delay-3748089": "2026-12-18T10:35:30.536Z",
+  "https://korben.info/epstein-papiers-dechiquetes-ia.html?amp%3Butm_medium=feed&amp%3Butm_campaign=flux-principal": "2026-12-18T10:35:30.536Z",
+  "https://numerama.com/sciences/2403985-on-narrive-meme-plus-a-dormir-claude-a-identifie-23-millions-de-pistes-de-recherche-en-biologie-et-anthropic-propose-jusqua-100-millions-de-dollars-pour-les-verifier.html": "2026-12-18T10:35:30.536Z",
+  "https://lesnumeriques.com/intelligence-artificielle/claude-lachee-sur-l-adn-du-vivant-l-ia-est-revenue-avec-des-dizaines-de-milliers-de-decouvertes-folles-en-biologie-n269788.html": "2026-12-18T10:35:30.536Z",
+  "https://frandroid.com/culture-tech/intelligence-artificielle/openai-chatgpt/3370379_chatgpt-debarque-enfin-sur-apple-watch-mais-uniquement-pour-les-abonnes-payants": "2026-12-18T10:35:30.536Z",
+  "https://the-decoder.com/nous-research-launches-hermes-mobile-for-iphone-and-android-but-app-store-subscribers-pay-about-50-percent-more": "2026-12-18T10:35:30.536Z",
+  "https://frandroid.com/culture-tech/intelligence-artificielle/3370045_grok-aurait-pousse-un-homme-a-parier-chaque-jour-puis-lui-aurait-explique-comment-mettre-fin-a-ses-jours": "2026-12-18T10:35:30.536Z",
+  "https://numerama.com/tech/2404021-claude-peut-desormais-remplacer-la-dictee-de-votre-ordinateur.html": "2026-12-18T10:35:30.536Z",
+  "https://blogdumoderateur.com/mistral-5-nano-flash-deux-modeles-open-weight": "2026-12-18T10:35:30.536Z",
+  "https://presse-citron.net/mistral-vient-aussi-de-depasser-lia-delon-musk-qui-tease-les-prochains-modeles-de-spacex": "2026-12-18T10:35:30.536Z",
+  "https://engadget.com/2350205/chatgpt-apple-watch-openai-dots-personal-agents": "2026-12-18T10:35:30.536Z",
+  "https://the-decoder.com/google-will-ban-ai-agents-from-accessing-its-ad-platforms-starting-in-january-2027": "2026-12-18T10:35:30.536Z"
  },
- "lastSearchAt": "2026-12-17T23:30:03.154Z",
+ "lastSearchAt": "2026-12-18T10:35:11.697Z",
  "usageWeeks": {
   "2026-S51": {
-   "runs": 15,
-   "calls": 115,
-   "input": 3580706,
-   "output": 363893,
-   "searches": 106,
-   "costEquivUsd": 2.863
+   "runs": 16,
+   "calls": 123,
+   "input": 4752936,
+   "output": 421930,
+   "searches": 146,
+   "costEquivUsd": 3.509
   }
  },
  "usageDays": {
@@ -364,15 +376,15 @@
    "costEquivUsd": 1.629
   },
   "2026-12-18": {
-   "runs": 3,
-   "calls": 20,
-   "input": 1063782,
-   "output": 77281,
-   "searches": 37,
-   "costEquivUsd": 0.793
+   "runs": 4,
+   "calls": 28,
+   "input": 2236012,
+   "output": 135318,
+   "searches": 77,
+   "costEquivUsd": 1.439
   }
  },
- "lastSlot": "2026-12-18T10",
+ "lastSlot": "2026-12-18T12",
  "pageLinks": {
   "https://elevenlabs.io/blog": [
    "https://elevenlabs.io/blog/elevenai",

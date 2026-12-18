@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-18T08:40:47.209Z",
+ "generatedAt": "2026-12-18T10:35:38.614Z",
  "themes": [
   {
    "id": "assistants",
@@ -483,7 +483,7 @@
    "name": "01net",
    "ok": true,
    "items": 30,
-   "kept": 2
+   "kept": 1
   },
   {
    "name": "9to5Google",
@@ -501,7 +501,7 @@
    "name": "Android Authority",
    "ok": true,
    "items": 80,
-   "kept": 10
+   "kept": 9
   },
   {
    "name": "Anthropic (page)",
@@ -520,7 +520,7 @@
    "name": "BDM (Blog du Modérateur)",
    "ok": true,
    "items": 30,
-   "kept": 4
+   "kept": 3
   },
   {
    "name": "Claude (articles)",
@@ -539,13 +539,13 @@
    "name": "Engadget – IA",
    "ok": true,
    "items": 20,
-   "kept": 4
+   "kept": 5
   },
   {
    "name": "Frandroid",
    "ok": true,
    "items": 15,
-   "kept": 0
+   "kept": 2
   },
   {
    "name": "Google – Blog IA",
@@ -563,7 +563,7 @@
    "name": "Google DeepMind",
    "ok": true,
    "items": 100,
-   "kept": 5
+   "kept": 4
   },
   {
    "name": "Google Workspace (blog)",
@@ -586,14 +586,14 @@
   {
    "name": "Korben",
    "ok": true,
-   "items": 51,
+   "items": 53,
    "kept": 4
   },
   {
    "name": "Les Numériques",
    "ok": true,
    "items": 40,
-   "kept": 0
+   "kept": 1
   },
   {
    "name": "MacRumors",
@@ -625,7 +625,7 @@
    "name": "Numerama",
    "ok": true,
    "items": 15,
-   "kept": 2
+   "kept": 3
   },
   {
    "name": "OpenAI",
@@ -644,7 +644,7 @@
    "name": "Presse-citron",
    "ok": true,
    "items": 30,
-   "kept": 4
+   "kept": 3
   },
   {
    "name": "Siècle Digital",
@@ -668,7 +668,7 @@
    "name": "TestingCatalog",
    "ok": true,
    "items": 100,
-   "kept": 16
+   "kept": 15
   },
   {
    "name": "The Decoder",
@@ -686,29 +686,29 @@
    "name": "Wired – IA",
    "ok": true,
    "items": 10,
-   "kept": 10
+   "kept": 9
   }
  ],
- "lastSearchAt": "2026-12-17T23:30:03.154Z",
+ "lastSearchAt": "2026-12-18T10:35:11.697Z",
  "usageThisWeek": {
   "week": "2026-S51",
-  "runs": 15,
-  "calls": 115,
-  "input": 3580706,
-  "output": 363893,
-  "searches": 106,
-  "costEquivUsd": 2.863,
+  "runs": 16,
+  "calls": 123,
+  "input": 4752936,
+  "output": 421930,
+  "searches": 146,
+  "costEquivUsd": 3.509,
   "capUsd": 12
  },
  "usage": {
   "weeks": {
    "2026-S51": {
-    "runs": 15,
-    "calls": 115,
-    "input": 3580706,
-    "output": 363893,
-    "searches": 106,
-    "costEquivUsd": 2.863
+    "runs": 16,
+    "calls": 123,
+    "input": 4752936,
+    "output": 421930,
+    "searches": 146,
+    "costEquivUsd": 3.509
    }
   },
   "days": {
@@ -729,12 +729,12 @@
     "costEquivUsd": 1.629
    },
    "2026-12-18": {
-    "runs": 3,
-    "calls": 20,
-    "input": 1063782,
-    "output": 77281,
-    "searches": 37,
-    "costEquivUsd": 0.793
+    "runs": 4,
+    "calls": 28,
+    "input": 2236012,
+    "output": 135318,
+    "searches": 77,
+    "costEquivUsd": 1.439
    }
   },
   "capUsd": 12
@@ -761,6 +761,40 @@
  },
  "stories": [
   {
+   "id": "6b4f288273e6",
+   "title": "Hermes Mobile : l'agent IA open source arrive sur iPhone et Android",
+   "theme": "assistants",
+   "ais": [
+    "autre"
+   ],
+   "status": "disponible",
+   "importance": 1,
+   "summary": {
+    "quoi": "Nous Research sort une application officielle pour son agent IA open source Hermes, sur iPhone, iPad et Android. Un agent IA est un programme qui fait des tâches à ta place, et l'application permet de lui parler à la voix, de discuter avec plusieurs agents dans un même groupe et de valider ses actions depuis une notification. Elle peut aussi t'envoyer chaque jour un récapitulatif (rendez-vous, emails importants, météo).",
+    "change": "Jusqu'ici, pour utiliser Hermes sur téléphone, il fallait passer par une messagerie comme Telegram ou par des applications tierces. Avec l'application officielle, tu n'as pas à confier tes identifiants ni tes clés d'accès à un autre fournisseur, car l'éditeur conseille de les saisir uniquement dans ses propres applications. Pour le cabinet, l'intérêt reste limité : c'est un outil de niche, et rien n'indique d'usage comptable précis.",
+    "dispo": "L'application est gratuite sur iPhone (iOS 26 minimum), iPad et Android (Android 9 ou plus récent). Elle est gratuite si tu relies ton propre serveur Hermes, sans frais supplémentaires. Les abonnements cloud coûtent jusqu'à 50 % de plus sur l'App Store et Google Play que sur le site web : sur l'App Store allemand, de 34,99 € à 349,99 € par mois, contre 20 $ à 200 $ sur le site. Disponibilité par pays : Non précisé.",
+    "essayer": "Installer Hermes Mobile depuis l'App Store ou Google Play, créer un compte, puis souscrire un abonnement ou acheter des crédits pour lancer l'agent dans le cloud.",
+    "intro": {
+     "ai": "Hermes",
+     "text": "Hermes est un agent IA open source, c'est-à-dire un programme dont le code est public et qui exécute des tâches à ta place. Il est développé par Nous Research, une startup, et tourne soit dans le cloud de l'éditeur, soit sur ton propre ordinateur ou serveur."
+    }
+   },
+   "date": "2026-12-18T10:03:32.000Z",
+   "addedAt": "2026-12-18T10:35:30.536Z",
+   "image": "https://the-decoder.com/wp-content/uploads/2026/12/hermes-mobile-01-hero.jpg",
+   "video": null,
+   "sources": [
+    {
+     "name": "The Decoder",
+     "url": "https://the-decoder.com/nous-research-launches-hermes-mobile-for-iphone-and-android-but-app-store-subscribers-pay-about-50-percent-more/",
+     "type": "media",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2026-12-18T10:35:30.536Z",
+   "checked": true
+  },
+  {
    "id": "6a21d9bd83b2",
    "title": "OpenAI lance sa première application ChatGPT sur Apple Watch",
    "theme": "assistants",
@@ -786,9 +820,21 @@
      "url": "https://9to5mac.com/2026/12/17/chatgpt-apple-watch-dots-mac-menu-bar/",
      "type": "media",
      "origin": "rss"
+    },
+    {
+     "name": "Frandroid",
+     "url": "https://www.frandroid.com/culture-tech/intelligence-artificielle/openai-chatgpt/3370379_chatgpt-debarque-enfin-sur-apple-watch-mais-uniquement-pour-les-abonnes-payants",
+     "type": "media",
+     "origin": "rss"
+    },
+    {
+     "name": "Engadget – IA",
+     "url": "https://www.engadget.com/2350205/chatgpt-apple-watch-openai-dots-personal-agents/",
+     "type": "media",
+     "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-18T08:40:40.125Z",
+   "updatedAt": "2026-12-18T10:35:19.726Z",
    "checked": true
   },
   {
@@ -1183,9 +1229,21 @@
      "url": "https://www.presse-citron.net/france-intelligence-artificielle-mistral-5-flash-et-mistral-5-nano/",
      "type": "media",
      "origin": "rss"
+    },
+    {
+     "name": "BDM (Blog du Modérateur)",
+     "url": "https://www.blogdumoderateur.com/mistral-5-nano-flash-deux-modeles-open-weight/",
+     "type": "media",
+     "origin": "rss"
+    },
+    {
+     "name": "Presse-citron",
+     "url": "https://www.presse-citron.net/mistral-vient-aussi-de-depasser-lia-delon-musk-qui-tease-les-prochains-modeles-de-spacex/",
+     "type": "media",
+     "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-17T23:30:11.070Z",
+   "updatedAt": "2026-12-18T10:35:19.726Z",
    "checked": true
   },
   {
@@ -1876,9 +1934,15 @@
      "url": "https://claude.com/resources/articles/claude-for-microsoft-365-enterprise",
      "type": "officiel",
      "origin": "rss"
+    },
+    {
+     "name": "Numerama",
+     "url": "https://www.numerama.com/tech/2404021-claude-peut-desormais-remplacer-la-dictee-de-votre-ordinateur.html",
+     "type": "media",
+     "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-17T23:30:45.969Z",
+   "updatedAt": "2026-12-18T10:35:19.726Z",
    "checked": true
   },
   {
@@ -2192,7 +2256,11 @@
     "quoi": "Muse est un agent IA, c'est-à-dire une IA qui agit à ta place et ne se contente pas de répondre. Il peut t'aider à faire tes achats, préparer des résumés quotidiens ou hebdomadaires, gérer ton agenda et tes e-mails, et chercher des économies. Il se connecte à des outils comme Gmail, Google Drive, Spotify ou Calendly, et en Inde à des services de livraison de repas et de courses, de voyage et de santé.",
     "change": "Muse passe par WhatsApp, donc tu n'as pas besoin d'installer une application de plus, mais il a remplacé les agents concurrents Instinct et Twin sur cette messagerie. Le niveau de base est gratuit, et les formules payantes (1 599 ₹ par mois pour Power, 8 999 ₹ pour Maximum en Inde) débloquent une utilisation plus importante, sans que l'article précise les limites exactes du gratuit. Au quotidien, il peut servir à organiser tes journées, trier tes e-mails ou comparer tes achats, et l'article indique que le paiement par UPI (système de paiement indien) est pris en charge pour les achats.",
     "dispo": "Offre : niveau de base gratuit ; formules payantes Power et Maximum (20 $ et 100 $ par mois aux États-Unis). Plateformes : iPhone d'abord, Android ensuite (date non précisée), et WhatsApp. Pays : lancé en Inde, déjà déployé dans l'Union européenne, au Brésil et dans plusieurs pays du Golfe ; la France n'est pas citée nommément et les tarifs européens ne sont pas précisés.",
-    "essayer": "Non précisé."
+    "essayer": "Non précisé.",
+    "intro": {
+     "ai": "Muse",
+     "text": "Muse est un agent IA de Meta, c'est-à-dire une IA qui effectue des tâches à ta place (achats, résumés, agenda, e-mails) en se connectant à tes outils."
+    }
    },
    "date": "2026-12-16T03:42:00.000Z",
    "addedAt": "2026-12-17T03:42:57.373Z",
@@ -2225,7 +2293,8 @@
     "quoi": "Claude for PowerPoint peut maintenant créer plusieurs diapositives à la fois, au lieu de les faire une par une. Il respecte aussi le style et les conventions de la présentation ou du modèle que tu complètes. Il peut prendre tes modèles comme point de départ et choisir un graphique adapté à tes données.",
     "change": "Tu gagnes du temps sur la mise en forme d'une présentation, car Claude avance sur plusieurs diapositives en même temps. Tes modèles et tes couleurs sont mieux respectés, donc tu retouches moins le résultat. Pour une réunion ou un exposé, tu peux obtenir un premier jet plus vite et y mettre ensuite ton contenu. Claude utilise ton compte Claude existant, avec les mêmes limites d'utilisation.",
     "dispo": "Forfaits Pro, Max, Team et Enterprise uniquement (pas le gratuit). Plateformes : web, Windows et Mac, dans les versions prises en charge de PowerPoint. Pays : Non précisé.",
-    "essayer": "Non précisé"
+    "essayer": "Non précisé",
+    "intro": null
    },
    "date": "2026-12-16T00:00:00.000Z",
    "addedAt": "2026-12-17T10:33:53.946Z",
@@ -2255,7 +2324,8 @@
     "quoi": "Tu peux maintenant demander à Claude for Word de traiter les annotations laissées par l'autre partie dans un document. En mode Suivi des modifications, chaque changement fait par Claude apparaît comme une modification suivie. Toutes ces modifications sont regroupées à un seul endroit.",
     "change": "Tu vois d'un coup d'œil tout ce que Claude a changé, et tu décides pour chaque modification : accepter ou refuser. Tu gardes la main sur le texte final, ce qui est utile pour relire un contrat, un courrier ou un document à plusieurs. Le texte ne précise pas comment ça se passait avant cette nouveauté.",
     "dispo": "Réservé aux forfaits Pro, Max, Team et Enterprise, via le complément Claude for Word dans Word. Plateformes autres que Word : Non précisé. Disponibilité en France ou en Europe : Non précisé.",
-    "essayer": "Non précisé (il faut d'abord avoir le complément Claude for Word dans Word, puis activer le mode Suivi des modifications)."
+    "essayer": "Non précisé (il faut d'abord avoir le complément Claude for Word dans Word, puis activer le mode Suivi des modifications).",
+    "intro": null
    },
    "date": "2026-12-16T00:00:00.000Z",
    "addedAt": "2026-12-17T10:34:01.649Z",
@@ -2285,7 +2355,8 @@
     "quoi": "Gemini peut exécuter des tâches répétitives sur ton ordinateur Mac, comme remplir des formulaires web à partir d'un PDF, retoucher des photos en lot ou vérifier des prix. Il travaille dans une fenêtre en arrière-plan, et tu peux suivre l'avancée dans ton chat grâce à un aperçu en direct.",
     "change": "Cette fonction était réservée aux abonnés payants (AI Plus, Pro, Ultra) à son lancement le mois dernier ; elle est maintenant gratuite, mais seulement en anglais et pour les comptes Google personnels. Au quotidien, elle peut te faire gagner du temps sur les tâches répétitives, par exemple comparer des frais d'envoi ou préparer des annonces de revente à partir d'un dossier de photos.",
     "dispo": "Gratuit sur Mac (application Gemini pour macOS). Réservé aux comptes Google personnels, aux plus de 18 ans, et aux États-Unis, en Inde, au Japon et en Corée. Disponible en anglais uniquement. France : non précisé.",
-    "essayer": "Ouvre l'application Gemini sur ton Mac et demande-lui une tâche à faire sur ton ordinateur ; le bouton exact n'est pas précisé."
+    "essayer": "Ouvre l'application Gemini sur ton Mac et demande-lui une tâche à faire sur ton ordinateur ; le bouton exact n'est pas précisé.",
+    "intro": null
    },
    "date": "2026-12-15T21:45:14.000Z",
    "addedAt": "2026-12-16T21:08:49.885Z",
@@ -2345,7 +2416,8 @@
     "quoi": "Avec la version iOS 27.3, Apple a ajouté à l'application Notes ce que 9to5Mac présente comme un « nouvel atout puissant ». L'article fourni ne dit pas en quoi consiste cet atout : Non précisé.",
     "change": "Non précisé. Les éléments fournis ne décrivent pas la fonction ni ce qu'elle apporte par rapport à avant. Le titre seul ne permet pas de savoir si elle sert au quotidien.",
     "dispo": "iPhone (iOS 27.3). Offre, pays et disponibilité exacte : Non précisé.",
-    "essayer": "Non précisé."
+    "essayer": "Non précisé.",
+    "intro": null
    },
    "date": "2026-12-15T20:52:43.000Z",
    "addedAt": "2026-12-16T21:08:16.865Z",
@@ -2399,7 +2471,8 @@
     "quoi": "Anthropic, la société qui fait Claude, a lancé un espace appelé Explore, où l'on peut partager les créations faites avec Claude. Le titre indique aussi qu'on peut réserver son nom d'utilisateur (username). Le texte reçu ne détaille pas le fonctionnement.",
     "change": "Non précisé. L'article reçu parle surtout d'autre chose (iOS 27.4 bêta), donc je n'ai pas de détail sur ce que ça change concrètement pour toi.",
     "dispo": "Non précisé",
-    "essayer": "Non précisé"
+    "essayer": "Non précisé",
+    "intro": null
    },
    "date": "2026-12-15T20:23:05.000Z",
    "addedAt": "2026-12-16T21:08:56.409Z",
@@ -2429,7 +2502,8 @@
     "quoi": "Apple testerait une nouvelle façon de chercher par IA dans Apple Music (la musique) et dans l'App Store (les applications). L'info vient du titre de l'article et d'un court extrait : le texte ne détaille pas comment la recherche fonctionne.",
     "change": "Non précisé : le texte ne dit pas ce que cette recherche apporte de plus que la recherche actuelle. Si Apple la garde, tu pourrais peut-être trouver plus vite un morceau ou une appli, mais rien n'est confirmé.",
     "dispo": "Non précisé. Cela fait partie de la version bêta d'iOS 27.4 (version de test, première bêta publiée le 15 décembre 2026), donc pas encore accessible à tout le monde. Plateforme : iPhone (iOS). Pays : non précisé.",
-    "essayer": "Non précisé : le texte ne donne aucun menu ni bouton pour tester cette recherche."
+    "essayer": "Non précisé : le texte ne donne aucun menu ni bouton pour tester cette recherche.",
+    "intro": null
    },
    "date": "2026-12-15T20:14:07.000Z",
    "addedAt": "2026-12-16T21:09:03.736Z",
@@ -2495,7 +2569,11 @@
     "quoi": "Lyria 4 est le nouveau modèle de musique de Google. Tu peux partir de tes propres enregistrements (un rythme de batterie, un riff de guitare, un air fredonné) et il construit un morceau autour, après avoir préparé un plan de la chanson (intro, couplet, refrain, pont, outro). Tu peux ensuite réécrire un passage, remplacer un instrument ou changer le style sans tout recommencer.",
     "change": "Avant, il fallait retaper une consigne et repartir de zéro si un détail ne te plaisait pas ; là, tu ne retouches que le passage qui gêne, et le reste ne bouge pas. Les morceaux peuvent durer jusqu'à 5 minutes, et les paroles peuvent être traduites (français compris) en gardant la voix et le rythme. Les petites retouches dans un mix très chargé et les réglages fins de mixage sont encore en cours d'amélioration.",
     "dispo": "Accès en avant-première pour les abonnés Google AI Ultra éligibles, dans l'application Gemini ; l'accès plus large est annoncé pour les prochains mois. Disponible aussi dans Google Flow Music, Google AI Studio et l'API Gemini, et en version privée pour Gemini for business via l'API. Plateformes (iPhone, Android, web) : Non précisé. Pays : Non précisé.",
-    "essayer": "Si tu as un abonnement Google AI Ultra, ouvre l'application Gemini ou Google Flow Music ; le menu exact pour Lyria 4 n'est pas précisé."
+    "essayer": "Si tu as un abonnement Google AI Ultra, ouvre l'application Gemini ou Google Flow Music ; le menu exact pour Lyria 4 n'est pas précisé.",
+    "intro": {
+     "ai": "Lyria",
+     "text": "Lyria est la famille de modèles de génération de musique par IA de Google. Elle sert à créer des morceaux à partir d'une description ou, avec Lyria 4, d'enregistrements que tu fournis."
+    }
    },
    "date": "2026-12-15T18:01:30.000Z",
    "addedAt": "2026-12-16T21:04:54.027Z",
@@ -2568,7 +2646,11 @@
     "quoi": "Le nouvel agent de Google Flow t'aide à construire une vidéo en plusieurs plans, jusqu'à 60 secondes. Tu décris ton idée en langage courant, et il propose la liste des plans, crée les images, ajoute la voix off et synchronise une musique de fond (générée avec Lyria) sur chaque coupe. Tout se passe dans une seule conversation.",
     "change": "Tu peux corriger un seul plan, changer le texte d'un titre ou ajuster le timing de la voix off sans tout refaire depuis le début. Tu peux aussi envoyer ton logo ou tes visuels dans le chat pour qu'ils apparaissent tels quels dans la vidéo. Pour un petit clip de présentation de produit ou de campagne, cela peut te faire gagner beaucoup de temps.",
     "dispo": "Accès anticipé réservé aux abonnés Google AI Ultra éligibles, uniquement sur ordinateur via le web (pas d'application mobile annoncée). Pays : Non précisé. Google prévoit un déploiement plus large au début de 2027. Tarif de l'abonnement : Non précisé.",
-    "essayer": "Si tu es abonné Google AI Ultra, ouvre flow.google.com sur ton ordinateur : l'agent est activé automatiquement, et tu peux revenir à l'ancienne version de Flow dans les Paramètres."
+    "essayer": "Si tu es abonné Google AI Ultra, ouvre flow.google.com sur ton ordinateur : l'agent est activé automatiquement, et tu peux revenir à l'ancienne version de Flow dans les Paramètres.",
+    "intro": {
+     "ai": "Google Flow",
+     "text": "Flow est l'outil de création vidéo par IA de Google, basé sur ses modèles Veo. Il sert à produire des vidéos en plusieurs plans à partir d'une simple description."
+    }
    },
    "date": "2026-12-15T18:00:00.000Z",
    "addedAt": "2026-12-16T21:05:01.969Z",
@@ -2640,7 +2722,8 @@
     "quoi": "Selon 9to5Mac, OpenAI a mis à jour Dotmail pour que ChatGPT Dots puisse envoyer des e-mails à d'autres personnes à ta place. L'extrait ne décrit pas comment fonctionnent Dotmail ni ChatGPT Dots. Il s'agit donc d'une annonce dont les détails restent à confirmer.",
     "change": "Au lieu de rédiger et d'envoyer tes e-mails toi-même, tu pourrais confier cette tâche à ChatGPT Dots. Le texte ne précise ni les limites, ni la qualité des messages, ni les cas d'usage concrets.",
     "dispo": "Non précisé (ni offre, ni plateforme, ni pays indiqués dans le texte).",
-    "essayer": "Non précisé."
+    "essayer": "Non précisé.",
+    "intro": null
    },
    "date": "2026-12-15T16:46:53.000Z",
    "addedAt": "2026-12-16T23:08:02.758Z",
@@ -2713,7 +2796,11 @@
     "quoi": "WeftCut est un logiciel de montage vidéo libre, c'est-à-dire dont le code est public. Il n'embarque aucun modèle d'IA : ce sont Claude Code ou Codex, des assistants d'IA, qui peuvent piloter sa timeline (la frise où l'on place les plans et les sons). Tu peux donc confier certaines étapes du montage à l'IA.",
     "change": "Les modifications faites par l'IA peuvent être relues après coup et annulées en bloc, à quelques réglages près. Tu gardes ainsi la main sur le résultat, au lieu de subir un montage automatique que tu ne peux pas défaire. Pour un particulier, cela peut servir à faire exécuter des tâches répétitives à l'IA, puis à vérifier ce qu'elle a fait.",
     "dispo": "Logiciel libre, donc gratuit selon le texte. Plateformes et pays : Non précisé. L'accès à Claude Code ou à Codex n'est pas détaillé dans la source.",
-    "essayer": "Non précisé"
+    "essayer": "Non précisé",
+    "intro": {
+     "ai": "WeftCut",
+     "text": "WeftCut est un logiciel de montage vidéo libre, sans IA intégrée. Des assistants comme Claude Code ou Codex peuvent piloter sa timeline pour automatiser certaines étapes du montage."
+    }
    },
    "date": "2026-12-15T10:24:01.000Z",
    "addedAt": "2026-12-17T03:43:11.476Z",
@@ -2743,7 +2830,11 @@
     "quoi": "Nano Banana 3 est le nouveau modèle d'images de Google, surtout axé sur la retouche. Tu importes une photo, l'outil repère les éléments modifiables (vêtements, objets) et tu peux les déplacer au glisser-déposer ou les changer avec une consigne écrite. Il sait aussi découper l'image en calques, ajuster les sources de lumière et reconnaître des objets précis.",
     "change": "Modifier une partie précise d'une photo demandait souvent d'écrire une consigne ou d'utiliser un logiciel de retouche, alors qu'ici un geste suffit. Le journaliste de Wired montre aussi la limite : en quelques glissements, il a pu faire apparaître sa photo dénudée, et l'outil a bloqué certaines demandes plus poussées. Google dit que ses filtres ne sont pas toujours efficaces et que chaque image contient un filigrane invisible (SynthID) et des métadonnées (C2PA) qui indiquent qu'elle est générée par IA. Pour toi, cela veut dire qu'il faut être prudent avec les photos de vraies personnes, les tiennes comme celles des autres.",
     "dispo": "Gratuit d'après Wired (« widely accessible and free to use »). Plateformes (iPhone, Android, web) et pays : Non précisé.",
-    "essayer": "Non précisé"
+    "essayer": "Non précisé",
+    "intro": {
+     "ai": "Nano Banana",
+     "text": "Nano Banana est le modèle de génération et de retouche d'images de Google. Il sert à modifier des photos ou en créer à partir d'une consigne écrite."
+    }
    },
    "date": "2026-12-15T10:00:00.000Z",
    "addedAt": "2026-12-17T03:43:20.522Z",
@@ -2776,7 +2867,8 @@
     "quoi": "Gemini Decision 2 est un nouveau modèle de Google conçu pour juger un contenu, pas pour l'écrire. Tu lui donnes un texte, une image, un audio, une vidéo ou un PDF avec une liste de questions (oui/non, choix multiple, note sur une échelle), et il renvoie directement un score de probabilité pour chaque réponse. Google indique qu'il peut poser des centaines de questions sur une même entrée en quelques millisecondes.",
     "change": "Pour toi, particulier, ça ne change rien directement : le texte décrit un outil pour développeurs et entreprises, et aucune application grand public n'est annoncée. Google annonce qu'il est plus rapide que Gemini Decision 1, avec une précision améliorée, et au même prix (0,10 $ par million de tokens en entrée, 0 $ en sortie). Si un jour une application que tu utilises s'appuie dessus, elle pourrait trier des documents ou des messages plus vite.",
     "dispo": "Accès pour les développeurs via Google AI Studio et l'API Gemini, avec un palier sans frais pour tester (prototypage). Version en aperçu public pour les entreprises avec Gemini for business sur Google Cloud. Plateformes (iPhone, Android, web) : Non précisé. Pays : Non précisé.",
-    "essayer": "Crée une clé API dans Google AI Studio, puis teste tes questions dans le Decisions API Playground (le texte ne précise pas le chemin exact dans le menu)."
+    "essayer": "Crée une clé API dans Google AI Studio, puis teste tes questions dans le Decisions API Playground (le texte ne précise pas le chemin exact dans le menu).",
+    "intro": null
    },
    "date": "2026-12-15T09:55:26.000Z",
    "addedAt": "2026-12-17T03:02:13.730Z",
@@ -2818,7 +2910,11 @@
     "quoi": "Hugging Face, une plateforme qui partage des modèles d'IA, présente Diffusers.js. D'après le titre de l'annonce, cette bibliothèque (un ensemble d'outils de programmation) permet de générer des images, des vidéos et de la musique directement dans le navigateur, sur ton propre appareil. Le texte fourni ne donne pas plus de détails sur le fonctionnement.",
     "change": "Le texte fourni ne précise ni les limites, ni la qualité des créations, ni le temps de génération, ni le prix. Ce type d'outil s'adresse surtout aux développeurs qui veulent intégrer la création de contenu dans leur site ou leur application, donc tu n'en profiteras pas directement sans passer par une appli ou un site qui l'utilise.",
     "dispo": "Non précisé. Le texte ne dit ni l'offre, ni les plateformes, ni les pays concernés.",
-    "essayer": "Non précisé."
+    "essayer": "Non précisé.",
+    "intro": {
+     "ai": "Diffusers.js",
+     "text": "Diffusers.js est une bibliothèque de Hugging Face, plateforme de partage de modèles d'IA. Elle permet de générer images, vidéos et musique directement dans le navigateur, sur ton appareil."
+    }
    },
    "date": "2026-12-15T00:00:00.000Z",
    "addedAt": "2026-12-17T03:02:23.084Z",
@@ -2848,7 +2944,11 @@
     "quoi": "Hugging Face, la plateforme qui héberge des modèles d'IA, annonce la publication en libre accès de trois modèles de synthèse vocale (text-to-speech), c'est-à-dire des modèles qui transforment un texte écrit en voix parlée. Leur taille est indiquée entre 12 et 22 Mo (mégaoctets), ce qui est très léger pour ce type de modèle. Le texte source ne précise pas les langues, la qualité sonore ni les usages prévus.",
     "change": "Pour toi, cela ne change rien d'immédiat : ces modèles s'adressent surtout à des personnes qui veulent les installer et les utiliser elles-mêmes. Être « open source » veut dire que le code et les modèles sont publics, mais la licence d'utilisation n'est pas précisée dans la source. Non précisé : la qualité de la voix, les langues disponibles et les usages concrets au quotidien.",
     "dispo": "Modèles publiés en libre accès (open source) ; offre, plateformes et pays non précisés dans la source.",
-    "essayer": "Non précisé"
+    "essayer": "Non précisé",
+    "intro": {
+     "ai": "Phonon",
+     "text": "Phonon est un ensemble de trois modèles open source de synthèse vocale, publiés via Hugging Face. Ils transforment un texte écrit en voix parlée et sont très légers (12 à 22 Mo)."
+    }
    },
    "date": "2026-12-15T00:00:00.000Z",
    "addedAt": "2026-12-17T03:02:34.410Z",
