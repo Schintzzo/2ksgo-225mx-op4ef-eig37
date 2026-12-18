@@ -3308,9 +3308,416 @@
     }
    ],
    "costEquivUsd": 0.727
+  },
+  "jeux": {
+   "updatedAt": "2026-12-18T16:51:07.894Z",
+   "method": "Classement par aide réelle pour sortir un jeu mobile, noté sur 100 avec un poids plus fort sur le code et la publication. Fondé sur le Code Arena WebDev et l'arène texte-vers-image d'Arena (votes à l'aveugle, 16-17 déc. 2026), les cas réels de jeux sortis (MobileGamer.biz, nov. 2026), la documentation officielle et les pages de prix. Les tests indépendants centrés sur les jeux mobiles sont rares…",
+   "criteria": [
+    "Code du jeu",
+    "Graphismes & assets",
+    "Facilité pour débuter",
+    "Publication mobile"
+   ],
+   "items": [
+    {
+     "name": "ChatGPT (avec Codex)",
+     "maker": "OpenAI",
+     "score": 88,
+     "subscores": [
+      9,
+      7,
+      8,
+      6
+     ],
+     "verdict": "Le meilleur choix tout-en-un pour une personne seule : il écrit le code, crée les images du jeu et t'explique chaque étape, dans une seule appli.",
+     "bestFor": "Toi si tu débutes et que tu veux un seul abonnement pour le code, les visuels et les conseils jusqu'à la publication.",
+     "strengths": [
+      "Le dernier modèle GPT est n°1 du classement à l'aveugle Code Arena (WebDev) au 17 déc. 2026 (1 945 contre 1 818 pour le meilleur Claude)",
+      "Les modèles d'image GPT-Image occupent les 4 premières places de l'arène texte-vers-image (16 déc. 2026)",
+      "Codex est inclus dans tous les forfaits, y compris sur mobile avec Plus"
+     ],
+     "weaknesses": [
+      "Le score du dernier modèle est récent (ajouté le 11 déc.) et peut encore bouger",
+      "Il ne publie rien pour toi : il faut un moteur de jeu (Godot, Unity…) puis les comptes Apple et Google"
+     ],
+     "price": {
+      "plan": "Go",
+      "text": "8 $/mois",
+      "note": "Codex limité avec Go ; Plus (20 $ affichés, environ 23 € en France selon la presse) pour un vrai usage.",
+      "monthlyEur": 8
+     },
+     "free": true,
+     "url": "https://chatgpt.com/fr-FR/pricing/",
+     "prevRank": null,
+     "logo": "logos/chatgpt.png"
+    },
+    {
+     "name": "Claude (avec Claude Code)",
+     "maker": "Anthropic",
+     "score": 86,
+     "subscores": [
+      9,
+      3,
+      6,
+      7
+     ],
+     "verdict": "Le plus fiable pour écrire et corriger le code d'un jeu, avec les meilleurs exemples de jeux mobiles réellement sortis, mais il ne crée pas tes images.",
+     "bestFor": "Toi si le code est ton point faible et que tu veux un assistant qui construit le jeu avec toi, fichier après fichier.",
+     "strengths": [
+      "Claude Opus 5.5 et Claude Fable 5.2 sont 2e et 3e du Code Arena (WebDev) au 17 déc. 2026, avec Sonnet 5.5 en 5e position",
+      "38-0-0, jeu n°1 de l'App Store au Royaume-Uni, a été fait en une nuit avec Claude Code (MobileGamer.biz)",
+      "Claude Code est inclus dès l'abonnement Pro"
+     ],
+     "weaknesses": [
+      "Pas de génération d'images ni de sons : il faut d'autres outils pour les graphismes",
+      "Claude Code s'utilise en ligne de commande, moins simple pour un non-développeur"
+     ],
+     "price": {
+      "plan": "Pro",
+      "text": "20 $/mois",
+      "note": "17 $/mois si payé à l'année ; prix en euros non affiché, conversion approximative.",
+      "monthlyEur": 17
+     },
+     "free": true,
+     "url": "https://claude.com/pricing",
+     "prevRank": null,
+     "logo": "logos/claude.png"
+    },
+    {
+     "name": "GDevelop (assistant IA)",
+     "maker": "GDevelop",
+     "score": 79,
+     "subscores": [
+      5,
+      5,
+      9,
+      9
+     ],
+     "verdict": "Le chemin le plus court de l'idée à l'appli : un éditeur sans code, un agent IA intégré et l'export Android / iOS prévu dans l'outil.",
+     "bestFor": "Toi si tu veux un jeu 2D simple (puzzle, arcade, casual) sans écrire de code ni installer d'outils complexes.",
+     "strengths": [
+      "L'agent IA crée scènes, objets et logique à partir de ta demande",
+      "Export Android sur toutes les offres (1 par jour en gratuit), iOS inclus à partir de l'offre Gold",
+      "Gratuit pour essayer, 40 crédits IA par mois"
+     ],
+     "weaknesses": [
+      "Limité aux jeux 2D, sans la puissance de Unity ou Godot",
+      "Les tests indépendants de l'agent IA sont rares : les preuves viennent surtout de l'éditeur"
+     ],
+     "price": {
+      "plan": "Silver",
+      "text": "Dès ~8 $/mois",
+      "note": "Prix non confirmé sur la page officielle ; iOS demande l'offre Gold.",
+      "monthlyEur": null
+     },
+     "free": true,
+     "url": "https://gdevelop.io/pricing",
+     "prevRank": null,
+     "logo": "logos/gdevelop.png"
+    },
+    {
+     "name": "Unity AI",
+     "maker": "Unity",
+     "score": 75,
+     "subscores": [
+      7,
+      6,
+      5,
+      9
+     ],
+     "verdict": "Le moteur le plus complet pour sortir un jeu mobile, avec un assistant IA qui code, construit les scènes et génère sprites, 3D et sons, mais encore en bêta.",
+     "bestFor": "Toi si tu vises un jeu 3D ou ambitieux et que tu es prêt à apprendre un vrai moteur.",
+     "strengths": [
+      "Export iPhone et Android dans la version Personal, gratuite pour débuter",
+      "L'assistant (modes Ask, Plan, Agent) et des générateurs de sprites, 3D et sons sont intégrés",
+      "Un serveur MCP gratuit permet d'y brancher Claude ou ChatGPT"
+     ],
+     "weaknesses": [
+      "Outil en bêta (ouverte le 4 mai 2026), avec des conditions et des crédits susceptibles de changer",
+      "Moteur plus lourd à apprendre qu'un outil sans code"
+     ],
+     "price": {
+      "plan": "Personal + Unity AI",
+      "text": "10 $/mois",
+      "note": "Essai de 14 jours ; le moteur Personal reste gratuit ; conversion approximative.",
+      "monthlyEur": 9
+     },
+     "free": true,
+     "url": "https://unity.com/features/ai",
+     "prevRank": null,
+     "logo": "logos/unity-ai.ico"
+    },
+    {
+     "name": "Gemini (Google AI)",
+     "maker": "Google",
+     "score": 72,
+     "subscores": [
+      7,
+      7,
+      8,
+      4
+     ],
+     "verdict": "Un très bon assistant polyvalent, bon en code et en images, à petit prix, mais sans aide particulière pour publier.",
+     "bestFor": "Toi si tu veux un assistant bon marché pour le code et les visuels, et que tu as déjà un compte Google.",
+     "strengths": [
+      "Trois modèles Gemini 4 sont dans le top 10 du Code Arena (WebDev) au 17 déc. 2026",
+      "Nano Banana 3 est 8e de l'arène texte-vers-image (16 déc. 2026)",
+      "Version gratuite généreuse et forfait d'entrée très économique"
+     ],
+     "weaknesses": [
+      "Derrière GPT et Claude pour le code selon les votes à l'aveugle",
+      "Pas d'outil dédié à la publication sur les stores"
+     ],
+     "price": {
+      "plan": "Google AI Plus",
+      "text": "4,99 €/mois",
+      "note": "AI Pro à 21,99 € pour plus d'usage ; Google AI Plus donne accès au modèle Gemini Helium.",
+      "monthlyEur": 4.99
+     },
+     "free": true,
+     "url": "https://gemini.google/fr/subscriptions/",
+     "prevRank": null,
+     "logo": "logos/gemini.png"
+    },
+    {
+     "name": "Cursor",
+     "maker": "Anysphere",
+     "score": 68,
+     "subscores": [
+      8,
+      2,
+      4,
+      6
+     ],
+     "verdict": "Un éditeur de code boosté par l'IA, très efficace avec Unity ou Godot, mais pensé pour les développeurs plus que pour les débutants.",
+     "bestFor": "Toi si tu as déjà un peu de pratique et que tu veux modifier un gros projet Unity ou Godot avec l'aide de l'IA.",
+     "strengths": [
+      "Comprend un projet entier et modifie plusieurs fichiers d'un coup",
+      "Permet de choisir entre plusieurs modèles d'IA",
+      "Une offre gratuite Hobby existe pour essayer"
+     ],
+     "weaknesses": [
+      "Interface de développeur, déroutante au début",
+      "Les crédits du forfait à 20 $ peuvent s'épuiser vite en usage intensif"
+     ],
+     "price": {
+      "plan": "Pro",
+      "text": "20 $/mois",
+      "note": "Prix relevé sur la page d'aide de Cursor (page tarifs redirigée) ; conversion approximative.",
+      "monthlyEur": 17
+     },
+     "free": true,
+     "url": "https://cursor.com/pricing",
+     "prevRank": null,
+     "logo": "logos/cursor.png"
+    },
+    {
+     "name": "Replit (Agent)",
+     "maker": "Replit",
+     "score": 64,
+     "subscores": [
+      6,
+      2,
+      8,
+      7
+     ],
+     "verdict": "Tu décris, il construit et héberge l'appli, et il sait envoyer une version vers l'App Store, mais il est plus fait pour des applis que pour de vrais jeux.",
+     "bestFor": "Toi si tu veux un petit jeu casual ou un mini-jeu sans rien installer sur ton ordinateur.",
+     "strengths": [
+      "Tout se passe dans le navigateur, sans installation",
+      "Aperçu sur téléphone avec Expo Go, puis envoi vers l'App Store depuis l'onglet Publication (doc officielle)",
+      "Prise en main très rapide pour un non-développeur"
+     ],
+     "weaknesses": [
+      "Pas de vrai moteur de jeu : adapté aux jeux simples",
+      "Il faut un compte Apple Developer payant ; les mises à jour d'icône ou de permissions demandent un nouveau build"
+     ],
+     "price": {
+      "plan": "Core",
+      "text": "20 $/mois",
+      "note": "18 $/mois à l'année ; aucune offre gratuite décrite ; conversion approximative.",
+      "monthlyEur": 17
+     },
+     "free": false,
+     "url": "https://replit.com/pricing",
+     "prevRank": null,
+     "logo": "logos/replit.png"
+    },
+    {
+     "name": "Rosebud AI",
+     "maker": "Rosebud",
+     "score": 59,
+     "subscores": [
+      5,
+      6,
+      9,
+      3
+     ],
+     "verdict": "Très simple pour prototyper un jeu par discussion, mais la sortie sur mobile n'est pas prévue clairement.",
+     "bestFor": "Toi si tu veux tester une idée de jeu en quelques minutes et la partager en ligne.",
+     "strengths": [
+      "Création du jeu par simple description, avec génération d'assets de base",
+      "Version gratuite sans carte bancaire, avec 10 000 crédits par semaine",
+      "Pas de commission sur tes revenus avec l'offre 10x Dev"
+     ],
+     "weaknesses": [
+      "Pas de procédure mobile décrite sur la page officielle : il faut passer par un outil d'emballage externe",
+      "Droits commerciaux seulement à partir de l'offre à 30 $"
+     ],
+     "price": {
+      "plan": "Indie Dev",
+      "text": "15 $/mois",
+      "note": "Droits commerciaux seulement dès 30 $/mois (10x Dev) ; conversion approximative.",
+      "monthlyEur": 13
+     },
+     "free": true,
+     "url": "https://rosebud.ai/pricing",
+     "prevRank": null,
+     "logo": "logos/rosebud-ai.ico"
+    },
+    {
+     "name": "Scenario",
+     "maker": "Scenario",
+     "score": 56,
+     "subscores": [
+      1,
+      9,
+      6,
+      3
+     ],
+     "verdict": "La référence pour garder le même style graphique sur tous tes personnages et décors, mais c'est un outil d'images uniquement.",
+     "bestFor": "Toi si ton jeu a besoin de personnages, objets et décors cohérents entre eux.",
+     "strengths": [
+      "Permet d'entraîner un style maison pour des visuels homogènes",
+      "Beaucoup d'outils pensés pour les jeux",
+      "Version gratuite avec 50 crédits par jour"
+     ],
+     "weaknesses": [
+      "Ne fait ni code ni publication",
+      "Le gratuit est limité à un usage personnel et d'essai, sans droits commerciaux"
+     ],
+     "price": {
+      "plan": "Starter",
+      "text": "15 $/mois",
+      "note": "1 500 crédits par mois ; conversion approximative.",
+      "monthlyEur": 13
+     },
+     "free": true,
+     "url": "https://scenario.com/pricing",
+     "prevRank": null,
+     "logo": "logos/scenario.png"
+    },
+    {
+     "name": "Meshy",
+     "maker": "Meshy",
+     "score": 52,
+     "subscores": [
+      1,
+      9,
+      7,
+      3
+     ],
+     "verdict": "Un bon générateur de modèles 3D à partir d'un texte ou d'une image, utile seulement si ton jeu mobile est en 3D.",
+     "bestFor": "Toi si tu fais un jeu 3D et que tu veux des objets ou personnages sans savoir modéliser.",
+     "strengths": [
+      "Texte ou image vers modèle 3D texturé, avec versions gratuite et payante",
+      "Assets privés et à toi sur les offres payantes",
+      "Plugins pour Unity, Unreal et Blender (annoncés par Meshy)"
+     ],
+     "weaknesses": [
+      "Les modèles demandent souvent du nettoyage avant d'être utilisables dans un jeu mobile",
+      "Le gratuit est limité à 10 modèles par mois sous licence avec mention obligatoire"
+     ],
+     "price": {
+      "plan": "Pro",
+      "text": "20 $/mois",
+      "note": "12 $/mois à l'année (tarif promo) ; conversion approximative.",
+      "monthlyEur": 17
+     },
+     "free": true,
+     "url": "https://www.meshy.ai/pricing",
+     "prevRank": null,
+     "logo": "logos/meshy.png"
+    },
+    {
+     "name": "ElevenLabs (sons et musique)",
+     "maker": "ElevenLabs",
+     "score": 47,
+     "subscores": [
+      1,
+      7,
+      8,
+      2
+     ],
+     "verdict": "Pratique pour créer bruitages et musiques sous licence commerciale, mais ça ne couvre qu'une petite partie du jeu.",
+     "bestFor": "Toi si tu veux des effets sonores et des musiques d'ambiance sans passer par une banque de sons.",
+     "strengths": [
+      "Bruitages et musique générés à partir d'une description",
+      "Licence commerciale dès l'offre Starter",
+      "Version gratuite pour tester"
+     ],
+     "weaknesses": [
+      "Aucune aide pour le code ni la publication",
+      "Le gratuit n'inclut pas la licence commerciale"
+     ],
+     "price": {
+      "plan": "Starter",
+      "text": "6 $/mois",
+      "note": "Premier mois à 1 $ ; conversion approximative. Suno (10 $/mois, droits commerciaux) est une alternative pour la musique.",
+      "monthlyEur": 5
+     },
+     "free": true,
+     "url": "https://elevenlabs.io/pricing",
+     "prevRank": null,
+     "logo": "logos/elevenlabs.png"
+    }
+   ],
+   "sources": [
+    {
+     "name": "Arena - classement Code Arena WebDev (17 déc. 2026)",
+     "url": "https://arena.ai/leaderboard/webdev"
+    },
+    {
+     "name": "Arena - classement texte-vers-image (16 déc. 2026)",
+     "url": "https://arena.ai/leaderboard/text-to-image"
+    },
+    {
+     "name": "MobileGamer.biz - Les jeux solo faits par IA…",
+     "url": "https://mobilegamer.biz/are-the-new-wave-of-solo-ai-game-makers-making-any-money-no-not-really/"
+    },
+    {
+     "name": "App Institute - Un jeu fait avec Claude Code, puis la…",
+     "url": "https://appinstitute.com/i-built-my-own-subway-surfers-with-claude-code-in-one-evening-then-i-got-stuck/"
+    },
+    {
+     "name": "Claude - tarifs",
+     "url": "https://claude.com/pricing"
+    },
+    {
+     "name": "ChatGPT - tarifs",
+     "url": "https://chatgpt.com/fr-FR/pricing/"
+    },
+    {
+     "name": "GDevelop - tarifs",
+     "url": "https://gdevelop.io/pricing"
+    },
+    {
+     "name": "Unity AI - fonctionnalités et tarifs",
+     "url": "https://unity.com/features/ai"
+    },
+    {
+     "name": "Google AI / Gemini - abonnements",
+     "url": "https://gemini.google/fr/subscriptions/"
+    },
+    {
+     "name": "Meshy - tarifs",
+     "url": "https://www.meshy.ai/pricing"
+    }
+   ],
+   "costEquivUsd": 0.719
   }
  },
- "generatedAt": "2026-12-18T16:36:28.355Z",
+ "generatedAt": "2026-12-18T16:51:07.895Z",
  "list": [
   {
    "id": "assistants",
@@ -3351,6 +3758,10 @@
   {
    "id": "presentations",
    "label": "Présentations & documents"
+  },
+  {
+   "id": "jeux",
+   "label": "Jeux vidéo (appli mobile)"
   }
  ],
  "logos": {
@@ -3677,6 +4088,34 @@
   "beautiful-ai": {
    "file": "logos/beautiful-ai.png",
    "tried": "2026-12-18T16:37:15.414Z"
+  },
+  "gdevelop": {
+   "file": "logos/gdevelop.png",
+   "tried": "2026-12-18T16:51:08.120Z"
+  },
+  "unity-ai": {
+   "file": "logos/unity-ai.ico",
+   "tried": "2026-12-18T16:51:08.457Z"
+  },
+  "cursor": {
+   "file": "logos/cursor.png",
+   "tried": "2026-12-18T16:51:08.634Z"
+  },
+  "replit": {
+   "file": "logos/replit.png",
+   "tried": "2026-12-18T16:51:08.762Z"
+  },
+  "rosebud-ai": {
+   "file": "logos/rosebud-ai.ico",
+   "tried": "2026-12-18T16:51:08.912Z"
+  },
+  "scenario": {
+   "file": "logos/scenario.png",
+   "tried": "2026-12-18T16:51:09.126Z"
+  },
+  "meshy": {
+   "file": "logos/meshy.png",
+   "tried": "2026-12-18T16:51:09.234Z"
   }
  }
 }
