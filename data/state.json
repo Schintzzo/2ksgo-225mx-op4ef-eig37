@@ -403,17 +403,30 @@
   "https://arstechnica.com/ai/2026/12/google-drops-ai-version-numbers-announces-gemini-helium-as-new-lightweight-option": "2026-12-18T21:13:14.055Z",
   "https://lesnumeriques.com/intelligence-artificielle/un-moment-de-bascule-pour-notre-espece-le-patron-de-l-ia-chez-microsoft-predit-qu-elle-nous-egalera-d-ici-fin-2027-n269816.html": "2026-12-18T21:13:14.055Z",
   "https://9to5mac.com/2026/12/18/chatgpt-voice-iphone-gpt-live-video-screen-sharing": "2026-12-18T21:13:14.055Z",
-  "https://engadget.com/2350512/chatgpts-voice-mode-can-see-now-too": "2026-12-18T21:13:14.055Z"
+  "https://engadget.com/2350512/chatgpts-voice-mode-can-see-now-too": "2026-12-18T21:13:14.055Z",
+  "https://workspaceupdates.googleblog.com/2026/12/weekly-recap-12-18-2026.html": "2026-12-18T23:07:24.763Z",
+  "https://workspaceupdates.googleblog.com/2026/12/more-ways-to-learn-with-immersive-audio-Overviews-and-comics-in-Gemini-Notebook.html": "2026-12-18T23:07:24.763Z",
+  "https://workspaceupdates.googleblog.com/2026/12/new-workspace-mcp-and-cli-updates-and-workspace-studio-approval-controls.html": "2026-12-18T23:07:24.763Z",
+  "https://openai.com/index/faster-inference-with-etched": "2026-12-18T23:07:24.763Z",
+  "https://perplexity.ai/hub/blog/engineering-teammates-take-on-everyday-work": "2026-12-18T23:07:24.763Z",
+  "https://perplexity.ai/hub/blog/best-search-api": "2026-12-18T23:07:24.763Z",
+  "https://theverge.com/policy/1059671/ftc-doj-reverse-acquihires-antitrust": "2026-12-18T23:07:24.763Z",
+  "https://techcrunch.com/2026/12/18/eff-calls-on-google-to-let-everyone-turn-off-ai-in-search-launches-an-ai-removing-extension": "2026-12-18T23:07:24.763Z",
+  "https://arstechnica.com/tech-policy/2026/12/mom-sues-google-says-gemini-urged-teen-daughter-to-run-away": "2026-12-18T23:07:24.763Z",
+  "https://9to5google.com/2026/12/18/pixelated-129-gemini-now-for-your-face": "2026-12-18T23:07:24.763Z",
+  "https://testingcatalog.com/meta-releases-muse-glimmer-1-5-for-local-coding-and-ai-agents": "2026-12-18T23:07:24.763Z",
+  "https://simonwillison.net/2026/Dec/18/search-open-data-portals": "2026-12-18T23:07:24.763Z",
+  "https://androidauthority.com/gemini-for-home-santa-3748456": "2026-12-18T23:07:24.763Z"
  },
  "lastSearchAt": "2026-12-18T10:35:11.697Z",
  "usageWeeks": {
   "2026-S51": {
-   "runs": 19,
-   "calls": 139,
-   "input": 4868108,
-   "output": 445471,
+   "runs": 20,
+   "calls": 142,
+   "input": 4892683,
+   "output": 448668,
    "searches": 146,
-   "costEquivUsd": 3.811
+   "costEquivUsd": 3.901
   }
  },
  "usageDays": {
@@ -440,9 +453,17 @@
    "output": 158859,
    "searches": 77,
    "costEquivUsd": 1.741
+  },
+  "2026-12-19": {
+   "runs": 1,
+   "calls": 3,
+   "input": 24575,
+   "output": 3197,
+   "searches": 0,
+   "costEquivUsd": 0.09
   }
  },
- "lastSlot": "2026-12-18T22",
+ "lastSlot": "2026-12-19T00",
  "pageLinks": {
   "https://elevenlabs.io/blog": [
    "https://elevenlabs.io/blog/elevenai",
@@ -564,6 +585,8 @@
    "https://perplexity.ai/hub/blog/intelligence-architecture",
    "https://perplexity.ai/hub/blog/perplexity-guardian-1-decider-for-cybersecurity",
    "https://perplexity.ai/hub/blog/collaboration-beats-routing",
+   "https://perplexity.ai/hub/blog/engineering-teammates-take-on-everyday-work",
+   "https://perplexity.ai/hub/blog/best-search-api",
    "https://perplexity.ai/hub/blog/software-factory",
    "https://perplexity.ai/hub/blog/context-poisoning",
    "https://perplexity.ai/hub/blog/crowdstrike-falcon-adds-sandbox-visibility",

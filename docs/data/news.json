@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-18T21:13:16.480Z",
+ "generatedAt": "2026-12-18T23:07:27.262Z",
  "themes": [
   {
    "id": "assistants",
@@ -489,7 +489,7 @@
    "name": "9to5Google",
    "ok": true,
    "items": 100,
-   "kept": 12
+   "kept": 13
   },
   {
    "name": "9to5Mac",
@@ -501,7 +501,7 @@
    "name": "Android Authority",
    "ok": true,
    "items": 80,
-   "kept": 9
+   "kept": 10
   },
   {
    "name": "Anthropic (page)",
@@ -514,7 +514,7 @@
    "name": "Ars Technica",
    "ok": true,
    "items": 20,
-   "kept": 3
+   "kept": 4
   },
   {
    "name": "BDM (Blog du Modérateur)",
@@ -575,7 +575,7 @@
    "name": "Google Workspace Updates",
    "ok": true,
    "items": 25,
-   "kept": 5
+   "kept": 8
   },
   {
    "name": "Hugging Face – Blog",
@@ -630,13 +630,15 @@
   {
    "name": "OpenAI",
    "ok": true,
-   "items": 1478,
-   "kept": 8
+   "items": 1479,
+   "kept": 9
   },
   {
    "name": "Perplexity (page)",
-   "ok": false,
-   "error": "HTTP 403"
+   "ok": true,
+   "items": 14,
+   "kept": 2,
+   "first": false
   },
   {
    "name": "Presse-citron",
@@ -654,7 +656,7 @@
    "name": "Simon Willison",
    "ok": true,
    "items": 30,
-   "kept": 16
+   "kept": 14
   },
   {
    "name": "TechCrunch – IA",
@@ -666,7 +668,7 @@
    "name": "TestingCatalog",
    "ok": true,
    "items": 100,
-   "kept": 18
+   "kept": 19
   },
   {
    "name": "The Decoder",
@@ -690,23 +692,23 @@
  "lastSearchAt": "2026-12-18T10:35:11.697Z",
  "usageThisWeek": {
   "week": "2026-S51",
-  "runs": 19,
-  "calls": 139,
-  "input": 4868108,
-  "output": 445471,
+  "runs": 20,
+  "calls": 142,
+  "input": 4892683,
+  "output": 448668,
   "searches": 146,
-  "costEquivUsd": 3.811,
+  "costEquivUsd": 3.901,
   "capUsd": 12
  },
  "usage": {
   "weeks": {
    "2026-S51": {
-    "runs": 19,
-    "calls": 139,
-    "input": 4868108,
-    "output": 445471,
+    "runs": 20,
+    "calls": 142,
+    "input": 4892683,
+    "output": 448668,
     "searches": 146,
-    "costEquivUsd": 3.811
+    "costEquivUsd": 3.901
    }
   },
   "days": {
@@ -733,6 +735,14 @@
     "output": 158859,
     "searches": 77,
     "costEquivUsd": 1.741
+   },
+   "2026-12-19": {
+    "runs": 1,
+    "calls": 3,
+    "input": 24575,
+    "output": 3197,
+    "searches": 0,
+    "costEquivUsd": 0.09
    }
   },
   "capUsd": 12
@@ -758,6 +768,38 @@
   ]
  },
  "stories": [
+  {
+   "id": "b02f22995d4e",
+   "title": "Gemini Notebook crée maintenant des BD et des audios immersifs à partir de tes notes",
+   "theme": "assistants",
+   "ais": [
+    "gemini",
+    "nanobanana"
+   ],
+   "status": "disponible",
+   "importance": 2,
+   "summary": {
+    "quoi": "Gemini Notebook, l'outil de Google qui travaille à partir de tes propres documents, sait maintenant produire deux nouveaux formats. Les « Audio Overviews immersifs » (en bêta) sont des récapitulatifs audio avec musique, effets sonores et plusieurs voix, langues ou accents. Les BD transforment tes notes en histoire ou en explication visuelle, avec le choix du style, de la langue, du format et de la longueur.",
+    "change": "Tu peux transformer des notes ou une recherche dense en récap à écouter dans les transports, ou en BD pour expliquer un point compliqué. Le contenu reste basé sur les sources que tu choisis, ce qui limite les réponses inventées. Au bureau, cela peut servir à préparer un support de formation interne ou à rendre une règle complexe plus simple à comprendre pour un collègue. La source ne précise pas de gain de temps chiffré ni ce qui existait avant.",
+    "dispo": "Accès par défaut dans Gemini Notebook pour les clients Google Workspace et pour les comptes Google personnels, réservé aux 18 ans et plus. Les BD sont disponibles sur le web et sur mobile ; la source ne précise pas les plateformes pour l'audio. Tarif et pays : Non précisé.",
+    "essayer": "Ouvre Gemini Notebook, ajoute tes sources, puis utilise la fonction de création de Studio pour choisir une BD ou un Audio Overview ; l'emplacement exact du bouton n'est pas précisé dans la source.",
+    "intro": null
+   },
+   "date": "2026-12-18T22:14:01.686Z",
+   "addedAt": "2026-12-18T23:07:24.763Z",
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh__h-5QpJIUo-q_r9LjAo_q7T6S7F_HJifnfJ7DiJc2ZAJNlzkzJaszk3iFXxU5HI1Bd0s8-ca4EwYpxDzwl0m9kZDKvkbgZwFc2EFG6z7cKWoo-bdRA1pN8uDfZ0EnU9Y-Jd-e5uTguQwmsHQsemVBlQQxMd-IvZTw91bDHeWSvOLM4FT1XAipqvWoMA/s72-c/More%20ways%20to%20learn%20with%20Immersive%20Audio%20Overviews%20and%20comics%20in%20Gemini%20Notebook%20-%201.png",
+   "video": null,
+   "sources": [
+    {
+     "name": "Google Workspace Updates",
+     "url": "http://workspaceupdates.googleblog.com/2026/12/more-ways-to-learn-with-immersive-audio-Overviews-and-comics-in-Gemini-Notebook.html",
+     "type": "officiel",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2026-12-18T23:07:24.763Z",
+   "checked": true
+  },
   {
    "id": "9d3b7f29b69e",
    "title": "Google Vids ajoute 186 voix off à accents régionaux, dont le français de Montréal",
