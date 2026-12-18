@@ -345,17 +345,36 @@
   "https://blogdumoderateur.com/mistral-5-nano-flash-deux-modeles-open-weight": "2026-12-18T10:35:30.536Z",
   "https://presse-citron.net/mistral-vient-aussi-de-depasser-lia-delon-musk-qui-tease-les-prochains-modeles-de-spacex": "2026-12-18T10:35:30.536Z",
   "https://engadget.com/2350205/chatgpt-apple-watch-openai-dots-personal-agents": "2026-12-18T10:35:30.536Z",
-  "https://the-decoder.com/google-will-ban-ai-agents-from-accessing-its-ad-platforms-starting-in-january-2027": "2026-12-18T10:35:30.536Z"
+  "https://the-decoder.com/google-will-ban-ai-agents-from-accessing-its-ad-platforms-starting-in-january-2027": "2026-12-18T10:35:30.536Z",
+  "https://huggingface.co/blog/qwen4-harness-adapters": "2026-12-18T15:20:07.359Z",
+  "https://the-decoder.com/uk-parliament-isnt-letting-anthropic-off-the-hook-over-that-redacted-metr-report": "2026-12-18T15:20:07.359Z",
+  "https://numerama.com/tech/2404121-40-ans-apres-sa-sortie-la-nes-fait-tourner-un-jeu-en-3d-avec-laide-de-gpt-6-3-astra.html": "2026-12-18T15:20:07.359Z",
+  "https://9to5mac.com/2026/12/18/rapidweaver-elements-4-mac-ai-remixes": "2026-12-18T15:20:07.359Z",
+  "https://the-decoder.com/personal-ai-agents-stumble-on-social-cues-and-honesty-in-scale-labs-new-psi-bench-tests": "2026-12-18T15:20:07.359Z",
+  "https://theverge.com/ai-artificial-intelligence/1059029/anthropic-claude-conjectures-biology-hypotheses": "2026-12-18T15:20:07.359Z",
+  "https://numerama.com/tech/2404149-il-a-empoche-plus-dargent-quil-ny-a-detoiles-dans-lunivers-gpt-6-3-astra-pulverise-un-test-de-reference-de-lia-et-lui-ote-tout-interet.html": "2026-12-18T15:20:07.359Z",
+  "https://presse-citron.net/du-jour-au-lendemain-lapple-watch-devient-plus-interessante-grace-a-chatgpt-muse-et-claude": "2026-12-18T15:20:07.359Z",
+  "https://01net.com/actualites/claude-se-met-a-loral-dictee-traduction-en-50-langues-et-taches-lancees-a-la-voix.html": "2026-12-18T15:20:07.359Z",
+  "https://wired.com/story/duolingo-went-ai-first-some-power-users-are-rage-quitting": "2026-12-18T15:20:07.359Z",
+  "https://the-decoder.com/mistral-5-flash-scores-40-on-the-intelligence-index-making-it-the-top-open-model-built-outside-china": "2026-12-18T15:20:07.359Z",
+  "https://engadget.com/2350237/anthropic-puts-up-100-million-for-scientists-to-test-possible-ai-biology-discoveries": "2026-12-18T15:20:07.359Z",
+  "https://androidauthority.com/holiday-gift-pick-lenovo-googlebook-15-best-buy-3747799": "2026-12-18T15:20:07.359Z",
+  "https://the-decoder.com/metas-new-voice-model-keeps-talking-while-a-text-model-does-the-heavy-lifting": "2026-12-18T15:20:07.359Z",
+  "https://wired.com/story/the-20-most-wired-books-of-all-time": "2026-12-18T15:20:07.359Z",
+  "https://01net.com/actualites/claude-formule-dizaines-milliers-hypotheses-biologiques-anthropic-paie-jusqua-100-millions-dollars-pour-les-verifier.html": "2026-12-18T15:20:07.359Z",
+  "https://numerama.com/tech/2404095-app-apple-watch-acces-a-rappels-maison-et-alarmes-chatgpt-declare-la-guerre-a-siri.html": "2026-12-18T15:20:07.359Z",
+  "https://the-decoder.com/perplexity-wades-into-the-ai-coding-wars-with-model-agnostic-agents": "2026-12-18T15:20:07.359Z",
+  "https://wired.com/story/you-can-be-a-polyamorous-ai-researcher-with-a-top-secret-clearance-experts-say": "2026-12-18T15:20:07.359Z"
  },
  "lastSearchAt": "2026-12-18T10:35:11.697Z",
  "usageWeeks": {
   "2026-S51": {
-   "runs": 16,
-   "calls": 123,
-   "input": 4752936,
-   "output": 421930,
+   "runs": 17,
+   "calls": 127,
+   "input": 4784022,
+   "output": 426148,
    "searches": 146,
-   "costEquivUsd": 3.509
+   "costEquivUsd": 3.625
   }
  },
  "usageDays": {
@@ -376,15 +395,15 @@
    "costEquivUsd": 1.629
   },
   "2026-12-18": {
-   "runs": 4,
-   "calls": 28,
-   "input": 2236012,
-   "output": 135318,
+   "runs": 5,
+   "calls": 32,
+   "input": 2267098,
+   "output": 139536,
    "searches": 77,
-   "costEquivUsd": 1.439
+   "costEquivUsd": 1.555
   }
  },
- "lastSlot": "2026-12-18T12",
+ "lastSlot": "2026-12-18T16",
  "pageLinks": {
   "https://elevenlabs.io/blog": [
    "https://elevenlabs.io/blog/elevenai",

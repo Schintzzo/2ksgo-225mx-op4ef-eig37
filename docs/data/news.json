@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-18T10:35:38.614Z",
+ "generatedAt": "2026-12-18T15:20:14.680Z",
  "themes": [
   {
    "id": "assistants",
@@ -483,13 +483,13 @@
    "name": "01net",
    "ok": true,
    "items": 30,
-   "kept": 1
+   "kept": 3
   },
   {
    "name": "9to5Google",
    "ok": true,
    "items": 100,
-   "kept": 13
+   "kept": 12
   },
   {
    "name": "9to5Mac",
@@ -501,7 +501,7 @@
    "name": "Android Authority",
    "ok": true,
    "items": 80,
-   "kept": 9
+   "kept": 7
   },
   {
    "name": "Anthropic (page)",
@@ -525,7 +525,7 @@
   {
    "name": "Claude (articles)",
    "ok": true,
-   "items": 50,
+   "items": 49,
    "kept": 10
   },
   {
@@ -545,19 +545,19 @@
    "name": "Frandroid",
    "ok": true,
    "items": 15,
-   "kept": 2
+   "kept": 0
   },
   {
    "name": "Google – Blog IA",
    "ok": true,
    "items": 20,
-   "kept": 8
+   "kept": 6
   },
   {
    "name": "Google – Gemini",
    "ok": true,
    "items": 20,
-   "kept": 8
+   "kept": 7
   },
   {
    "name": "Google DeepMind",
@@ -580,13 +580,13 @@
   {
    "name": "Hugging Face – Blog",
    "ok": true,
-   "items": 944,
+   "items": 100,
    "kept": 9
   },
   {
    "name": "Korben",
    "ok": true,
-   "items": 53,
+   "items": 57,
    "kept": 4
   },
   {
@@ -625,7 +625,7 @@
    "name": "Numerama",
    "ok": true,
    "items": 15,
-   "kept": 3
+   "kept": 5
   },
   {
    "name": "OpenAI",
@@ -644,13 +644,13 @@
    "name": "Presse-citron",
    "ok": true,
    "items": 30,
-   "kept": 3
+   "kept": 4
   },
   {
    "name": "Siècle Digital",
    "ok": true,
    "items": 20,
-   "kept": 5
+   "kept": 3
   },
   {
    "name": "Simon Willison",
@@ -686,29 +686,29 @@
    "name": "Wired – IA",
    "ok": true,
    "items": 10,
-   "kept": 9
+   "kept": 10
   }
  ],
  "lastSearchAt": "2026-12-18T10:35:11.697Z",
  "usageThisWeek": {
   "week": "2026-S51",
-  "runs": 16,
-  "calls": 123,
-  "input": 4752936,
-  "output": 421930,
+  "runs": 17,
+  "calls": 127,
+  "input": 4784022,
+  "output": 426148,
   "searches": 146,
-  "costEquivUsd": 3.509,
+  "costEquivUsd": 3.625,
   "capUsd": 12
  },
  "usage": {
   "weeks": {
    "2026-S51": {
-    "runs": 16,
-    "calls": 123,
-    "input": 4752936,
-    "output": 421930,
+    "runs": 17,
+    "calls": 127,
+    "input": 4784022,
+    "output": 426148,
     "searches": 146,
-    "costEquivUsd": 3.509
+    "costEquivUsd": 3.625
    }
   },
   "days": {
@@ -729,12 +729,12 @@
     "costEquivUsd": 1.629
    },
    "2026-12-18": {
-    "runs": 4,
-    "calls": 28,
-    "input": 2236012,
-    "output": 135318,
+    "runs": 5,
+    "calls": 32,
+    "input": 2267098,
+    "output": 139536,
     "searches": 77,
-    "costEquivUsd": 1.439
+    "costEquivUsd": 1.555
    }
   },
   "capUsd": 12
@@ -813,7 +813,10 @@
    "date": "2026-12-18T02:58:07.000Z",
    "addedAt": "2026-12-18T08:40:40.125Z",
    "image": "https://9to5mac.com/wp-content/uploads/sites/6/2026/12/chatgpt-apple-watch-app-dots.webp?w=1600",
-   "video": null,
+   "video": {
+    "type": "x",
+    "url": "https://x.com/ChatGPT/status/2133750213110321174"
+   },
    "sources": [
     {
      "name": "9to5Mac",
@@ -832,10 +835,25 @@
      "url": "https://www.engadget.com/2350205/chatgpt-apple-watch-openai-dots-personal-agents/",
      "type": "media",
      "origin": "rss"
+    },
+    {
+     "name": "Presse-citron",
+     "url": "https://www.presse-citron.net/du-jour-au-lendemain-lapple-watch-devient-plus-interessante-grace-a-chatgpt-muse-et-claude/",
+     "type": "media",
+     "origin": "rss"
+    },
+    {
+     "name": "Numerama",
+     "url": "https://www.numerama.com/tech/2404095-app-apple-watch-acces-a-rappels-maison-et-alarmes-chatgpt-declare-la-guerre-a-siri.html",
+     "type": "media",
+     "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-18T10:35:19.726Z",
-   "checked": true
+   "updatedAt": "2026-12-18T15:20:09.391Z",
+   "checked": true,
+   "aliases": [
+    "4ea3f52fae56"
+   ]
   },
   {
    "id": "dfe384851a7e",
@@ -1044,9 +1062,15 @@
      "url": "https://www.macrumors.com/2026/12/17/anthropic-claude-quick-write/",
      "type": "media",
      "origin": "rss"
+    },
+    {
+     "name": "01net",
+     "url": "https://www.01net.com/actualites/claude-se-met-a-loral-dictee-traduction-en-50-langues-et-taches-lancees-a-la-voix.html",
+     "type": "media",
+     "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-18T08:40:33.175Z",
+   "updatedAt": "2026-12-18T15:19:55.155Z",
    "checked": true
   },
   {
@@ -1241,9 +1265,15 @@
      "url": "https://www.presse-citron.net/mistral-vient-aussi-de-depasser-lia-delon-musk-qui-tease-les-prochains-modeles-de-spacex/",
      "type": "media",
      "origin": "rss"
+    },
+    {
+     "name": "The Decoder",
+     "url": "https://the-decoder.com/mistral-5-flash-scores-40-on-the-intelligence-index-making-it-the-top-open-model-built-outside-china/",
+     "type": "media",
+     "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-18T10:35:19.726Z",
+   "updatedAt": "2026-12-18T15:19:55.155Z",
    "checked": true
   },
   {
@@ -2978,7 +3008,8 @@
     "quoi": "Grok Bot peut maintenant construire une petite application web (tableau de bord, portail, mini-site) et la mettre en ligne. L'hébergement, une base de données (un espace où sont rangées les données de l'app) et la connexion des utilisateurs sont fournis automatiquement. Rien n'est publié tant que tu ne l'as pas décidé.",
     "change": "Tu n'as pas à mettre en place l'hébergement ni la base de données toi-même. Tu peux prévisualiser l'app, choisir son adresse, puis choisir qui peut l'ouvrir : les personnes invitées, ton équipe ou toute personne ayant le lien. Des contrôles de sécurité automatiques bloquent notamment les clés et mots de passe écrits dans les fichiers, et une relecture par une IA cherche les problèmes sérieux avant la mise en ligne. Ça peut servir à partager un petit outil, un suivi de tâches ou une page d'informations avec quelques personnes.",
     "dispo": "Offres payantes donnant accès aux agents cloud (le texte ne précise pas les noms des offres). Plateformes : application de bureau citée dans les notes de version ; les autres plateformes sont non précisées. Pays : Non précisé. Pour les offres Teams et Enterprise, le partage public est désactivé par défaut tant qu'un administrateur ne l'active pas.",
-    "essayer": "Dans l'application de bureau, dans le premier chat d'un Bot, demande à Grok de créer et publier une app : une carte de publication apparaît dans le chat."
+    "essayer": "Dans l'application de bureau, dans le premier chat d'un Bot, demande à Grok de créer et publier une app : une carte de publication apparaît dans le chat.",
+    "intro": null
    },
    "date": "2026-12-14T22:15:24.000Z",
    "addedAt": "2026-12-17T03:43:30.363Z",
@@ -3011,7 +3042,11 @@
     "quoi": "DeepSeek a publié une mise à jour de son modèle V4.1 Flash. Le modèle lance plusieurs outils en même temps, ce qui réduit les temps d'attente et fait finir les tâches plus vite. Il peut aussi lire l'écran et utiliser des applications de bureau en arrière-plan pour des tâches longues, à condition d'être branché à un outil compatible et de recevoir les autorisations nécessaires.",
     "change": "Par rapport à la version 1017, la principale amélioration est la vitesse, à longueur de réponse comparable. Selon les chiffres de DeepSeek, le score OSWorld (test de travail sur ordinateur) passe de 74,9 à 83,3, mais ces résultats n'ont pas été vérifiés par un tiers. Pour toi, l'intérêt concret concerne surtout l'automatisation de tâches sur ordinateur, si tu sais configurer un outil compatible.",
     "dispo": "Accessible sur le web DeepSeek, dans l'application et via l'API, avec des poids ouverts (licence MIT) sur Hugging Face et ModelScope. Tarif API : 0,15 $ par million de tokens en entrée et 0,60 $ en sortie en heures creuses, 0,30 $ et 1,20 $ en heures de pointe. La fonction ordinateur de DeepSeek Harness est désactivée par défaut et fonctionne sur macOS 14 ou plus récent et Windows 11 64 bits. Offre gratuite, plateformes mobiles et disponibilité en France : Non précisé.",
-    "essayer": "Non précisé pour l'application grand public ; la fonction ordinateur est décrite dans le guide Computer Use de la documentation API de DeepSeek."
+    "essayer": "Non précisé pour l'application grand public ; la fonction ordinateur est décrite dans le guide Computer Use de la documentation API de DeepSeek.",
+    "intro": {
+     "ai": "DeepSeek",
+     "text": "DeepSeek est un laboratoire chinois d'IA qui développe des modèles de langage, souvent proposés en open source. Ils servent à discuter, rédiger, programmer ou automatiser des tâches."
+    }
    },
    "date": "2026-12-14T21:03:27.000Z",
    "addedAt": "2026-12-17T03:43:39.629Z",
@@ -3044,7 +3079,8 @@
     "quoi": "OpenAI et NORAD (l'organisme américain qui suit la tournée du Père Noël chaque année) ont ajouté trois activités créatives utilisant ChatGPT. Tu peux habiller un lutin et en faire un coloriage à imprimer, personnaliser un jouet et voir à quoi il pourrait ressembler, ou compléter un conte connu (comme Casse-Noisette ou Un chant de Noël) puis demander à ChatGPT de continuer l'histoire à lire à voix haute.",
     "change": "Tu as désormais une activité prête à l'emploi pour occuper les enfants pendant les fêtes, sans rien préparer toi-même. Le coloriage à imprimer et l'histoire à lire ensemble sont des idées concrètes pour des moments en famille. Les textes ne précisent pas les limites d'utilisation de ces activités ni si elles sont gratuites.",
     "dispo": "Accès par le site www.NORADSanta.org, dans l'atelier « NORAD Holiday Workshop ». Offre (gratuit, payant), plateformes et pays : non précisé.",
-    "essayer": "Va sur www.NORADSanta.org, ouvre le « NORAD Holiday Workshop » parmi les activités de fêtes, puis choisis « Dress Your Elf », « Toy Workshop » ou « Story Creator »."
+    "essayer": "Va sur www.NORADSanta.org, ouvre le « NORAD Holiday Workshop » parmi les activités de fêtes, puis choisis « Dress Your Elf », « Toy Workshop » ou « Story Creator ».",
+    "intro": null
    },
    "date": "2026-12-14T20:00:00.000Z",
    "addedAt": "2026-12-16T21:05:11.737Z",
@@ -3074,7 +3110,8 @@
     "quoi": "Skydive est une nouvelle façon d'utiliser ton ordinateur avec ChatGPT : tu dis ou tu tapes ce que tu veux, et l'IA le fait à l'écran en direct. Elle voit ton écran, clique, tape et navigue dans tes applications, et tu peux suivre ce qu'elle fait, lui donner des consignes ou changer de direction en cours de route. Elle peut aussi afficher des indications par-dessus l'écran, par exemple te montrer où cliquer.",
     "change": "OpenAI annonce une vitesse plus de 10 fois supérieure à l'ancienne fonction d'utilisation de l'ordinateur de ChatGPT. Sur un test de tâches dans des logiciels de bureau, elle met environ 2 minutes par tâche contre 11 minutes avant, avec une précision similaire. Au quotidien, elle peut t'apprendre une manipulation dans un logiciel de retouche photo, ou gérer à ta place les étapes que tu connais déjà, et elle attend quelques secondes avant d'envoyer un message ou de supprimer des fichiers définitivement.",
     "dispo": "Déploiement en cours pour les abonnés ChatGPT Pro, hors Espace économique européen, Royaume-Uni et Suisse, et pour tous les abonnés Business Premium dans le monde. Plateforme : application ChatGPT pour Mac uniquement ; la version Windows est annoncée \"bientôt\". Pour la France, les abonnés Pro ne l'ont pas encore : OpenAI dit y travailler. Durée d'utilisation par semaine si tout le quota est consommé par Skydive : environ 5 h (Pro 100 et Business Premium), 10 h (Pro 200), 25 h (Pro 500).",
-    "essayer": "Mets à jour l'application ChatGPT pour Mac, puis clique sur la nouvelle icône en bas à gauche de la fenêtre, à droite de ton profil, si ton abonnement y donne accès."
+    "essayer": "Mets à jour l'application ChatGPT pour Mac, puis clique sur la nouvelle icône en bas à gauche de la fenêtre, à droite de ton profil, si ton abonnement y donne accès.",
+    "intro": null
    },
    "date": "2026-12-14T18:00:00.000Z",
    "addedAt": "2026-12-16T21:05:24.746Z",
@@ -3149,7 +3186,8 @@
     "quoi": "Tu décris à Claude ce que tu veux voir, par exemple les notes de ta prochaine réunion ou un tableau de scores, et il crée une mini-application qui s'affiche directement sur l'écran d'accueil de ton iPhone, iPad ou téléphone Android. Le widget peut récupérer des informations depuis une application ou un site que tu as préalablement autorisés, et il se met à jour tout seul, généralement toutes les 15 à 60 minutes.",
     "change": "Avant, il fallait ouvrir la conversation avec Claude pour avoir une information. Là, elle apparaît directement sur ton écran d'accueil, sans ouvrir l'application. Par exemple, tu peux avoir un widget de préparation de réunion qui résume l'essentiel avec un bouton pour rejoindre la visioconférence. Attention : si tu n'ouvres pas l'application pendant sept jours, les mises à jour sont suspendues, et la création comme le fonctionnement du widget comptent dans tes limites d'utilisation.",
     "dispo": "Abonnés aux forfaits Pro, Max et Ultra de Claude. Plateformes : iPhone ou iPad sous iOS 26.4 ou plus récent, et téléphones Android 12 ou plus récent. Fonction en bêta. Pays : Non précisé.",
-    "essayer": "Mets à jour l'application Claude, ouvre une nouvelle conversation et décris le widget voulu, puis ajoute-le depuis l'écran d'accueil (appui prolongé puis Widgets sur Android, ou Modifier puis Ajouter un widget sur iOS)."
+    "essayer": "Mets à jour l'application Claude, ouvre une nouvelle conversation et décris le widget voulu, puis ajoute-le depuis l'écran d'accueil (appui prolongé puis Widgets sur Android, ou Modifier puis Ajouter un widget sur iOS).",
+    "intro": null
    },
    "date": "2026-12-14T17:58:12.000Z",
    "addedAt": "2026-12-16T23:08:11.857Z",
@@ -3200,7 +3238,8 @@
     "quoi": "Dans l'application Gemini, un « agent Gemini » est une nouvelle conversation continue : c'est un seul fil de discussion qui ne se coupe pas. Il peut aussi t'envoyer des messages de sa propre initiative, sans que tu le sollicites. Le texte que j'ai reçu ne contient que ce titre, donc je ne connais pas les détails de fonctionnement.",
     "change": "Jusqu'ici, c'est toi qui lances chaque échange avec Gemini. Avec cette nouveauté, l'assistant prend aussi l'initiative de te écrire, ce qui change la façon de l'utiliser au quotidien. Je ne sais pas encore à quoi il servira précisément ni quelles sont ses limites, car l'article fourni ne le détaille pas.",
     "dispo": "Non précisé",
-    "essayer": "Non précisé"
+    "essayer": "Non précisé",
+    "intro": null
    },
    "date": "2026-12-14T17:01:44.000Z",
    "addedAt": "2026-12-16T23:08:19.729Z",
@@ -3236,7 +3275,8 @@
     "quoi": "Gemini Live, la conversation vocale de Gemini, peut traiter plusieurs demandes en même temps pendant que tu parles. Tu peux montrer ce que filme ta caméra ou ton écran, et Gemini range les informations dans Google Docs ou Google Sheets. Une fois la tâche finie, il t'envoie une notification, même si tu as raccroché ou verrouillé ton téléphone.",
     "change": "Avant, Gemini restait silencieux le temps qu'une étape se termine, puis répondait. Maintenant tu peux enchaîner plusieurs demandes à la voix, les mains libres, par exemple en cuisinant ou en te préparant le matin. Ça peut servir à trier des objets photographiés dans un tableur, comparer des vols sur ton écran ou préparer un week-end en parlant.",
     "dispo": "Gratuit, dans plus de 70 langues et dialectes. Sur Android et iOS uniquement (pas sur le web ni sur ordinateur). Déploiement mondial annoncé à partir du 14 décembre 2026 ; la France n'est pas citée nommément.",
-    "essayer": "Dans l'application Gemini de ton téléphone, touche le bouton Live pour lancer une conversation vocale, puis partage ta caméra ou ton écran si tu veux."
+    "essayer": "Dans l'application Gemini de ton téléphone, touche le bouton Live pour lancer une conversation vocale, puis partage ta caméra ou ton écran si tu veux.",
+    "intro": null
    },
    "date": "2026-12-14T17:00:00.000Z",
    "addedAt": "2026-12-16T21:05:42.398Z",
@@ -3278,7 +3318,8 @@
     "quoi": "Dans la bêta 1 d'iOS 27.4, Apple étend à davantage d'utilisateurs une fonction de personnalisation de la voix de Siri basée sur l'IA. Une fuite (leak) annonçait déjà cette extension, selon 9to5Mac. Les textes ne détaillent pas les réglages exacts de cette personnalisation.",
     "change": "Si la fonction arrive sur ton iPhone, tu pourras modifier la voix de Siri selon tes préférences, alors qu'elle était jusqu'ici réservée à un groupe plus restreint. Les sources ne précisent ni les options de voix proposées, ni la qualité du rendu, ni si ça change quoi que ce soit pour ton usage courant. Non précisé.",
     "dispo": "Offre : non précisé. Plateforme : iPhone (iOS 27.4, actuellement en version bêta d'après les sources). Pays : non précisé.",
-    "essayer": "Non précisé."
+    "essayer": "Non précisé.",
+    "intro": null
    },
    "date": "2026-12-14T16:34:59.000Z",
    "addedAt": "2026-12-16T23:07:53.375Z",
@@ -3332,7 +3373,8 @@
     "quoi": "Selon une fuite relayée par TestingCatalog, Meta préparerait plusieurs nouveautés pour Muse, son assistant IA : un bot qui rejoint tes réunions, les résume et s'appuie sur ce qui y a été dit. Il est aussi question de jeux multijoueurs créés à partir d'une idée décrite à l'assistant, et d'outils de montage vidéo (découper, étendre un plan, changer le format de l'image). Meta n'a rien annoncé officiellement.",
     "change": "Pour l'instant, ce sont des fonctions qui n'existent pas encore dans Muse. Claude et Grok proposent déjà un assistant qui rejoint les réunions : Claude Meetings est en bêta depuis novembre, d'abord avec Google Meet et sur les offres Team et Enterprise. Si Muse l'ajoute, tu pourrais avoir un résumé de réunion sans prendre de notes. Les autres idées, comme partager un jeu ou un espace, restent des pistes à surveiller.",
     "dispo": "Non précisé. Rien n'est disponible pour l'instant, et aucune date, offre ou plateforme n'a été annoncée.",
-    "essayer": "Non précisé : il n'y a encore rien à essayer dans Muse."
+    "essayer": "Non précisé : il n'y a encore rien à essayer dans Muse.",
+    "intro": null
    },
    "date": "2026-12-14T10:54:30.000Z",
    "addedAt": "2026-12-17T03:43:50.340Z",
@@ -3365,7 +3407,8 @@
     "quoi": "OpenAI sort GPT-6.3 Astra, la nouvelle version de son modèle le plus puissant. Il peut analyser le son et le mouvement directement, sans les transformer d'abord en texte. Il propose aussi un « mode persistant » qui lui laisse travailler seul pendant des heures sur une même demande.",
     "change": "Par rapport à GPT-6.2 Astra, les limites d'utilisation sont trois fois plus élevées pour les offres Plus, Pro et Business, et l'API traite les demandes 25 % plus vite. Le prix API ne change pas : 8 $ par million de tokens en entrée et 40 $ en sortie (un token est un petit morceau de texte ou de données). Au quotidien, tu peux par exemple lui faire analyser un extrait vidéo ou audio ; les chiffres de performance viennent uniquement d'OpenAI.",
     "dispo": "Abonnés payants : Plus, Pro, Business, Edu et Enterprise, dans ChatGPT et Codex. Pas d'offre gratuite mentionnée. Plateformes (iPhone, Android, web) : Non précisé. Pays : Non précisé.",
-    "essayer": "Non précisé"
+    "essayer": "Non précisé",
+    "intro": null
    },
    "date": "2026-12-14T10:24:23.000Z",
    "addedAt": "2026-12-16T23:08:30.019Z",
@@ -3405,7 +3448,8 @@
     "quoi": "Tu crées une image dans ChatGPT, puis tu la fais imprimer sur un produit personnalisé, comme un cadeau. L'impression et l'envoi sont assurés par le partenaire Fourthwall. Tu vois la date de livraison estimée au moment du paiement.",
     "change": "Tu n'as pas besoin de transférer ton image vers un autre site d'impression : tout se fait depuis ChatGPT. Pour l'instant, la commande n'est ouverte qu'aux États-Unis, donc elle n'est pas accessible depuis la France d'après le texte.",
     "dispo": "États-Unis uniquement. France : non disponible d'après le texte. Plateformes : application mobile et web. Gratuit : Non précisé.",
-    "essayer": "Crée une image sur Instant, puis touche le sac de shopping en bas à gauche (mobile) ou clique sur Shop (web) ; sinon demande « How can I order this? » dans le même chat."
+    "essayer": "Crée une image sur Instant, puis touche le sac de shopping en bas à gauche (mobile) ou clique sur Shop (web) ; sinon demande « How can I order this? » dans le même chat.",
+    "intro": null
    },
    "date": "2026-12-14T00:00:00.000Z",
    "addedAt": "2026-12-16T21:06:56.594Z",
@@ -3438,7 +3482,8 @@
     "quoi": "Tu peux maintenant t'inscrire ou te connecter aux plug-ins compatibles (des modules complémentaires qui ajoutent des fonctions à Claude) directement avec ton compte Claude. La fonction est en bêta, c'est-à-dire en phase de test. Le titre de l'annonce parle aussi de widgets sur l'écran d'accueil sur iPhone, iPad et Android, mais le texte ne les décrit pas.",
     "change": "Tu n'as plus besoin de gérer une connexion séparée pour chaque plug-in : ton compte Claude suffit, ce qui fait une connexion de moins à gérer. Le texte ne précise pas quels plug-ins sont concernés, ni ce que font les widgets annoncés dans le titre (Non précisé). Pour l'instant, retiens surtout la simplification du compte.",
     "dispo": "Bêta. Offre (gratuit, Pro, etc.) : Non précisé. Plateformes : non précisées pour la connexion aux plug-ins ; les widgets sont annoncés dans le titre pour iPhone, iPad et Android. Pays : Non précisé.",
-    "essayer": "Non précisé"
+    "essayer": "Non précisé",
+    "intro": null
    },
    "date": "2026-12-14T00:00:00.000Z",
    "addedAt": "2026-12-16T21:07:06.049Z",
@@ -3474,7 +3519,11 @@
     "quoi": "Kling 4.5 Preview est une version d'essai (préversion) du nouveau modèle de Kling, un générateur de vidéos par IA. Il peut créer jusqu'à 45 secondes de vidéo en une seule fois, en suivant des consignes détaillées sur l'ordre des plans, les actions et le rythme, avec un texte pouvant aller jusqu'à 16 000 tokens (unité de texte utilisée par l'IA). Il gère aussi mieux les mouvements de caméra, les dialogues dans plusieurs langues et la musique.",
     "change": "Le texte ne donne pas les durées ni la qualité des versions précédentes, donc la comparaison n'est pas possible. Le nouveau mode Brouillon (Draft Mode) permet de tester une idée en 480p, à moindre coût, puis de générer la version finale en 1080p. Tu peux t'en servir pour une petite scène, un clip ou une courte histoire avec dialogues, et le français fait partie des 18 nouvelles langues prises en charge.",
     "dispo": "Réservé aux abonnés de Kling AI (nom de l'offre non précisé). L'accès par API (pour les développeurs et certaines entreprises) est limité à des clients choisis, avec prise en charge de MCP et CLI, des outils techniques pour développeurs. Plateformes : Non précisé. Pays : Non précisé.",
-    "essayer": "Non précisé : il faut d'abord être abonné à Kling AI, et la source ne dit pas où se trouve la fonction dans l'application ou le site."
+    "essayer": "Non précisé : il faut d'abord être abonné à Kling AI, et la source ne dit pas où se trouve la fonction dans l'application ou le site.",
+    "intro": {
+     "ai": "Kling",
+     "text": "Kling est un générateur de vidéos par IA créé par Kuaishou, une entreprise chinoise. Tu lui décris une scène en texte ou à partir d'une image, et il produit une courte vidéo."
+    }
    },
    "date": "2026-12-14T00:00:00.000Z",
    "addedAt": "2026-12-16T21:07:19.613Z",
@@ -3504,7 +3553,8 @@
     "quoi": "Siri AI est la version plus poussée de Siri, basée sur Apple Intelligence (l'ensemble des fonctions IA d'Apple). Avec les mises à jour 27.3, elle peut agir dans tes apps : ranger ta boîte mail (jusqu'à 1 000 messages à la fois), classer des photos, déplacer un rendez-vous en conflit, trier ou fermer des onglets Safari, retrouver des infos dans tes messages vocaux ou tes anciennes conversations avec Siri. Elle peut aussi répondre à des questions sur ce qui est affiché à l'écran.",
     "change": "Au lieu de faire toi-même chaque tri ou chaque recherche, tu peux le demander à Siri, ce qui peut faire gagner du temps sur les tâches répétitives. Par exemple, elle peut retrouver le restaurant recommandé la semaine dernière ou donner l'horaire mis à jour d'un rendez-vous médical à partir d'un message vocal. Limites à connaître : certaines fonctions tournent sur les serveurs d'Apple et sont soumises à une limite d'usage quotidienne ; un accès élargi est réservé à certains forfaits iCloud+.",
     "dispo": "Offre : gratuit (la limite d'usage quotidienne s'applique ; accès élargi avec certains forfaits iCloud+, les prix ne sont pas précisés). Plateformes : iPhone, iPad, Mac, Apple Watch, Apple Vision Pro, Apple TV, avec une version bêta de iOS, iPadOS, macOS 27.3 et autres systèmes 27.3 ; appareil compatible Apple Intelligence requis. Pays : indisponible dans l'UE sur iPhone, iPad, Apple Watch et Apple TV, donc en France sur ces appareils ; la situation pour Mac n'est pas précisée. Le français fait partie des langues prises en charge en bêta.",
-    "essayer": "Sur un appareil compatible en version 27.3, relie ton compte Gmail (ou un autre compte mail) à l'app Mail, puis demande à Siri de ranger ta boîte de réception."
+    "essayer": "Sur un appareil compatible en version 27.3, relie ton compte Gmail (ou un autre compte mail) à l'app Mail, puis demande à Siri de ranger ta boîte de réception.",
+    "intro": null
    },
    "date": "2026-12-14T00:00:00.000Z",
    "addedAt": "2026-12-16T21:07:35.052Z",
