@@ -48,7 +48,18 @@ jobs:
         run: |
           git config user.name "veille-ia-bot"
           git config user.email "veille-ia-bot@users.noreply.github.com"
-          git add docs/data/rankings.json docs/logos
-          git diff --cached --quiet && exit 0
-          git commit -m "Classements des IA"
-          for i in 1 2 3 4; do git pull --rebase -q && git push -q && break; sleep 5; done
+          # Un autre passage a pu publier entretemps : on repart du dépôt à jour et on fusionne domaine par domaine.
+          cp docs/data/rankings.json "$RUNNER_TEMP/ours.json"
+          cp -r docs/logos "$RUNNER_TEMP/logos" 2>/dev/null || mkdir -p "$RUNNER_TEMP/logos"
+          for i in 1 2 3 4; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            node scripts/merge-rankings.mjs "$RUNNER_TEMP/ours.json" docs/data/rankings.json > "$RUNNER_TEMP/merged.json"
+            mv "$RUNNER_TEMP/merged.json" docs/data/rankings.json
+            mkdir -p docs/logos && cp -rn "$RUNNER_TEMP/logos/." docs/logos/
+            git add docs/data/rankings.json docs/logos
+            git diff --cached --quiet && exit 0
+            git commit -q -m "Classements des IA"
+            git push -q && exit 0
+            sleep 5
+          done
+          exit 1
