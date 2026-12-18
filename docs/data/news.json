@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-18T15:20:14.680Z",
+ "generatedAt": "2026-12-18T16:15:16.241Z",
  "themes": [
   {
    "id": "assistants",
@@ -489,19 +489,19 @@
    "name": "9to5Google",
    "ok": true,
    "items": 100,
-   "kept": 12
+   "kept": 13
   },
   {
    "name": "9to5Mac",
    "ok": true,
    "items": 100,
-   "kept": 21
+   "kept": 23
   },
   {
    "name": "Android Authority",
    "ok": true,
    "items": 80,
-   "kept": 7
+   "kept": 8
   },
   {
    "name": "Anthropic (page)",
@@ -575,31 +575,31 @@
    "name": "Google Workspace Updates",
    "ok": true,
    "items": 25,
-   "kept": 5
+   "kept": 4
   },
   {
    "name": "Hugging Face – Blog",
    "ok": true,
    "items": 100,
-   "kept": 9
+   "kept": 8
   },
   {
    "name": "Korben",
    "ok": true,
-   "items": 57,
+   "items": 58,
    "kept": 4
   },
   {
    "name": "Les Numériques",
    "ok": true,
    "items": 40,
-   "kept": 1
+   "kept": 2
   },
   {
    "name": "MacRumors",
    "ok": true,
    "items": 20,
-   "kept": 3
+   "kept": 4
   },
   {
    "name": "Meta AI (page)",
@@ -630,15 +630,13 @@
   {
    "name": "OpenAI",
    "ok": true,
-   "items": 1474,
-   "kept": 6
+   "items": 1475,
+   "kept": 7
   },
   {
    "name": "Perplexity (page)",
-   "ok": true,
-   "items": 13,
-   "kept": 0,
-   "first": false
+   "ok": false,
+   "error": "HTTP 403"
   },
   {
    "name": "Presse-citron",
@@ -656,7 +654,7 @@
    "name": "Simon Willison",
    "ok": true,
    "items": 30,
-   "kept": 17
+   "kept": 16
   },
   {
    "name": "TechCrunch – IA",
@@ -692,23 +690,23 @@
  "lastSearchAt": "2026-12-18T10:35:11.697Z",
  "usageThisWeek": {
   "week": "2026-S51",
-  "runs": 17,
-  "calls": 127,
-  "input": 4784022,
-  "output": 426148,
+  "runs": 18,
+  "calls": 131,
+  "input": 4815011,
+  "output": 430288,
   "searches": 146,
-  "costEquivUsd": 3.625,
+  "costEquivUsd": 3.69,
   "capUsd": 12
  },
  "usage": {
   "weeks": {
    "2026-S51": {
-    "runs": 17,
-    "calls": 127,
-    "input": 4784022,
-    "output": 426148,
+    "runs": 18,
+    "calls": 131,
+    "input": 4815011,
+    "output": 430288,
     "searches": 146,
-    "costEquivUsd": 3.625
+    "costEquivUsd": 3.69
    }
   },
   "days": {
@@ -729,12 +727,12 @@
     "costEquivUsd": 1.629
    },
    "2026-12-18": {
-    "runs": 5,
-    "calls": 32,
-    "input": 2267098,
-    "output": 139536,
+    "runs": 6,
+    "calls": 36,
+    "input": 2298087,
+    "output": 143676,
     "searches": 77,
-    "costEquivUsd": 1.555
+    "costEquivUsd": 1.62
    }
   },
   "capUsd": 12
@@ -760,6 +758,37 @@
   ]
  },
  "stories": [
+  {
+   "id": "3aea1c76104f",
+   "title": "Google annonce Gemini Helium, qui remplacera le modèle Hydrogen sorti il y a un mois",
+   "theme": "assistants",
+   "ais": [
+    "gemini"
+   ],
+   "status": "bientot",
+   "importance": 2,
+   "summary": {
+    "quoi": "Google annonce un nouveau modèle de Gemini, appelé Helium, destiné à remplacer Hydrogen, lancé il y a environ un mois. Un modèle, c'est le « cerveau » qui fait tourner l'assistant. L'article ne donne pas d'autres détails sur ce que fait Helium.",
+    "change": "L'article ne précise pas ce que Helium apporte de plus qu'Hydrogen, ni s'il est plus rapide ou plus fiable. Tu ne peux donc pas encore dire si ça change quelque chose à ta façon de travailler. Il vaudra la peine de vérifier les détails officiels avant de t'y fier pour un usage au bureau.",
+    "dispo": "Non précisé",
+    "essayer": "Non précisé",
+    "intro": null
+   },
+   "date": "2026-12-18T16:00:00.000Z",
+   "addedAt": "2026-12-18T16:15:13.793Z",
+   "image": "https://9to5google.com/wp-content/uploads/sites/4/2025/07/gemini-new-logo-3.jpg?quality=82&strip=all&w=1600",
+   "video": null,
+   "sources": [
+    {
+     "name": "9to5Google",
+     "url": "https://9to5google.com/2026/12/18/gemini-helium/",
+     "type": "media",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2026-12-18T16:15:13.793Z",
+   "checked": true
+  },
   {
    "id": "6b4f288273e6",
    "title": "Hermes Mobile : l'agent IA open source arrive sur iPhone et Android",
@@ -792,6 +821,44 @@
     }
    ],
    "updatedAt": "2026-12-18T10:35:30.536Z",
+   "checked": true
+  },
+  {
+   "id": "3aeade938fba",
+   "title": "ChatGPT voit maintenant ce que filme ton téléphone en conversation vocale",
+   "theme": "assistants",
+   "ais": [
+    "chatgpt",
+    "chatgptvoice"
+   ],
+   "status": "disponible",
+   "importance": 3,
+   "summary": {
+    "quoi": "OpenAI a lancé GPT-Live-1.2, son nouveau modèle vocal, qui peut écouter, parler et voir en même temps. Pendant une conversation vocale, tu peux activer la caméra pour lui montrer ce que tu as sous les yeux, ou partager l'écran de ton téléphone. Il réagit en direct, par exemple pour te guider étape par étape ou traduire un texte écrit.",
+    "change": "Avant, la conversation vocale de ChatGPT ne voyait rien : il fallait tout décrire à l'oral. Maintenant, tu peux lui montrer le problème ou l'écran concerné, et il te répond à partir de ça. Au quotidien, c'est pratique pour te faire expliquer un formulaire ou une application à l'écran. Limite à garder en tête : il peut manquer un mouvement rapide, mal lire un petit texte, ou affirmer qu'une étape est faite alors que tu l'as sautée.",
+    "dispo": "Caméra et partage d'écran en direct : abonnés Plus, Pro, Business et Enterprise, sur iOS et Android. Le modèle vocal par défaut passe à GPT-Live-1.2 pour ces offres, et GPT-Live-1.2 Quip pour les offres gratuite et Go. Disponibilité par pays non précisée.",
+    "essayer": "Lance une conversation vocale dans l'application ChatGPT, puis touche l'icône vidéo en haut à droite ; pour partager ton écran, ouvre le menu + pendant la conversation et choisis « Share screen ».",
+    "intro": null
+   },
+   "date": "2026-12-18T08:00:00.000Z",
+   "addedAt": "2026-12-18T16:15:05.783Z",
+   "image": "https://images.ctfassets.net/kftzwdyauwt9/6ovMGFKAgBbIuf1Mm3ScD0/1df26d1f3c8dad304b3451ec3dee6e3f/chatgpt-voice-cup-social.png?w=1600&h=900&fit=fill",
+   "video": null,
+   "sources": [
+    {
+     "name": "OpenAI",
+     "url": "https://openai.com/index/introducing-gpt-live-1-2",
+     "type": "officiel",
+     "origin": "rss"
+    },
+    {
+     "name": "TechCrunch – IA",
+     "url": "https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/",
+     "type": "media",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2026-12-18T16:15:05.783Z",
    "checked": true
   },
   {
@@ -847,9 +914,15 @@
      "url": "https://www.numerama.com/tech/2404095-app-apple-watch-acces-a-rappels-maison-et-alarmes-chatgpt-declare-la-guerre-a-siri.html",
      "type": "media",
      "origin": "rss"
+    },
+    {
+     "name": "MacRumors",
+     "url": "https://www.macrumors.com/2026/12/18/chatgpt-dots-new-iphone-mac-apple-watch-features/",
+     "type": "media",
+     "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-18T15:20:09.391Z",
+   "updatedAt": "2026-12-18T16:14:55.306Z",
    "checked": true,
    "aliases": [
     "4ea3f52fae56"

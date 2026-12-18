@@ -364,17 +364,25 @@
   "https://01net.com/actualites/claude-formule-dizaines-milliers-hypotheses-biologiques-anthropic-paie-jusqua-100-millions-dollars-pour-les-verifier.html": "2026-12-18T15:20:07.359Z",
   "https://numerama.com/tech/2404095-app-apple-watch-acces-a-rappels-maison-et-alarmes-chatgpt-declare-la-guerre-a-siri.html": "2026-12-18T15:20:07.359Z",
   "https://the-decoder.com/perplexity-wades-into-the-ai-coding-wars-with-model-agnostic-agents": "2026-12-18T15:20:07.359Z",
-  "https://wired.com/story/you-can-be-a-polyamorous-ai-researcher-with-a-top-secret-clearance-experts-say": "2026-12-18T15:20:07.359Z"
+  "https://wired.com/story/you-can-be-a-polyamorous-ai-researcher-with-a-top-secret-clearance-experts-say": "2026-12-18T15:20:07.359Z",
+  "https://openai.com/index/introducing-gpt-live-1-2": "2026-12-18T16:15:13.793Z",
+  "https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt": "2026-12-18T16:15:13.793Z",
+  "https://9to5google.com/2026/12/18/gemini-helium": "2026-12-18T16:15:13.793Z",
+  "https://wired.com/story/a-kill-switch-for-ai-chips-is-a-security-nightmare": "2026-12-18T16:15:13.793Z",
+  "https://androidauthority.com/google-pixel-buds-2a-deal-3748387": "2026-12-18T16:15:13.793Z",
+  "https://macrumors.com/2026/12/18/chatgpt-dots-new-iphone-mac-apple-watch-features": "2026-12-18T16:15:13.793Z",
+  "https://lesnumeriques.com/intelligence-artificielle/anthropic-pourquoi-plus-de-300-signataires-appellent-au-boycott-de-son-mathematicien-levent-alpoege-n269815.html": "2026-12-18T16:15:13.793Z",
+  "https://9to5mac.com/2026/12/18/watchos-27s-new-siri-ai-is-an-upgrade-but-i-changed-this-one-setting": "2026-12-18T16:15:13.793Z"
  },
  "lastSearchAt": "2026-12-18T10:35:11.697Z",
  "usageWeeks": {
   "2026-S51": {
-   "runs": 17,
-   "calls": 127,
-   "input": 4784022,
-   "output": 426148,
+   "runs": 18,
+   "calls": 131,
+   "input": 4815011,
+   "output": 430288,
    "searches": 146,
-   "costEquivUsd": 3.625
+   "costEquivUsd": 3.69
   }
  },
  "usageDays": {
@@ -395,15 +403,15 @@
    "costEquivUsd": 1.629
   },
   "2026-12-18": {
-   "runs": 5,
-   "calls": 32,
-   "input": 2267098,
-   "output": 139536,
+   "runs": 6,
+   "calls": 36,
+   "input": 2298087,
+   "output": 143676,
    "searches": 77,
-   "costEquivUsd": 1.555
+   "costEquivUsd": 1.62
   }
  },
- "lastSlot": "2026-12-18T16",
+ "lastSlot": "2026-12-18T17",
  "pageLinks": {
   "https://elevenlabs.io/blog": [
    "https://elevenlabs.io/blog/elevenai",
