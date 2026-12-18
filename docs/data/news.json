@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-17T23:31:38.382Z",
+ "generatedAt": "2026-12-18T08:40:47.209Z",
  "themes": [
   {
    "id": "assistants",
@@ -483,7 +483,7 @@
    "name": "01net",
    "ok": true,
    "items": 30,
-   "kept": 1
+   "kept": 2
   },
   {
    "name": "9to5Google",
@@ -507,8 +507,8 @@
    "name": "Anthropic (page)",
    "ok": true,
    "items": 25,
-   "kept": 2,
-   "first": true
+   "kept": 0,
+   "first": false
   },
   {
    "name": "Ars Technica",
@@ -520,32 +520,32 @@
    "name": "BDM (Blog du Modérateur)",
    "ok": true,
    "items": 30,
-   "kept": 5
+   "kept": 4
   },
   {
    "name": "Claude (articles)",
    "ok": true,
-   "items": 45,
-   "kept": 5
+   "items": 50,
+   "kept": 10
   },
   {
    "name": "ElevenLabs (page)",
    "ok": true,
    "items": 40,
-   "kept": 1,
-   "first": true
+   "kept": 0,
+   "first": false
   },
   {
    "name": "Engadget – IA",
    "ok": true,
    "items": 20,
-   "kept": 2
+   "kept": 4
   },
   {
    "name": "Frandroid",
    "ok": true,
    "items": 15,
-   "kept": 2
+   "kept": 0
   },
   {
    "name": "Google – Blog IA",
@@ -581,7 +581,7 @@
    "name": "Hugging Face – Blog",
    "ok": true,
    "items": 944,
-   "kept": 11
+   "kept": 9
   },
   {
    "name": "Korben",
@@ -599,14 +599,14 @@
    "name": "MacRumors",
    "ok": true,
    "items": 20,
-   "kept": 2
+   "kept": 3
   },
   {
    "name": "Meta AI (page)",
    "ok": true,
    "items": 10,
    "kept": 0,
-   "first": true
+   "first": false
   },
   {
    "name": "Microsoft 365 Blog",
@@ -618,8 +618,8 @@
    "name": "Mistral AI (page)",
    "ok": true,
    "items": 40,
-   "kept": 1,
-   "first": true
+   "kept": 0,
+   "first": false
   },
   {
    "name": "Numerama",
@@ -631,20 +631,20 @@
    "name": "OpenAI",
    "ok": true,
    "items": 1474,
-   "kept": 8
+   "kept": 6
   },
   {
    "name": "Perplexity (page)",
    "ok": true,
    "items": 13,
-   "kept": 2,
-   "first": true
+   "kept": 0,
+   "first": false
   },
   {
    "name": "Presse-citron",
    "ok": true,
    "items": 30,
-   "kept": 5
+   "kept": 4
   },
   {
    "name": "Siècle Digital",
@@ -656,7 +656,7 @@
    "name": "Simon Willison",
    "ok": true,
    "items": 30,
-   "kept": 15
+   "kept": 17
   },
   {
    "name": "TechCrunch – IA",
@@ -668,7 +668,7 @@
    "name": "TestingCatalog",
    "ok": true,
    "items": 100,
-   "kept": 17
+   "kept": 16
   },
   {
    "name": "The Decoder",
@@ -692,23 +692,23 @@
  "lastSearchAt": "2026-12-17T23:30:03.154Z",
  "usageThisWeek": {
   "week": "2026-S51",
-  "runs": 14,
-  "calls": 111,
-  "input": 3553409,
-  "output": 360966,
+  "runs": 15,
+  "calls": 115,
+  "input": 3580706,
+  "output": 363893,
   "searches": 106,
-  "costEquivUsd": 2.753,
+  "costEquivUsd": 2.863,
   "capUsd": 12
  },
  "usage": {
   "weeks": {
    "2026-S51": {
-    "runs": 14,
-    "calls": 111,
-    "input": 3553409,
-    "output": 360966,
+    "runs": 15,
+    "calls": 115,
+    "input": 3580706,
+    "output": 363893,
     "searches": 106,
-    "costEquivUsd": 2.753
+    "costEquivUsd": 2.863
    }
   },
   "days": {
@@ -729,12 +729,12 @@
     "costEquivUsd": 1.629
    },
    "2026-12-18": {
-    "runs": 2,
-    "calls": 16,
-    "input": 1036485,
-    "output": 74354,
+    "runs": 3,
+    "calls": 20,
+    "input": 1063782,
+    "output": 77281,
     "searches": 37,
-    "costEquivUsd": 0.683
+    "costEquivUsd": 0.793
    }
   },
   "capUsd": 12
@@ -760,6 +760,37 @@
   ]
  },
  "stories": [
+  {
+   "id": "6a21d9bd83b2",
+   "title": "OpenAI lance sa première application ChatGPT sur Apple Watch",
+   "theme": "assistants",
+   "ais": [
+    "chatgpt"
+   ],
+   "status": "en_deploiement",
+   "importance": 2,
+   "summary": {
+    "quoi": "OpenAI déploie sa première application ChatGPT pour la montre connectée d'Apple. L'article indique aussi la prise en charge de « Dots », mais sans expliquer de quoi il s'agit. La source ne donne pas le détail des fonctions.",
+    "change": "Le texte est seulement un titre et un court encadré, donc je ne peux pas dire précisément ce que l'app permet de faire. Au bureau, une version sur montre servirait surtout pour des usages rapides, comme poser une question ou recevoir une réponse sans sortir ton iPhone. Il faudra vérifier les fonctions réelles une fois l'app disponible.",
+    "dispo": "Plateforme : Apple Watch (d'après le titre). Offre (gratuit, Plus, Pro…) : Non précisé. Pays : Non précisé.",
+    "essayer": "Non précisé.",
+    "intro": null
+   },
+   "date": "2026-12-18T02:58:07.000Z",
+   "addedAt": "2026-12-18T08:40:40.125Z",
+   "image": "https://9to5mac.com/wp-content/uploads/sites/6/2026/12/chatgpt-apple-watch-app-dots.webp?w=1600",
+   "video": null,
+   "sources": [
+    {
+     "name": "9to5Mac",
+     "url": "https://9to5mac.com/2026/12/17/chatgpt-apple-watch-dots-mac-menu-bar/",
+     "type": "media",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2026-12-18T08:40:40.125Z",
+   "checked": true
+  },
   {
    "id": "dfe384851a7e",
    "title": "Inkling Interaction : une IA qui parle et regarde en direct, test gratuit aux États-Unis",
@@ -961,9 +992,15 @@
      "url": "https://the-decoder.com/claudes-new-quick-write-feature-lets-you-dictate-into-almost-any-desktop-app/",
      "type": "media",
      "origin": "rss"
+    },
+    {
+     "name": "MacRumors",
+     "url": "https://www.macrumors.com/2026/12/17/anthropic-claude-quick-write/",
+     "type": "media",
+     "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-17T23:30:11.070Z",
+   "updatedAt": "2026-12-18T08:40:33.175Z",
    "checked": true
   },
   {
@@ -1384,7 +1421,8 @@
     "quoi": "Google déploie largement son « agent » Gemini dans quatre pays, gratuitement. Le texte ne dit pas ce que cet agent sait faire. Google a aussi lancé une version améliorée de Gemini Live, la fonction vocale de Gemini, seulement 14 jours après son dernier modèle audio.",
     "change": "Non précisé : la source ne dit pas ce que l'agent apporte de plus par rapport à Gemini classique, ni ce qui change dans Gemini Live. Si tu utilises déjà Gemini, surveille l'arrivée de ces nouveautés dans l'application.",
     "dispo": "Gratuit (d'après le titre). Pays : quatre pays, lesquels non précisés, France non précisée. Plateformes : non précisées.",
-    "essayer": "Non précisé."
+    "essayer": "Non précisé.",
+    "intro": null
    },
    "date": "2026-12-16T23:23:50.000Z",
    "addedAt": "2026-12-17T03:03:01.743Z",
@@ -1420,7 +1458,11 @@
     "quoi": "Google prépare un nouvel onglet « Apps » dans Antigravity. Tu y connecterais ton projet Google Cloud (un espace d'hébergement de Google) pour mettre en ligne, depuis le chat, des applications accessibles avec un lien web. Ces apps incluraient un hébergement, une base de données et une connexion par compte.",
     "change": "Aujourd'hui, AI Studio, l'outil de Google pour créer des apps, permet déjà de les publier, et cette nouveauté ferait la même chose dans Antigravity. Selon l'article, tu pourrais publier jusqu'à 10 apps sans payer et sans carte bancaire, au lieu de passer par un hébergement payant. C'est pratique si tu veux montrer un petit outil ou une appli à d'autres personnes via un simple lien.",
     "dispo": "Pas encore disponible : la fonction a été repérée dans une version de test. Selon l'article, les comptes Pro et les autres utilisateurs pourraient publier 10 apps gratuitement, sans carte. Plateformes : Non précisé. Pays : Non précisé.",
-    "essayer": "Non précisé."
+    "essayer": "Non précisé.",
+    "intro": {
+     "ai": "Antigravity",
+     "text": "Antigravity est un outil de Google pour créer des applications et du code avec l'aide d'agents IA, à partir d'un chat."
+    }
    },
    "date": "2026-12-16T22:57:38.000Z",
    "addedAt": "2026-12-17T03:03:12.081Z",
@@ -1455,7 +1497,11 @@
     "quoi": "Meta a sorti deux nouveaux modèles d'IA. Muse Image 2 crée des images à partir d'un texte ou de photos de référence, et permet de les corriger étape par étape. Muse Video 2 crée des vidéos avec son de 4 à 30 secondes en 720p, à partir d'un texte, d'images ou de vidéos de référence, et peut modifier une vidéo existante.",
     "change": "Les modifications ne touchent que ce que tu demandes : le reste de l'image ou de la vidéo reste identique. Les personnages gardent leur apparence d'une image ou d'un plan à l'autre, et tu peux enchaîner plusieurs plans pour faire une histoire plus longue, même si un clip seul ne dépasse pas 30 secondes. Ça peut servir à faire une affiche, une petite vidéo à partager ou une publicité simple, ce que Meta présente d'ailleurs comme un outil pour les petites entreprises et les créateurs.",
     "dispo": "Gratuit ou payant : Non précisé. Plateformes : application Muse (le texte ne précise pas iPhone, Android ou web) ; accès développeurs via l'API de Meta et Muse Code. Pays : Non précisé. Runway dit que les modèles sont déjà disponibles chez lui, et Adobe prévoit de les ajouter à Firefly bientôt.",
-    "essayer": "Ouvre l'application Muse et demande-lui de créer une image ou une vidéo en décrivant la scène, si la fonction est déjà visible chez toi (le déploiement est progressif)."
+    "essayer": "Ouvre l'application Muse et demande-lui de créer une image ou une vidéo en décrivant la scène, si la fonction est déjà visible chez toi (le déploiement est progressif).",
+    "intro": {
+     "ai": "Muse (Meta)",
+     "text": "Muse est l'application et la famille de modèles d'IA de Meta. Muse Image 2 et Muse Video 2 servent à créer et retoucher des images et des vidéos à partir d'un texte ou de références."
+    }
    },
    "date": "2026-12-16T22:43:33.000Z",
    "addedAt": "2026-12-17T03:02:46.235Z",
@@ -1500,7 +1546,8 @@
     "quoi": "Gemini for Home, l'assistant de Google pour la maison, reçoit des réponses plus concises et des réponses plus visuelles sur les écrans Nest Hub. Le texte mentionne aussi une fonction « Santa » sans la détailler. Côté application Gemini, un nouveau mode de discussion continue, appelé « Gemini agent », peut t'écrire de lui-même, sans que tu lances la conversation.",
     "change": "Si ces changements se confirment, les réponses devraient être plus rapides à lire ou à écouter, et les écrans Nest Hub devraient afficher davantage d'informations utiles en un coup d'œil. L'article ne donne ni exemple concret ni chiffre, donc la différence réelle reste à vérifier. Le « Gemini agent » peut être utile si tu veux des rappels ou des suivis sans devoir penser à relancer la conversation.",
     "dispo": "Non précisé",
-    "essayer": "Non précisé"
+    "essayer": "Non précisé",
+    "intro": null
    },
    "date": "2026-12-16T20:12:00.000Z",
    "addedAt": "2026-12-16T21:07:51.151Z",
@@ -1537,7 +1584,8 @@
     "quoi": "Google annonce deux nouveaux modèles de conversation vocale. Gemini Live Duplex 1 peut voir, écouter et parler en même temps : tu peux réfléchir à voix haute, montrer ce que tu regardes et l'interrompre, sans attendre ton tour. Gemini Live 1 est la version mise à jour de Gemini Live dans l'application : voix plus chaleureuse, et capacité à finir une tâche même après que tu as raccroché.",
     "change": "Avant, il fallait attendre que l'IA finisse de parler, et si tu la coupais, elle s'arrêtait brusquement. Avec Duplex, tu peux dire « oui » ou « attends » sans la couper net, et elle peut te reprendre en plein raisonnement. Au quotidien, tu peux par exemple faire un brainstorming à voix haute ou montrer un croquis ou un écran pour avoir un retour en direct. Duplex est surtout optimisé pour l'anglais.",
     "dispo": "Gemini Live 1 : dans l'application Gemini sur mobile, en cours de déploiement. Offre (gratuite, Plus, Pro…) : Non précisé. Plateformes précises (iPhone, Android) : Non précisé. Gemini Live Duplex 1 : pour l'instant disponible dans Google AI Studio (outil pour développeurs) ; son arrivée dans l'application Gemini n'est pas précisée. Pays : Non précisé.",
-    "essayer": "Mets à jour l'application Gemini sur ton téléphone et lance Gemini Live ; comme le déploiement est progressif, la nouveauté n'est peut-être pas encore visible chez toi."
+    "essayer": "Mets à jour l'application Gemini sur ton téléphone et lance Gemini Live ; comme le déploiement est progressif, la nouveauté n'est peut-être pas encore visible chez toi.",
+    "intro": null
    },
    "date": "2026-12-16T20:00:00.000Z",
    "addedAt": "2026-12-16T21:04:41.792Z",
@@ -1591,7 +1639,11 @@
     "quoi": "Muse, l'agent IA de Meta, arrive sur les lunettes connectées de Meta. Tu lui parles à voix haute, et tu l'actives avec le nom que tu lui as donné (c'est le « mot de réveil »). Il peut utiliser la caméra et le micro des lunettes, et travailler en tâche de fond avant de revenir vers toi une fois le travail terminé.",
     "change": "Avant, les lunettes Meta proposaient déjà une aide IA, mais Muse ajoute une personnalisation plus poussée, la continuité de tes conversations entre tes appareils, et la connexion à des services tiers. Tu n'as plus besoin de sortir ton téléphone pour lui parler ou lui montrer ce que tu regardes. Meta cite comme exemples un suivi d'entraînement, l'enregistrement de tes repas, la prise de rendez-vous ou l'achat d'un produit que tu regardes ; pour les infos sensibles, il faut quand même déverrouiller ton téléphone.",
     "dispo": "En bêta, pour les utilisateurs aux États-Unis uniquement. Sur les lunettes intelligentes Meta (modèle précis non précisé). Offre gratuite ou payante : non précisé. France/Europe : non précisé.",
-    "essayer": "Non précisé."
+    "essayer": "Non précisé.",
+    "intro": {
+     "ai": "Muse (Meta)",
+     "text": "Muse est l'agent IA de Meta : il comprend des demandes à voix haute et peut effectuer des tâches à ta place, y compris en arrière-plan."
+    }
    },
    "date": "2026-12-16T18:30:00.000Z",
    "addedAt": "2026-12-16T21:07:43.643Z",
@@ -1639,7 +1691,8 @@
     "quoi": "Gemini Notebook reçoit une nouvelle version de ses « Audio Overviews », ces résumés audio générés à partir de tes contenus. Ils peuvent maintenant inclure de la musique et faire parler jusqu'à 10 intervenants. L'article ne détaille pas davantage le fonctionnement.",
     "change": "L'article ne précise pas la différence avec la version précédente. Tu peux l'écouter comme une discussion audio plutôt que de lire tes documents. Son utilité concrète dépendra de ce que tu fais avec tes notes ou sources.",
     "dispo": "Non précisé",
-    "essayer": "Non précisé"
+    "essayer": "Non précisé",
+    "intro": null
    },
    "date": "2026-12-16T18:06:43.000Z",
    "addedAt": "2026-12-16T21:08:02.140Z",
@@ -1687,7 +1740,8 @@
     "quoi": "Gemini for Home, l'assistant de Gemini pour la maison, va recevoir des fonctions de Noël : des appels du Père Noël, des blagues de saison et un suivi du passage du Père Noël la veille de Noël. L'article source est très court et ne détaille pas comment ces fonctions marchent.",
     "change": "Non précisé. L'article ne dit pas quelles différences ces fonctions apportent par rapport à l'assistant actuel. C'est surtout une nouveauté festive et amusante, sans gain de temps annoncé pour le quotidien.",
     "dispo": "Non précisé. L'article ne précise ni l'offre concernée, ni les appareils, ni les pays.",
-    "essayer": "Non précisé."
+    "essayer": "Non précisé.",
+    "intro": null
    },
    "date": "2026-12-16T18:00:04.000Z",
    "addedAt": "2026-12-17T03:03:26.843Z",
@@ -1718,7 +1772,8 @@
     "quoi": "Google a accepté de payer 1 milliard de dollars pour régler une affaire avec la FTC, le gendarme américain de la concurrence et de la consommation, qui lui reprochait d'avoir proposé ses IA aux enfants sans l'accord des parents. En échange, Google va proposer une version de la recherche sans les AI Overviews (les résumés générés par IA), sans le mode IA et sans Lens. Il sera aussi possible de désactiver complètement Gemini, selon le New York Times.",
     "change": "Jusqu'ici, les écoles qui coupaient les fonctions IA pour les élèves perdaient l'accès à la recherche Google. Avec ce changement, elles pourront choisir une recherche classique, avec les onglets Web, Images, Vidéos, Actualités et Livres. Les parents auront des options similaires pour les comptes de leurs enfants. Pour toi, cela ne change rien tant que la fonction n'est pas en place, et cela ne concerne pas directement un usage adulte.",
     "dispo": "Non précisé. La mesure vise les écoles (administrateurs) et les comptes des enfants ; les plateformes, les pays et la date d'arrivée ne sont pas précisés. Google a dit qu'elle arriverait \"bientôt\".",
-    "essayer": "Non précisé."
+    "essayer": "Non précisé.",
+    "intro": null
    },
    "date": "2026-12-16T17:39:53.000Z",
    "addedAt": "2026-12-17T03:03:19.938Z",
@@ -1874,7 +1929,8 @@
     "quoi": "Selon le seul titre de la source, Claude aurait une nouvelle méthode pour te demander moins de mots de passe ou de connexions à retenir. Le texte ne détaille pas comment cela fonctionne. Non précisé.",
     "change": "Si la nouveauté se confirme, tu aurais moins de connexions à gérer quand tu utilises Claude. Le texte ne dit pas de combien ni dans quelles situations. Non précisé.",
     "dispo": "Non précisé. La source parle d'iOS 27.4 bêta 1 (version de test d'Apple) mais ne dit pas si la fonction concerne l'application Claude, l'offre concernée, ni les pays.",
-    "essayer": "Non précisé"
+    "essayer": "Non précisé",
+    "intro": null
    },
    "date": "2026-12-16T16:59:25.000Z",
    "addedAt": "2026-12-16T21:08:07.988Z",
@@ -1904,7 +1960,8 @@
     "quoi": "Siri Recap et Live Rewind sont deux fonctions de l'Apple Watch qui transcrivent en texte les conversations que la montre entend autour de toi. Elles devaient arriver le 14 décembre avec watchOS 27.3, mais Apple repousse leur sortie publique. Pour l'instant, elles restent en bêta, c'est-à-dire en phase de test.",
     "change": "Pour toi, rien ne change pour le moment, puisque la sortie est reportée. Un journaliste de 404 Media a obtenu le résumé de discussions de clients d'un café, ce qui montre que les conversations des gens autour de toi peuvent être captées, un point à garder en tête pour ta vie privée. Non précisé : les usages prévus une fois la fonction disponible et le gain de temps réel.",
     "dispo": "Offre : Non précisé. Plateforme : Apple Watch (fonctions liées à watchOS 27.3). Pays : Non précisé. Nouvelle date de sortie : Non précisé.",
-    "essayer": "Non précisé."
+    "essayer": "Non précisé.",
+    "intro": null
    },
    "date": "2026-12-16T16:36:56.000Z",
    "addedAt": "2026-12-17T03:03:33.977Z",
@@ -1940,7 +1997,11 @@
     "quoi": "Muse est un agent IA de Meta : tu peux lui confier des tâches du quotidien, comme prendre un rendez-vous à ta place ou remplir des formulaires. Une grande partie du travail se fait dans le cloud, c'est-à-dire sur les serveurs de Meta et non sur ton ordinateur. Muse existait déjà sur iPhone, Android, Mac et le web, il est maintenant aussi disponible sur Windows.",
     "change": "Avant, il fallait utiliser Muse sur un téléphone, un Mac ou dans le navigateur ; tu peux désormais l'utiliser directement sur ton PC Windows. Pour un usage quotidien, cela permet de lui déléguer des démarches répétitives, comme les formulaires ou la prise de rendez-vous. Le journal précise que Muse te demande toujours ton accord avant de finaliser un achat, et qu'il peut accéder à tes fichiers si tu le lui autorises, donc vérifie bien les autorisations que tu accordes.",
     "dispo": "Application gratuite. Sur Windows, il faut Windows 10 version 19041.0 ou plus récent, environ 340 Mo d'espace libre, un processeur x64 ou ARM64, et un compte Meta. Un même compte Microsoft peut installer Muse sur 10 appareils au maximum. Disponible sur Windows, iPhone, Android, Mac et web. Pays : Non précisé.",
-    "essayer": "Ouvre le Microsoft Store sur ton PC, cherche « Muse from Meta », clique sur « Obtenir », puis connecte-toi avec ton compte Meta."
+    "essayer": "Ouvre le Microsoft Store sur ton PC, cherche « Muse from Meta », clique sur « Obtenir », puis connecte-toi avec ton compte Meta.",
+    "intro": {
+     "ai": "Muse (Meta)",
+     "text": "Muse est l'agent IA de Meta : il réalise des tâches du quotidien à ta place, comme prendre un rendez-vous ou remplir des formulaires."
+    }
    },
    "date": "2026-12-16T15:19:27.000Z",
    "addedAt": "2026-12-17T03:03:42.606Z",
@@ -1973,7 +2034,11 @@
     "quoi": "ByteDance, la maison mère de TikTok, a présenté Seedance 2.6, un modèle d'IA qui crée des vidéos. Il existe en deux versions : Flagship, pour les plans finis (720p, 1080p et 4K natif), et Flash, pour les brouillons rapides (720p et 1080p). Selon CapCut, il gère mieux les scènes d'action, garde les personnages cohérents d'un style visuel à l'autre et offre un meilleur contrôle de la caméra.",
     "change": "Par rapport à Seedance 2.5 (sorti en juillet), Volcano Engine affirme que la version 2.6 est meilleure sur plusieurs critères, selon ses propres tests internes, sans avoir publié de chiffres détaillés. Tu pourras, si tu y as accès, utiliser Flash pour tester une idée vite et Flagship pour la version finale en 4K. Les prix et les limites d'utilisation n'ont pas encore été publiés, donc tu ne peux pas savoir pour l'instant ce que ça coûtera.",
     "dispo": "Non précisé pour l'offre (gratuite ou payante) et pour les pays. Sortie annoncée d'abord sur CapCut (web, ordinateur et mobile), sans date. L'accès par programmation (API) est annoncé \"bientôt\", sans date non plus.",
-    "essayer": "Non précisé : CapCut n'a pas encore donné de date, donc il faut attendre l'arrivée du modèle dans l'application ou sur le site de CapCut."
+    "essayer": "Non précisé : CapCut n'a pas encore donné de date, donc il faut attendre l'arrivée du modèle dans l'application ou sur le site de CapCut.",
+    "intro": {
+     "ai": "Seedance",
+     "text": "Seedance est un modèle d'IA de ByteDance (maison mère de TikTok et CapCut) qui génère des vidéos à partir d'une description ou d'images."
+    }
    },
    "date": "2026-12-16T14:39:35.000Z",
    "addedAt": "2026-12-17T03:03:51.111Z",
@@ -2006,7 +2071,8 @@
     "quoi": "Adobe ajoute un réglage qui désactive toutes les fonctions d'IA générative dans Photoshop et Lightroom. Concrètement, Remplissage génératif (Generative Fill), Expansion générative (Generative Expand) et Suppression générative (Generative Remove, dans Lightroom) ne sont plus utilisables. Les outils d'IA qui ne génèrent rien, comme Sélection du sujet (Select Subject) ou Masquage, restent disponibles.",
     "change": "Avant, ces fonctions étaient toujours là, et certains photographes évitaient même les nouvelles versions du logiciel. Maintenant, tu choisis de les couper, et tu gardes les outils classiques de retouche. Dans Photoshop, les fonctions coupées restent visibles mais grisées, ce qui permet de voir lesquelles utilisent l'IA. Adobe prévient que ce n'est qu'une première étape : il promet de pouvoir désactiver les fonctions une par une plus tard.",
     "dispo": "Photoshop (version ordinateur et web) et Lightroom (version ordinateur, Lightroom Classic et web), dans leurs dernières versions. Nécessite Photoshop 28.1, Lightroom Classic 16.1 ou Lightroom 10.1. Offre (gratuit ou payant) : Non précisé. Pays : Non précisé. Illustrator et InDesign suivront en janvier, Premiere et After Effects au printemps.",
-    "essayer": "Dans Photoshop ou Lightroom, ouvre les Réglages (Settings), va dans le menu « Generative AI » et décoche « Enable generative AI features »."
+    "essayer": "Dans Photoshop ou Lightroom, ouvre les Réglages (Settings), va dans le menu « Generative AI » et décoche « Enable generative AI features ».",
+    "intro": null
    },
    "date": "2026-12-16T14:00:00.000Z",
    "addedAt": "2026-12-16T21:08:29.591Z",
@@ -2044,7 +2110,8 @@
     "quoi": "La start-up Intelligence dit avoir filmé cinq fois un iPhone dont l'écran était caché, avec seulement la main qui tape un code à quatre chiffres. Selon elle, GPT-6.3 Astra a trouvé le bon code dans quatre vidéos sur cinq en dix essais, en analysant la course du pouce et les petits mouvements du téléphone. Gemini 4 Neon n'en a trouvé qu'un sur cinq, et Claude Opus 5.5 a refusé l'exercice.",
     "change": "Le test ne repose que sur cinq vidéos, et la start-up n'a publié ni sa méthode ni ses consignes, donc personne ne peut vérifier le résultat. Un cas proche, sur les frappes au clavier, avait été ramené à la bande sonore après analyse, ce qui invite à la prudence. En attendant, ça vaut la peine de protéger ton téléphone : en public, préfère Face ID ou l'empreinte digitale, cache ta main et ton écran, et passe à un code plus long. Tu peux aussi activer l'option iPhone qui efface les données après dix codes erronés.",
     "dispo": "Le test ne concerne pas une fonction accessible au public. Le modèle GPT-6.3 Astra a été lancé le 11 décembre 2026 ; ses offres, plateformes et pays de disponibilité ne sont pas précisés dans l'article.",
-    "essayer": "Non précisé : aucun test grand public n'est indiqué, mais tu peux dès maintenant activer l'effacement après dix codes erronés dans les réglages de l'iPhone (menu exact non précisé)."
+    "essayer": "Non précisé : aucun test grand public n'est indiqué, mais tu peux dès maintenant activer l'effacement après dix codes erronés dans les réglages de l'iPhone (menu exact non précisé).",
+    "intro": null
    },
    "date": "2026-12-16T11:40:11.000Z",
    "addedAt": "2026-12-17T03:04:02.511Z",

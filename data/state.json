@@ -316,17 +316,34 @@
   "https://workspaceupdates.googleblog.com/2026/12/expanded-nested-filtering-across-google-Workspace-log-events-in-the-Admin-console.html": "2026-12-17T23:31:29.198Z",
   "https://elevenlabs.io/blog/eleven-dubbing-v2-5": "2026-12-17T23:31:29.198Z",
   "https://anthropic.com/news/disrupting-deceptive-recruitment-russia": "2026-12-17T23:31:29.198Z",
-  "https://simonwillison.net/2026/Dec/17/fits-in-grand-canyon": "2026-12-17T23:31:29.198Z"
+  "https://simonwillison.net/2026/Dec/17/fits-in-grand-canyon": "2026-12-17T23:31:29.198Z",
+  "https://huggingface.co/blog/nvidia/nemotron-transcribe-arabic-prompts": "2026-12-18T08:40:40.125Z",
+  "https://claude.com/resources/articles/offer-zero-data-retention-with-enterprise-frontier-safeguards": "2026-12-18T08:40:40.125Z",
+  "https://claude.com/resources/articles/how-teams-evaluate-new-models": "2026-12-18T08:40:40.125Z",
+  "https://claude.com/resources/articles/how-t-mobile-uses-claude": "2026-12-18T08:40:40.125Z",
+  "https://claude.com/resources/articles/the-path-to-an-ai-native-sdlc-where-and-how-to-start": "2026-12-18T08:40:40.125Z",
+  "https://01net.com/actualites/le-premier-appareil-chatgpt-aurait-pris-du-retard-voici-les-dernieres-fuites.html": "2026-12-18T08:40:40.125Z",
+  "https://simonwillison.net/2026/Dec/18/hang-xu": "2026-12-18T08:40:40.125Z",
+  "https://androidauthority.com/openai-skydive-android-port-3748007": "2026-12-18T08:40:40.125Z",
+  "https://simonwillison.net/2026/Dec/18/llm-openai-via-codex": "2026-12-18T08:40:40.125Z",
+  "https://engadget.com/2350161/lawsuit-accuses-grok-encouraging-gambling-giving-suicide-instructions": "2026-12-18T08:40:40.125Z",
+  "https://9to5mac.com/2026/12/17/chatgpt-apple-watch-dots-mac-menu-bar": "2026-12-18T08:40:40.125Z",
+  "https://theverge.com/ai-artificial-intelligence/1058774/meta-ai-data-center-baaja-permitting-law": "2026-12-18T08:40:40.125Z",
+  "https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it": "2026-12-18T08:40:40.125Z",
+  "https://macrumors.com/2026/12/17/anthropic-claude-quick-write": "2026-12-18T08:40:40.125Z",
+  "https://techcrunch.com/2026/12/17/indias-deep-tech-ambitions-collide-with-its-vcs-risk-appetite": "2026-12-18T08:40:40.125Z",
+  "https://simonwillison.net/2026/Dec/18/gilad-edelman": "2026-12-18T08:40:40.125Z",
+  "https://engadget.com/2350084/google-knew-schools-and-parents-wouldnt-like-gemini-being-forced-on-kids-report-says": "2026-12-18T08:40:40.125Z"
  },
  "lastSearchAt": "2026-12-17T23:30:03.154Z",
  "usageWeeks": {
   "2026-S51": {
-   "runs": 14,
-   "calls": 111,
-   "input": 3553409,
-   "output": 360966,
+   "runs": 15,
+   "calls": 115,
+   "input": 3580706,
+   "output": 363893,
    "searches": 106,
-   "costEquivUsd": 2.753
+   "costEquivUsd": 2.863
   }
  },
  "usageDays": {
@@ -347,15 +364,15 @@
    "costEquivUsd": 1.629
   },
   "2026-12-18": {
-   "runs": 2,
-   "calls": 16,
-   "input": 1036485,
-   "output": 74354,
+   "runs": 3,
+   "calls": 20,
+   "input": 1063782,
+   "output": 77281,
    "searches": 37,
-   "costEquivUsd": 0.683
+   "costEquivUsd": 0.793
   }
  },
- "lastSlot": "2026-12-18T00",
+ "lastSlot": "2026-12-18T10",
  "pageLinks": {
   "https://elevenlabs.io/blog": [
    "https://elevenlabs.io/blog/elevenai",
