@@ -382,7 +382,382 @@
     }
    ],
    "costEquivUsd": 0.727
+  },
+  "assistants": {
+   "updatedAt": "2026-12-18T15:48:07.495Z",
+   "method": "Classement fondé sur l'Intelligence Index et le test AA-Omniscience d'Artificial Analysis, et sur le classement Arena (votes à l'aveugle, résultats du 15 décembre 2026, relevés via un site tiers car arena.ai refuse l'accès). Les prix viennent des pages officielles quand elles étaient accessibles ; je n'ai trouvé aucun comparatif récent de Numerama, Frandroid ou Les Numériques ni de fil Reddit…",
+   "criteria": [
+    "Intelligence",
+    "Rédaction en français",
+    "Fiabilité",
+    "Fonctions"
+   ],
+   "items": [
+    {
+     "name": "ChatGPT",
+     "maker": "OpenAI",
+     "score": 91,
+     "subscores": [
+      9,
+      9,
+      8,
+      10
+     ],
+     "verdict": "Le plus complet au quotidien : très haut dans les votes à l'aveugle et le plus riche en fonctions, même si Claude le talonne en précision.",
+     "bestFor": "Tout faire avec un seul outil (texte, images, voix, recherche, fichiers, agents), pour un usage perso comme pro.",
+     "strengths": [
+      "GPT-6.3 Astra est 1er des votes à l'aveugle d'Arena (15 déc. 2026, relevé via un site tiers) et 2e à l'Intelligence Index d'Artificial Analysis",
+      "Le plus large choix de fonctions : images, voix, recherche approfondie, mémoire, projets",
+      "Version gratuite généreuse et offre d'entrée de gamme peu chère"
+     ],
+     "weaknesses": [
+      "Taux d'erreurs sûres de soi encore élevé sur les questions pointues, donc à relire pour les chiffres et la loi",
+      "L'offre Go peut afficher de la pub ; les meilleurs modèles de raisonnement demandent Plus (environ 23 € en France)"
+     ],
+     "price": {
+      "plan": "ChatGPT Go",
+      "text": "8 €/mois",
+      "note": "Plus (raisonnement avancé) à 23 € en France, prix relevé fin 2025 ; la page officielle consultée affiche seulement des dollars.",
+      "monthlyEur": 8
+     },
+     "free": true,
+     "url": "https://chatgpt.com/",
+     "prevRank": null
+    },
+    {
+     "name": "Claude",
+     "maker": "Anthropic",
+     "score": 90,
+     "subscores": [
+      9,
+      9,
+      9,
+      8
+     ],
+     "verdict": "Le plus intelligent et le plus fiable sur les tests de connaissances, avec une rédaction très soignée, mais moins riche en fonctions que ChatGPT.",
+     "bestFor": "Rédiger, analyser de longs documents et relire des textes ou tableaux avec rigueur ; le meilleur choix pour un travail d'analyse.",
+     "strengths": [
+      "Claude Fable 5.2 est 1er de l'Intelligence Index d'Artificial Analysis (62, devant GPT-6.3 à 61) et en tête du test de connaissances AA-Omniscience",
+      "Réputé pour une écriture sobre, nuancée et naturelle, y compris en français",
+      "Offre Team (à partir de 20 $/siège/mois en annuel) adaptée à un cabinet"
+     ],
+     "weaknesses": [
+      "Seulement 6e dans les votes à l'aveugle d'Arena, derrière GPT et Gemini",
+      "Pas de génération d'images ni de voix aussi poussées ; le modèle Fable n'est pas illimité sur Pro (crédits ou formule Max à 100 $)"
+     ],
+     "price": {
+      "plan": "Claude Pro",
+      "text": "20 $/mois",
+      "note": "Prix en dollars hors taxes (17 $/mois si annuel), converti à peu près TTC ; la version gratuite est limitée.",
+      "monthlyEur": 20
+     },
+     "free": true,
+     "url": "https://claude.com/",
+     "prevRank": null
+    },
+    {
+     "name": "Gemini",
+     "maker": "Google",
+     "score": 86,
+     "subscores": [
+      9,
+      8,
+      8,
+      9
+     ],
+     "verdict": "Très fort dans les votes à l'aveugle et intégré à Google, mais les meilleurs modèles sont réservés aux formules chères.",
+     "bestFor": "Ceux qui vivent dans Gmail, Drive, Docs et Sheets, ou qui veulent un bon assistant avec une version gratuite correcte.",
+     "strengths": [
+      "Gemini 4 Carbon et Argon sont 2e et 3e à Arena ; Gemini 4 Neon est 3e à l'Intelligence Index",
+      "Taux d'hallucination le plus bas relevé par Artificial Analysis (4 % pour Carbon et Argon)",
+      "Intégration à Google Workspace, stockage inclus et formule d'entrée à moins de 5 €"
+     ],
+     "weaknesses": [
+      "La formule d'entrée ne donne que Gemini 4 Hydrogen ; Neon demande AI Pro (21,99 €) et Carbon l'offre Ultra (dès 99,99 €)",
+      "Moins précis que Claude sur les rédactions longues, selon les comparatifs"
+     ],
+     "price": {
+      "plan": "Google AI Plus",
+      "text": "4,99 €/mois",
+      "note": "Donne Hydrogen, pas les modèles les plus forts ; AI Pro à 21,99 € pour Gemini 4 Neon.",
+      "monthlyEur": 4.99
+     },
+     "free": true,
+     "url": "https://gemini.google/",
+     "prevRank": null
+    },
+    {
+     "name": "Perplexity",
+     "maker": "Perplexity AI",
+     "score": 77,
+     "subscores": [
+      7,
+      7,
+      8,
+      8
+     ],
+     "verdict": "Le meilleur moteur de réponses sourcées, mais ce n'est pas un assistant de rédaction de premier plan.",
+     "bestFor": "Faire des recherches avec sources vérifiables (veille fiscale, réglementation, actualité).",
+     "strengths": [
+      "Chaque réponse cite ses sources, ce qui facilite la vérification",
+      "Recherche approfondie rapide, utile pour la veille",
+      "Peut s'appuyer sur plusieurs modèles de pointe selon l'offre"
+     ],
+     "weaknesses": [
+      "Rédaction et analyse de documents moins soignées qu'avec ChatGPT ou Claude",
+      "Prix affichés en dollars uniquement ; je n'ai pas pu ouvrir la page officielle des tarifs (accès refusé)"
+     ],
+     "price": {
+      "plan": "Perplexity Pro",
+      "text": "20 $/mois",
+      "note": "Prix en dollars, équivalent d'environ 20 € TTC ; non revérifié sur la page officielle.",
+      "monthlyEur": 20
+     },
+     "free": true,
+     "url": "https://www.perplexity.ai/",
+     "prevRank": null
+    },
+    {
+     "name": "Microsoft Copilot",
+     "maker": "Microsoft",
+     "score": 73,
+     "subscores": [
+      7,
+      7,
+      7,
+      8
+     ],
+     "verdict": "Pratique si le cabinet est déjà sous Microsoft 365, mais moins convaincant seul.",
+     "bestFor": "Travailler directement dans Word, Excel, Outlook et Teams avec un cadre de sécurité d'entreprise.",
+     "strengths": [
+      "Intégré à Word, Excel et PowerPoint, avec une version gratuite avec compte Microsoft",
+      "Microsoft ajoute d'autres modèles dans Copilot (Mistral Large 4, Grok, annoncé le 15 déc. 2026), surtout pour les clients pro",
+      "Offre Business pensée pour les entreprises (18,20 € HT/utilisateur/mois en annuel)"
+     ],
+     "weaknesses": [
+      "La page officielle ne dit pas quel modèle répond ; la qualité varie selon l'offre",
+      "Tarif France à confirmer ; l'abonnement perso (Microsoft 365 Premium) est autour de 22 €/mois"
+     ],
+     "price": {
+      "plan": "Microsoft 365 Premium",
+      "text": "22 €/mois",
+      "note": "Prix relevé sur une page Microsoft francophone et dans la presse, non confirmé pour la France.",
+      "monthlyEur": 22
+     },
+     "free": true,
+     "url": "https://copilot.com/",
+     "prevRank": null
+    },
+    {
+     "name": "Muse (Meta AI)",
+     "maker": "Meta",
+     "score": 71,
+     "subscores": [
+      7,
+      7,
+      6,
+      8
+     ],
+     "verdict": "Nouveau venu en France depuis le 7 décembre : un agent gratuit qui agit à ta place, mais encore peu éprouvé.",
+     "bestFor": "Un usage perso : organiser, réserver, acheter, gérer son quotidien depuis le téléphone ou WhatsApp.",
+     "strengths": [
+      "Gratuit pour la plupart des besoins, disponible sur iOS, Android, muse.ai et WhatsApp",
+      "Peut exécuter des tâches (e-mails, réservations, achats) avec ton accord",
+      "Muse Wonder est 4e à Arena, Muse Spark est autour de la 12e place"
+     ],
+     "weaknesses": [
+      "Le modèle le plus fort (Muse Wonder Full) n'est pas dans l'app grand public",
+      "Trop récent et lié à Meta : à éviter pour des données de clients du cabinet"
+     ],
+     "price": {
+      "plan": "Packs de jetons",
+      "text": "À partir de 11 €",
+      "note": "Pas de prix d'abonnement affiché ; packs de jetons de 11 à 100 € rapportés par la presse.",
+      "monthlyEur": null
+     },
+     "free": true,
+     "url": "https://muse.ai/",
+     "prevRank": null
+    },
+    {
+     "name": "Vibe (ex-Le Chat)",
+     "maker": "Mistral AI",
+     "score": 69,
+     "subscores": [
+      6,
+      9,
+      7,
+      7
+     ],
+     "verdict": "L'option française et européenne, très bonne en style français mais moins forte en raisonnement.",
+     "bestFor": "Ceux qui veulent un assistant européen pour des textes en français et plus de maîtrise des données.",
+     "strengths": [
+      "Style en français jugé naturel dans le test du JDN sur Mistral Large 4",
+      "Acteur européen, avec modèles ouverts",
+      "Version gratuite et abonnement moins cher que les leaders"
+     ],
+     "weaknesses": [
+      "Mistral Large 4 plafonne à 38 sur l'Intelligence Index, loin des 62 de Claude, et il est absent du top 25 d'Arena",
+      "Argumentation et analyse financière plus faibles, selon le JDN"
+     ],
+     "price": {
+      "plan": "Vibe Pro",
+      "text": "14,99 $/mois",
+      "note": "Prix en dollars hors taxes, converti approximativement.",
+      "monthlyEur": 15
+     },
+     "free": true,
+     "url": "https://mistral.ai/",
+     "prevRank": null
+    },
+    {
+     "name": "Grok",
+     "maker": "SpaceXAI (xAI)",
+     "score": 62,
+     "subscores": [
+      6,
+      6,
+      5,
+      7
+     ],
+     "verdict": "Un assistant correct et à jour de l'actualité, mais en retard sur les leaders.",
+     "bestFor": "Suivre l'actualité en direct et discuter sans trop de filtres, pour un usage perso.",
+     "strengths": [
+      "Accès à l'actualité et aux publications de X",
+      "Prix API bas et offre d'entrée à environ 10 €",
+      "Disponible aussi dans Microsoft Copilot"
+     ],
+     "weaknesses": [
+      "Grok 4.20 est seulement 42e à Arena ; la presse (Next) juge Grok 4.7 décevant",
+      "Fiabilité moins solide pour un travail pro"
+     ],
+     "price": {
+      "plan": "SuperGrok Lite",
+      "text": "10 $/mois",
+      "note": "Prix non confirmé sur le site officiel ; 10 € relevés sur l'App Store France via un comparatif.",
+      "monthlyEur": 10
+     },
+     "free": true,
+     "url": "https://grok.com/",
+     "prevRank": null
+    },
+    {
+     "name": "DeepSeek",
+     "maker": "DeepSeek",
+     "score": 56,
+     "subscores": [
+      6,
+      6,
+      5,
+      5
+     ],
+     "verdict": "Très bon rapport qualité/prix pour les développeurs, mais à éviter pour des données professionnelles.",
+     "bestFor": "Tester un bon modèle gratuit pour des questions sans données sensibles.",
+     "strengths": [
+      "Application gratuite et modèles ouverts (V4 Pro et Flash)",
+      "V4-Flash à environ 40 sur l'Intelligence Index selon Artificial Analysis"
+     ],
+     "weaknesses": [
+      "Données envoyées en Chine : plusieurs autorités européennes ont bloqué ou critiqué l'appli (Italie, Allemagne)",
+      "Moins de fonctions et français moins soigné ; absent du top 25 d'Arena"
+     ],
+     "price": {
+      "plan": "API à l'usage",
+      "text": "À l'usage",
+      "note": "Appli gratuite ; je n'ai pas repéré d'abonnement payant grand public.",
+      "monthlyEur": null
+     },
+     "free": true,
+     "url": "https://www.deepseek.com/",
+     "prevRank": null
+    }
+   ],
+   "sources": [
+    {
+     "name": "Artificial Analysis - Classement des modèles",
+     "url": "https://artificialanalysis.ai/leaderboards/models"
+    },
+    {
+     "name": "Artificial Analysis - AA-Omniscience",
+     "url": "https://artificialanalysis.ai/evaluations/omniscience"
+    },
+    {
+     "name": "Benchleader - Arena texte (15 déc. 2026)",
+     "url": "https://www.benchleader.com/benchmarks/lmarena_text"
+    },
+    {
+     "name": "OpenAI - Tarifs ChatGPT",
+     "url": "https://chatgpt.com/pricing"
+    },
+    {
+     "name": "Anthropic - Tarifs Claude",
+     "url": "https://claude.com/pricing"
+    },
+    {
+     "name": "Google - Formules Gemini (France)",
+     "url": "https://gemini.google/fr/subscriptions/"
+    },
+    {
+     "name": "Mistral AI - Tarifs Vibe",
+     "url": "https://mistral.ai/pricing"
+    },
+    {
+     "name": "Meta - Lancement de Muse en France",
+     "url": "https://about.fb.com/fr/news/2026/12/lancement-de-muse-en-france-un-assistant-ia-personnalise-que-vous-controlez/"
+    },
+    {
+     "name": "JDN - Test de Mistral Large 4",
+     "url": "https://www.journaldunet.com/intelligence-artificielle/1556073-code-finance-francais-cybersecurite-on-a-teste-mistral-large-4/"
+    },
+    {
+     "name": "Microsoft Copilot",
+     "url": "https://copilot.com/"
+    }
+   ],
+   "costEquivUsd": 0.636
   }
  },
- "generatedAt": "2026-12-18T15:42:39.248Z"
+ "generatedAt": "2026-12-18T15:48:16.388Z",
+ "list": [
+  {
+   "id": "assistants",
+   "label": "Assistants (chat)"
+  },
+  {
+   "id": "recherche",
+   "label": "Recherche & synthèse"
+  },
+  {
+   "id": "images",
+   "label": "Images"
+  },
+  {
+   "id": "video",
+   "label": "Vidéo"
+  },
+  {
+   "id": "musique",
+   "label": "Musique"
+  },
+  {
+   "id": "voix",
+   "label": "Voix"
+  },
+  {
+   "id": "reunions",
+   "label": "Réunions & transcription"
+  },
+  {
+   "id": "bureau",
+   "label": "Bureautique"
+  },
+  {
+   "id": "compta",
+   "label": "Comptabilité & gestion"
+  },
+  {
+   "id": "presentations",
+   "label": "Présentations & documents"
+  }
+ ]
 }
