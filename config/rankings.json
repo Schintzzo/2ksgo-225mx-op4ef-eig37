@@ -2,15 +2,126 @@
   "_info": "Domaines de l'onglet Classements. Chaque classement est refait tous les « refreshDays » jours (un domaine par nuit), ou à la demande depuis l'appli.",
   "refreshDays": 14,
   "domains": [
-    { "id": "assistants", "label": "Assistants (chat)", "hint": "assistants conversationnels généralistes : ChatGPT, Claude, Gemini, Le Chat, Grok, Copilot, Meta AI, DeepSeek, Perplexity, Qwen…", "criteria": ["Intelligence", "Rédaction en français", "Fiabilité", "Fonctions"] },
-    { "id": "recherche", "label": "Recherche & synthèse", "hint": "recherche sur le web avec sources et rapports de recherche approfondie (Deep Research) : Perplexity, ChatGPT, Gemini, Claude, Grok, Copilot, You.com…", "criteria": ["Exactitude", "Qualité des sources", "Profondeur", "Rapidité"] },
-    { "id": "images", "label": "Images", "hint": "création et retouche d'images : Midjourney, GPT Image (ChatGPT), Nano Banana / Imagen (Gemini), Flux, Ideogram, Firefly, Seedream, Recraft, Leonardo, Grok Imagine…", "criteria": ["Qualité", "Respect de la demande", "Texte dans l'image", "Retouche"] },
-    { "id": "video", "label": "Vidéo", "hint": "création de vidéos : Veo (Google), Sora (OpenAI), Kling, Runway, Hailuo, Seedance, Luma, Pika, Wan, Grok Imagine…", "criteria": ["Réalisme", "Mouvement", "Son", "Contrôle"] },
-    { "id": "musique", "label": "Musique", "hint": "création de musique et de chansons : Suno, Udio, ElevenLabs Music, Lyria (Google), Mureka, Stable Audio…", "criteria": ["Qualité audio", "Voix chantée", "Respect du style", "Paroles en français"] },
-    { "id": "voix", "label": "Voix", "hint": "voix de synthèse, clonage de voix et doublage : ElevenLabs, OpenAI, Google, Hume, Cartesia, Murf, Speechify…", "criteria": ["Naturel", "Français", "Émotion", "Doublage"] },
-    { "id": "reunions", "label": "Réunions & transcription", "hint": "transcription et compte rendu de réunions : Copilot Teams, Gemini Meet, Otter, Fireflies, Granola, tl;dv, Plaud, Noota, Whisper…", "criteria": ["Transcription en français", "Comptes rendus", "Intégrations", "Confidentialité"] },
-    { "id": "bureau", "label": "Bureautique", "hint": "IA dans Excel, Word, Outlook et les mails : Microsoft 365 Copilot, Gemini pour Workspace, Claude pour Excel, ChatGPT avec fichiers, Shortcut, Notion AI…", "criteria": ["Excel", "Rédaction", "Mails", "Intégration"] },
-    { "id": "compta", "label": "Comptabilité & gestion", "hint": "logiciels de comptabilité et de gestion avec IA utilisables par un cabinet d'expertise comptable en France : Pennylane, Dext, Tiime, Cegid Loop, Sage, ACD, Inqom, MyUnisoft, Quickbooks, Indy…", "criteria": ["Automatisation de la saisie", "IA intégrée", "Pour un cabinet", "Prise en main"] },
-    { "id": "presentations", "label": "Présentations & documents", "hint": "création de présentations et de documents : Gamma, Copilot PowerPoint, Canva, Google Slides avec Gemini, Beautiful.ai, Genspark, Claude, ChatGPT…", "criteria": ["Qualité du design", "Contenu", "Export PowerPoint", "Rapidité"] }
+    {
+      "id": "assistants",
+      "label": "Assistants (chat)",
+      "hint": "assistants conversationnels généralistes : ChatGPT, Claude, Gemini, Le Chat, Grok, Copilot, Meta AI, DeepSeek, Perplexity, Qwen…",
+      "criteria": [
+        "Intelligence",
+        "Rédaction en français",
+        "Fiabilité",
+        "Fonctions"
+      ]
+    },
+    {
+      "id": "recherche",
+      "label": "Recherche & synthèse",
+      "hint": "recherche sur le web avec sources et rapports de recherche approfondie (Deep Research) : Perplexity, ChatGPT, Gemini, Claude, Grok, Copilot, You.com…",
+      "criteria": [
+        "Exactitude",
+        "Qualité des sources",
+        "Profondeur",
+        "Rapidité"
+      ]
+    },
+    {
+      "id": "images",
+      "label": "Images",
+      "hint": "création et retouche d'images : Midjourney, GPT Image (ChatGPT), Nano Banana / Imagen (Gemini), Flux, Ideogram, Firefly, Seedream, Recraft, Leonardo, Grok Imagine…",
+      "criteria": [
+        "Qualité",
+        "Respect de la demande",
+        "Texte dans l'image",
+        "Retouche"
+      ]
+    },
+    {
+      "id": "video",
+      "label": "Vidéo",
+      "hint": "création de vidéos : Veo (Google), Sora (OpenAI), Kling, Runway, Hailuo, Seedance, Luma, Pika, Wan, Grok Imagine…",
+      "criteria": [
+        "Réalisme",
+        "Mouvement",
+        "Son",
+        "Contrôle"
+      ]
+    },
+    {
+      "id": "musique",
+      "label": "Musique",
+      "hint": "création de musique et de chansons : Suno, Udio, ElevenLabs Music, Lyria (Google), Mureka, Stable Audio…",
+      "criteria": [
+        "Qualité audio",
+        "Voix chantée",
+        "Respect du style",
+        "Paroles en français"
+      ]
+    },
+    {
+      "id": "voix",
+      "label": "Voix",
+      "hint": "voix de synthèse, clonage de voix et doublage : ElevenLabs, OpenAI, Google, Hume, Cartesia, Murf, Speechify…",
+      "criteria": [
+        "Naturel",
+        "Français",
+        "Émotion",
+        "Doublage"
+      ]
+    },
+    {
+      "id": "reunions",
+      "label": "Réunions & transcription",
+      "hint": "transcription et compte rendu de réunions : Copilot Teams, Gemini Meet, Otter, Fireflies, Granola, tl;dv, Plaud, Noota, Whisper…",
+      "criteria": [
+        "Transcription en français",
+        "Comptes rendus",
+        "Intégrations",
+        "Confidentialité"
+      ]
+    },
+    {
+      "id": "bureau",
+      "label": "Bureautique",
+      "hint": "IA dans Excel, Word, Outlook et les mails : Microsoft 365 Copilot, Gemini pour Workspace, Claude pour Excel, ChatGPT avec fichiers, Shortcut, Notion AI…",
+      "criteria": [
+        "Excel",
+        "Rédaction",
+        "Mails",
+        "Intégration"
+      ]
+    },
+    {
+      "id": "compta",
+      "label": "Comptabilité & gestion",
+      "hint": "logiciels de comptabilité et de gestion avec IA utilisables par un cabinet d'expertise comptable en France : Pennylane, Dext, Tiime, Cegid Loop, Sage, ACD, Inqom, MyUnisoft, Quickbooks, Indy…",
+      "criteria": [
+        "Automatisation de la saisie",
+        "IA intégrée",
+        "Pour un cabinet",
+        "Prise en main"
+      ]
+    },
+    {
+      "id": "presentations",
+      "label": "Présentations & documents",
+      "hint": "création de présentations et de documents : Gamma, Copilot PowerPoint, Canva, Google Slides avec Gemini, Beautiful.ai, Genspark, Claude, ChatGPT…",
+      "criteria": [
+        "Qualité du design",
+        "Contenu",
+        "Export PowerPoint",
+        "Rapidité"
+      ]
+    },
+    {
+      "id": "jeux",
+      "label": "Jeux vidéo (appli mobile)",
+      "hint": "IA qui aident le plus une personne seule à créer un jeu pour téléphone (iPhone / Android), de l'idée à la publication : écrire le code du jeu (Claude, ChatGPT / Codex, Gemini, Cursor, GitHub Copilot, Bolt, Replit…), outils de création de jeux avec IA (Rosebud AI, Unity AI, Godot avec assistant, Buildbox, GDevelop…), graphismes et sprites (Scenario, Layer AI, Leonardo, PixelLab, Midjourney…), modèles 3D (Meshy, Tripo, Rodin…), sons et musiques. Classe-les selon l'aide réelle apportée pour sortir un jeu mobile.",
+      "criteria": [
+        "Code du jeu",
+        "Graphismes & assets",
+        "Facilité pour débuter",
+        "Publication mobile"
+      ]
+    }
   ]
 }

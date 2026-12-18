@@ -584,6 +584,7 @@ const RK_IC = {
   reunions: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
   bureau: SG_IC.excel, compta: SG_IC.comptabilite,
   presentations: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8M7 12l3-3 2 2 4-4"/>',
+  jeux: '<path d="M6 11h4M8 9v4M15 12h.01M18 10h.01"/><path d="M17.3 5H6.7a4 4 0 0 0-4 3.6l-.7 6.6A2.5 2.5 0 0 0 6.4 17L9 14h6l2.6 3a2.5 2.5 0 0 0 4.4-1.8l-.7-6.6A4 4 0 0 0 17.3 5z"/>',
 };
 const rkIcon = (id) => (RK_IC[id] ? SVG(RK_IC[id], 1.8) : thIcon(id));
 let RANK = ls.get("rankCache", null), rankDom = ls.get("rankDom", "assistants"), rankOpen = new Set(), rankTimer = null;
@@ -664,10 +665,17 @@ function renderRank(feed) {
         </tr>
         <tr class="rk-det"${open ? "" : " hidden"}><td colspan="${cols.length + 1}"><div class="rk-more">
           <p class="rk-verdict">${esc(i.verdict)}</p>
-          ${i.bestFor ? `<p class="rk-best"><span>Idéal pour</span>${esc(i.bestFor)}</p>` : ""}
-          <div class="rk-pc">${i.strengths.map((x) => `<p class="pro">${esc(x)}</p>`).join("")}${i.weaknesses.map((x) => `<p class="con">${esc(x)}</p>`).join("")}</div>
-          <div class="rk-sub">${D.criteria.map((c, j) => `<div><span>${esc(c)}</span><i><i style="width:${(i.subscores[j] ?? 0) * 10}%"></i></i><b>${i.subscores[j] ?? "–"}</b></div>`).join("")}</div>
-          <p class="rk-plan">${i.price?.plan ? `Offre la moins chère : <b>${esc(i.price.plan)}</b> · ${esc(i.price.text)}${i.price.note ? ` (${esc(i.price.note)})` : ""}` : ""}${i.free ? " · version gratuite disponible" : ""}${i.url ? ` · <a href="${esc(i.url)}" target="_blank" rel="noopener">Site officiel ↗</a>` : ""}</p>
+          <div class="rk-pc">
+            <section class="rk-box pro"><h5>${SVG('<path d="M20 6 9 17l-5-5"/>', 2.6)}Points forts</h5><ul>${i.strengths.map((x) => `<li>${esc(x)}</li>`).join("") || "<li>—</li>"}</ul></section>
+            <section class="rk-box con"><h5>${SVG('<path d="M18 6 6 18M6 6l12 12"/>', 2.6)}Points faibles</h5><ul>${i.weaknesses.map((x) => `<li>${esc(x)}</li>`).join("") || "<li>—</li>"}</ul></section>
+          </div>
+          <table class="rk-fiche"><tbody>
+            ${i.bestFor ? `<tr><th>Idéal pour</th><td>${esc(i.bestFor)}</td></tr>` : ""}
+            <tr><th>Offre la moins chère</th><td>${i.price?.plan ? `<b>${esc(i.price.plan)}</b> · ` : ""}${esc(i.price?.text || "Non précisé")}${i.price?.note ? `<small>${esc(i.price.note)}</small>` : ""}</td></tr>
+            <tr><th>Version gratuite</th><td>${i.free ? '<span class="rk-free">Oui</span>' : "Non"}</td></tr>
+            ${D.criteria.map((c, j) => `<tr class="crit"><th>${esc(c)}</th><td><div class="rk-crit"><span class="rk-bar"><i style="width:${(i.subscores[j] ?? 0) * 10}%"></i></span><b>${i.subscores[j] ?? "–"}</b><small>/10</small></div></td></tr>`).join("")}
+          </tbody></table>
+          ${i.url ? `<a class="rk-site" href="${esc(i.url)}" target="_blank" rel="noopener">Site officiel ${SVG('<path d="M7 17 17 7M8 7h9v9"/>', 2.2)}</a>` : ""}
         </div></td></tr>`; }).join("")}</tbody>
     </table>${rows.length ? "" : '<div class="empty">Aucune IA ne correspond à ces filtres.</div>'}</div>
     ${D.method ? `<p class="rk-method">${esc(D.method)}</p>` : ""}
