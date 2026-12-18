@@ -1,12 +1,15 @@
 // Classements des IA par domaine (onglet « Classements » de l'appli).
 // Claude fait une recherche web approfondie (classements à l'aveugle, comparatifs, forums, X), classe les IA
 // de la meilleure à la moins bonne et relève le prix de l'abonnement payant le moins cher.
-// DOMAIN = un identifiant, « all » (tous) ou « auto » (le plus ancien, s'il date de plus de refreshDays jours).
+// DOMAIN = un ou plusieurs identifiants (séparés par des virgules), « all » (tous) ou « auto » :
+// jusqu'à 2 domaines jamais classés, sinon le plus ancien s'il date de plus de refreshDays jours.
+// Un classement consomme beaucoup de l'abonnement Claude (limite sur 5 h partagée avec les news) : on étale.
 // Résultat : docs/data/rankings.json.
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { redFlag, safeLink } from "./lib/security.mjs";
+import { addLogos } from "./lib/logos.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = path.join(ROOT, "docs/data/rankings.json");
@@ -20,12 +23,14 @@ const REFRESH = (cfg.refreshDays ?? 14) * 864e5;
 const want = (process.env.DOMAIN || "auto").trim();
 
 let todo;
-if (want === "all") todo = cfg.domains;
+if (want === "logos") todo = []; // logos seulement (sans Claude)
+else if (want === "all") todo = cfg.domains;
 else if (want === "auto") {
   const age = (d) => Date.now() - Date.parse(data.domains[d.id]?.updatedAt ?? 0);
-  todo = cfg.domains.filter((d) => age(d) > REFRESH).sort((a, b) => age(b) - age(a)).slice(0, 1);
+  const never = cfg.domains.filter((d) => !data.domains[d.id]);
+  todo = never.length ? never.slice(0, 2) : cfg.domains.filter((d) => age(d) > REFRESH).sort((a, b) => age(b) - age(a)).slice(0, 1);
 } else todo = cfg.domains.filter((d) => want.split(",").includes(d.id)); // un ou plusieurs domaines
-if (!todo.length) { console.log("Rien à actualiser."); process.exit(0); }
+if (!todo.length && want !== "logos") console.log("Rien à actualiser.");
 
 const today = new Date().toLocaleDateString("fr-FR", { timeZone: "Europe/Paris", day: "numeric", month: "long", year: "numeric" });
 
@@ -122,8 +127,15 @@ for (const d of todo) {
     console.log(`✅ ${d.label} : ${items.map((i) => i.name).join(" > ")} (${Math.round((Date.now() - t0) / 60000)} min, ≈ ${(ai.usage.costEquivUsd - before).toFixed(2)} $)`);
   } catch (e) {
     console.log(`⚠️  ${d.label} : ${e.message} — l'ancien classement est gardé`);
+    if (/limit/i.test(e.message)) { console.log("⏸️  Limite de l'abonnement atteinte : arrêt, la suite sera faite plus tard."); break; }
   }
   data.generatedAt = new Date().toISOString();
   data.list = cfg.domains.map(({ id, label }) => ({ id, label })); // ordre et noms des onglets dans l'appli
   fs.writeFileSync(OUT, JSON.stringify(data, null, 1) + "\n"); // écrit après chaque domaine : rien n'est perdu si la suite échoue
 }
+
+// Logos des IA classées (téléchargés ici, servis par l'appli)
+const n = await addLogos(data, path.join(ROOT, "docs"));
+console.log(`Logos : ${n} ajouté(s), ${Object.values(data.logos).filter((l) => l.file).length} au total`);
+data.list = cfg.domains.map(({ id, label }) => ({ id, label }));
+fs.writeFileSync(OUT, JSON.stringify(data, null, 1) + "\n");

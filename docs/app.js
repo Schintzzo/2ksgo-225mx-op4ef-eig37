@@ -611,56 +611,97 @@ function rkMove(i, k) {
   const d = i.prevRank - (k + 1);
   return d > 0 ? `<span class="rk-mv up" title="Avant : ${i.prevRank}e">↑${d}</span>` : d < 0 ? `<span class="rk-mv down" title="Avant : ${i.prevRank}e">↓${-d}</span>` : "";
 }
+// Tableau triable : clic sur un en-tête (ou « Trier par » sur mobile), filtres version gratuite et budget.
+let rankSort = ls.get("rankSort", { k: "rank", dir: 1 }), rankFree = false, rankBudget = 0;
+const rkLogo = (i) => i.logo ? `<span class="rk-logo"><img src="${esc(i.logo)}" alt="" loading="lazy"><i>${esc(i.name[0])}</i></span>`
+  : `<span class="rk-logo nologo" style="--h:${hueOf(i.name.split(" ")[0])}"><i>${esc(i.name[0])}</i></span>`;
+const rkFree = (i) => (i.free ? '<span class="rk-free">Gratuit</span>' : "");
+function rkSorted(D) {
+  const rows = D.items.map((i, k) => ({ ...i, rank: k + 1 }))
+    .filter((i) => (!rankFree || i.free) && (!rankBudget || (i.price?.monthlyEur != null && i.price.monthlyEur <= rankBudget)));
+  const { k, dir } = rankSort;
+  const val = (i) => k === "rank" ? i.rank : k === "name" ? i.name.toLowerCase() : k === "score" ? -i.score
+    : k === "price" ? (i.price?.monthlyEur ?? (dir > 0 ? Infinity : -Infinity)) : -(i.subscores?.[Number(k.slice(1))] ?? 0);
+  return rows.sort((a, b) => { const x = val(a), y = val(b); return (x < y ? -1 : x > y ? 1 : a.rank - b.rank) * dir; });
+}
 function renderRank(feed) {
   const list = RANK?.list?.length ? RANK.list : Object.keys(RANK?.domains ?? {}).map((id) => ({ id, label: id[0].toUpperCase() + id.slice(1) }));
   if (!list.length) list.push({ id: "assistants", label: "Assistants (chat)" });
   if (!list.some((d) => d.id === rankDom)) rankDom = list[0].id;
   const D = RANK?.domains?.[rankDom], label = list.find((d) => d.id === rankDom).label;
   const pending = ls.get("rankPending", null), busy = pending?.d === rankDom;
+  if (D && /^c\d$/.test(rankSort.k) && Number(rankSort.k.slice(1)) >= D.criteria.length) rankSort = { k: "rank", dir: 1 };
+  const rows = D ? rkSorted(D) : [];
+  const cols = D ? [["rank", "#"], ["name", "IA"], ["score", "Note"], ...D.criteria.map((c, j) => ["c" + j, c]), ["price", "Prix"]] : [];
+  const th = ([k, t]) => `<th class="rk-c-${k.replace(/\d/, "")}${rankSort.k === k ? " on" : ""}" data-k="${k}" aria-sort="${rankSort.k === k ? (rankSort.dir > 0 ? "ascending" : "descending") : "none"}"><button>${esc(t)}<span class="ar">${rankSort.k === k ? (rankSort.dir > 0 ? "↑" : "↓") : ""}</span></button></th>`;
   $("title").textContent = "Classements";
   $("sum").innerHTML = `<span class="dash">—</span>${esc(label)}`;
-  feed.innerHTML = `
-    <div class="rk-doms">${list.map((d) => `<button class="sg-chip" data-d="${esc(d.id)}" aria-pressed="${d.id === rankDom}"><span class="sg-ic xs">${rkIcon(d.id)}</span>${esc(d.label)}</button>`).join("")}</div>
+  feed.innerHTML = `<div class="rk-view">
+    <div class="rk-doms">${list.map((d) => `<button class="sg-chip${RANK?.domains?.[d.id] ? "" : " soon"}" data-d="${esc(d.id)}" aria-pressed="${d.id === rankDom}"${RANK?.domains?.[d.id] ? "" : ' title="Classement en préparation"'}><span class="sg-ic xs">${rkIcon(d.id)}</span>${esc(d.label)}</button>`).join("")}</div>
     <div class="rk-head">
-      <p class="rk-meta">${D ? `${D.items.length} IA classées · mis à jour le ${rkDate(D.updatedAt)}` : "Classement en préparation"}</p>
+      <span class="sg-ic">${rkIcon(rankDom)}</span>
+      <div><h3>${esc(label)}</h3><p class="rk-meta">${D ? `${D.items.length} IA classées · mis à jour le ${rkDate(D.updatedAt)}` : "Classement en préparation"}</p></div>
       <button class="btn" id="rkRefresh"${pending ? " disabled" : ""}>${busy ? '<span class="ld"></span>Claude compare…' : "Actualiser"}</button>
     </div>
-    ${busy ? '<div class="sg-wait"><span class="ld"></span>Claude compare les IA (tests, comparatifs, forums), ça prend 10 à 20 minutes.</div>' : ""}
-    ${D ? `<div class="rk-cols"><span>IA</span><span>Note</span><span>Prix (le moins cher)</span></div>
-    <ol class="rk-list">${D.items.map((i, k) => `
-      <li class="rk-row${rankOpen.has(rankDom + k) ? " open" : ""}" data-k="${k}">
-        <button class="rk-top" aria-expanded="${rankOpen.has(rankDom + k)}">
-          <span class="rk-n">${k + 1}</span>
-          <span class="rk-name"><b>${esc(i.name)}</b>${rkMove(i, k)}<small>${esc(i.maker)}</small></span>
-          <span class="rk-score"><b>${i.score}</b><i><i style="width:${i.score}%"></i></i></span>
-          <span class="rk-price"><b>${esc(i.price?.text || "—")}</b><small>${i.free ? "Version gratuite" : esc(i.price?.plan ?? "")}</small></span>
-          <svg class="rk-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-        </button>
-        <div class="rk-more">
+    ${busy ? '<div class="sg-wait"><span class="ld"></span>Claude compare les IA (tests, comparatifs, forums), ça prend 5 à 20 minutes.</div>' : ""}
+    ${D ? `
+    <div class="rk-tools">
+      <label class="rk-sortsel">Trier par <select id="rkSort">${cols.map(([k, t]) => `<option value="${k}"${rankSort.k === k ? " selected" : ""}>${esc(k === "rank" ? "Classement" : k === "price" ? "Prix (le moins cher)" : t)}</option>`).join("")}</select></label>
+      <button class="sg-chip" id="rkFree" aria-pressed="${rankFree}">Version gratuite</button>
+      <label class="rk-budget">Budget <select id="rkBudget">${[[0, "Tous"], [10, "≤ 10 €/mois"], [20, "≤ 20 €/mois"], [30, "≤ 30 €/mois"], [60, "≤ 60 €/mois"]].map(([v, t]) => `<option value="${v}"${rankBudget === v ? " selected" : ""}>${t}</option>`).join("")}</select></label>
+      <span class="rk-count">${rows.length < D.items.length ? `${rows.length} sur ${D.items.length}` : ""}</span>
+    </div>
+    <div class="rk-wrap"><table class="rk-table">
+      <thead><tr>${cols.map(th).join("")}<th class="rk-c-x"></th></tr></thead>
+      <tbody>${rows.map((i) => { const key = rankDom + i.name, open = rankOpen.has(key); return `
+        <tr class="rk-row${open ? " open" : ""}${i.rank <= 3 ? " m" + i.rank : ""}" data-key="${esc(key)}" tabindex="0" aria-expanded="${open}">
+          <td class="rk-c-rank"><span class="rk-n">${i.rank}</span></td>
+          <td class="rk-c-name"><div class="rk-id">${rkLogo(i)}<span class="rk-name"><b>${esc(i.name)}</b>${rkMove(i, i.rank - 1)}<small>${esc(i.maker)}</small></span></div></td>
+          <td class="rk-c-score"><span class="rk-score"><b>${i.score}</b><i><i style="width:${i.score}%"></i></i></span></td>
+          ${D.criteria.map((_, j) => `<td class="rk-c-c"><span class="rk-sc s${Math.min(10, Math.max(0, i.subscores[j] ?? 0)) >= 8 ? "h" : (i.subscores[j] ?? 0) >= 6 ? "m" : "l"}">${i.subscores[j] ?? "–"}</span></td>`).join("")}
+          <td class="rk-c-price"><span class="rk-price"><b>${esc(i.price?.text || "—")}</b>${rkFree(i)}</span></td>
+          <td class="rk-c-x"><svg class="rk-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></td>
+        </tr>
+        <tr class="rk-det"${open ? "" : " hidden"}><td colspan="${cols.length + 1}"><div class="rk-more">
           <p class="rk-verdict">${esc(i.verdict)}</p>
           ${i.bestFor ? `<p class="rk-best"><span>Idéal pour</span>${esc(i.bestFor)}</p>` : ""}
           <div class="rk-pc">${i.strengths.map((x) => `<p class="pro">${esc(x)}</p>`).join("")}${i.weaknesses.map((x) => `<p class="con">${esc(x)}</p>`).join("")}</div>
           <div class="rk-sub">${D.criteria.map((c, j) => `<div><span>${esc(c)}</span><i><i style="width:${(i.subscores[j] ?? 0) * 10}%"></i></i><b>${i.subscores[j] ?? "–"}</b></div>`).join("")}</div>
           <p class="rk-plan">${i.price?.plan ? `Offre la moins chère : <b>${esc(i.price.plan)}</b> · ${esc(i.price.text)}${i.price.note ? ` (${esc(i.price.note)})` : ""}` : ""}${i.free ? " · version gratuite disponible" : ""}${i.url ? ` · <a href="${esc(i.url)}" target="_blank" rel="noopener">Site officiel ↗</a>` : ""}</p>
-        </div>
-      </li>`).join("")}</ol>
+        </div></td></tr>`; }).join("")}</tbody>
+    </table>${rows.length ? "" : '<div class="empty">Aucune IA ne correspond à ces filtres.</div>'}</div>
     ${D.method ? `<p class="rk-method">${esc(D.method)}</p>` : ""}
-    ${D.sources?.length ? `<p class="rk-src">Sources : ${D.sources.map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>`).join(" · ")}</p>` : ""}`
-    : `<div class="empty">Le classement de ce domaine n'est pas encore prêt.</div>`}`;
+    ${D.sources?.length ? `<p class="rk-src">Sources : ${D.sources.map((x) => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a>`).join(" · ")}</p>` : ""}`
+    : `<div class="empty">Le classement de ce domaine n'est pas encore prêt : il sera fait dans les prochaines nuits, ou tout de suite avec « Actualiser ».</div>`}</div>`;
+  // Logo introuvable : on affiche l'initiale (gestionnaire posé ici, la CSP interdit le code dans la page).
+  feed.querySelectorAll(".rk-logo img").forEach((im) => { const bad = () => { im.parentElement.classList.add("nologo"); im.remove(); }; if (im.complete && !im.naturalWidth) bad(); else im.onerror = bad; });
   const on = feed.querySelector(".rk-doms [aria-pressed=true]"), row = on?.parentElement;
   if (on && row.scrollWidth > row.clientWidth) row.scrollLeft = on.offsetLeft - (row.clientWidth - on.offsetWidth) / 2; // domaine choisi visible sur mobile
   feed.querySelectorAll(".rk-doms [data-d]").forEach((b) => (b.onclick = () => { rankDom = b.dataset.d; ls.set("rankDom", rankDom); render(false); }));
-  feed.querySelectorAll(".rk-row").forEach((li) => (li.querySelector(".rk-top").onclick = () => {
-    const key = rankDom + li.dataset.k, open = !rankOpen.has(key);
-    open ? rankOpen.add(key) : rankOpen.delete(key);
-    li.classList.toggle("open", open); li.querySelector(".rk-top").setAttribute("aria-expanded", open);
+  const setSort = (k, dir) => { rankSort = { k, dir }; ls.set("rankSort", rankSort); render(false); };
+  feed.querySelectorAll(".rk-table th[data-k]").forEach((h) => (h.querySelector("button").onclick = () => {
+    const k = h.dataset.k; setSort(k, rankSort.k === k ? -rankSort.dir : 1);
   }));
+  if ($("rkSort")) {
+    $("rkSort").onchange = (e) => setSort(e.target.value, 1);
+    $("rkFree").onclick = () => { rankFree = !rankFree; render(false); };
+    $("rkBudget").onchange = (e) => { rankBudget = Number(e.target.value); render(false); };
+  }
+  feed.querySelectorAll(".rk-row").forEach((tr) => {
+    const toggle = () => {
+      const key = tr.dataset.key, open = !rankOpen.has(key);
+      open ? rankOpen.add(key) : rankOpen.delete(key);
+      tr.classList.toggle("open", open); tr.setAttribute("aria-expanded", open); tr.nextElementSibling.hidden = !open;
+    };
+    tr.onclick = (e) => { if (!e.target.closest("a")) toggle(); };
+    tr.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } };
+  });
   $("rkRefresh").onclick = async () => {
     if (!connected()) { $("openSettings").click(); settings.openGh(); toast("Connecte d'abord GitHub pour demander à Claude"); return; }
     try {
       await gh("/actions/workflows/rankings.yml/dispatches", { method: "POST", body: JSON.stringify({ ref: "main", inputs: { domain: rankDom } }) });
       ls.set("rankPending", { d: rankDom, t: Date.now() }); render(false); rankPoll();
-      toast("Demande envoyée à Claude, réponse dans 10 à 20 minutes");
+      toast("Demande envoyée à Claude, réponse dans 5 à 20 minutes");
     } catch (e) { toast(e.status === 404 ? "Échec : le jeton GitHub doit avoir le droit « Actions »" : `Échec : ${e.message}`); }
   };
 }
