@@ -180,6 +180,29 @@
     }
    ],
    "at": "2026-12-18T21:14:28.558Z"
+  },
+  "2026-12-19": {
+   "items": [
+    {
+     "id": "2026-12-19-mxtlo4jc-0",
+     "domain": "iphone",
+     "title": "Safari iOS 27 : « Me prévenir » te alerte quand une page change",
+     "why": "Pratique pour surveiller une baisse de prix, un retour en stock ou une page administrative sans la rouvrir sans cesse. Safari te prévient tout seul.",
+     "steps": [
+      "Ouvre la page à suivre dans Safari.",
+      "Touche le menu à gauche de la barre d'adresse.",
+      "Choisis « Me prévenir ».",
+      "Décris le changement attendu (ex. baisse de prix) et choisis la fréquence.",
+      "Touche l'icône de validation."
+     ],
+     "importance": 1,
+     "source": {
+      "name": "Blog du Modérateur",
+      "url": "https://www.blogdumoderateur.com/astuces-ios-27/"
+     }
+    }
+   ],
+   "at": "2026-12-18T23:08:39.228Z"
   }
  }
 }
