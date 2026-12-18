@@ -1,0 +1,54 @@
+name: Classements des IA
+
+# Chaque nuit : le classement le plus ancien est refait s'il a plus de 14 jours (config/rankings.json).
+# Depuis l'appli (« Actualiser ») : un domaine précis. À la main : « all » pour tout refaire.
+on:
+  schedule:
+    - cron: "17 2 * * *"
+  workflow_dispatch:
+    inputs:
+      domain:
+        description: "Domaine à refaire (identifiant), « all » ou « auto »"
+        type: string
+        default: auto
+
+permissions:
+  contents: write
+
+concurrency:
+  group: veille-ia-rankings
+  cancel-in-progress: false
+
+jobs:
+  rank:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0 (version figée : une mise à jour piégée ne peut pas s'insérer)
+
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Installer les dépendances et Claude Code
+        run: |
+          npm ci
+          npm install -g @anthropic-ai/claude-code@2.1.351  # version figée (voir README, Sécurité)
+
+      - name: Rechercher et classer (avec l'abonnement Claude)
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          DOMAIN: ${{ inputs.domain || 'auto' }}
+          MODEL_RANK: ${{ vars.MODEL_RANK }}
+          CLAUDE_MODEL: ${{ vars.CLAUDE_MODEL }}
+        run: node scripts/rank.mjs
+
+      - name: Publier
+        run: |
+          git config user.name "veille-ia-bot"
+          git config user.email "veille-ia-bot@users.noreply.github.com"
+          git add docs/data/rankings.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Classements des IA"
+          for i in 1 2 3 4; do git pull --rebase -q && git push -q && break; sleep 5; done

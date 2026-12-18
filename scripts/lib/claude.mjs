@@ -95,3 +95,15 @@ export async function detailsJSON({ system, user, schema }) {
   const res = await runClaude(args, user, 8 * 60 * 1000);
   return cleanOutput(res.structured_output ?? JSON.parse(res.result));
 }
+
+/** Classements des IA : recherche web approfondie (comparatifs, classements à l'aveugle, forums), plus longue. */
+export async function researchJSON({ system, user, schema }) {
+  const model = process.env.MODEL_RANK || process.env.CLAUDE_MODEL || "sonnet";
+  const args = [
+    ...BASE, "--model", model, "--effort", "high",
+    "--tools", "WebSearch,WebFetch", "--allowedTools", "WebSearch", "WebFetch",
+    "--system-prompt", system + SECURITY_RULES, "--json-schema", JSON.stringify(schema),
+  ];
+  const res = await runClaude(args, user, 25 * 60 * 1000);
+  return cleanOutput(res.structured_output ?? JSON.parse(res.result));
+}
