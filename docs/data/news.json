@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-18T16:15:16.241Z",
+ "generatedAt": "2026-12-18T21:13:16.480Z",
  "themes": [
   {
    "id": "assistants",
@@ -483,25 +483,25 @@
    "name": "01net",
    "ok": true,
    "items": 30,
-   "kept": 3
+   "kept": 4
   },
   {
    "name": "9to5Google",
    "ok": true,
    "items": 100,
-   "kept": 13
+   "kept": 12
   },
   {
    "name": "9to5Mac",
    "ok": true,
    "items": 100,
-   "kept": 23
+   "kept": 20
   },
   {
    "name": "Android Authority",
    "ok": true,
    "items": 80,
-   "kept": 8
+   "kept": 9
   },
   {
    "name": "Anthropic (page)",
@@ -514,7 +514,7 @@
    "name": "Ars Technica",
    "ok": true,
    "items": 20,
-   "kept": 2
+   "kept": 3
   },
   {
    "name": "BDM (Blog du Modérateur)",
@@ -525,8 +525,8 @@
   {
    "name": "Claude (articles)",
    "ok": true,
-   "items": 49,
-   "kept": 10
+   "items": 47,
+   "kept": 8
   },
   {
    "name": "ElevenLabs (page)",
@@ -545,25 +545,25 @@
    "name": "Frandroid",
    "ok": true,
    "items": 15,
-   "kept": 0
+   "kept": 1
   },
   {
    "name": "Google – Blog IA",
    "ok": true,
    "items": 20,
-   "kept": 6
+   "kept": 5
   },
   {
    "name": "Google – Gemini",
    "ok": true,
    "items": 20,
-   "kept": 7
+   "kept": 5
   },
   {
    "name": "Google DeepMind",
    "ok": true,
    "items": 100,
-   "kept": 4
+   "kept": 2
   },
   {
    "name": "Google Workspace (blog)",
@@ -575,7 +575,7 @@
    "name": "Google Workspace Updates",
    "ok": true,
    "items": 25,
-   "kept": 4
+   "kept": 5
   },
   {
    "name": "Hugging Face – Blog",
@@ -593,13 +593,13 @@
    "name": "Les Numériques",
    "ok": true,
    "items": 40,
-   "kept": 2
+   "kept": 3
   },
   {
    "name": "MacRumors",
    "ok": true,
    "items": 20,
-   "kept": 4
+   "kept": 5
   },
   {
    "name": "Meta AI (page)",
@@ -630,8 +630,8 @@
   {
    "name": "OpenAI",
    "ok": true,
-   "items": 1475,
-   "kept": 7
+   "items": 1478,
+   "kept": 8
   },
   {
    "name": "Perplexity (page)",
@@ -642,7 +642,7 @@
    "name": "Presse-citron",
    "ok": true,
    "items": 30,
-   "kept": 4
+   "kept": 3
   },
   {
    "name": "Siècle Digital",
@@ -666,7 +666,7 @@
    "name": "TestingCatalog",
    "ok": true,
    "items": 100,
-   "kept": 15
+   "kept": 18
   },
   {
    "name": "The Decoder",
@@ -690,23 +690,23 @@
  "lastSearchAt": "2026-12-18T10:35:11.697Z",
  "usageThisWeek": {
   "week": "2026-S51",
-  "runs": 18,
-  "calls": 131,
-  "input": 4815011,
-  "output": 430288,
+  "runs": 19,
+  "calls": 139,
+  "input": 4868108,
+  "output": 445471,
   "searches": 146,
-  "costEquivUsd": 3.69,
+  "costEquivUsd": 3.811,
   "capUsd": 12
  },
  "usage": {
   "weeks": {
    "2026-S51": {
-    "runs": 18,
-    "calls": 131,
-    "input": 4815011,
-    "output": 430288,
+    "runs": 19,
+    "calls": 139,
+    "input": 4868108,
+    "output": 445471,
     "searches": 146,
-    "costEquivUsd": 3.69
+    "costEquivUsd": 3.811
    }
   },
   "days": {
@@ -727,12 +727,12 @@
     "costEquivUsd": 1.629
    },
    "2026-12-18": {
-    "runs": 6,
-    "calls": 36,
-    "input": 2298087,
-    "output": 143676,
+    "runs": 7,
+    "calls": 44,
+    "input": 2351184,
+    "output": 158859,
     "searches": 77,
-    "costEquivUsd": 1.62
+    "costEquivUsd": 1.741
    }
   },
   "capUsd": 12
@@ -759,6 +759,105 @@
  },
  "stories": [
   {
+   "id": "9d3b7f29b69e",
+   "title": "Google Vids ajoute 186 voix off à accents régionaux, dont le français de Montréal",
+   "theme": "video",
+   "ais": [
+    "workspacegemini"
+   ],
+   "status": "disponible",
+   "importance": 1,
+   "summary": {
+    "quoi": "Google Vids, l'outil de création de vidéos de Google, passe à 216 voix pour les commentaires audio (voix off), dans 84 langues et 47 régions. Tu peux filtrer les voix par langue, région ou ton, puis écouter un extrait avant de l'ajouter à ta vidéo. Les voix utilisent la synthèse vocale de Gemini, c'est-à-dire une voix de synthèse qui lit ton texte.",
+    "change": "Il y avait 30 voix prédéfinies, il y en a maintenant 216. Tu peux choisir une voix qui sonne comme ton public, par exemple pour une formation destinée à une équipe internationale ou une vidéo promotionnelle pour un marché précis. Au bureau, ça peut servir à préparer des vidéos d'accueil ou des tutoriels sans enregistrer sa propre voix.",
+    "dispo": "Offres Business (Starter, Standard, Plus), Enterprise (Starter, Standard, Plus), Education Plus, Consumer avec Google AI Pro et Ultra, Individual, Nonprofits et certains modules complémentaires. Plateformes et pays : Non précisé. Disponible maintenant pour les domaines en Rapid Release et Scheduled Release.",
+    "essayer": "Non précisé",
+    "intro": {
+     "ai": "Google Vids",
+     "text": "Google Vids est l'outil de création de vidéos de Google, intégré à Google Workspace (la suite bureautique de Google pour les entreprises). Il sert à réaliser des vidéos simples, comme des formations ou des présentations, avec une voix off."
+    }
+   },
+   "date": "2026-12-18T18:54:16.004Z",
+   "addedAt": "2026-12-18T21:12:22.473Z",
+   "image": "",
+   "video": null,
+   "sources": [
+    {
+     "name": "Google Workspace Updates",
+     "url": "http://workspaceupdates.googleblog.com/2026/12/choose-from-200-regional-voices-for-voiceovers-in-Google-Vids.html",
+     "type": "officiel",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2026-12-18T21:12:22.473Z",
+   "checked": true
+  },
+  {
+   "id": "6209957ecff7",
+   "title": "Claude peut écrire ou dicter dans n'importe quelle appli, et traduire tes conversations",
+   "theme": "assistants",
+   "ais": [
+    "claude"
+   ],
+   "status": "en_test",
+   "importance": 2,
+   "summary": {
+    "quoi": "Quick Write, en bêta dans l'application Claude de bureau, permet de dicter ou de demander à Claude d'écrire directement à l'endroit où se trouve ton curseur, dans un e-mail ou un message par exemple. Tu maintiens un raccourci clavier, tu parles, et le texte apparaît sans passer par une autre fenêtre. La traduction en direct, aussi en bêta, permet à deux personnes qui parlent des langues différentes de discuter avec un seul téléphone, Claude traduisant à voix haute pour les deux.",
+    "change": "Tu n'as plus besoin de copier-coller tes textes entre Claude et ta messagerie. Claude sait aussi corriger tes hésitations orales : si tu dis « à 3h, non, plutôt 4h », il écrit directement « à 4h ». La dictée passe de 23 à 60 langues et le mode vocal de 15 à 50. Au bureau, cela peut servir à rédiger un e-mail à un client sans taper, ou à demander à Claude de mettre à jour un tableau pendant que tu continues à parler. Quick Write n'écoute que pendant que tu maintiens le raccourci et ne prend pas de captures d'écran, mais il ne fonctionne ni dans les terminaux ni dans les champs de mot de passe. Anthropic conseille de prévenir l'interlocuteur quand la traduction est active et de relire les points importants, car elle peut se tromper.",
+    "dispo": "Quick Write : offres Free, Pro, Max et Ultra (pas encore Team ni Enterprise), sur Mac, Windows et Linux (Linux seulement avec X11). Les ordinateurs gérés par le service informatique peuvent demander une autorisation d'administrateur. Traduction en direct : Pro, Max et Ultra, sur iPhone et Android. Dictée et mode vocal : tous les forfaits. Tâches en arrière-plan en mode vocal : Pro, Max, Ultra et Team. Pays : Non précisé.",
+    "essayer": "Active Quick Write dans les réglages de l'application Claude de bureau, puis clique dans une autre appli, maintiens la Commande droite (Mac) ou la Ctrl droite (Windows/Linux) et parle.",
+    "intro": null
+   },
+   "date": "2026-12-18T17:46:18.000Z",
+   "addedAt": "2026-12-18T21:13:05.948Z",
+   "image": "https://storage.ghost.io/c/2a/1b/2a1b1782-8506-4d7d-bf53-ad3fb52e2a0f/content/images/2026/12/banner-46.webp",
+   "video": {
+    "type": "x",
+    "url": "https://x.com/testingcatalog/status/2133713972595421609"
+   },
+   "sources": [
+    {
+     "name": "TestingCatalog",
+     "url": "https://www.testingcatalog.com/anthropic-launches-claude-quick-write-and-live-translation/",
+     "type": "media",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2026-12-18T21:13:05.948Z",
+   "checked": true
+  },
+  {
+   "id": "648c1d9e5060",
+   "title": "Grok arrive dans CarPlay, une semaine après son lancement sur Apple Watch",
+   "theme": "assistants",
+   "ais": [
+    "grok"
+   ],
+   "status": "en_deploiement",
+   "importance": 1,
+   "summary": {
+    "quoi": "Le bot Grok, l'assistant d'xAI, devient accessible depuis CarPlay, le système d'Apple qui affiche certaines applis sur l'écran des voitures compatibles. Selon le titre de l'article, il arrive une semaine après sa sortie sur Apple Watch. Le texte de la source ne détaille pas les fonctions disponibles.",
+    "change": "Si tu te sers de Grok, tu pourrais lui poser des questions depuis la voiture sans toucher ton téléphone, ce qui est plus sûr au volant. Pour le travail de bureau, l'intérêt est limité : c'est surtout un usage en déplacement. Le détail des fonctions, des limites et de la qualité des réponses en voiture n'est pas précisé dans la source.",
+    "dispo": "Non précisé. La source mentionne seulement CarPlay (Apple, voitures compatibles) et l'Apple Watch ; l'offre concernée (gratuite ou payante) et les pays ne sont pas précisés.",
+    "essayer": "Non précisé.",
+    "intro": null
+   },
+   "date": "2026-12-18T17:27:12.000Z",
+   "addedAt": "2026-12-18T21:13:14.055Z",
+   "image": "https://9to5mac.com/wp-content/uploads/sites/6/2026/08/grokbot.webp?w=1600",
+   "video": null,
+   "sources": [
+    {
+     "name": "9to5Mac",
+     "url": "https://9to5mac.com/2026/12/18/grok-bot-apple-carplay/",
+     "type": "media",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2026-12-18T21:13:14.055Z",
+   "checked": true
+  },
+  {
    "id": "3aea1c76104f",
    "title": "Google annonce Gemini Helium, qui remplacera le modèle Hydrogen sorti il y a un mois",
    "theme": "assistants",
@@ -780,14 +879,59 @@
    "video": null,
    "sources": [
     {
+     "name": "Google – Gemini",
+     "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+     "type": "officiel",
+     "origin": "rss"
+    },
+    {
+     "name": "Google Workspace Updates",
+     "url": "http://workspaceupdates.googleblog.com/2026/12/introducing-gemini-helium-in-google-workspace.html",
+     "type": "officiel",
+     "origin": "rss"
+    },
+    {
      "name": "9to5Google",
      "url": "https://9to5google.com/2026/12/18/gemini-helium/",
      "type": "media",
      "origin": "rss"
+    },
+    {
+     "name": "Android Authority",
+     "url": "https://www.androidauthority.com/google-introduces-gemini-helium-3748410/",
+     "type": "media",
+     "origin": "rss"
+    },
+    {
+     "name": "The Decoder",
+     "url": "https://the-decoder.com/google-launches-gemini-helium-a-fast-new-ai-model-for-everyday-work-and-ai-agents/",
+     "type": "media",
+     "origin": "rss"
+    },
+    {
+     "name": "Frandroid",
+     "url": "https://www.frandroid.com/culture-tech/intelligence-artificielle/google-gemini/3371979_google-remplace-deja-gemini-4-hydrogen-apres-seulement-36-jours-voici-gemini-helium-plus-rapide-et-moins-cher",
+     "type": "media",
+     "origin": "rss"
+    },
+    {
+     "name": "TestingCatalog",
+     "url": "https://www.testingcatalog.com/google-launches-gemini-4-helium-on-gemini-apps-and-apis/",
+     "type": "media",
+     "origin": "rss"
+    },
+    {
+     "name": "Ars Technica",
+     "url": "https://arstechnica.com/ai/2026/12/google-drops-ai-version-numbers-announces-gemini-helium-as-new-lightweight-option/",
+     "type": "media",
+     "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-18T16:15:13.793Z",
-   "checked": true
+   "updatedAt": "2026-12-18T21:13:16.473Z",
+   "checked": true,
+   "aliases": [
+    "a06bb67e4996"
+   ]
   },
   {
    "id": "6b4f288273e6",
@@ -856,10 +1000,43 @@
      "url": "https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/",
      "type": "media",
      "origin": "rss"
+    },
+    {
+     "name": "The Decoder",
+     "url": "https://the-decoder.com/gpt-live-1-2-lets-chatgpt-see-hear-and-speak-at-the-same-time/",
+     "type": "media",
+     "origin": "rss"
+    },
+    {
+     "name": "TestingCatalog",
+     "url": "https://www.testingcatalog.com/openai-launches-gpt-live-1-2-with-full-duplex-video/",
+     "type": "media",
+     "origin": "rss"
+    },
+    {
+     "name": "9to5Mac",
+     "url": "https://9to5mac.com/2026/12/18/chatgpt-voice-iphone-gpt-live-video-screen-sharing/",
+     "type": "media",
+     "origin": "rss"
+    },
+    {
+     "name": "Engadget – IA",
+     "url": "https://www.engadget.com/2350512/chatgpts-voice-mode-can-see-now-too/",
+     "type": "media",
+     "origin": "rss"
+    },
+    {
+     "name": "Android Authority",
+     "url": "https://www.androidauthority.com/chatgpt-gpt-live-1-2-full-duplex-video-3748446/",
+     "type": "media",
+     "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-18T16:15:05.783Z",
-   "checked": true
+   "updatedAt": "2026-12-18T21:13:16.473Z",
+   "checked": true,
+   "aliases": [
+    "4ad66e5afa6f"
+   ]
   },
   {
    "id": "6a21d9bd83b2",
@@ -920,13 +1097,51 @@
      "url": "https://www.macrumors.com/2026/12/18/chatgpt-dots-new-iphone-mac-apple-watch-features/",
      "type": "media",
      "origin": "rss"
+    },
+    {
+     "name": "01net",
+     "url": "https://www.01net.com/actualites/deux-semaines-arrivee-france-chatgpt-met-deja-agent-dots-apple-watch.html",
+     "type": "media",
+     "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-18T16:14:55.306Z",
+   "updatedAt": "2026-12-18T21:12:11.096Z",
    "checked": true,
    "aliases": [
     "4ea3f52fae56"
    ]
+  },
+  {
+   "id": "73dd2a7b8870",
+   "title": "ChatGPT for Marketing : un plugin qui relie ChatGPT à tes outils de marketing",
+   "theme": "pro",
+   "ais": [
+    "chatgpt",
+    "chatgptbiz"
+   ],
+   "status": "disponible",
+   "importance": 2,
+   "summary": {
+    "quoi": "Le plugin Marketing connecte ChatGPT aux outils qu'une équipe utilise déjà, comme Slack, Notion, Canva ou HubSpot. Il s'appuie sur la charte de marque, les études clients et les anciennes campagnes pour aider à préparer, créer et mesurer une campagne. Exemple donné par OpenAI : comparer des notes d'entretiens clients avec des avis publics pour voir où ils ne se rejoignent pas.",
+    "change": "Aujourd'hui, il faut retrouver soi-même la charte graphique, les modèles et les retours clients à chaque projet. Avec ce plugin, ChatGPT va les chercher dans tes outils et garde ce qui a été validé pour les projets suivants. Au bureau, ça peut aider à préparer plus vite une annonce, un courriel client ou une présentation, avec le même ton d'une fois sur l'autre. Ce n'est pas un outil pensé pour la comptabilité : son intérêt se limite aux tâches de communication.",
+    "dispo": "Selon OpenAI, l'accès dépend de l'offre, de la région et des réglages de l'espace de travail, et l'administrateur peut contrôler ces options. Plateformes et prix : Non précisé. Pays : Non précisé.",
+    "essayer": "Installer le plugin Marketing dans ChatGPT, connecter tes outils, puis créer un espace Marketing où tu indiques où se trouvent ta charte et tes modèles.",
+    "intro": null
+   },
+   "date": "2026-12-18T00:00:00.000Z",
+   "addedAt": "2026-12-18T21:12:46.551Z",
+   "image": "https://images.ctfassets.net/kftzwdyauwt9/3WH0xhxTLHe9R5qTr13FMG/66c303f19f922b7b237923a75b5a2fe0/market-beyond-your-means-social.png?w=1600&h=900&fit=fill",
+   "video": null,
+   "sources": [
+    {
+     "name": "OpenAI",
+     "url": "https://openai.com/index/market-beyond-your-means",
+     "type": "officiel",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2026-12-18T21:12:46.551Z",
+   "checked": true
   },
   {
    "id": "dfe384851a7e",
