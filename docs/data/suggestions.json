@@ -160,8 +160,26 @@
    "at": "2026-12-17T21:16:22.672Z"
   },
   "2026-12-18": {
-   "items": [],
-   "at": "2026-12-17T23:32:50.404Z"
+   "items": [
+    {
+     "id": "2026-12-18-mxsqpk67-0",
+     "domain": "pc",
+     "title": "Windows 11 : fini la fenêtre agaçante des Touches rémanentes (Shift ×5)",
+     "why": "Si tu appuies plusieurs fois sur Maj par erreur (en jouant ou en tapant vite), la fenêtre des Touches rémanentes interrompt ce que tu fais. La mise à jour de décembre te permet de la masquer pour de bon.",
+     "steps": [
+      "Installe la mise à jour de décembre : Paramètres > Windows Update > Rechercher des mises à jour (KB5135566).",
+      "Appuie 5 fois sur Maj pour faire apparaître la fenêtre des Touches rémanentes.",
+      "Choisis l'option qui demande de ne plus afficher ce message.",
+      "Si l'option n'apparaît pas encore, patiente : la nouveauté arrive progressivement."
+     ],
+     "importance": 1,
+     "source": {
+      "name": "Le Crabe Info",
+      "url": "https://lecrabeinfo.net/mises-a-jour-windows/windows-11-kb5135566-decembre-2026/"
+     }
+    }
+   ],
+   "at": "2026-12-18T08:41:59.345Z"
   }
  }
 }
