@@ -24,7 +24,7 @@ if (want === "all") todo = cfg.domains;
 else if (want === "auto") {
   const age = (d) => Date.now() - Date.parse(data.domains[d.id]?.updatedAt ?? 0);
   todo = cfg.domains.filter((d) => age(d) > REFRESH).sort((a, b) => age(b) - age(a)).slice(0, 1);
-} else todo = cfg.domains.filter((d) => d.id === want);
+} else todo = cfg.domains.filter((d) => want.split(",").includes(d.id)); // un ou plusieurs domaines
 if (!todo.length) { console.log("Rien à actualiser."); process.exit(0); }
 
 const today = new Date().toLocaleDateString("fr-FR", { timeZone: "Europe/Paris", day: "numeric", month: "long", year: "numeric" });
@@ -36,7 +36,7 @@ Méthode (recherche approfondie, obligatoire) :
 2. Croise plusieurs types de preuves, du plus fiable au moins fiable :
    - classements par votes à l'aveugle et tests indépendants (LMArena, Artificial Analysis — arènes texte, image, vidéo, voix —, TTS Arena, benchmarks reconnus), en notant la date ;
    - comparatifs de médias reconnus qui ont réellement testé (The Verge, Tom's Guide, Les Numériques, Numerama, Frandroid, BDM, 01net, Wired, PCMag, Zapier blog…) ;
-   - avis d'utilisateurs : Reddit (r/singularity, r/ChatGPT, r/ClaudeAI, r/aivideo, r/StableDiffusion, r/midjourney, r/SunoAI, r/Accounting, r/comptabilite…), forums spécialisés, discussions sur X ;
+   - avis d'utilisateurs (si une page ne s'ouvre pas, comme Reddit ou X, utilise les extraits des résultats de recherche, ex. requête avec « site:reddit.com ») : Reddit (r/singularity, r/ChatGPT, r/ClaudeAI, r/aivideo, r/StableDiffusion, r/midjourney, r/SunoAI, r/Accounting, r/comptabilite…), forums spécialisés, discussions sur X ;
    - pages officielles de prix.
 3. Écarte les « top 10 » sponsorisés, les sites d'affiliation et les avis invérifiables. En cas de désaccord, privilégie les tests à l'aveugle et le consensus récent.
 4. Vérifie le prix sur la page officielle de tarifs : abonnement PAYANT le moins cher qui donne accès à l'outil (prix mensuel en France, en euros TTC si affiché, sinon en dollars), et s'il existe une version gratuite utile.
@@ -45,7 +45,7 @@ Résultat :
 - 6 à 12 outils, classés du meilleur au moins bon. La note (score sur 100) doit suivre l'ordre du classement.
 - Pour chaque critère donné, une note sur 10 (dans l'ordre des critères).
 - verdict : une phrase claire. bestFor : pour qui / pour quoi c'est le meilleur choix. strengths : 2 à 3 forces. weaknesses : 1 à 2 faiblesses.
-- price : { plan (nom de l'offre), text (ex. "8 €/mois", "20 $/mois", "Sur devis"), monthlyEur (nombre, converti en euros si besoin ; null si sur devis) }. free : true si une version gratuite utile existe.
+- price : { plan (nom COURT de l'offre, 25 caractères max, ex. "Google AI Plus", "Standard" ; aucun commentaire), text (ex. "8 €/mois", "20 $/mois", "Sur devis", "À l'usage"), monthlyEur (nombre, converti en euros si besoin ; null si sur devis ou à l'usage), note (remarque utile sur le prix en une courte phrase, ex. "accès limité", "prix non confirmé", "via un partenaire" ; "" si rien) }. free : true si une version gratuite utile existe.
 - url : page officielle de l'outil.
 - method : 1 à 2 phrases sur ce qui fonde le classement (quels tests, quelles sources).
 - sources : 4 à 10 sources réellement consultées (nom + URL).
@@ -65,7 +65,7 @@ const schema = {
           subscores: { type: "array", items: { type: "integer" } },
           verdict: { type: "string" }, bestFor: { type: "string" },
           strengths: { type: "array", items: { type: "string" } }, weaknesses: { type: "array", items: { type: "string" } },
-          price: { type: "object", properties: { plan: { type: "string" }, text: { type: "string" }, monthlyEur: { type: ["number", "null"] } }, required: ["plan", "text", "monthlyEur"] },
+          price: { type: "object", properties: { plan: { type: "string" }, text: { type: "string" }, monthlyEur: { type: ["number", "null"] }, note: { type: "string" } }, required: ["plan", "text", "monthlyEur", "note"] },
           free: { type: "boolean" }, url: { type: "string" },
         },
         required: ["name", "maker", "score", "subscores", "verdict", "bestFor", "strengths", "weaknesses", "price", "free", "url"],
@@ -76,7 +76,8 @@ const schema = {
   required: ["method", "items", "sources"],
 };
 
-const clip = (s, n) => String(s ?? "").replace(/\s+/g, " ").trim().slice(0, n);
+// Coupe proprement (à la fin d'un mot, avec « … ») un texte trop long.
+const clip = (s, n) => { const t = String(s ?? "").replace(/\s+/g, " ").trim(); if (t.length <= n) return t; const c = t.slice(0, n - 1); return c.slice(0, Math.max(c.lastIndexOf(" "), n * 0.6)).replace(/[\s,;:(–-]+$/, "") + "…"; };
 const clamp = (n, a, b) => Math.max(a, Math.min(b, Math.round(Number(n) || 0)));
 
 for (const d of todo) {
@@ -92,7 +93,7 @@ for (const d of todo) {
     ].filter(Boolean).join("\n");
     const r = await ai.researchJSON({ system: SYSTEM, user, schema });
     const items = (r.items ?? [])
-      .filter((i) => i.name && !redFlag(i.name, i.verdict, i.bestFor, i.strengths, i.weaknesses, i.price?.text))
+      .filter((i) => i.name && !redFlag(i.name, i.verdict, i.bestFor, i.strengths, i.weaknesses, i.price?.text, i.price?.note))
       .sort((a, b) => b.score - a.score)
       .slice(0, 12)
       .map((i) => {
@@ -103,7 +104,7 @@ for (const d of todo) {
           verdict: clip(i.verdict, 260), bestFor: clip(i.bestFor, 200),
           strengths: (i.strengths ?? []).map((x) => clip(x, 160)).filter(Boolean).slice(0, 3),
           weaknesses: (i.weaknesses ?? []).map((x) => clip(x, 160)).filter(Boolean).slice(0, 2),
-          price: { plan: clip(i.price?.plan, 40), text: clip(i.price?.text, 40), monthlyEur: Number.isFinite(i.price?.monthlyEur) ? Math.round(i.price.monthlyEur * 100) / 100 : null },
+          price: { plan: clip(i.price?.plan, 30), text: clip(i.price?.text, 30), note: clip(i.price?.note, 140), monthlyEur: Number.isFinite(i.price?.monthlyEur) ? Math.round(i.price.monthlyEur * 100) / 100 : null },
           free: !!i.free,
           url: safeLink(i.url) || "",
           prevRank: was >= 0 ? was + 1 : null,
@@ -123,5 +124,6 @@ for (const d of todo) {
     console.log(`⚠️  ${d.label} : ${e.message} — l'ancien classement est gardé`);
   }
   data.generatedAt = new Date().toISOString();
+  data.list = cfg.domains.map(({ id, label }) => ({ id, label })); // ordre et noms des onglets dans l'appli
   fs.writeFileSync(OUT, JSON.stringify(data, null, 1) + "\n"); // écrit après chaque domaine : rien n'est perdu si la suite échoue
 }

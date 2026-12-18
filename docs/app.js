@@ -224,7 +224,8 @@ function renderNav() {
   const favItem = { id: "fav", label: "Favoris", n: NEWS.filter((s) => FAV.has(s.id)).length + sgAll().filter((i) => FAV.has(i.id)).length, icon: STAR_ON.replace("<svg", '<svg class="star-ic"') };
   const srcItem = { id: "sources", label: "Sources", n: srcTotal(), icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg>' };
   const sugItem = { id: "suggest", label: "Suggestions", n: sugToday().filter((i) => !READ.has(i.id) && !FAV.has(i.id)).length || "", icon: BULB };
-  const special = (id) => ["read", "sources", "fav", "suggest"].includes(id);
+  const rankItem = { id: "rank", label: "Classements", n: "", icon: TROPHY };
+  const special = (id) => ["read", "sources", "fav", "suggest", "rank"].includes(id);
   const isOn = (it) => (special(it.id) ? state.view === it.id : state.view === "feed" && state.theme === it.id);
   const go = (it) => { if (special(it.id)) state.view = it.id; else { state.view = "feed"; state.theme = it.id; } setMenu(false); renderNav(); render(true); scrollTo({ top: 0 }); };
   const btn = (it, cls) => {
@@ -236,10 +237,10 @@ function renderNav() {
     return b;
   };
   const side = $("themes"); side.innerHTML = "";
-  items.forEach((it) => { side.appendChild(btn(it, "nav")); if (it.id === "all") { side.appendChild(btn(sugItem, "nav")); const s = document.createElement("div"); s.className = "nav-sep"; side.appendChild(s); } });
+  items.forEach((it) => { side.appendChild(btn(it, "nav")); if (it.id === "all") { side.appendChild(btn(sugItem, "nav")); side.appendChild(btn(rankItem, "nav")); const s = document.createElement("div"); s.className = "nav-sep"; side.appendChild(s); } });
   $("readNav").replaceChildren(btn(favItem, "nav"), btn(readItem, "nav"));
   $("srcNav").replaceChildren(btn(srcItem, "nav"));
-  $("chips").replaceChildren(...items.map((it) => btn(it, "chip")), btn(sugItem, "chip"), btn(favItem, "chip"), btn(readItem, "chip"), btn(srcItem, "chip"));
+  $("chips").replaceChildren(...items.map((it) => btn(it, "chip")), btn(sugItem, "chip"), btn(rankItem, "chip"), btn(favItem, "chip"), btn(readItem, "chip"), btn(srcItem, "chip"));
   renderRail();
 }
 
@@ -345,7 +346,7 @@ function renderFilter() {
   const total = state.ais.size + state.statuses.size + state.themes.size;
   $("fCount").textContent = total || "";
   $("fBtn").classList.toggle("on", total > 0);
-  $("filt").style.display = state.view === "sources" || state.view === "suggest" ? "none" : "";
+  $("filt").style.display = ["sources", "suggest", "rank"].includes(state.view) ? "none" : "";
 }
 $("fBtn").onclick = (e) => { e.stopPropagation(); $("filt").classList.toggle("open"); };
 $("fClear").onclick = (e) => { e.stopPropagation(); state.ais.clear(); state.statuses.clear(); state.themes.clear(); render(true); };
@@ -371,11 +372,12 @@ function grid(feed, items, animate) {
 function render(animate) {
   if (!DATA) return;
   const feed = $("feed"); feed.innerHTML = ""; shown = [];
-  $("seg").style.display = state.view === "sources" || state.view === "suggest" ? "none" : "";
+  $("seg").style.display = ["sources", "suggest", "rank"].includes(state.view) ? "none" : "";
   $("seg").querySelectorAll("button").forEach((b) => b.classList.toggle("on", b.dataset.g === state.group));
   renderFilter();
   if (state.view === "sources") { $("weekinfo").innerHTML = ""; return renderSources(feed); }
   if (state.view === "suggest") { $("weekinfo").innerHTML = ""; return renderSuggest(feed, animate); }
+  if (state.view === "rank") { $("weekinfo").innerHTML = ""; return renderRank(feed); }
   const q = state.q.trim().toLowerCase();
   const reading = state.view === "read", favs = state.view === "fav";
   // Fil : toutes les news pas encore lues, même anciennes. « Lues » : semaine en cours (les plus anciennes sur demande). Favoris : sans limite.
@@ -571,6 +573,94 @@ function renderSuggest(feed, animate) {
       await gh("/actions/workflows/suggest.yml/dispatches", { method: "POST", body: JSON.stringify({ ref: "main", inputs: { more: true } }) });
       ls.set("sugPending", Date.now()); render(false); sugPoll();
       toast("Demande envoyée à Claude, réponse dans 1 à 3 minutes");
+    } catch (e) { toast(e.status === 404 ? "Échec : le jeton GitHub doit avoir le droit « Actions »" : `Échec : ${e.message}`); }
+  };
+}
+
+// ---------- Onglet Classements (docs/data/rankings.json, préparé par scripts/rank.mjs) ----------
+const TROPHY = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>';
+const RK_IC = {
+  recherche: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
+  reunions: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+  bureau: SG_IC.excel, compta: SG_IC.comptabilite,
+  presentations: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8M7 12l3-3 2 2 4-4"/>',
+};
+const rkIcon = (id) => (RK_IC[id] ? SVG(RK_IC[id], 1.8) : thIcon(id));
+let RANK = ls.get("rankCache", null), rankDom = ls.get("rankDom", "assistants"), rankOpen = new Set(), rankTimer = null;
+async function loadRank() {
+  try { RANK = await (await fetch(`data/rankings.json?t=${Date.now()}`, { cache: "no-store" })).json(); ls.set("rankCache", RANK); } catch {}
+  if (DATA && state.view === "rank") render(false);
+}
+// Après « Actualiser » : on regarde toutes les 30 s si le classement a été refait (40 min max).
+function rankPoll() {
+  clearTimeout(rankTimer);
+  const p = ls.get("rankPending", null);
+  if (!p) return;
+  if (Date.now() - p.t > 40 * 60 * 1000) { ls.set("rankPending", null); if (state.view === "rank") render(false); return; }
+  rankTimer = setTimeout(async () => {
+    await loadRank();
+    if (Date.parse(RANK?.domains?.[p.d]?.updatedAt ?? 0) > p.t) {
+      ls.set("rankPending", null); toast("✓ Classement actualisé", { label: "Voir", fn: () => { rankDom = p.d; state.view = "rank"; renderNav(); render(true); } });
+      if (state.view === "rank") render(false);
+    } else rankPoll();
+  }, 30000);
+}
+const rkDate = (iso) => new Date(iso).toLocaleDateString("fr-FR", { day: "numeric", month: "long" });
+function rkMove(i, k) {
+  if (i.prevRank == null) return "";
+  const d = i.prevRank - (k + 1);
+  return d > 0 ? `<span class="rk-mv up" title="Avant : ${i.prevRank}e">↑${d}</span>` : d < 0 ? `<span class="rk-mv down" title="Avant : ${i.prevRank}e">↓${-d}</span>` : "";
+}
+function renderRank(feed) {
+  const list = RANK?.list?.length ? RANK.list : Object.keys(RANK?.domains ?? {}).map((id) => ({ id, label: id[0].toUpperCase() + id.slice(1) }));
+  if (!list.length) list.push({ id: "assistants", label: "Assistants (chat)" });
+  if (!list.some((d) => d.id === rankDom)) rankDom = list[0].id;
+  const D = RANK?.domains?.[rankDom], label = list.find((d) => d.id === rankDom).label;
+  const pending = ls.get("rankPending", null), busy = pending?.d === rankDom;
+  $("title").textContent = "Classements";
+  $("sum").innerHTML = `<span class="dash">—</span>${esc(label)}`;
+  feed.innerHTML = `
+    <div class="rk-doms">${list.map((d) => `<button class="sg-chip" data-d="${esc(d.id)}" aria-pressed="${d.id === rankDom}"><span class="sg-ic xs">${rkIcon(d.id)}</span>${esc(d.label)}</button>`).join("")}</div>
+    <div class="rk-head">
+      <p class="rk-meta">${D ? `${D.items.length} IA classées · mis à jour le ${rkDate(D.updatedAt)}` : "Classement en préparation"}</p>
+      <button class="btn" id="rkRefresh"${pending ? " disabled" : ""}>${busy ? '<span class="ld"></span>Claude compare…' : "Actualiser"}</button>
+    </div>
+    ${busy ? '<div class="sg-wait"><span class="ld"></span>Claude compare les IA (tests, comparatifs, forums), ça prend 10 à 20 minutes.</div>' : ""}
+    ${D ? `<div class="rk-cols"><span>IA</span><span>Note</span><span>Prix (le moins cher)</span></div>
+    <ol class="rk-list">${D.items.map((i, k) => `
+      <li class="rk-row${rankOpen.has(rankDom + k) ? " open" : ""}" data-k="${k}">
+        <button class="rk-top" aria-expanded="${rankOpen.has(rankDom + k)}">
+          <span class="rk-n">${k + 1}</span>
+          <span class="rk-name"><b>${esc(i.name)}</b>${rkMove(i, k)}<small>${esc(i.maker)}</small></span>
+          <span class="rk-score"><b>${i.score}</b><i><i style="width:${i.score}%"></i></i></span>
+          <span class="rk-price"><b>${esc(i.price?.text || "—")}</b><small>${i.free ? "Version gratuite" : esc(i.price?.plan ?? "")}</small></span>
+          <svg class="rk-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="rk-more">
+          <p class="rk-verdict">${esc(i.verdict)}</p>
+          ${i.bestFor ? `<p class="rk-best"><span>Idéal pour</span>${esc(i.bestFor)}</p>` : ""}
+          <div class="rk-pc">${i.strengths.map((x) => `<p class="pro">${esc(x)}</p>`).join("")}${i.weaknesses.map((x) => `<p class="con">${esc(x)}</p>`).join("")}</div>
+          <div class="rk-sub">${D.criteria.map((c, j) => `<div><span>${esc(c)}</span><i><i style="width:${(i.subscores[j] ?? 0) * 10}%"></i></i><b>${i.subscores[j] ?? "–"}</b></div>`).join("")}</div>
+          <p class="rk-plan">${i.price?.plan ? `Offre la moins chère : <b>${esc(i.price.plan)}</b> · ${esc(i.price.text)}${i.price.note ? ` (${esc(i.price.note)})` : ""}` : ""}${i.free ? " · version gratuite disponible" : ""}${i.url ? ` · <a href="${esc(i.url)}" target="_blank" rel="noopener">Site officiel ↗</a>` : ""}</p>
+        </div>
+      </li>`).join("")}</ol>
+    ${D.method ? `<p class="rk-method">${esc(D.method)}</p>` : ""}
+    ${D.sources?.length ? `<p class="rk-src">Sources : ${D.sources.map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>`).join(" · ")}</p>` : ""}`
+    : `<div class="empty">Le classement de ce domaine n'est pas encore prêt.</div>`}`;
+  const on = feed.querySelector(".rk-doms [aria-pressed=true]"), row = on?.parentElement;
+  if (on && row.scrollWidth > row.clientWidth) row.scrollLeft = on.offsetLeft - (row.clientWidth - on.offsetWidth) / 2; // domaine choisi visible sur mobile
+  feed.querySelectorAll(".rk-doms [data-d]").forEach((b) => (b.onclick = () => { rankDom = b.dataset.d; ls.set("rankDom", rankDom); render(false); }));
+  feed.querySelectorAll(".rk-row").forEach((li) => (li.querySelector(".rk-top").onclick = () => {
+    const key = rankDom + li.dataset.k, open = !rankOpen.has(key);
+    open ? rankOpen.add(key) : rankOpen.delete(key);
+    li.classList.toggle("open", open); li.querySelector(".rk-top").setAttribute("aria-expanded", open);
+  }));
+  $("rkRefresh").onclick = async () => {
+    if (!connected()) { $("openSettings").click(); settings.openGh(); toast("Connecte d'abord GitHub pour demander à Claude"); return; }
+    try {
+      await gh("/actions/workflows/rankings.yml/dispatches", { method: "POST", body: JSON.stringify({ ref: "main", inputs: { domain: rankDom } }) });
+      ls.set("rankPending", { d: rankDom, t: Date.now() }); render(false); rankPoll();
+      toast("Demande envoyée à Claude, réponse dans 10 à 20 minutes");
     } catch (e) { toast(e.status === 404 ? "Échec : le jeton GitHub doit avoir le droit « Actions »" : `Échec : ${e.message}`); }
   };
 }
@@ -921,6 +1011,7 @@ addEventListener("keydown", (e) => {
 function openHash() {
   const id = decodeURIComponent(location.hash.slice(1));
   if (!id || !DATA) return;
+  if (id === "classements") { state.view = "rank"; renderNav(); render(true); history.replaceState(null, "", location.pathname + location.search); loadRank(); return; }
   if (id === "suggestions") { state.view = "suggest"; renderNav(); render(true); history.replaceState(null, "", location.pathname + location.search); loadSuggest(); return; }
   const i = shown.findIndex((s) => s.id === id);
   if (i >= 0) return openReader(i);
@@ -1262,6 +1353,6 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("mess
 });
 load({ fresh: true });
 loadSources();
-loadSuggest(); sugPoll();
+loadSuggest(); sugPoll(); loadRank(); rankPoll();
 fetchDetails().then(schedulePoll);
 pullSync();

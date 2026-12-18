@@ -352,3 +352,5 @@ html.v2{
 .v2 .r-sec.intro{background:color-mix(in oklch,var(--accent) 6%,var(--card));border-color:color-mix(in oklch,var(--accent) 22%,var(--line))}
 .v2 .r-sec.intro h4 i{background:color-mix(in oklch,var(--accent) 16%,transparent);color:var(--accent)}
 .v2 .r-sec.intro p::before{background:var(--accent)}
+.v2 .rk-list{border-radius:16px;border-color:var(--line)}
+.v2 .rk-score>i>i,.v2 .rk-sub div>i>i{background:var(--accent)}

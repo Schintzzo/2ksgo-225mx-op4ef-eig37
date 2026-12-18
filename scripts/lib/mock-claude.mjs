@@ -57,7 +57,7 @@ export async function researchJSON({ user }) {
     method: "Classement de test (mode MOCK).",
     items: names.map((name, k) => ({ name, maker: "Test", score: 92 - k * 7, subscores: Array.from({ length: n }, (_, j) => 9 - ((k + j) % 4)),
       verdict: `${name} est un outil de test.`, bestFor: "Les tests", strengths: ["Rapide", "Simple"], weaknesses: ["Fictif"],
-      price: k === 3 ? { plan: "Entreprise", text: "Sur devis", monthlyEur: null } : { plan: "Pro", text: `${8 + k * 4} €/mois`, monthlyEur: 8 + k * 4 }, free: k % 2 === 0, url: "https://example.com/" })),
+      price: k === 3 ? { plan: "Entreprise", text: "Sur devis", monthlyEur: null, note: "" } : { plan: "Pro", text: `${8 + k * 4} €/mois`, monthlyEur: 8 + k * 4, note: k === 1 ? "accès limité" : "" }, free: k % 2 === 0, url: "https://example.com/" })),
     sources: [{ name: "Exemple", url: "https://example.com/test" }],
   };
 }
