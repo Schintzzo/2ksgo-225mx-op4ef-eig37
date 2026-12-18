@@ -735,9 +735,2582 @@
     }
    ],
    "costEquivUsd": 0.636
+  },
+  "recherche": {
+   "updatedAt": "2026-12-18T16:13:59.546Z",
+   "method": "Classement fondé sur les tests à l'aveugle et les benchmarks indépendants les plus récents (Search Arena du 20/11/2026, Deep Research Bench de FutureSearch du 10/06/2026, BrowseComp d'OpenRouter d'août 2026), complétés par des tests concrets (Hands-On AI d'octobre 2026, Blog du Modérateur d'octobre 2025, AIMultiple d'avril 2026) et par la page officielle des tarifs. Aucun test à l'aveugle ne…",
+   "criteria": [
+    "Exactitude",
+    "Qualité des sources",
+    "Profondeur",
+    "Rapidité"
+   ],
+   "items": [
+    {
+     "name": "Perplexity (Research / Deep Research)",
+     "maker": "Perplexity AI",
+     "score": 85,
+     "subscores": [
+      9,
+      9,
+      7,
+      9
+     ],
+     "verdict": "Le meilleur compromis pour une recherche rapide, sourcée et vérifiable : chaque affirmation renvoie à une source, en quelques minutes.",
+     "bestFor": "Vérifier un point précis (texte de loi, taux, réglementation) avec des sources officielles et gagner du temps au quotidien.",
+     "strengths": [
+      "Sources citées de façon claire, souvent officielles : dans le test Hands-On AI d'octobre 2026, c'est l'outil le plus précis avec des sources 100 % officielles",
+      "Très rapide : rapport en quelques minutes, contre 15 à 30 minutes chez certains concurrents",
+      "Associé à un modèle Claude, il atteint 89 % sur BrowseComp (OpenRouter, août 2026), le meilleur résultat de la liste"
+     ],
+     "weaknesses": [
+      "Rapports moins longs et moins nuancés que ceux de ChatGPT ou de Gemini sur les sujets complexes",
+      "Le benchmark qui le met en tête (DRACO) a été écrit par Perplexity lui-même, donc à prendre avec prudence"
+     ],
+     "price": {
+      "plan": "Pro",
+      "text": "20 $/mois",
+      "note": "Prix en dollars, TVA en plus ; conversion approximative. Gratuit : 1 requête Research par mois.",
+      "monthlyEur": 18
+     },
+     "free": true,
+     "url": "https://www.perplexity.ai/",
+     "prevRank": null,
+     "logo": "logos/perplexity.png"
+    },
+    {
+     "name": "Claude (Research)",
+     "maker": "Anthropic",
+     "score": 82,
+     "subscores": [
+      9,
+      8,
+      9,
+      7
+     ],
+     "verdict": "Le plus solide en tests indépendants et le meilleur pour synthétiser des sujets complexes, mais il cite parfois beaucoup de sources de qualité inégale.",
+     "bestFor": "Analyser en profondeur un sujet complexe ou croiser plusieurs documents, avec une rédaction claire et un raisonnement soigné.",
+     "strengths": [
+      "Modèles Claude en tête du Deep Research Bench (juin 2026) et très présents dans le haut de la Search Arena (novembre 2026)",
+      "Rapport généralement correct et bien raisonné ; 50 sources dans le test Hands-On AI, avec du contexte utile",
+      "Facile à combiner avec tes propres documents"
+     ],
+     "weaknesses": [
+      "Sources parfois répétitives ou indirectes (blogs), donc un nettoyage modéré est nécessaire",
+      "Recherche non incluse dans l'offre gratuite"
+     ],
+     "price": {
+      "plan": "Pro",
+      "text": "20 $/mois",
+      "note": "Prix en dollars, 17 $/mois si paiement annuel ; conversion approximative, TVA en plus.",
+      "monthlyEur": 18
+     },
+     "free": false,
+     "url": "https://claude.com/",
+     "prevRank": null,
+     "logo": "logos/claude.png"
+    },
+    {
+     "name": "ChatGPT (Deep Research)",
+     "maker": "OpenAI",
+     "score": 78,
+     "subscores": [
+      8,
+      8,
+      9,
+      6
+     ],
+     "verdict": "Les rapports les plus longs et les plus structurés, mais plus lents, et une erreur importante relevée sur un point fiscal dans un test récent.",
+     "bestFor": "Produire un dossier long et structuré sur un sujet large, à relire soigneusement avant usage.",
+     "strengths": [
+      "Rapports détaillés et nuancés, posant d'abord des questions de précision (test BDM)",
+      "Modèles GPT-5.6 Sol et GPT-5.5 bien classés dans la Search Arena de novembre 2026",
+      "Sources plutôt institutionnelles et académiques"
+     ],
+     "weaknesses": [
+      "Test Hands-On AI (octobre 2026) : erreur majeure sur un crédit d'impôt, avec un nettoyage important nécessaire. La recherche web normale de ChatGPT s'est…",
+      "Plus lent que Perplexity et moins de sources affichées dans ce test (7)"
+     ],
+     "price": {
+      "plan": "Plus",
+      "text": "20 $/mois",
+      "note": "Prix affiché en dollars. Go à 8 $/mois : accès à la recherche approfondie non précisé. Gratuit : accès limité.",
+      "monthlyEur": 18
+     },
+     "free": true,
+     "url": "https://chatgpt.com/",
+     "prevRank": null,
+     "logo": "logos/chatgpt.png"
+    },
+    {
+     "name": "Gemini (Deep Research)",
+     "maker": "Google",
+     "score": 70,
+     "subscores": [
+      7,
+      7,
+      9,
+      5
+     ],
+     "verdict": "Très approfondi, avec un plan de recherche à valider et beaucoup de sources lues, mais plus lent et des sources moins fiables en test récent.",
+     "bestFor": "Grands sujets de veille ou d'étude de marché, surtout si tu utilises déjà Google (Docs, Drive) ; bon choix gratuit.",
+     "strengths": [
+      "Deep Research inclus dans l'offre gratuite en France",
+      "Sources les plus variées dans le test BDM, avec un plan de recherche visible et modifiable",
+      "Rapports longs et lisibles"
+     ],
+     "weaknesses": [
+      "Test Hands-On AI (octobre 2026) : 40 sources surtout issues de blogs, un lien mort, calculs invérifiables, donc nettoyage lourd",
+      "Le plus lent dans le test AIMultiple (avril 2026) et mal placé dans la Search Arena (Gemini 3 Flash à 1195 contre 1266 pour le premier)"
+     ],
+     "price": {
+      "plan": "Google AI Plus",
+      "text": "4,99 €/mois",
+      "note": "Environ 2 fois les limites gratuites ; Google AI Pro à 21,99 €/mois.",
+      "monthlyEur": 4.99
+     },
+     "free": true,
+     "url": "https://gemini.google.com/",
+     "prevRank": null,
+     "logo": "logos/gemini.png"
+    },
+    {
+     "name": "Mistral Vibe (ex Le Chat) — Recherche",
+     "maker": "Mistral AI",
+     "score": 67,
+     "subscores": [
+      6,
+      7,
+      6,
+      8
+     ],
+     "verdict": "Une alternative européenne correcte avec un mode recherche détaillé, mais moins éprouvée que les leaders.",
+     "bestFor": "Ceux qui veulent un outil français/européen et des rapports de recherche à prix modéré.",
+     "strengths": [
+      "Mode Recherche avec plan modifiable et beaucoup de sources, recommandé par BDM",
+      "Rapide et moins cher que la plupart des offres",
+      "Éditeur français"
+     ],
+     "weaknesses": [
+      "Aucun benchmark indépendant récent trouvé sur la recherche approfondie",
+      "Deep research réservé à l'offre payante ; BDM jugeait le mode de réflexion simple trop basé sur des listes"
+     ],
+     "price": {
+      "plan": "Pro",
+      "text": "14,99 $/mois",
+      "note": "Prix en dollars hors taxes sur le site officiel ; conversion approximative. Le produit s'appelle désormais Vibe.",
+      "monthlyEur": 13
+     },
+     "free": true,
+     "url": "https://mistral.ai/",
+     "prevRank": null,
+     "logo": "logos/mistral-vibe-recherche.png"
+    },
+    {
+     "name": "Grok (DeepSearch)",
+     "maker": "xAI",
+     "score": 65,
+     "subscores": [
+      6,
+      5,
+      6,
+      9
+     ],
+     "verdict": "Très rapide et utile pour l'actualité, mais les preuves d'exactitude sont mitigées.",
+     "bestFor": "Un balayage rapide de l'actualité et des réactions sur X.",
+     "strengths": [
+      "Le plus rapide : plus de 100 pages parcourues en environ 2 minutes (AIMultiple, avril 2026)",
+      "Accès aux contenus de X en temps réel"
+     ],
+     "weaknesses": [
+      "Résultats mitigés : dernier sur quatre dans un test multi-domaines (Agents Today, 2025), sans test indépendant récent de DeepSearch",
+      "Disponibilité de SuperGrok pour les nouveaux abonnés incertaine ; Grok 4.5 plutôt en milieu de la Search Arena (1216)"
+     ],
+     "price": {
+      "plan": "SuperGrok Lite",
+      "text": "10 €/mois",
+      "note": "Prix App Store France ; accès à DeepSearch non confirmé, SuperGrok à 35 €/mois.",
+      "monthlyEur": 10
+     },
+     "free": true,
+     "url": "https://grok.com/",
+     "prevRank": null,
+     "logo": "logos/grok.png"
+    },
+    {
+     "name": "Microsoft Copilot (Researcher)",
+     "maker": "Microsoft",
+     "score": 62,
+     "subscores": [
+      6,
+      6,
+      6,
+      7
+     ],
+     "verdict": "Pratique si tu es déjà dans Microsoft 365, mais la recherche approfondie grand public a été retirée.",
+     "bestFor": "Cabinet déjà équipé en Microsoft 365, avec l'agent Researcher intégré aux documents de l'entreprise.",
+     "strengths": [
+      "Sources sérieuses dans le test BDM (dont des travaux académiques sur Cairn), très rapide",
+      "Intégration à Word et au compte Microsoft 365"
+     ],
+     "weaknesses": [
+      "Deep Research a été retiré de l'app Copilot grand public le 18 août 2026 ; Researcher n'est cité que pour Microsoft 365 Premium",
+      "Jugé trop simpliste sur les sujets nuancés (BDM, 2025)"
+     ],
+     "price": {
+      "plan": "Microsoft 365 Premium",
+      "text": "22 €/mois",
+      "note": "Prix non confirmé sur une page Microsoft ; Copilot entreprise sur devis.",
+      "monthlyEur": 22
+     },
+     "free": true,
+     "url": "https://copilot.microsoft.com/",
+     "prevRank": null,
+     "logo": "logos/microsoft-copilot.ico"
+    },
+    {
+     "name": "You.com (Research API)",
+     "maker": "You.com",
+     "score": 57,
+     "subscores": [
+      5,
+      6,
+      5,
+      7
+     ],
+     "verdict": "Plutôt une brique pour développeurs qu'un outil prêt à l'emploi pour un cabinet.",
+     "bestFor": "Équipes techniques qui intègrent la recherche dans leurs propres outils.",
+     "strengths": [
+      "Recherche approfondie à la carte, de Lite à Frontier",
+      "Aucun abonnement fixe"
+     ],
+     "weaknesses": [
+      "Aucun test indépendant récent trouvé",
+      "Tarification à l'appel (de 12 à 1 200 $ pour 1 000 appels), peu adaptée à un usage non technique"
+     ],
+     "price": {
+      "plan": "À l'usage",
+      "text": "À l'usage",
+      "note": "De 12 $ à 1 200 $ pour 1 000 appels ; pas d'abonnement individuel confirmé.",
+      "monthlyEur": null
+     },
+     "free": false,
+     "url": "https://you.com/",
+     "prevRank": null,
+     "logo": "logos/you-com.png"
+    }
+   ],
+   "sources": [
+    {
+     "name": "Search Arena (arena.ai) — classement du 20/11/2026",
+     "url": "https://arena.ai/leaderboard/search"
+    },
+    {
+     "name": "Deep Research Bench (FutureSearch)",
+     "url": "https://drb.futuresearch.ai/"
+    },
+    {
+     "name": "BrowseComp (OpenRouter)",
+     "url": "https://openrouter.ai/benchmarks/browsecomp"
+    },
+    {
+     "name": "Hands-On AI (TWiT) — test deep research, octobre 2026",
+     "url": "https://twit.tv/posts/tech/chatgpt-vs-gemini-vs-claude-vs-perplexity-which-ai-does-deep-research-best-2026"
+    },
+    {
+     "name": "Blog du Modérateur — comparatif Deep Research",
+     "url": "https://www.blogdumoderateur.com/deep-research-comparatif-ia/"
+    },
+    {
+     "name": "Perplexity — benchmark DRACO (auto-évalué)",
+     "url": "https://www.perplexity.ai/hub/blog/evaluating-deep-research-performance-in-the-wild-with-the-draco-benchmark"
+    },
+    {
+     "name": "Intelligibberish — synthèse AIMultiple, avril 2026",
+     "url": "https://intelligibberish.pages.dev/articles/2026-04-16-ai-deep-research-showdown-perplexity-chatgpt-claude-gemini-grok"
+    },
+    {
+     "name": "Google — abonnements Gemini France",
+     "url": "https://gemini.google/fr/subscriptions/"
+    },
+    {
+     "name": "ChatGPT — tarifs",
+     "url": "https://chatgpt.com/fr-FR/pricing/"
+    },
+    {
+     "name": "Claude — tarifs",
+     "url": "https://claude.com/pricing"
+    }
+   ],
+   "costEquivUsd": 0.547
+  },
+  "images": {
+   "updatedAt": "2026-12-18T16:17:43.365Z",
+   "method": "Classement fondé d'abord sur les votes à l'aveugle (LMArena/Arena au 16 déc. 2026 pour la création et la retouche, Artificial Analysis pour la création et la retouche), puis sur les comparatifs pratiques (Builder.io, essais de tâches côte à côte), pour départager les outils. J'ai écarté MAI-Image 2.7 (Microsoft : pas confirmé dans Copilot en France) et Muse Image 2 (Meta : pas annoncé en…",
+   "criteria": [
+    "Qualité",
+    "Respect de la demande",
+    "Texte dans l'image",
+    "Retouche"
+   ],
+   "items": [
+    {
+     "name": "ChatGPT Images (GPT Image 2.6)",
+     "maker": "OpenAI",
+     "score": 94,
+     "subscores": [
+      9,
+      10,
+      9,
+      9
+     ],
+     "verdict": "Numéro 1 des votes à l'aveugle en création et en retouche (Arena, 16 déc. 2026) : l'IA qui comprend le mieux ce que tu demandes, y compris pour les affiches et les schémas avec du texte.",
+     "bestFor": "Tout faire en un seul outil : visuels avec beaucoup de texte (affiches, schémas, présentations) et retouches en discutant avec l'IA.",
+     "strengths": [
+      "1re place en création et en retouche sur LMArena (déc. 2026), 1re en création sur Artificial Analysis",
+      "Suit les consignes très fidèlement, texte et mise en page lisibles",
+      "Retouche par la conversation, images de référence enregistrables, export SVG"
+     ],
+     "weaknesses": [
+      "Lent : souvent plus d'une minute par image dans les tests",
+      "Quand tu retouches une photo, il modifie parfois d'autres détails que ceux demandés"
+     ],
+     "price": {
+      "plan": "ChatGPT Go",
+      "text": "8 €/mois",
+      "note": "Plus (23 €/mois) donne plus d'images ; Go peut afficher de la pub.",
+      "monthlyEur": 8
+     },
+     "free": true,
+     "url": "https://chatgpt.com/",
+     "prevRank": null,
+     "logo": "logos/chatgpt-images.png"
+    },
+    {
+     "name": "Nano Banana 3 (Gemini)",
+     "maker": "Google",
+     "score": 90,
+     "subscores": [
+      9,
+      8,
+      8,
+      10
+     ],
+     "verdict": "Le meilleur pour retoucher une photo sans abîmer le reste, et très rapide ; il perd de peu face à ChatGPT sur le respect des consignes et le texte.",
+     "bestFor": "Retoucher tes photos (enlever un objet, changer un meuble, détourer) et créer des images réalistes, avec un accès gratuit pour tester.",
+     "strengths": [
+      "Sorti le 8 déc. 2026 : édition objet par objet, calques, fonds transparents",
+      "Dans les tests comparatifs, il change seulement ce que tu demandes et finit en moins d'une minute",
+      "Une version gratuite et le forfait payant le moins cher du classement"
+     ],
+     "weaknesses": [
+      "Moins littéral que ChatGPT : il ajoute parfois des éléments non demandés",
+      "Dans les votes à l'aveugle, il est derrière les modèles d'OpenAI (8e sur LMArena en création)"
+     ],
+     "price": {
+      "plan": "Google AI Plus",
+      "text": "4,99 €/mois",
+      "note": "Gratuit avec limites ; Plus double les limites du gratuit.",
+      "monthlyEur": 4.99
+     },
+     "free": true,
+     "url": "https://gemini.google/",
+     "prevRank": null,
+     "logo": "logos/nano-banana-3.png"
+    },
+    {
+     "name": "FLUX 3.1 Image",
+     "maker": "Black Forest Labs",
+     "score": 82,
+     "subscores": [
+      8,
+      8,
+      8,
+      8
+     ],
+     "verdict": "Un très bon modèle, 8e et 9e sur Artificial Analysis, rapide et peu cher, mais il s'utilise surtout via d'autres outils ou une API, pas via une appli grand public.",
+     "bestFor": "Les équipes qui ont déjà un outil intégrant FLUX (Adobe Firefly, Krea…) ou qui veulent générer beaucoup d'images à bas prix.",
+     "strengths": [
+      "Sorti le 3 déc. 2026 : environ 3 secondes pour une image, retouche jusqu'en 4K, retouche de texte dans l'image",
+      "8e et 9e en création et 9e/10e en retouche sur Artificial Analysis",
+      "Prix à l'image très bas, sans abonnement"
+     ],
+     "weaknesses": [
+      "Pas d'appli grand public simple avec abonnement : plutôt pour un usage technique ou via des partenaires",
+      "Les promesses sur le texte viennent surtout de l'éditeur, peu de tests indépendants à ce jour"
+     ],
+     "price": {
+      "plan": "API à l'usage",
+      "text": "À l'usage",
+      "note": "Dès 0,015 $ par image en 1K (rabais 25 % jusqu'au 31 déc.).",
+      "monthlyEur": null
+     },
+     "free": false,
+     "url": "https://bfl.ai/",
+     "prevRank": null,
+     "logo": "logos/flux-3-1-image.png"
+    },
+    {
+     "name": "Grok Imagine Image 2.0",
+     "maker": "xAI",
+     "score": 78,
+     "subscores": [
+      8,
+      7,
+      7,
+      8
+     ],
+     "verdict": "Un modèle solide, dans le top 10 des votes à l'aveugle, mais l'accès est payant et le tarif en euros n'est pas clair.",
+     "bestFor": "Ceux qui utilisent déjà Grok et veulent des images réalistes ou stylisées avec retouche.",
+     "strengths": [
+      "10e en création et 9e en retouche sur LMArena (déc. 2026)",
+      "Bon niveau en réalisme comme en illustration",
+      "Retouche d'image incluse"
+     ],
+     "weaknesses": [
+      "Plus d'accès gratuit aux images depuis mars 2026 selon des sources tierces",
+      "Peu de tests indépendants, tarifs en dollars et sources divergentes"
+     ],
+     "price": {
+      "plan": "SuperGrok Lite",
+      "text": "10 $/mois",
+      "note": "Prix non confirmé ; l'accès complet serait à 30 $/mois.",
+      "monthlyEur": 8.5
+     },
+     "free": false,
+     "url": "https://grok.com/",
+     "prevRank": null,
+     "logo": "logos/grok-imagine-image-2-0.png"
+    },
+    {
+     "name": "Seedream 5.5",
+     "maker": "ByteDance (Dreamina)",
+     "score": 75,
+     "subscores": [
+      7,
+      7,
+      7,
+      8
+     ],
+     "verdict": "Un bon modèle (13e sur LMArena, 17e sur Artificial Analysis), correct sur la retouche, mais derrière les leaders et avec un accès un peu confus.",
+     "bestFor": "Des visuels réalistes et des retouches à petit prix via Dreamina.",
+     "strengths": [
+      "Bien classé en retouche (11e sur LMArena, 12e sur Artificial Analysis)",
+      "Peu cher et plusieurs modèles dans un même outil",
+      "Version gratuite avec crédits quotidiens (en 5.0 Lite)"
+     ],
+     "weaknesses": [
+      "Seedream 5.5 réservé aux forfaits payants selon la page officielle",
+      "Prix en euros non affiché, texte moins sûr que ChatGPT"
+     ],
+     "price": {
+      "plan": "Dreamina Basic",
+      "text": "15 $/mois",
+      "note": "Prix US converti ; à vérifier au paiement.",
+      "monthlyEur": 13
+     },
+     "free": true,
+     "url": "https://dreamina.capcut.com/seedream/seedream-5-5",
+     "prevRank": null,
+     "logo": "logos/seedream-5-5.png"
+    },
+    {
+     "name": "Midjourney V8.2",
+     "maker": "Midjourney",
+     "score": 72,
+     "subscores": [
+      9,
+      7,
+      7,
+      5
+     ],
+     "verdict": "Toujours la référence pour le rendu artistique, mais absent des votes à l'aveugle publics et faible pour retoucher une image existante.",
+     "bestFor": "Illustrations, ambiances et visuels très esthétiques, pas de retouche précise ni de documents avec du texte.",
+     "strengths": [
+      "Rendu artistique et style souvent jugés au-dessus des autres",
+      "V8 : texte court bien meilleur qu'avant, résolution native 2K",
+      "Bonne cohérence des personnages"
+     ],
+     "weaknesses": [
+      "Absent des classements LMArena et Artificial Analysis consultés : difficile de le comparer objectivement",
+      "Retouche limitée, texte long à relire à chaque fois"
+     ],
+     "price": {
+      "plan": "Basic",
+      "text": "10 $/mois",
+      "note": "Pas d'essai gratuit ; prix en dollars converti.",
+      "monthlyEur": 8.5
+     },
+     "free": false,
+     "url": "https://www.midjourney.com/",
+     "prevRank": null,
+     "logo": "logos/midjourney-v8-2.png"
+    },
+    {
+     "name": "Canva Craft (Dream Lab)",
+     "maker": "Canva",
+     "score": 68,
+     "subscores": [
+      7,
+      7,
+      7,
+      7
+     ],
+     "verdict": "Le modèle maison de Canva (lancé en octobre 2026) est 15e sur Artificial Analysis et pratique si tu utilises déjà Canva pour tes documents.",
+     "bestFor": "Créer des visuels et supports (présentations, posts) directement dans Canva, sans autre abonnement.",
+     "strengths": [
+      "15e sur Artificial Analysis, sorti en octobre 2026, sortie jusqu'à 2K",
+      "Directement intégré à Canva (mise en page, modèles)",
+      "Une version gratuite avec un petit quota d'IA"
+     ],
+     "weaknesses": [
+      "Peu de tests indépendants ; absent du haut du classement LMArena",
+      "Quota d'IA et inclusion de Craft dans chaque forfait pas clairement confirmés"
+     ],
+     "price": {
+      "plan": "Canva Pro",
+      "text": "12 €/mois",
+      "note": "Les sources varient (12 à 15 €) ; prix à vérifier.",
+      "monthlyEur": 12
+     },
+     "free": true,
+     "url": "https://www.canva.com/",
+     "prevRank": null,
+     "logo": "logos/canva-craft.jpg"
+    },
+    {
+     "name": "Ideogram 4.0",
+     "maker": "Ideogram",
+     "score": 65,
+     "subscores": [
+      6,
+      7,
+      9,
+      5
+     ],
+     "verdict": "Excellent pour le texte dans l'image (logos, affiches), mais nettement derrière les leaders en qualité générale (44e sur Artificial Analysis).",
+     "bestFor": "Logos, affiches et visuels centrés sur un texte, y compris multilingue.",
+     "strengths": [
+      "Texte net, y compris petit et multilingue (sorti en juin 2026)",
+      "Modèle ouvert, plusieurs modèles dans l'abonnement (dont GPT Image et Nano Banana)",
+      "Simple à utiliser pour des visuels graphiques"
+     ],
+     "weaknesses": [
+      "Qualité d'image générale en retrait dans les votes à l'aveugle",
+      "Pas de formule gratuite sur la page tarifs ; retouche limitée"
+     ],
+     "price": {
+      "plan": "Plus",
+      "text": "20 $/mois",
+      "note": "16 $/mois en facturation annuelle ; converti.",
+      "monthlyEur": 17
+     },
+     "free": false,
+     "url": "https://ideogram.ai/",
+     "prevRank": null,
+     "logo": "logos/ideogram-4-0.png"
+    },
+    {
+     "name": "Adobe Firefly",
+     "maker": "Adobe",
+     "score": 64,
+     "subscores": [
+      7,
+      7,
+      6,
+      8
+     ],
+     "verdict": "Surtout utile comme porte d'entrée vers plusieurs modèles (GPT Image, Nano Banana, FLUX) avec un cadre pro, plus que pour son propre modèle, absent des classements consultés.",
+     "bestFor": "Équipes qui veulent un outil pro avec retouche (Photoshop) et un usage commercial encadré.",
+     "strengths": [
+      "Donne accès à des modèles d'Adobe, de Google, d'OpenAI et d'autres",
+      "Retouche et intégration avec les logiciels Adobe",
+      "Offre gratuite avec générations quotidiennes limitées"
+     ],
+     "weaknesses": [
+      "Le modèle maison d'Adobe n'apparaît pas dans les classements consultés",
+      "Crédits à surveiller : l'accès aux modèles partenaires peut consommer des crédits"
+     ],
+     "price": {
+      "plan": "Firefly Standard",
+      "text": "11,17 €/mois",
+      "note": "Prix TTC de la page officielle ; 2 000 crédits par mois.",
+      "monthlyEur": 11.17
+     },
+     "free": true,
+     "url": "https://www.adobe.com/products/firefly.html",
+     "prevRank": null,
+     "logo": "logos/adobe-firefly.png"
+    },
+    {
+     "name": "Recraft V4.1",
+     "maker": "Recraft",
+     "score": 58,
+     "subscores": [
+      7,
+      7,
+      7,
+      5
+     ],
+     "verdict": "Intéressant pour les visuels de design et le vectoriel (SVG), mais loin des meilleurs dans les votes (41e sur Artificial Analysis).",
+     "bestFor": "Icônes, illustrations vectorielles et visuels de marque.",
+     "strengths": [
+      "Génération de vecteurs (SVG) peu courante",
+      "Bonne cohérence de style pour les supports de marque",
+      "Tarif d'entrée modéré"
+     ],
+     "weaknesses": [
+      "Classement faible en création (41e sur Artificial Analysis) et retouche limitée",
+      "Version gratuite : images publiques et sans droit commercial"
+     ],
+     "price": {
+      "plan": "Basic",
+      "text": "12 $/mois",
+      "note": "10 $/mois en annuel ; prix en dollars converti.",
+      "monthlyEur": 10
+     },
+     "free": true,
+     "url": "https://www.recraft.ai/",
+     "prevRank": null,
+     "logo": "logos/recraft-v4-1.png"
+    }
+   ],
+   "sources": [
+    {
+     "name": "Arena (LMArena) – Text-to-Image, 16 déc. 2026",
+     "url": "https://arena.ai/leaderboard/text-to-image"
+    },
+    {
+     "name": "Arena – Image Edit, 16 déc. 2026",
+     "url": "https://arena.ai/leaderboard/image-edit"
+    },
+    {
+     "name": "Artificial Analysis – Text to Image",
+     "url": "https://artificialanalysis.ai/image/leaderboard/text-to-image"
+    },
+    {
+     "name": "Artificial Analysis – Image Editing",
+     "url": "https://artificialanalysis.ai/image/leaderboard/editing"
+    },
+    {
+     "name": "Google – Nano Banana 3 dans Gemini",
+     "url": "https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app/"
+    },
+    {
+     "name": "Builder.io – Nano Banana 3 vs GPT Image 2.6",
+     "url": "https://www.builder.io/blog/nano-banana-3-vs-gpt-image-2-6"
+    },
+    {
+     "name": "TechJack – ChatGPT Images 2.6",
+     "url": "https://techjacksolutions.com/ai-tools/chatgpt/chatgpt-images-2-6/"
+    },
+    {
+     "name": "OpenAI – tarifs ChatGPT",
+     "url": "https://chatgpt.com/pricing"
+    },
+    {
+     "name": "Google – abonnements Gemini (France)",
+     "url": "https://gemini.google/fr/subscriptions/"
+    },
+    {
+     "name": "Adobe – plans Firefly",
+     "url": "https://www.adobe.com/products/firefly/plans.html"
+    }
+   ],
+   "costEquivUsd": 0.815
+  },
+  "musique": {
+   "updatedAt": "2026-12-18T16:20:17.246Z",
+   "method": "Le classement part des votes à l'aveugle d'Artificial Analysis (version 1.1 d'octobre 2026, relevée en décembre 2026, voix et instrumental). Il les croise avec la presse (MusicRadar, Boing Boing, Le Big Data, Korben), les réactions d'utilisateurs rapportées par la presse et les pages officielles de prix. Aucun test à l'aveugle indépendant n'existe sur les paroles en français : cette note repose…",
+   "criteria": [
+    "Qualité audio",
+    "Voix chantée",
+    "Respect du style",
+    "Paroles en français"
+   ],
+   "items": [
+    {
+     "name": "Suno (v6)",
+     "maker": "Suno",
+     "score": 88,
+     "subscores": [
+      8,
+      9,
+      8,
+      7
+     ],
+     "verdict": "Le plus complet et le plus simple pour faire une vraie chanson avec voix, malgré la polémique sur le son de la v6.",
+     "bestFor": "Toi si tu veux faire des chansons complètes avec voix, pour le plaisir ou pour un usage pro (droits commerciaux inclus dès l'offre payante).",
+     "strengths": [
+      "1er ou ex æquo 1er aux votes à l'aveugle d'Artificial Analysis, en voix comme en instrumental",
+      "Très bonne compréhension des consignes de style, avec un éditeur, des extensions et des reprises",
+      "Droits commerciaux inclus dès l'offre payante"
+     ],
+     "weaknesses": [
+      "Depuis la v6 (sept. 2026), de nombreux utilisateurs trouvent le son étouffé et regrettent les anciens modèles, retirés",
+      "Seulement 20 téléchargements par mois en Pro, et aucun test indépendant sur le français"
+     ],
+     "price": {
+      "plan": "Pro",
+      "text": "10 $/mois",
+      "note": "8 $/mois si tu paies à l'année ; 20 téléchargements par mois",
+      "monthlyEur": 8.5
+     },
+     "free": true,
+     "url": "https://suno.com/",
+     "prevRank": null,
+     "logo": "logos/suno.png"
+    },
+    {
+     "name": "Mureka (V9.5 / V9.6)",
+     "maker": "Mureka (Kunlun Tech)",
+     "score": 85,
+     "subscores": [
+      8,
+      8,
+      8,
+      7
+     ],
+     "verdict": "Le challenger le plus sérieux de Suno : premier sur le vote à l'aveugle des voix, mais avec peu d'avis d'utilisateurs.",
+     "bestFor": "Toi si tu veux une alternative à Suno, avec exports pro (stems, MIDI) et plusieurs langues dont le français.",
+     "strengths": [
+      "1er sur les voix et à égalité avec Suno en instrumental dans le test à l'aveugle d'Artificial Analysis (V9.6)",
+      "Le français fait partie des langues annoncées dans sa FAQ",
+      "Exports plus pro : stems, WAV, MIDI selon les tests"
+     ],
+     "weaknesses": [
+      "Voix parfois un peu artificielles et mixage moins poli que Suno selon des tests",
+      "Peu d'avis d'utilisateurs indépendants, et la V9.6 n'a pas de test détaillé en ligne"
+     ],
+     "price": {
+      "plan": "Basic",
+      "text": "8 $/mois",
+      "note": "Facturé 96 $/an ; le Pro à 24 $/mois ajoute WAV et stems",
+      "monthlyEur": 6.8
+     },
+     "free": true,
+     "url": "https://www.mureka.ai/",
+     "prevRank": null,
+     "logo": "logos/mureka.png"
+    },
+    {
+     "name": "Lyria 3.5 (Gemini)",
+     "maker": "Google",
+     "score": 79,
+     "subscores": [
+      8,
+      8,
+      7,
+      7
+     ],
+     "verdict": "Le plus facile d'accès : du bon niveau aux tests à l'aveugle, directement dans l'appli Gemini, mais limité à 3 minutes.",
+     "bestFor": "Toi si tu veux de courts morceaux chantés rapidement, sans nouvel abonnement, avec un compte Google.",
+     "strengths": [
+      "Devant ElevenLabs aux votes à l'aveugle d'Artificial Analysis (voix et instrumental)",
+      "Voix annoncée plus expressive, avec une meilleure prononciation depuis la 3.5",
+      "Intégré à Gemini, qui gère le français"
+     ],
+     "weaknesses": [
+      "Morceaux de 3 minutes maximum et moins de contrôle qu'avec Suno ou Mureka",
+      "Pas de test indépendant du français chanté, et filigrane SynthID sur les morceaux"
+     ],
+     "price": {
+      "plan": "Google AI Plus",
+      "text": "4,99 €/mois",
+      "note": "Lyria 3.5 est aussi accessible gratuitement avec des limites",
+      "monthlyEur": 4.99
+     },
+     "free": true,
+     "url": "https://gemini.google/fr/overview/music-generation/",
+     "prevRank": null,
+     "logo": "logos/lyria-3-5.png"
+    },
+    {
+     "name": "ACE Music v1",
+     "maker": "ACE Studio",
+     "score": 76,
+     "subscores": [
+      8,
+      8,
+      8,
+      6
+     ],
+     "verdict": "Très bien classé aux votes à l'aveugle (2e sur les voix), mais encore peu documenté et sans prix confirmé.",
+     "bestFor": "Toi si tu es curieux et veux tester un nouveau venu fort sur les voix chantées.",
+     "strengths": [
+      "2e sur les voix dans le test à l'aveugle d'Artificial Analysis, au niveau de Suno v6",
+      "ACE Studio vient du monde des voix chantées IA",
+      "Version gratuite limitée et exports en MIDI et stems"
+     ],
+     "weaknesses": [
+      "Aucun prix confirmé et très peu d'avis d'utilisateurs",
+      "Langues prises en charge non précisées, donc français non garanti"
+     ],
+     "price": {
+      "plan": "Offre payante",
+      "text": "Prix non confirmé",
+      "note": "Prix non trouvé ; droits commerciaux sur les morceaux faits en offre payante",
+      "monthlyEur": null
+     },
+     "free": true,
+     "url": "https://www.acestudio.ai/",
+     "prevRank": null,
+     "logo": "logos/ace-music-v1.png"
+    },
+    {
+     "name": "ElevenLabs Music (v2.5)",
+     "maker": "ElevenLabs",
+     "score": 74,
+     "subscores": [
+      7,
+      7,
+      7,
+      7
+     ],
+     "verdict": "Le choix le plus prudent côté droits, mais moins bien classé que Suno, Mureka et Lyria en vote à l'aveugle.",
+     "bestFor": "Toi si tu veux des morceaux propres juridiquement pour un usage pro (musique sous licence) et un bon rendu en français.",
+     "strengths": [
+      "Musique créée à partir de données sous licence, d'où moins de risque juridique",
+      "Le français est annoncé comme langue prise en charge, avec des voix qui sonnent natives",
+      "Édition par section et changement de genre au milieu du morceau"
+     ],
+     "weaknesses": [
+      "Environ 130 points d'Elo derrière Suno v6 aux votes à l'aveugle sur les voix",
+      "Korben juge que la prononciation française a encore des progrès à faire, et des utilisateurs trouvent l'offre chère"
+     ],
+     "price": {
+      "plan": "Starter",
+      "text": "6 $/mois",
+      "note": "1 $ le premier mois ; usage commercial, mais pas de diffusion en streaming",
+      "monthlyEur": 5.1
+     },
+     "free": true,
+     "url": "https://elevenlabs.io/music",
+     "prevRank": null,
+     "logo": "logos/elevenlabs-music.png"
+    },
+    {
+     "name": "Udio",
+     "maker": "Udio",
+     "score": 62,
+     "subscores": [
+      8,
+      8,
+      7,
+      6
+     ],
+     "verdict": "Un très bon son, mais téléchargements coupés depuis l'accord avec Universal : difficile à recommander.",
+     "bestFor": "Toi si tu veux seulement expérimenter en ligne, sans sortir les morceaux de la plateforme.",
+     "strengths": [
+      "Rendu sonore riche, souvent jugé proche de Suno en tests de presse",
+      "Édition de morceau par sections"
+     ],
+     "weaknesses": [
+      "Téléchargement audio et stems désactivés ; nouvelle plateforme sous licence pas confirmée à ce jour",
+      "Absent du classement à l'aveugle d'Artificial Analysis, donc non comparable aux autres"
+     ],
+     "price": {
+      "plan": "Standard",
+      "text": "10 $/mois",
+      "note": "Prix donné par des sites tiers, non vérifié sur la page officielle ; pas de téléchargement",
+      "monthlyEur": 8.5
+     },
+     "free": true,
+     "url": "https://www.udio.com/",
+     "prevRank": null,
+     "logo": "logos/udio.png"
+    },
+    {
+     "name": "Stable Audio 3",
+     "maker": "Stability AI",
+     "score": 52,
+     "subscores": [
+      7,
+      2,
+      6,
+      1
+     ],
+     "verdict": "Bon pour de l'instrumental et des ambiances, mais ce n'est pas un outil pour faire des chansons chantées.",
+     "bestFor": "Toi si tu cherches une musique de fond ou des sons pour des vidéos, sans voix.",
+     "strengths": [
+      "Entraîné sur des données sous licence, prévu pour un usage commercial",
+      "Morceaux jusqu'à environ 6 minutes avec le modèle Large"
+     ],
+     "weaknesses": [
+      "Surtout instrumental : pas fait pour la voix chantée ni les paroles",
+      "Prix de l'application web non trouvé ; modèles ouverts réservés aux profils techniques"
+     ],
+     "price": {
+      "plan": "Application web",
+      "text": "Prix non confirmé",
+      "note": "Prix non affiché sur la page officielle ; modèles ouverts gratuits mais techniques",
+      "monthlyEur": null
+     },
+     "free": false,
+     "url": "https://stability.ai/stable-audio",
+     "prevRank": null,
+     "logo": "logos/stable-audio-3.webp"
+    },
+    {
+     "name": "MiniMax Music 3.0",
+     "maker": "MiniMax",
+     "score": 50,
+     "subscores": [
+      6,
+      6,
+      6,
+      5
+     ],
+     "verdict": "Un modèle correct, plutôt pour développeurs, qui reste en milieu de tableau aux votes à l'aveugle.",
+     "bestFor": "Plutôt les profils techniques qui veulent un modèle ouvert ; peu adapté pour toi.",
+     "strengths": [
+      "Poids ouverts, utilisables en local ou via des plateformes partenaires",
+      "Morceaux jusqu'à environ 5 minutes"
+     ],
+     "weaknesses": [
+      "Environ 150 points d'Elo derrière Suno v6 sur les voix",
+      "Pas d'application grand public claire ; prix et accès non confirmés sur le site officiel"
+     ],
+     "price": {
+      "plan": "API à l'usage",
+      "text": "À l'usage",
+      "note": "Environ 0,15 $ par morceau selon des sites tiers, non confirmé",
+      "monthlyEur": null
+     },
+     "free": false,
+     "url": "https://minimax.io/blog/minimax-music-3-0-next-generation-open-weights-production-ready-versatile-music-model",
+     "prevRank": null,
+     "logo": "logos/minimax-music-3-0.ico"
+    }
+   ],
+   "sources": [
+    {
+     "name": "Artificial Analysis – classement voix (AA-Music-Vocal v1.1)",
+     "url": "https://artificialanalysis.ai/music/leaderboard/vocals"
+    },
+    {
+     "name": "Artificial Analysis – classement instrumental",
+     "url": "https://artificialanalysis.ai/music/leaderboard/instrumental"
+    },
+    {
+     "name": "AlphaSignal – Music Arena v1.1 (7 oct. 2026)",
+     "url": "https://alphasignal.ai/news/artificial-analysis-music-arena-v1-1-crowns-suno-v6-across-1-000-harder-prompts"
+    },
+    {
+     "name": "MusicRadar – utilisateurs de Suno contre la v6",
+     "url": "https://www.musicradar.com/music-tech/im-cancelling-my-subscription-suno-users-slam-its-v6-update-as-muffled-generic-soulless-garbage"
+    },
+    {
+     "name": "Le Big Data – Lyria vs Suno vs Udio",
+     "url": "https://www.lebigdata.fr/google-lyria-vs-suno-vs-udio-quelle-est-la-meilleure-ia-pour-creer-de-la-musique"
+    },
+    {
+     "name": "Soundverse – chant en français",
+     "url": "https://www.soundverse.ai/blog/article/meilleur-generateur-musique-ia-chanson-chant-francais"
+    },
+    {
+     "name": "Suno – tarifs officiels",
+     "url": "https://suno.com/pricing"
+    },
+    {
+     "name": "Mureka – accueil et tarifs",
+     "url": "https://www.mureka.ai/"
+    },
+    {
+     "name": "ElevenLabs – tarifs officiels",
+     "url": "https://elevenlabs.io/pricing"
+    },
+    {
+     "name": "Google Gemini – abonnements France",
+     "url": "https://gemini.google/fr/subscriptions/"
+    }
+   ],
+   "costEquivUsd": 0.612
+  },
+  "voix": {
+   "updatedAt": "2026-12-18T16:23:16.473Z",
+   "method": "Le classement part du Speech Arena d'Artificial Analysis (votes à l'aveugle, page consultée le 18 décembre 2026). On y a ajouté les tarifs officiels, la couverture du français et du doublage, et la facilité d'usage sans coder. Je n'ai trouvé aucun test indépendant spécifique au français. Les notes « Français » et « Doublage » reposent donc surtout sur les langues annoncées par chaque éditeur et…",
+   "criteria": [
+    "Naturel",
+    "Français",
+    "Émotion",
+    "Doublage"
+   ],
+   "items": [
+    {
+     "name": "ElevenLabs (Eleven v4)",
+     "maker": "ElevenLabs",
+     "score": 93,
+     "subscores": [
+      9,
+      9,
+      9,
+      10
+     ],
+     "verdict": "Le meilleur choix global : voix très naturelles, clonage et doublage les plus complets, et plus de 90 langues dont le français.",
+     "bestFor": "Voix off, audio de présentation, clonage de ta voix et doublage de vidéos en français ou vers d'autres langues.",
+     "strengths": [
+      "Eleven v4 et v4 Turbo sont 2e et 4e à l'arène d'Artificial Analysis (1345 et 1342). Au classement du 28 septembre, v4 était 1er.",
+      "Le français est confirmé dans les 90+ langues. Tu pilotes l'émotion avec des balises comme [whispering] ou [laughing].",
+      "Seul outil de la liste avec un vrai studio de doublage (90+ langues) et le clonage de voix dès l'offre Starter."
+     ],
+     "weaknesses": [
+      "Plus cher à l'usage que les concurrents : 80 $ le million de caractères pour v4 sur l'API.",
+      "La qualité du français en conditions réelles n'est pas prouvée par un test indépendant, et l'accent québécois peut ressortir sur certaines voix."
+     ],
+     "price": {
+      "plan": "Starter",
+      "text": "6 $/mois",
+      "note": "Prix affiché en dollars, converti à peu près. Le clonage instantané et le studio de doublage sont inclus. Je n'ai pas pu confirmer que v4…",
+      "monthlyEur": 5.2
+     },
+     "free": true,
+     "url": "https://elevenlabs.io/",
+     "prevRank": null,
+     "logo": "logos/elevenlabs.png"
+    },
+    {
+     "name": "Fish Audio (S3 Pro)",
+     "maker": "Fish Audio",
+     "score": 80,
+     "subscores": [
+      9,
+      7,
+      8,
+      5
+     ],
+     "verdict": "Un très bon outsider, 3e à l'arène pour le rendu naturel, mais dont le français reste à vérifier à l'oreille.",
+     "bestFor": "Cloner une voix et produire des narrations expressives à prix réduit, avec un site web simple à utiliser.",
+     "strengths": [
+      "S3 Pro (sorti le 2 décembre 2026) est 3e à l'arène d'Artificial Analysis (1342), au niveau d'Eleven v4.",
+      "Environ 68 langues annoncées et clonage de voix dès l'offre gratuite.",
+      "Facturation bien moins chère que ElevenLabs : 15 $ le million de caractères."
+     ],
+     "weaknesses": [
+      "Je n'ai trouvé aucun test indépendant du français sur S3 Pro.",
+      "Pas d'outil de doublage vidéo identifié. L'offre gratuite se limite à un usage non commercial selon la FAQ."
+     ],
+     "price": {
+      "plan": "Plus",
+      "text": "11 $/mois",
+      "note": "Prix en dollars, converti à peu près. 250 000 crédits et 1 voix professionnelle incluses.",
+      "monthlyEur": 9.5
+     },
+     "free": true,
+     "url": "https://fish.audio/",
+     "prevRank": null,
+     "logo": "logos/fish-audio.png"
+    },
+    {
+     "name": "Google Gemini TTS (3.8 Flash)",
+     "maker": "Google",
+     "score": 78,
+     "subscores": [
+      8,
+      8,
+      8,
+      4
+     ],
+     "verdict": "Une voix de qualité, très multilingue, avec une offre gratuite, mais pensée pour être branchée à d'autres outils.",
+     "bestFor": "Tester une voix de qualité gratuitement dans Google AI Studio, ou produire des voix à bas coût via l'API.",
+     "strengths": [
+      "Gemini 3.8 Flash TTS est 9e à l'arène (1287). Il était 2e le 25 septembre, car les écarts sont dans la marge d'erreur.",
+      "130 langues annoncées, dont le français, avec le français québécois cité par Google.",
+      "Palier gratuit sur l'API Gemini (les données gratuites peuvent servir à améliorer Google) et tarif bas : 9 $ le million de jetons audio jusqu'au 31 décembre."
+     ],
+     "weaknesses": [
+      "Le modèle est encore en préversion, et son prix double au 1er janvier 2027.",
+      "Pas de studio de doublage. Le clonage de voix est bloqué dans AI Studio dans l'Espace économique européen, donc en France."
+     ],
+     "price": {
+      "plan": "API Gemini (palier gratuit)",
+      "text": "À l'usage",
+      "note": "Gratuit avec limites. Ensuite payant au jeton, avec des tarifs qui doublent au 1er janvier 2027.",
+      "monthlyEur": null
+     },
+     "free": true,
+     "url": "https://ai.google.dev/gemini-api/docs/speech-generation",
+     "prevRank": null,
+     "logo": "logos/google-gemini-tts.png"
+    },
+    {
+     "name": "Cartesia Sonic 3.6",
+     "maker": "Cartesia",
+     "score": 74,
+     "subscores": [
+      8,
+      8,
+      7,
+      4
+     ],
+     "verdict": "Une voix rapide et naturelle, 8e à l'arène, plutôt faite pour des assistants vocaux que pour du doublage.",
+     "bestFor": "Assistants vocaux et applications temps réel qui demandent une réponse quasi instantanée.",
+     "strengths": [
+      "Sonic 3.6 est 8e à l'arène d'Artificial Analysis (1296) et 1er dans le classement du 25 septembre.",
+      "44 langues annoncées dont le français (l'éditeur cite 86 % de préférence face à Eleven v3 en français, chiffre non indépendant).",
+      "Abonnement très bon marché avec clonage instantané."
+     ],
+     "weaknesses": [
+      "Pas de studio de doublage. Plus technique à prendre en main pour quelqu'un qui ne code pas.",
+      "Cher à l'usage sur l'API : 49 $ le million de caractères."
+     ],
+     "price": {
+      "plan": "Pro",
+      "text": "5 $/mois",
+      "note": "Prix en dollars, converti à peu près. 100 000 crédits, usage commercial et clonage instantané.",
+      "monthlyEur": 4.3
+     },
+     "free": true,
+     "url": "https://cartesia.ai/",
+     "prevRank": null,
+     "logo": "logos/cartesia-sonic-3-6.png"
+    },
+    {
+     "name": "Speechify (Simba 3.5)",
+     "maker": "Speechify",
+     "score": 72,
+     "subscores": [
+      8,
+      7,
+      6,
+      5
+     ],
+     "verdict": "Très bien pour faire lire des documents à voix haute, avec un modèle Simba 3.5 7e à l'arène.",
+     "bestFor": "Écouter des PDF, des mails et des dossiers de travail, au quotidien et sans rien configurer.",
+     "strengths": [
+      "Simba 3.5 est 7e à l'arène (1299), avec un tarif API très bas (6,58 $ le million de caractères).",
+      "Application simple : 400+ voix en 60+ langues et lecture de documents jusqu'à 4,5x.",
+      "Offre gratuite avec 10 voix standard."
+     ],
+     "weaknesses": [
+      "Plus cher en abonnement mensuel simple que la concurrence : 29 $ par mois.",
+      "Clonage et doublage non détaillés sur la page des tarifs, et le français n'y est pas nommé."
+     ],
+     "price": {
+      "plan": "Premium",
+      "text": "29 $/mois",
+      "note": "Prix en dollars, converti à peu près. 139 $ par an (environ 11,58 $/mois) si tu paies à l'année.",
+      "monthlyEur": 25
+     },
+     "free": true,
+     "url": "https://speechify.com/",
+     "prevRank": null,
+     "logo": "logos/speechify.png"
+    },
+    {
+     "name": "Mistral Voxtral TTS",
+     "maker": "Mistral AI",
+     "score": 68,
+     "subscores": [
+      7,
+      8,
+      7,
+      3
+     ],
+     "verdict": "Un modèle français prometteur, qui n'a que 9 langues et dont les bons résultats viennent surtout de Mistral lui-même.",
+     "bestFor": "Les entreprises qui veulent une voix issue d'un acteur européen, avec un modèle téléchargeable.",
+     "strengths": [
+      "Le français fait partie des 9 langues, avec clonage à partir de 3 secondes d'audio.",
+      "Mistral annonce un rendu équivalent à ElevenLabs v3, mais ce test est interne.",
+      "Essai possible dans Mistral Studio et tarif API bas : 16 $ le million de caractères."
+     ],
+     "weaknesses": [
+      "Absent du haut du classement de l'arène (hors du top 15 consulté). Je n'ai aucune confirmation indépendante.",
+      "Pas d'outil de doublage. Seulement 9 langues."
+     ],
+     "price": {
+      "plan": "API Voxtral TTS",
+      "text": "À l'usage",
+      "note": "0,016 $ pour 1 000 caractères. Le Chat Pro coûte 14,99 $/mois, mais la voix n'y est pas confirmée.",
+      "monthlyEur": null
+     },
+     "free": true,
+     "url": "https://mistral.ai/news/voxtral-tts/",
+     "prevRank": null,
+     "logo": "logos/mistral-voxtral-tts.png"
+    },
+    {
+     "name": "Inworld TTS-2",
+     "maker": "Inworld",
+     "score": 66,
+     "subscores": [
+      8,
+      6,
+      7,
+      3
+     ],
+     "verdict": "Une voix correcte, 12e à l'arène, faite pour les jeux et les agents vocaux plus que pour un cabinet.",
+     "bestFor": "Développeurs d'agents vocaux ou de jeux, qui cherchent un tarif contenu.",
+     "strengths": [
+      "Realtime TTS-2 est 12e à l'arène (1277) et se montre fiable dans les tests d'Artificial Analysis.",
+      "Clonage de voix inclus dès l'offre gratuite, jusqu'à 70 minutes de voix.",
+      "500+ langues et dialectes annoncés par l'éditeur."
+     ],
+     "weaknesses": [
+      "Le français n'est pas cité sur la page des tarifs, donc à vérifier.",
+      "Pas d'outil de doublage, et l'outil s'adresse surtout aux développeurs."
+     ],
+     "price": {
+      "plan": "Creator",
+      "text": "25 $/mois",
+      "note": "Prix en dollars, converti à peu près. Tarif de 16 $ le million de caractères pour TTS-2.",
+      "monthlyEur": 21.5
+     },
+     "free": true,
+     "url": "https://inworld.ai/",
+     "prevRank": null,
+     "logo": "logos/inworld-tts-2.png"
+    },
+    {
+     "name": "Murf (Falcon 2)",
+     "maker": "Murf AI",
+     "score": 62,
+     "subscores": [
+      6,
+      7,
+      5,
+      6
+     ],
+     "verdict": "Un studio simple pour des voix off, mais avec une voix moins naturelle que le haut du classement.",
+     "bestFor": "Voix off de présentations ou de formations internes, avec un outil visuel simple.",
+     "strengths": [
+      "Studio facile à utiliser avec 30+ langues et accents, dont des voix françaises.",
+      "Doublage en 40+ langues, payé à l'usage (0,25 $ le crédit).",
+      "Offre gratuite : 10 minutes de voix et 100 crédits de doublage."
+     ],
+     "weaknesses": [
+      "Falcon 2 était 18e dans le classement du 25 septembre (1159), loin du haut du tableau.",
+      "Le clonage de voix n'est pas inclus dans les offres Creator et Business du studio."
+     ],
+     "price": {
+      "plan": "Creator",
+      "text": "19 $/mois",
+      "note": "Prix en dollars, converti à peu près. 24 heures de voix par an.",
+      "monthlyEur": 16.3
+     },
+     "free": true,
+     "url": "https://murf.ai/",
+     "prevRank": null,
+     "logo": "logos/murf.png"
+    },
+    {
+     "name": "OpenAI (voix API et ChatGPT)",
+     "maker": "OpenAI",
+     "score": 48,
+     "subscores": [
+      6,
+      6,
+      6,
+      2
+     ],
+     "verdict": "À éviter pour un nouveau projet : les anciennes voix API (tts-1, gpt-4o-mini-tts) s'arrêtent le 6 janvier 2027.",
+     "bestFor": "Discuter à voix haute avec ChatGPT, mais pas produire des voix de synthèse ou de doublage.",
+     "strengths": [
+      "Les voix existantes restent utilisables jusqu'au 6 janvier 2027.",
+      "Une voix en conversation intégrée à ChatGPT (je n'ai pas vérifié son tarif)."
+     ],
+     "weaknesses": [
+      "Les anciens modèles sont arrêtés le 6 janvier 2027. Le remplaçant, gpt-realtime-2.1-mini, ne fonctionne pas avec l'ancienne API de synthèse.",
+      "Aucun outil de clonage ni de doublage, et des retours de développeurs sur des fins de phrases coupées."
+     ],
+     "price": {
+      "plan": "API OpenAI",
+      "text": "À l'usage",
+      "note": "Je n'ai pas pu vérifier de tarif audio officiel. Les anciens modèles s'arrêtent le 6 janvier 2027.",
+      "monthlyEur": null
+     },
+     "free": false,
+     "url": "https://developers.openai.com/api/docs/guides/text-to-speech",
+     "prevRank": null,
+     "logo": "logos/openai.png"
+    }
+   ],
+   "sources": [
+    {
+     "name": "Artificial Analysis – Speech Arena (Provider Voice)",
+     "url": "https://artificialanalysis.ai/text-to-speech/leaderboard"
+    },
+    {
+     "name": "Digital Applied – Best TTS models septembre 2026 (relevé…",
+     "url": "https://www.digitalapplied.com/blog/best-text-to-speech-models-september-2026-ranked-priced"
+    },
+    {
+     "name": "ElevenLabs – Tarifs",
+     "url": "https://elevenlabs.io/pricing"
+    },
+    {
+     "name": "ElevenLabs – Docs Eleven v4",
+     "url": "https://elevenlabs.io/docs/overview/capabilities/text-to-speech/eleven-v4"
+    },
+    {
+     "name": "The Decoder – ElevenLabs v4",
+     "url": "https://the-decoder.com/elevenlabs-new-v4-speech-model-makes-ai-voices-more-expressive-and-consistent/"
+    },
+    {
+     "name": "ElevenLabs – Dubbing v2.5",
+     "url": "https://elevenlabs.io/blog/eleven-dubbing-v2-5"
+    },
+    {
+     "name": "Google Cloud – Tarifs Text-to-Speech",
+     "url": "https://cloud.google.com/text-to-speech/pricing"
+    },
+    {
+     "name": "Google AI Studio – Tarifs Gemini API",
+     "url": "https://aistudio.google.com/docs/pricing"
+    },
+    {
+     "name": "Mixed – Gemini 3.8 Flash TTS (clonage bloqué dans l'EEE)",
+     "url": "https://mixed-news.com/en/?p=34782"
+    },
+    {
+     "name": "Cartesia – Tarifs",
+     "url": "https://cartesia.ai/pricing"
+    }
+   ],
+   "costEquivUsd": 0.568
+  },
+  "reunions": {
+   "updatedAt": "2026-12-18T16:26:54.033Z",
+   "method": "Classement établi surtout sur le seul test français détaillé trouvé (tl;dv, juillet 2026, notation en aveugle, mais écrit par un acteur du marché), sur le classement Artificial Analysis pour les moteurs de transcription (Whisper), sur des tests de presse (Clubic pour Plaud) et sur les pages officielles de prix et de sécurité. Aucun test indépendant français complet n'existe : les notes pondèrent…",
+   "criteria": [
+    "Transcription en français",
+    "Comptes rendus",
+    "Intégrations",
+    "Confidentialité"
+   ],
+   "items": [
+    {
+     "name": "Microsoft Copilot dans Teams (Teams…",
+     "maker": "Microsoft",
+     "score": 80,
+     "subscores": [
+      7,
+      8,
+      9,
+      9
+     ],
+     "verdict": "Le choix le plus sûr si ton cabinet travaille déjà sous Microsoft 365 et Teams : tout reste dans l'environnement Microsoft, avec un bon compte rendu.",
+     "bestFor": "Cabinets déjà équipés de Microsoft 365 et Teams, qui veulent garder les données sensibles de leurs clients chez eux.",
+     "strengths": [
+      "Données traitées dans ton environnement Microsoft 365 avec l'engagement de rester en Europe (EU Data Boundary)",
+      "Récapitulatif IA, tâches à faire et chapitres directement dans Teams, aucun robot ajouté",
+      "Le français est officiellement pris en charge"
+     ],
+     "weaknesses": [
+      "Aucun test indépendant sur la qualité du français : je n'ai trouvé que de la documentation Microsoft",
+      "Marche surtout pour Teams, et la transcription doit être activée par ton administrateur"
+     ],
+     "price": {
+      "plan": "Teams Premium",
+      "text": "10 €/mois HT",
+      "note": "Facturé à l'année, en plus d'une licence Teams ; Microsoft 365 Copilot (autour de 30 $) donne aussi accès au récapitulatif.",
+      "monthlyEur": 10
+     },
+     "free": false,
+     "url": "https://www.microsoft.com/fr-fr/microsoft-teams/premium",
+     "prevRank": null,
+     "logo": "logos/microsoft-copilot-dans-teams-teams.ico"
+    },
+    {
+     "name": "tl;dv",
+     "maker": "tl;dv",
+     "score": 78,
+     "subscores": [
+      8,
+      8,
+      8,
+      7
+     ],
+     "verdict": "Le meilleur résultat sur le français dans le seul test détaillé trouvé, avec une version gratuite généreuse.",
+     "bestFor": "Équipes qui utilisent Zoom, Meet ou Teams et veulent un robot de réunion fiable en français, à prix raisonnable.",
+     "strengths": [
+      "Premier du test français de juillet 2026 : 62/65 sur la transcription, bon sur les noms propres et les chiffres",
+      "Fonctionne avec Zoom, Google Meet et Teams, avec recherche dans les réunions",
+      "Hébergement annoncé en Europe, rapport SOC 2 sur demande"
+     ],
+     "weaknesses": [
+      "Le test favorable est publié par tl;dv lui-même, donc à vérifier sur tes propres audios",
+      "Peut parfois ne pas rejoindre une réunion quand ses serveurs sont chargés ; certains traitements IA peuvent se faire aux États-Unis selon le réglage"
+     ],
+     "price": {
+      "plan": "Pro",
+      "text": "18 €/mois (annuel)",
+      "note": "29 €/mois si tu paies mois par mois.",
+      "monthlyEur": 18
+     },
+     "free": true,
+     "url": "https://tldv.io/",
+     "prevRank": null,
+     "logo": "logos/tl-dv.png"
+    },
+    {
+     "name": "Noota",
+     "maker": "Noota (France)",
+     "score": 76,
+     "subscores": [
+      7,
+      8,
+      6,
+      9
+     ],
+     "verdict": "L'option française la plus rassurante pour la confidentialité, avec des comptes rendus sur mesure ; le français brut est un cran en dessous de tl;dv.",
+     "bestFor": "Cabinets qui veulent des données hébergées en Europe, voire en France, et un compte rendu structuré.",
+     "strengths": [
+      "Hébergement UE par défaut, option France souveraine (Scaleway ou Bleu, Mistral) et aucun entraînement d'IA sur tes données, selon sa page de prix",
+      "Modèles de comptes rendus et connexion à Zoom, Meet, Teams, CRM, Notion, Slack",
+      "Plan gratuit utile, interface en français"
+     ],
+     "weaknesses": [
+      "Dernier sur la précision brute dans le test tl;dv (49/65, test d'un concurrent)",
+      "Quelques avis d'utilisateurs signalent des transcriptions tronquées et un support lent"
+     ],
+     "price": {
+      "plan": "Pro",
+      "text": "19 €/mois (annuel)",
+      "note": "29 €/mois sans engagement ; la page ne précise pas si c'est HT ou TTC.",
+      "monthlyEur": 19
+     },
+     "free": true,
+     "url": "https://www.noota.io/fr",
+     "prevRank": null,
+     "logo": "logos/noota.png"
+    },
+    {
+     "name": "Fireflies",
+     "maker": "Fireflies.ai",
+     "score": 71,
+     "subscores": [
+      7,
+      8,
+      9,
+      5
+     ],
+     "verdict": "Très complet et très connecté, bon en français, mais la confidentialité est son point faible pour un cabinet comptable.",
+     "bestFor": "Équipes commerciales ou de projet qui veulent envoyer automatiquement les comptes rendus vers leurs outils.",
+     "strengths": [
+      "Deuxième du test français tl;dv (52/65) et plus de 100 langues",
+      "Très nombreuses intégrations (Zoom, Meet, Teams, CRM, outils d'équipe)",
+      "Compte rendu et questions-réponses sur tes réunions"
+     ],
+     "weaknesses": [
+      "Données traitées aux États-Unis par défaut ; deux plaintes aux États-Unis (loi de l'Illinois sur les données biométriques) en 2025-2026",
+      "Le test signale des passages dupliqués ou inventés, et le français est parfois présenté comme en bêta"
+     ],
+     "price": {
+      "plan": "Pro",
+      "text": "10 $/mois (annuel)",
+      "note": "18 $ si tu paies mois par mois ; converti en euros à peu près.",
+      "monthlyEur": 9
+     },
+     "free": true,
+     "url": "https://fireflies.ai/",
+     "prevRank": null,
+     "logo": "logos/fireflies.png"
+    },
+    {
+     "name": "Plaud Note Pro",
+     "maker": "Plaud",
+     "score": 70,
+     "subscores": [
+      7,
+      8,
+      5,
+      7
+     ],
+     "verdict": "Un enregistreur de poche très bien noté, idéal pour les rendez-vous en face à face, mais peu relié à tes outils.",
+     "bestFor": "Rendez-vous clients en présentiel, appels et prise de notes sans passer par un logiciel de visio.",
+     "strengths": [
+      "Clubic lui donne 9/10 et un prix d'excellence ; de bons résultats en français sur des voix claires",
+      "Fonctionne sans robot dans la réunion, donc discret en rendez-vous clients",
+      "Données européennes à Francfort, pas d'entraînement sans accord, selon Plaud"
+     ],
+     "weaknesses": [
+      "Il faut acheter l'appareil (environ 189 €) en plus de l'abonnement",
+      "La transcription baisse quand on mélange français et anglais ou en cas de jargon très spécialisé"
+     ],
+     "price": {
+      "plan": "Abonnement Pro",
+      "text": "110,99 €/an",
+      "note": "Appareil à 189 € en plus ; 19,99 €/mois en mensuel ; prix relevés chez Clubic, non confirmés sur le site officiel.",
+      "monthlyEur": 9.25
+     },
+     "free": false,
+     "url": "https://www.plaud.ai/",
+     "prevRank": null,
+     "logo": "logos/plaud-note-pro.png"
+    },
+    {
+     "name": "Gemini dans Google Meet",
+     "maker": "Google",
+     "score": 69,
+     "subscores": [
+      6,
+      7,
+      7,
+      8
+     ],
+     "verdict": "Pratique si ton équipe est sur Google Workspace, mais c'est le moins bon sur le français dans le test tl;dv.",
+     "bestFor": "Équipes qui font leurs réunions sur Google Meet avec Google Workspace.",
+     "strengths": [
+      "Fonction « Prends des notes pour moi » dans Meet, avec le français pris en charge",
+      "Résumé envoyé dans Google Docs et Agenda, sans robot ajouté",
+      "Reste dans l'environnement Google Workspace de ton entreprise"
+     ],
+     "weaknesses": [
+      "Dernier du test tl;dv (43/65) : faible sur les noms et accents français",
+      "Ne marche que dans Google Meet, et pas avec l'offre la moins chère de Workspace"
+     ],
+     "price": {
+      "plan": "Workspace Business Standard",
+      "text": "14 $/mois",
+      "note": "Prix par utilisateur affiché en dollars ; Business Starter à 7 $ n'inclut pas les notes dans Meet.",
+      "monthlyEur": 12
+     },
+     "free": false,
+     "url": "https://workspace.google.com/intl/fr/solutions/ai/ai-note-taking",
+     "prevRank": null,
+     "logo": "logos/gemini-dans-google-meet.png"
+    },
+    {
+     "name": "Granola",
+     "maker": "Granola",
+     "score": 65,
+     "subscores": [
+      6,
+      9,
+      6,
+      5
+     ],
+     "verdict": "Les notes les plus agréables à lire, sans robot dans la réunion, mais les données partent aux États-Unis et le français est moins sûr.",
+     "bestFor": "Usage personnel ou petite équipe, pour des notes très propres sans que personne ne voie un robot rejoindre l'appel.",
+     "strengths": [
+      "Excellente qualité de notes, souvent citée en premier par les testeurs",
+      "Capte le son de ton ordinateur : marche avec n'importe quel outil de visio",
+      "Audio supprimé après transcription et pas d'entraînement par les fournisseurs d'IA, d'après Granola"
+     ],
+     "weaknesses": [
+      "Pas de stockage en Europe : données hébergées aux États-Unis (Granola le dit lui-même)",
+      "Français pris en charge mais moins bon que l'anglais selon les avis ; historique limité à 30 jours en gratuit"
+     ],
+     "price": {
+      "plan": "Business",
+      "text": "14 $/mois",
+      "note": "Paiement mensuel uniquement ; converti en euros à peu près.",
+      "monthlyEur": 12
+     },
+     "free": true,
+     "url": "https://www.granola.ai/",
+     "prevRank": null,
+     "logo": "logos/granola.png"
+    },
+    {
+     "name": "MacWhisper (Whisper en local)",
+     "maker": "Jordi Bruin (modèles OpenAI Whisper)",
+     "score": 60,
+     "subscores": [
+      7,
+      3,
+      2,
+      10
+     ],
+     "verdict": "La solution la plus confidentielle puisque l'audio reste sur ton Mac, mais elle transcrit sans vraiment faire de compte rendu.",
+     "bestFor": "Transcrire sur un Mac des enregistrements très sensibles sans que rien ne quitte ta machine.",
+     "strengths": [
+      "Transcription sur ton ordinateur, sans envoyer l'audio sur internet",
+      "Plus de 100 langues dont le français, version gratuite utile",
+      "Paiement unique, pas d'abonnement"
+     ],
+     "weaknesses": [
+      "Mac uniquement et peu de fonctions de compte rendu ou d'intégrations",
+      "Whisper est correct mais dépassé en précision par des modèles plus récents d'après Artificial Analysis"
+     ],
+     "price": {
+      "plan": "Pro (achat unique)",
+      "text": "≈ 64 € en une fois",
+      "note": "Prix variable selon les sources (59 à 64 €) ; l'option cloud change la confidentialité.",
+      "monthlyEur": null
+     },
+     "free": true,
+     "url": "https://goodsnooze.gumroad.com/l/macwhisper",
+     "prevRank": null,
+     "logo": "logos/macwhisper.jpg"
+    },
+    {
+     "name": "Otter",
+     "maker": "Otter.ai",
+     "score": 56,
+     "subscores": [
+      5,
+      7,
+      7,
+      4
+     ],
+     "verdict": "Très connu, mais en retrait sur le français et avec une procédure en cours sur le consentement des participants.",
+     "bestFor": "Réunions surtout en anglais, avec transcription en direct.",
+     "strengths": [
+      "Transcription en direct, application web et mobile",
+      "Français pris en charge (17 langues) et chat IA sur tes réunions",
+      "Plan gratuit de 300 minutes par mois"
+     ],
+     "weaknesses": [
+      "Test tl;dv : Otter tend à tout ramener à l'anglais ; précision en baisse avec accents et bruit",
+      "Action collective aux États-Unis (2025) l'accusant d'enregistrer sans consentement de tous les participants et d'entraîner son IA ; issue non connue"
+     ],
+     "price": {
+      "plan": "Pro",
+      "text": "8,49 $/mois",
+      "note": "Tarif promo affiché (−50 %), 16,99 $ sinon ; converti en euros à peu près.",
+      "monthlyEur": 7
+     },
+     "free": true,
+     "url": "https://otter.ai/",
+     "prevRank": null,
+     "logo": "logos/otter.png"
+    }
+   ],
+   "sources": [
+    {
+     "name": "tl;dv – Test des outils de transcription en français…",
+     "url": "https://tldv.io/fr/blog/french-meeting-transcription-accuracy/"
+    },
+    {
+     "name": "tl;dv – Tarifs",
+     "url": "https://tldv.io/pricing/"
+    },
+    {
+     "name": "Artificial Analysis – Classement transcription (speech to…",
+     "url": "https://artificialanalysis.ai/speech-to-text/non-streaming"
+    },
+    {
+     "name": "Clubic – Test du Plaud Note Pro",
+     "url": "https://www.clubic.com/test-produit-611329-test-plaud-note-pro-l-enregistreur-ia-passe-au-format-carte-bancaire-et-muscle-son-app.html"
+    },
+    {
+     "name": "Noota – Tarifs et hébergement",
+     "url": "https://www.noota.io/fr/pricing"
+    },
+    {
+     "name": "Granola – Tarifs",
+     "url": "https://www.granola.ai/pricing"
+    },
+    {
+     "name": "Otter – Tarifs",
+     "url": "https://otter.ai/pricing"
+    },
+    {
+     "name": "Fireflies – Tarifs (blog officiel)",
+     "url": "https://fireflies.ai/blog/fireflies-pricing-which-plan-is-right-for-you/"
+    },
+    {
+     "name": "Google Workspace – Tarifs",
+     "url": "https://workspace.google.com/intl/fr/pricing"
+    },
+    {
+     "name": "Microsoft – Teams Premium",
+     "url": "https://www.microsoft.com/fr-ww/microsoft-teams/premium"
+    }
+   ],
+   "costEquivUsd": 0.777
+  },
+  "bureau": {
+   "updatedAt": "2026-12-18T16:29:42.292Z",
+   "method": "Il n'existe pas de classement à l'aveugle (type LMArena) pour les outils de bureautique : j'ai croisé des tests de médias et d'organismes (Office Watch, ICAEW), les chiffres des éditeurs (SpreadsheetBench, annoncés par eux-mêmes et donc à prendre avec prudence), des retours d'utilisateurs trouvés sur les forums Microsoft, et les pages officielles de prix. Je n'ai pas pu ouvrir Reddit, et les…",
+   "criteria": [
+    "Excel",
+    "Rédaction",
+    "Mails",
+    "Intégration"
+   ],
+   "items": [
+    {
+     "name": "Microsoft 365 Copilot",
+     "maker": "Microsoft",
+     "score": 85,
+     "subscores": [
+      8,
+      8,
+      8,
+      10
+     ],
+     "verdict": "C'est le choix le plus logique pour un cabinet qui vit dans Excel, Word et Outlook : l'IA est dans les applis, avec de la gouvernance, même si les résultats demandent toujours une relecture.",
+     "bestFor": "Un cabinet ou une PME déjà sous Microsoft 365, qui veut une IA dans Excel, Word et Outlook avec contrôle de l'entreprise et données en Europe.",
+     "strengths": [
+      "Directement dans Excel (mode Agent), Word et Outlook (résumé de fils de mails, brouillons de réponses), sans rien installer en plus",
+      "Tu peux choisir les modèles Claude ou ChatGPT dans Copilot, selon la tâche",
+      "Contrôles pour l'entreprise : journal d'audit, historique des versions, frontière de données européenne, pas d'entraînement sur tes données"
+     ],
+     "weaknesses": [
+      "Résultats parfois inégaux sur Excel : des utilisateurs et des tests (en partie faits par des concurrents) signalent lenteurs, modifications non demandées et…",
+      "S'ajoute à un abonnement Microsoft 365 Business, et la fonction IA avancée est facturée à l'usage en plus"
+     ],
+     "price": {
+      "plan": "Copilot Business",
+      "text": "15,60 € HT/mois",
+      "note": "Promo jusqu'au 31/12/2026, puis 18,20 € HT ; paiement annuel, en plus d'un abonnement Microsoft 365 Business.",
+      "monthlyEur": 15.6
+     },
+     "free": true,
+     "url": "https://www.microsoft.com/fr-fr/microsoft-365-copilot/pricing-new",
+     "prevRank": null,
+     "logo": "logos/microsoft-365-copilot.ico"
+    },
+    {
+     "name": "Claude pour Microsoft 365 (Excel…",
+     "maker": "Anthropic",
+     "score": 82,
+     "subscores": [
+      8,
+      9,
+      8,
+      8
+     ],
+     "verdict": "Claude est le meilleur « cerveau » pour rédiger et relire des fichiers, et ses modules Excel, Word et Outlook (disponibles depuis mai 2026) sont bien moins chers que Copilot.",
+     "bestFor": "Quelqu'un qui veut surtout une très bonne rédaction et un bon relecteur de classeurs Excel, pour un petit budget.",
+     "strengths": [
+      "Rédaction jugée très bonne par l'ICAEW, notamment pour les documents sensibles et les mails",
+      "Modules Excel, Word et PowerPoint disponibles pour tous les abonnés payants, Outlook aussi (tri des mails, brouillons que tu valides avant envoi)",
+      "Les infos passent d'un fichier ouvert à l'autre, par exemple d'Excel vers une note Word"
+     ],
+     "weaknesses": [
+      "Pas de macros ni de tableaux de données Excel ; historique de discussion parfois perdu après des mises à jour ; limites d'usage atteintes sur de gros fichiers…",
+      "Anthropic déconseille de s'en servir sans relecture pour des livrables clients ou des calculs d'audit"
+     ],
+     "price": {
+      "plan": "Claude Pro",
+      "text": "20 $/mois",
+      "note": "Prix affiché en dollars (17 $/mois en annuel) ; compte environ 21 € TTC en France.",
+      "monthlyEur": 17
+     },
+     "free": false,
+     "url": "https://claude.com/claude-for-excel",
+     "prevRank": null,
+     "logo": "logos/claude-pour-microsoft-365-excel.png"
+    },
+    {
+     "name": "ChatGPT (extensions Excel/Word…",
+     "maker": "OpenAI",
+     "score": 73,
+     "subscores": [
+      8,
+      8,
+      6,
+      7
+     ],
+     "verdict": "ChatGPT est très solide pour analyser des données et créer des fichiers, et son extension Excel et Word est disponible pour tous, mais il est moins intégré aux mails que Copilot.",
+     "bestFor": "Les analyses de données, les graphiques et les fichiers envoyés dans la conversation, quand tu ne veux pas dépendre de Microsoft.",
+     "strengths": [
+      "Extension Excel et Google Sheets disponible partout, y compris sur l'offre gratuite avec limites (mai 2026)",
+      "Bon pour analyser des données et lire des documents scannés ou manuscrits (ICAEW)",
+      "Aperçu du tableur directement dans la conversation (Office Watch)"
+     ],
+     "weaknesses": [
+      "Certains tableaux créés contiennent des valeurs figées qui ne se mettent pas à jour (test japonais)",
+      "Pas de module Outlook confirmé : pour les mails, il faut passer par des connecteurs ou du copier-coller"
+     ],
+     "price": {
+      "plan": "ChatGPT Go",
+      "text": "8 €/mois",
+      "note": "Accès limité ; Plus (environ 23 € TTC) convient mieux à un usage régulier.",
+      "monthlyEur": 8
+     },
+     "free": true,
+     "url": "https://chatgpt.com/pricing",
+     "prevRank": null,
+     "logo": "logos/chatgpt-extensions-excel-word.png"
+    },
+    {
+     "name": "Gemini pour Google Workspace",
+     "maker": "Google",
+     "score": 70,
+     "subscores": [
+      7,
+      7,
+      8,
+      6
+     ],
+     "verdict": "Gemini est excellent dans Gmail, Docs et Sheets, mais il ne sert presque à rien si ton cabinet travaille sous Excel et Outlook.",
+     "bestFor": "Les équipes qui utilisent déjà Gmail, Google Docs et Sheets.",
+     "strengths": [
+      "Dans Sheets, il crée et modifie des feuilles entières, et corrige les erreurs de formules en un clic ; Google annonce 70,48 % sur SpreadsheetBench (chiffre du…",
+      "Aide à la rédaction et résumés dans Gmail et Docs, avec le français pris en charge dans Sheets depuis juin 2026",
+      "Inclus dans les offres Workspace Business, sans option payante en plus"
+     ],
+     "weaknesses": [
+      "Vraiment utile seulement dans l'écosystème Google, pas dans Excel, Word ni Outlook",
+      "Plusieurs fonctions Sheets sont réservées aux offres payantes ou encore en bêta"
+     ],
+     "price": {
+      "plan": "Google AI Pro",
+      "text": "21,99 €/mois",
+      "note": "Pour une équipe : Workspace Business Standard, 14 $/utilisateur/mois (annuel), prix en euros non confirmé.",
+      "monthlyEur": 21.99
+     },
+     "free": false,
+     "url": "https://workspace.google.com/solutions/ai/",
+     "prevRank": null,
+     "logo": "logos/gemini-pour-google-workspace.png"
+    },
+    {
+     "name": "Shortcut",
+     "maker": "Shortcut AI",
+     "score": 48,
+     "subscores": [
+      8,
+      4,
+      1,
+      5
+     ],
+     "verdict": "Shortcut est un agent Excel très ciblé qui annonce de bons résultats, mais il coûte cher, ne gère pas les mails et envoie tes données aux États-Unis.",
+     "bestFor": "Un utilisateur avancé qui ne veut qu'un agent Excel et accepte de payer cher.",
+     "strengths": [
+      "Agent spécialisé Excel et Google Sheets, qui annonce 59,25 % sur SpreadsheetBench (test fait par la société elle-même)",
+      "Fonctionne dans Excel, Google Sheets, sur le web et en application de bureau"
+     ],
+     "weaknesses": [
+      "Très cher (100 $/mois) et aucun test indépendant ne confirme ses résultats",
+      "Données traitées uniquement aux États-Unis, et utilisées pour l'entraînement par défaut sur Pro et Teams : mauvais point pour des dossiers clients"
+     ],
+     "price": {
+      "plan": "Pro",
+      "text": "100 $/mois",
+      "note": "Facturé annuellement ; 1 000 crédits par mois, prix en dollars.",
+      "monthlyEur": 86
+     },
+     "free": false,
+     "url": "https://shortcut.ai/pricing",
+     "prevRank": null,
+     "logo": "logos/shortcut.png"
+    },
+    {
+     "name": "Notion AI",
+     "maker": "Notion",
+     "score": 44,
+     "subscores": [
+      2,
+      7,
+      4,
+      5
+     ],
+     "verdict": "Notion AI est utile pour chercher et rédiger dans tes pages Notion, mais ce n'est pas un outil pour Excel, ni pour tes mails.",
+     "bestFor": "Les équipes qui organisent déjà tout leur travail dans Notion.",
+     "strengths": [
+      "Recherche dans tout ton espace Notion, avec les sources citées",
+      "Tu peux choisir entre plusieurs modèles (GPT, Claude, Gemini) et créer des agents programmés"
+     ],
+     "weaknesses": [
+      "Pas de vrai travail sur les fichiers Excel ; Notion Mail a fermé le 22 septembre 2026, et les agents lisent désormais Gmail ou Outlook via des connecteurs",
+      "L'IA complète demande l'offre Business, avec des crédits dont le coût est difficile à prévoir"
+     ],
+     "price": {
+      "plan": "Notion Business",
+      "text": "20 $/mois",
+      "note": "Par membre ; l'IA complète n'est incluse qu'à partir de cette offre.",
+      "monthlyEur": 17
+     },
+     "free": false,
+     "url": "https://www.notion.com/pricing",
+     "prevRank": null,
+     "logo": "logos/notion-ai.png"
+    }
+   ],
+   "sources": [
+    {
+     "name": "Microsoft France – Prix Copilot Business et Microsoft 365",
+     "url": "https://www.microsoft.com/fr-fr/microsoft-365-copilot/pricing-new"
+    },
+    {
+     "name": "Anthropic – Claude pour Excel, PowerPoint, Word et Outlook…",
+     "url": "https://claude.com/blog/collaborate-with-claude-across-excel-powerpoint-word-and-outlook"
+    },
+    {
+     "name": "Anthropic – Tarifs Claude",
+     "url": "https://claude.com/pricing"
+    },
+    {
+     "name": "ICAEW – Getting the best from Copilot with Claude and…",
+     "url": "https://www.icaew.com/insights/viewpoints-on-the-news/2026/apr-2026/getting-the-best-from-copilot-with-claude-and-chatgpt"
+    },
+    {
+     "name": "Office Watch – Best AI for spreadsheets (juin 2026)",
+     "url": "https://office-watch.com/2026/best-ai-for-spreadsheets/"
+    },
+    {
+     "name": "Autosheet – Benchmark d'agents Excel (mars 2026, test d'un…",
+     "url": "https://autosheet.com/blog/ai-agents-for-excel-benchmark"
+    },
+    {
+     "name": "BERI – Copilot Agent Mode, Claude pour Excel et Shortcut",
+     "url": "https://www.beri.net/article/excel-ai-agents-copilot-agent-mode-vs-claude-for-excel-vs-shortcut-2026"
+    },
+    {
+     "name": "Google – Gemini dans Google Sheets (mars 2026)",
+     "url": "https://blog.google/products-and-platforms/products/workspace/gemini-google-sheets-state-of-the-art/"
+    },
+    {
+     "name": "Google Gemini – Abonnements France",
+     "url": "https://gemini.google/fr/subscriptions/"
+    },
+    {
+     "name": "Notion – Tarifs",
+     "url": "https://www.notion.com/pricing"
+    }
+   ],
+   "costEquivUsd": 0.62
+  },
+  "compta": {
+   "updatedAt": "2026-12-18T16:32:54.073Z",
+   "method": "Il n'existe pas de test à l'aveugle pour ce domaine. Le classement croise des comparatifs notés (Hackceleration, Qonto, Tensoria), les pages officielles des éditeurs (IA, prix) et des retours de cabinets, car aucun fil Reddit exploitable n'est ressorti. Les chiffres d'automatisation des éditeurs sont des déclarations non vérifiées. QuickBooks est écarté, car le service a fermé en France fin 2023.",
+   "criteria": [
+    "Automatisation de la saisie",
+    "IA intégrée",
+    "Pour un cabinet",
+    "Prise en main"
+   ],
+   "items": [
+    {
+     "name": "Pennylane",
+     "maker": "Pennylane",
+     "score": 88,
+     "subscores": [
+      9,
+      9,
+      9,
+      8
+     ],
+     "verdict": "Le logiciel le mieux placé aujourd'hui pour un cabinet qui veut produire la compta avec de l'IA et travailler en direct avec ses clients.",
+     "bestFor": "Cabinets qui gèrent beaucoup de TPE/PME et veulent un outil tout-en-un, collaboratif, avec facturation électronique incluse.",
+     "strengths": [
+      "L'Autopilote traite seul une grande partie des écritures (75 % en comptabilité de trésorerie selon Pennylane, chiffre de l'éditeur)",
+      "IA très complète : assistant, agents personnalisables, OCR, rapprochement bancaire, MCP en lecture seule",
+      "Plateforme agréée pour la facture électronique incluse, plus de 7 500 cabinets utilisateurs"
+     ],
+     "weaknesses": [
+      "Prix jugé élevé et support limité selon certains comparatifs ; migration de 2 à 3 mois",
+      "L'Autopilote ne couvre pas encore toute la comptabilité d'engagement ; pas de paie"
+     ],
+     "price": {
+      "plan": "Cabinet (par dossier)",
+      "text": "8 € HT/dossier/mois",
+      "note": "Prix cabinet non affiché sur le site officiel ; relevé chez des comparatifs tiers, remises selon volume.",
+      "monthlyEur": 8
+     },
+     "free": false,
+     "url": "https://www.pennylane.com/fr/portail-expert-comptable",
+     "prevRank": null,
+     "logo": "logos/pennylane.ico"
+    },
+    {
+     "name": "Dext",
+     "maker": "Dext",
+     "score": 85,
+     "subscores": [
+      9,
+      8,
+      8,
+      9
+     ],
+     "verdict": "La meilleure brique pour automatiser la collecte et la saisie des pièces, à brancher sur presque tous les logiciels de production.",
+     "bestFor": "Cabinets qui veulent gagner du temps sur les factures et relevés sans changer de logiciel de production.",
+     "strengths": [
+      "OCR annoncé à plus de 99 % et saisie automatique des écritures, avec envoi en un clic",
+      "Connexions directes avec ACD, MyUnisoft, Pennylane, Cegid Loop, EBP et exports Quadra/FEC",
+      "Agent IA qui apprend des corrections de l'équipe et explique ses suggestions"
+     ],
+     "weaknesses": [
+      "Ce n'est pas un logiciel de production : il fait la pré-comptabilité et la collecte seulement",
+      "Prix dégressif par dossier, peu transparent, et l'agent IA coûte 6 € de plus par dossier"
+     ],
+     "price": {
+      "plan": "Cabinet (par dossier)",
+      "text": "Dès 209 €/mois (10 dossiers)",
+      "note": "Chiffre d'un comparatif tiers, non confirmé par Dext ; essai gratuit de 14 jours.",
+      "monthlyEur": null
+     },
+     "free": false,
+     "url": "https://dext.com/fr",
+     "prevRank": null,
+     "logo": "logos/dext.png"
+    },
+    {
+     "name": "Inqom",
+     "maker": "Inqom (groupe Visma)",
+     "score": 78,
+     "subscores": [
+      9,
+      8,
+      8,
+      6
+     ],
+     "verdict": "Un logiciel de production très tourné vers l'automatisation des écritures, mais à tester sur tes propres pièces avant de te lancer.",
+     "bestFor": "Cabinets qui visent un maximum d'écritures générées automatiquement sur de gros volumes.",
+     "strengths": [
+      "Jugé le plus fort sur la saisie automatique dans un comparatif de cabinets",
+      "IA qui lit factures et flux bancaires et propose les écritures, validées par l'expert",
+      "Soutenu par Visma, avec une approche d'IA agentique annoncée"
+     ],
+     "weaknesses": [
+      "Peu de détails publics sur la révision et la liasse : à vérifier en démo sur un dossier complet",
+      "Tarifs non publics et peu de retours indépendants chiffrés"
+     ],
+     "price": {
+      "plan": "Licence cabinet",
+      "text": "Sur devis",
+      "note": "Modules activés à la carte.",
+      "monthlyEur": null
+     },
+     "free": false,
+     "url": "https://www.inqom.com/",
+     "prevRank": null,
+     "logo": "logos/inqom.png"
+    },
+    {
+     "name": "MyUnisoft",
+     "maker": "MyUnisoft",
+     "score": 75,
+     "subscores": [
+      8,
+      7,
+      8,
+      7
+     ],
+     "verdict": "Une suite française complète (production, gestion du cabinet, portail client), bien notée mais avec une IA moins documentée.",
+     "bestFor": "Cabinets qui veulent une suite souveraine hébergée en France avec sa propre plateforme agréée.",
+     "strengths": [
+      "Deuxième de l'un des comparatifs notés (4,0/5), juste derrière Pennylane",
+      "Rapprochement par règles et apprentissage, prévisions d'activité (IA prédictive)",
+      "Portail client primé en 2026"
+     ],
+     "weaknesses": [
+      "Peu de preuves publiques sur ses fonctions d'IA générative et d'agents",
+      "Prix uniquement sur devis"
+     ],
+     "price": {
+      "plan": "Licence cabinet",
+      "text": "Sur devis",
+      "note": "Aucune grille publique ; les prix vus chez des comparateurs ne sont pas ceux de l'éditeur.",
+      "monthlyEur": null
+     },
+     "free": false,
+     "url": "https://myunisoft.fr/",
+     "prevRank": null,
+     "logo": "logos/myunisoft.png"
+    },
+    {
+     "name": "Sage (Génération Experts)",
+     "maker": "Sage",
+     "score": 72,
+     "subscores": [
+      7,
+      7,
+      8,
+      7
+     ],
+     "verdict": "Une suite très complète, de la saisie à la liasse fiscale et à la paie, qui ajoute de l'IA surtout pour ses cabinets déjà clients.",
+     "bestFor": "Cabinets déjà sous Sage ou qui veulent une chaîne complète, paie comprise.",
+     "strengths": [
+      "Couvre production, révision, fiscal et paie",
+      "Sage a annoncé en septembre 2026 l'intégration de l'IA d'Allia pensée pour les cabinets",
+      "Bien noté dans un comparatif (4,0/5 sur Trustpilot)"
+     ],
+     "weaknesses": [
+      "Je n'ai pas pu ouvrir la page officielle : détail des fonctions d'IA non vérifié",
+      "Prix sur devis"
+     ],
+     "price": {
+      "plan": "Licence cabinet",
+      "text": "Sur devis",
+      "note": "Pas de tarif public.",
+      "monthlyEur": null
+     },
+     "free": false,
+     "url": "https://www.sage.com/fr-fr/experts-comptables/",
+     "prevRank": null,
+     "logo": "logos/sage.png"
+    },
+    {
+     "name": "Cegid Loop",
+     "maker": "Cegid",
+     "score": 70,
+     "subscores": [
+      7,
+      7,
+      8,
+      6
+     ],
+     "verdict": "Une plateforme solide pour les cabinets déjà chez Cegid, avec des agents IA (Cegid Pulse), mais des retours utilisateurs mitigés.",
+     "bestFor": "Cabinets déjà sous Cegid (Quadra, Quadratus) qui veulent moderniser leur chaîne.",
+     "strengths": [
+      "Chaîne complète de la collecte à la révision, avec plateforme agréée et compte pro via Shine",
+      "Agents IA Cegid Pulse : libellés d'écritures, TVA préparée par un agent (80 % de tâches manuelles en moins selon Cegid)",
+      "Écritures douteuses mises en attente plutôt que validées"
+     ],
+     "weaknesses": [
+      "Note Trustpilot basse (2,5/5 selon un comparatif) et peu d'avis indépendants",
+      "Paie et notes de frais non natives ; prix sur devis"
+     ],
+     "price": {
+      "plan": "Licence cabinet",
+      "text": "Sur devis",
+      "note": "Pas de tarif public.",
+      "monthlyEur": null
+     },
+     "free": false,
+     "url": "https://www.cegid.com/fr/ia/experts-comptables/",
+     "prevRank": null,
+     "logo": "logos/cegid-loop.png"
+    },
+    {
+     "name": "ACD",
+     "maker": "ACD Groupe (TeamSystem)",
+     "score": 68,
+     "subscores": [
+      7,
+      6,
+      8,
+      6
+     ],
+     "verdict": "Un éditeur français indépendant très complet, mais l'IA reste peu visible pour l'instant.",
+     "bestFor": "Cabinets déjà équipés ACD qui veulent une suite intégrée (compta, fiscal, paie, GED).",
+     "strengths": [
+      "Suite 100 % intégrée, revendiquée dans plus de 3 500 cabinets",
+      "Assistant virtuel de saisie qui mémorise les factures d'un même tiers",
+      "Connecté à Dext pour la collecte"
+     ],
+     "weaknesses": [
+      "Peu d'IA documentée ; rachat par TeamSystem en avril 2026, donc la feuille de route est à surveiller",
+      "Prix sur devis, écosystème d'intégrations plus limité"
+     ],
+     "price": {
+      "plan": "Licence cabinet",
+      "text": "Sur devis",
+      "note": "Version installée, web ou SaaS selon l'offre.",
+      "monthlyEur": null
+     },
+     "free": false,
+     "url": "https://www.acd-groupe.fr/",
+     "prevRank": null,
+     "logo": "logos/acd.png"
+    },
+    {
+     "name": "Tiime",
+     "maker": "Tiime",
+     "score": 67,
+     "subscores": [
+      7,
+      6,
+      5,
+      9
+     ],
+     "verdict": "Très simple et peu cher, mais pensé pour les petits portefeuilles de micro-entrepreneurs et de TPE.",
+     "bestFor": "Petits cabinets ou clients très simples qui veulent un outil gratuit ou presque.",
+     "strengths": [
+      "OCR, rapprochement bancaire et catégorisation automatiques",
+      "Facturation électronique gratuite et compte pro intégré",
+      "Prise en main très rapide pour le client et le cabinet"
+     ],
+     "weaknesses": [
+      "Peu adapté aux gros volumes de dossiers",
+      "Tarif cabinet annoncé sans date précise ; IA surtout en arrière-plan"
+     ],
+     "price": {
+      "plan": "Tiime Expert",
+      "text": "6,99 €/dossier/mois",
+      "note": "Annonce de Tiime, non datée ; accès gratuit si le client utilise l'offre gratuite.",
+      "monthlyEur": 6.99
+     },
+     "free": true,
+     "url": "https://www.tiime.fr/",
+     "prevRank": null,
+     "logo": "logos/tiime.png"
+    },
+    {
+     "name": "Indy",
+     "maker": "Indy",
+     "score": 60,
+     "subscores": [
+      7,
+      5,
+      2,
+      10
+     ],
+     "verdict": "Un très bon outil pour un indépendant seul, mais ce n'est pas un logiciel de cabinet.",
+     "bestFor": "Freelances, micro-entrepreneurs et petites structures qui font leur compta eux-mêmes.",
+     "strengths": [
+      "IA qui classe automatiquement plus de 90 % des transactions (chiffre Indy)",
+      "Formule gratuite utile, prise en main immédiate",
+      "Plateforme agréée pour la facture électronique"
+     ],
+     "weaknesses": [
+      "Pas d'offre ni de page pour les cabinets d'expertise comptable",
+      "IA limitée à la catégorisation des transactions"
+     ],
+     "price": {
+      "plan": "Plus",
+      "text": "9 € HT/mois",
+      "note": "Pour l'usage perso ; Essentiel gratuit à 0 €.",
+      "monthlyEur": 9
+     },
+     "free": true,
+     "url": "https://www.indy.fr/",
+     "prevRank": null,
+     "logo": "logos/indy.png"
+    }
+   ],
+   "sources": [
+    {
+     "name": "Hackceleration – meilleur logiciel de production pour…",
+     "url": "https://hackceleration.com/fr/labs/meilleur/logiciel-expert-comptable"
+    },
+    {
+     "name": "Qonto – comparatif logiciels expert-comptable 2026",
+     "url": "https://qonto.com/fr/blog/experts-comptables/collaboration/logiciel-expert-comptable-comparatif-des-meilleures-outils-2026"
+    },
+    {
+     "name": "Tensoria – outils IA pour experts-comptables (août 2026)",
+     "url": "https://tensoria.fr/blog/top-outils-ia-expert-comptable"
+    },
+    {
+     "name": "Liberall Conseil – ce que Pennylane a construit en IA",
+     "url": "https://www.liberall-conseil.com/contenus/lintelligence-artificielle-dans-les-cabinets-dexpertise-comptable-ce-que-pennylane-a-vraiment-construit"
+    },
+    {
+     "name": "Les-experts-comptables.fr – avis Pennylane",
+     "url": "https://les-experts-comptables.fr/avis-pennylane"
+    },
+    {
+     "name": "Pennylane – IA pour cabinets",
+     "url": "https://www.pennylane.com/fr/expert-comptable/ia"
+    },
+    {
+     "name": "Dext – tarifs cabinets",
+     "url": "https://dext.com/fr/cabinet/tarifs/expertise-comptable"
+    },
+    {
+     "name": "Cegid – IA pour experts-comptables (Cegid Pulse)",
+     "url": "https://www.cegid.com/fr/ia/experts-comptables/"
+    },
+    {
+     "name": "Indy – tarifs",
+     "url": "https://www.indy.fr/prix?type=societe"
+    },
+    {
+     "name": "QuickBooks – message aux clients en France",
+     "url": "https://quickbooks.intuit.com/fr/communication/"
+    }
+   ],
+   "costEquivUsd": 0.797
+  },
+  "presentations": {
+   "updatedAt": "2026-12-18T16:36:28.354Z",
+   "method": "Classement fondé sur l'étude à l'aveugle de First Page Sage (nov. 2026, 4 400 présentations notées par 8 pros, mais publiée par une agence marketing et non vérifiable), recoupée avec des tests pratiques (Office Watch, Les Big Data, comparatifs de blogs) et les pages officielles de prix et de disponibilité. Aucun test indépendant de grande presse ni fil Reddit exploitable n'a pu être consulté…",
+   "criteria": [
+    "Qualité du design",
+    "Contenu",
+    "Export PowerPoint",
+    "Rapidité"
+   ],
+   "items": [
+    {
+     "name": "Claude (Claude Slides + Claude pour…",
+     "maker": "Anthropic",
+     "score": 81,
+     "subscores": [
+      7,
+      9,
+      9,
+      7
+     ],
+     "verdict": "Le meilleur compromis pour un usage pro : un vrai fichier PowerPoint modifiable, un contenu fiable et qui respecte ton modèle de cabinet.",
+     "bestFor": "Transformer un rapport, une note ou un dossier client en présentation sérieuse, directement dans PowerPoint, avec le moins d'erreurs possible.",
+     "strengths": [
+      "Le moins d'erreurs de faits dans l'étude First Page Sage (1,2 par 100 diapos) et très bon pour résumer un document long en slides",
+      "Le module dans PowerPoint reprend ton masque de diapos, tes polices et tes couleurs",
+      "Fichier .pptx natif, facile à retoucher ensuite"
+     ],
+     "weaknesses": [
+      "Design plus sobre que Gamma : les diapos denses demandent une retouche manuelle",
+      "Le module PowerPoint demande un abonnement payant et connaît des bugs signalés après les mises à jour Microsoft de sept.-oct. 2026"
+     ],
+     "price": {
+      "plan": "Claude Pro",
+      "text": "20 $/mois",
+      "note": "Prix officiel en dollars ; environ 21 € TTC selon des sites tiers.",
+      "monthlyEur": 21
+     },
+     "free": true,
+     "url": "https://claude.com/docs/office-agents/powerpoint",
+     "prevRank": null,
+     "logo": "logos/claude-claude-slides-claude-pour.png"
+    },
+    {
+     "name": "Gamma",
+     "maker": "Gamma Tech",
+     "score": 78,
+     "subscores": [
+      9,
+      7,
+      6,
+      10
+     ],
+     "verdict": "Le plus rapide et le plus joli dès le premier jet, mais l'export PowerPoint est son point faible.",
+     "bestFor": "Faire vite une présentation soignée à projeter ou à partager par lien, sans passer par PowerPoint.",
+     "strengths": [
+      "Le plus rapide dans l'étude First Page Sage (environ 7 minutes pour une présentation prête) et très bon design automatique",
+      "Offre gratuite pour essayer, et plusieurs tests le citent le plus souvent en tête",
+      "Peu d'erreurs de mise en page"
+     ],
+     "weaknesses": [
+      "Export .pptx souvent critiqué : textes déplacés, effets modifiés, retouches nécessaires dans PowerPoint",
+      "Système de crédits critiqué, et l'offre gratuite ajoute un badge Gamma et limite à 10 diapos par demande"
+     ],
+     "price": {
+      "plan": "Plus",
+      "text": "12 $/mois",
+      "note": "9 $/mois en facturation annuelle ; prix non confirmé sur la page officielle.",
+      "monthlyEur": 10
+     },
+     "free": true,
+     "url": "https://gamma.app/",
+     "prevRank": null,
+     "logo": "logos/gamma.jpg"
+    },
+    {
+     "name": "Microsoft Copilot dans PowerPoint",
+     "maker": "Microsoft",
+     "score": 72,
+     "subscores": [
+      6,
+      6,
+      10,
+      7
+     ],
+     "verdict": "L'export est parfait puisque tout se passe dans PowerPoint, mais le design et le fond sont inégaux.",
+     "bestFor": "Un cabinet déjà sous Microsoft 365 qui veut respecter son modèle et ses règles de présentation.",
+     "strengths": [
+      "Travaille directement dans PowerPoint : aucun export, aucun risque de mise en forme cassée",
+      "Respecte les thèmes et masques de l'entreprise",
+      "Disponible en France dans les offres Microsoft 365 que tu as peut-être déjà"
+     ],
+     "weaknesses": [
+      "Résultats inégaux : textes génériques et visuels parfois hors sujet selon les tests pratiques (Office Watch, janv. 2026, avant la sortie générale)",
+      "Le résultat dépend beaucoup de la qualité de ton modèle de présentation"
+     ],
+     "price": {
+      "plan": "Microsoft 365 Personnel",
+      "text": "10 €/mois",
+      "note": "Copilot inclus avec crédits IA limités ; l'offre Premium (22 €/mois) en donne plus.",
+      "monthlyEur": 10
+     },
+     "free": false,
+     "url": "https://www.microsoft.com/fr-fr/microsoft-365/powerpoint",
+     "prevRank": null,
+     "logo": "logos/microsoft-copilot-dans-powerpoint.ico"
+    },
+    {
+     "name": "ChatGPT (Slides et ChatGPT pour…",
+     "maker": "OpenAI",
+     "score": 71,
+     "subscores": [
+      6,
+      8,
+      8,
+      6
+     ],
+     "verdict": "Très bon pour travailler le fond et reformuler, avec une mise en page moins soignée.",
+     "bestFor": "Construire l'argumentaire d'une présentation et le retoucher au fil de la conversation.",
+     "strengths": [
+      "Contenu et notes de l'orateur bien notés (3e de l'étude First Page Sage)",
+      "Module dans PowerPoint disponible dès l'offre gratuite, avec usage limité",
+      "ChatGPT Slides exporte en PowerPoint, PDF ou Google Slides"
+     ],
+     "weaknesses": [
+      "Plus d'erreurs de mise en page que ses concurrents dans l'étude (8,4 par 100 diapos)",
+      "ChatGPT Slides est réservé à Pro, Business et Enterprise, pas à Plus"
+     ],
+     "price": {
+      "plan": "ChatGPT Go",
+      "text": "8 €/mois",
+      "note": "Le module PowerPoint marche dès Go ; ChatGPT Slides demande Pro (103 €/mois) ou Business.",
+      "monthlyEur": 8
+     },
+     "free": true,
+     "url": "https://help.openai.com/en/articles/20001242-chatgpt-for-powerpoint",
+     "prevRank": null,
+     "logo": "logos/chatgpt-slides-et-chatgpt-pour.png"
+    },
+    {
+     "name": "Genspark (AI Slides)",
+     "maker": "Genspark",
+     "score": 70,
+     "subscores": [
+      7,
+      8,
+      6,
+      6
+     ],
+     "verdict": "Bon pour des présentations qui demandent de la recherche, mais le design et l'export demandent des retouches.",
+     "bestFor": "Faire une présentation à partir de recherches sur le web, quand le fond compte plus que la forme.",
+     "strengths": [
+      "Comprend bien le sujet et fait de la recherche pour nourrir les slides (test 24Slides, non vérifié directement)",
+      "Mode « Pro » qui exporte des diapos modifiables avec notes"
+     ],
+     "weaknesses": [
+      "Design plus basique que Gamma et personnalisation limitée selon les avis",
+      "Export .pptx à retoucher ; la version gratuite ne permet pas d'exporter"
+     ],
+     "price": {
+      "plan": "Plus",
+      "text": "24,99 $/mois",
+      "note": "19,99 $/mois en annuel ; conversion approximative.",
+      "monthlyEur": 22
+     },
+     "free": false,
+     "url": "https://www.genspark.ai/",
+     "prevRank": null,
+     "logo": "logos/genspark.png"
+    },
+    {
+     "name": "Gemini dans Google Slides",
+     "maker": "Google",
+     "score": 68,
+     "subscores": [
+      7,
+      7,
+      6,
+      7
+     ],
+     "verdict": "Pratique si ton équipe est sous Google, mais le français n'est pas confirmé pour la création complète.",
+     "bestFor": "Les équipes qui travaillent déjà dans Google Workspace.",
+     "strengths": [
+      "Crée un jeu de diapos complet et modifiable, avec plan validable avant la génération",
+      "Peut s'appuyer sur tes fichiers Drive",
+      "Peu d'erreurs de faits dans l'étude First Page Sage"
+     ],
+     "weaknesses": [
+      "Au lancement (juin 2026), la fonction était annoncée en anglais américain seulement ; le français n'est pas confirmé",
+      "Réservé à Google AI Pro/Ultra ou aux offres Workspace ; export PowerPoint non détaillé par Google"
+     ],
+     "price": {
+      "plan": "Google AI Pro",
+      "text": "21,99 €/mois",
+      "note": "Google AI Plus (4,99 €) ne donne pas accès à la fonction.",
+      "monthlyEur": 21.99
+     },
+     "free": false,
+     "url": "https://workspace.google.com/products/slides/",
+     "prevRank": null,
+     "logo": "logos/gemini-dans-google-slides.png"
+    },
+    {
+     "name": "Canva (Magic Design)",
+     "maker": "Canva",
+     "score": 67,
+     "subscores": [
+      8,
+      6,
+      6,
+      7
+     ],
+     "verdict": "Excellent pour le visuel et les modèles, moins bon pour le fond et l'export PowerPoint.",
+     "bestFor": "Les supports très visuels aux couleurs de ta marque, quand tu connais déjà Canva.",
+     "strengths": [
+      "Meilleur score de design et mise en page de l'étude First Page Sage, avec de nombreux modèles",
+      "Version gratuite utile (usages IA limités)",
+      "Peu d'erreurs de mise en page"
+     ],
+     "weaknesses": [
+      "Export PowerPoint réservé à l'offre payante, avec mise en forme qui bouge parfois",
+      "Contenu IA plutôt de premier jet, à relire et à réécrire"
+     ],
+     "price": {
+      "plan": "Canva Pro",
+      "text": "12 €/mois",
+      "note": "Environ 110 €/an selon des sources tierces ; prix à confirmer sur canva.com.",
+      "monthlyEur": 12
+     },
+     "free": true,
+     "url": "https://www.canva.com/ai-presentation-maker/",
+     "prevRank": null,
+     "logo": "logos/canva.jpg"
+    },
+    {
+     "name": "Beautiful.ai",
+     "maker": "Beautiful.ai",
+     "score": 66,
+     "subscores": [
+      8,
+      6,
+      7,
+      5
+     ],
+     "verdict": "Des diapos très propres qui se mettent en page toutes seules, mais l'IA est moins poussée et il n'y a pas d'offre gratuite.",
+     "bestFor": "Des présentations de chiffres et de rapports qui doivent rester bien alignées, sans effort de mise en page.",
+     "strengths": [
+      "Le moins d'erreurs de mise en page de l'étude First Page Sage (0,9 par 100 diapos)",
+      "Mise en forme automatique qui garde les diapos cohérentes"
+     ],
+     "weaknesses": [
+      "Contenu IA moins riche que Claude ou ChatGPT",
+      "Pas d'offre gratuite, seulement 14 jours d'essai (carte bancaire demandée)"
+     ],
+     "price": {
+      "plan": "Pro",
+      "text": "14,50 $/mois",
+      "note": "Facturé annuellement ; conversion approximative.",
+      "monthlyEur": 12.5
+     },
+     "free": false,
+     "url": "https://www.beautiful.ai/",
+     "prevRank": null,
+     "logo": "logos/beautiful-ai.png"
+    }
+   ],
+   "sources": [
+    {
+     "name": "First Page Sage – Which AI Is Best for Presentations (nov.…",
+     "url": "https://firstpagesage.com/seo-blog/which-ai-is-best-for-presentations/"
+    },
+    {
+     "name": "Les Big Data – ChatGPT Slides vs Gamma vs Canva (nov. 2026)",
+     "url": "https://www.lebigdata.fr/chatgpt-slides-vs-gamma-vs-canva-powerpoint"
+    },
+    {
+     "name": "Office Watch – PowerPoint Agent, premier test (janv. 2026)",
+     "url": "https://office-watch.com/2026/powerpoint-agent-first-look/"
+    },
+    {
+     "name": "Microsoft – Agents Copilot Word, Excel, PowerPoint…",
+     "url": "https://microsoft.com/en-us/microsoft-365/blog/2026/04/22/copilots-agentic-capabilities-in-word-excel-and-powerpoint-are-generally-available/"
+    },
+    {
+     "name": "Google Workspace Updates – Gemini dans Google Slides (juin…",
+     "url": "https://workspaceupdates.googleblog.com/2026/06/create-fully-native-and-editable-presentations-with-Gemini-in-Google-Slides.html"
+    },
+    {
+     "name": "OpenAI – ChatGPT pour PowerPoint (aide)",
+     "url": "https://help.openai.com/en/articles/20001242-chatgpt-for-powerpoint"
+    },
+    {
+     "name": "Android Headlines – ChatGPT Slides (oct. 2026)",
+     "url": "https://androidheadlines.com/2026/10/openai-chatgpt-slides-collaboration-rollout.html"
+    },
+    {
+     "name": "Claude – page des tarifs",
+     "url": "https://claude.com/pricing"
+    },
+    {
+     "name": "Genspark – plans et abonnements",
+     "url": "https://www.genspark.ai/helpcenter/membership-plans"
+    },
+    {
+     "name": "Beautiful.ai – tarifs",
+     "url": "https://beautiful.ai/pricing"
+    }
+   ],
+   "costEquivUsd": 0.727
   }
  },
- "generatedAt": "2026-12-18T15:48:16.388Z",
+ "generatedAt": "2026-12-18T16:36:28.355Z",
  "list": [
   {
    "id": "assistants",
@@ -860,6 +3433,250 @@
   "deepseek": {
    "file": "logos/deepseek.png",
    "tried": "2026-12-18T16:02:47.383Z"
+  },
+  "mistral-vibe-recherche": {
+   "file": "logos/mistral-vibe-recherche.png",
+   "tried": "2026-12-18T16:36:28.891Z"
+  },
+  "you-com": {
+   "file": "logos/you-com.png",
+   "tried": "2026-12-18T16:36:29.176Z"
+  },
+  "chatgpt-images": {
+   "file": "logos/chatgpt-images.png",
+   "tried": "2026-12-18T16:36:29.401Z"
+  },
+  "nano-banana-3": {
+   "file": "logos/nano-banana-3.png",
+   "tried": "2026-12-18T16:36:29.884Z"
+  },
+  "flux-3-1-image": {
+   "file": "logos/flux-3-1-image.png",
+   "tried": "2026-12-18T16:36:30.076Z"
+  },
+  "grok-imagine-image-2-0": {
+   "file": "logos/grok-imagine-image-2-0.png",
+   "tried": "2026-12-18T16:36:30.440Z"
+  },
+  "seedream-5-5": {
+   "file": "logos/seedream-5-5.png",
+   "tried": "2026-12-18T16:36:31.165Z"
+  },
+  "midjourney-v8-2": {
+   "file": "logos/midjourney-v8-2.png",
+   "tried": "2026-12-18T16:36:31.297Z"
+  },
+  "canva-craft": {
+   "file": "logos/canva-craft.jpg",
+   "tried": "2026-12-18T16:36:31.470Z"
+  },
+  "ideogram-4-0": {
+   "file": "logos/ideogram-4-0.png",
+   "tried": "2026-12-18T16:36:31.727Z"
+  },
+  "adobe-firefly": {
+   "file": "logos/adobe-firefly.png",
+   "tried": "2026-12-18T16:36:32.018Z"
+  },
+  "recraft-v4-1": {
+   "file": "logos/recraft-v4-1.png",
+   "tried": "2026-12-18T16:36:32.553Z"
+  },
+  "suno": {
+   "file": "logos/suno.png",
+   "tried": "2026-12-18T16:36:32.897Z"
+  },
+  "mureka": {
+   "file": "logos/mureka.png",
+   "tried": "2026-12-18T16:36:33.299Z"
+  },
+  "lyria-3-5": {
+   "file": "logos/lyria-3-5.png",
+   "tried": "2026-12-18T16:36:33.636Z"
+  },
+  "ace-music-v1": {
+   "file": "logos/ace-music-v1.png",
+   "tried": "2026-12-18T16:36:54.586Z"
+  },
+  "elevenlabs-music": {
+   "file": "logos/elevenlabs-music.png",
+   "tried": "2026-12-18T16:36:54.821Z"
+  },
+  "udio": {
+   "file": "logos/udio.png",
+   "tried": "2026-12-18T16:36:55.492Z"
+  },
+  "stable-audio-3": {
+   "file": "logos/stable-audio-3.webp",
+   "tried": "2026-12-18T16:36:55.730Z"
+  },
+  "minimax-music-3-0": {
+   "file": "logos/minimax-music-3-0.ico",
+   "tried": "2026-12-18T16:36:56.485Z"
+  },
+  "elevenlabs": {
+   "file": "logos/elevenlabs.png",
+   "tried": "2026-12-18T16:36:56.622Z"
+  },
+  "fish-audio": {
+   "file": "logos/fish-audio.png",
+   "tried": "2026-12-18T16:36:57.127Z"
+  },
+  "google-gemini-tts": {
+   "file": "logos/google-gemini-tts.png",
+   "tried": "2026-12-18T16:36:58.455Z"
+  },
+  "cartesia-sonic-3-6": {
+   "file": "logos/cartesia-sonic-3-6.png",
+   "tried": "2026-12-18T16:36:58.962Z"
+  },
+  "speechify": {
+   "file": "logos/speechify.png",
+   "tried": "2026-12-18T16:36:59.297Z"
+  },
+  "mistral-voxtral-tts": {
+   "file": "logos/mistral-voxtral-tts.png",
+   "tried": "2026-12-18T16:36:59.652Z"
+  },
+  "inworld-tts-2": {
+   "file": "logos/inworld-tts-2.png",
+   "tried": "2026-12-18T16:36:59.997Z"
+  },
+  "murf": {
+   "file": "logos/murf.png",
+   "tried": "2026-12-18T16:37:00.118Z"
+  },
+  "openai": {
+   "file": "logos/openai.png",
+   "tried": "2026-12-18T16:37:00.296Z"
+  },
+  "microsoft-copilot-dans-teams-teams": {
+   "file": "logos/microsoft-copilot-dans-teams-teams.ico",
+   "tried": "2026-12-18T16:37:00.706Z"
+  },
+  "tl-dv": {
+   "file": "logos/tl-dv.png",
+   "tried": "2026-12-18T16:37:00.928Z"
+  },
+  "noota": {
+   "file": "logos/noota.png",
+   "tried": "2026-12-18T16:37:01.463Z"
+  },
+  "fireflies": {
+   "file": "logos/fireflies.png",
+   "tried": "2026-12-18T16:37:01.606Z"
+  },
+  "plaud-note-pro": {
+   "file": "logos/plaud-note-pro.png",
+   "tried": "2026-12-18T16:37:02.585Z"
+  },
+  "gemini-dans-google-meet": {
+   "file": "logos/gemini-dans-google-meet.png",
+   "tried": "2026-12-18T16:37:03.059Z"
+  },
+  "granola": {
+   "file": "logos/granola.png",
+   "tried": "2026-12-18T16:37:03.278Z"
+  },
+  "macwhisper": {
+   "file": "logos/macwhisper.jpg",
+   "tried": "2026-12-18T16:37:03.630Z"
+  },
+  "otter": {
+   "file": "logos/otter.png",
+   "tried": "2026-12-18T16:37:04.089Z"
+  },
+  "microsoft-365-copilot": {
+   "file": "logos/microsoft-365-copilot.ico",
+   "tried": "2026-12-18T16:37:04.345Z"
+  },
+  "claude-pour-microsoft-365-excel": {
+   "file": "logos/claude-pour-microsoft-365-excel.png",
+   "tried": "2026-12-18T16:37:04.851Z"
+  },
+  "chatgpt-extensions-excel-word": {
+   "file": "logos/chatgpt-extensions-excel-word.png",
+   "tried": "2026-12-18T16:37:05.157Z"
+  },
+  "gemini-pour-google-workspace": {
+   "file": "logos/gemini-pour-google-workspace.png",
+   "tried": "2026-12-18T16:37:05.377Z"
+  },
+  "shortcut": {
+   "file": "logos/shortcut.png",
+   "tried": "2026-12-18T16:37:05.561Z"
+  },
+  "notion-ai": {
+   "file": "logos/notion-ai.png",
+   "tried": "2026-12-18T16:37:05.760Z"
+  },
+  "pennylane": {
+   "file": "logos/pennylane.ico",
+   "tried": "2026-12-18T16:37:06.619Z"
+  },
+  "dext": {
+   "file": "logos/dext.png",
+   "tried": "2026-12-18T16:37:06.900Z"
+  },
+  "inqom": {
+   "file": "logos/inqom.png",
+   "tried": "2026-12-18T16:37:07.542Z"
+  },
+  "myunisoft": {
+   "file": "logos/myunisoft.png",
+   "tried": "2026-12-18T16:37:09.233Z"
+  },
+  "sage": {
+   "file": "logos/sage.png",
+   "tried": "2026-12-18T16:37:09.421Z"
+  },
+  "cegid-loop": {
+   "file": "logos/cegid-loop.png",
+   "tried": "2026-12-18T16:37:09.791Z"
+  },
+  "acd": {
+   "file": "logos/acd.png",
+   "tried": "2026-12-18T16:37:10.731Z"
+  },
+  "tiime": {
+   "file": "logos/tiime.png",
+   "tried": "2026-12-18T16:37:11.585Z"
+  },
+  "indy": {
+   "file": "logos/indy.png",
+   "tried": "2026-12-18T16:37:12.776Z"
+  },
+  "claude-claude-slides-claude-pour": {
+   "file": "logos/claude-claude-slides-claude-pour.png",
+   "tried": "2026-12-18T16:37:13.212Z"
+  },
+  "gamma": {
+   "file": "logos/gamma.jpg",
+   "tried": "2026-12-18T16:37:13.562Z"
+  },
+  "microsoft-copilot-dans-powerpoint": {
+   "file": "logos/microsoft-copilot-dans-powerpoint.ico",
+   "tried": "2026-12-18T16:37:14.060Z"
+  },
+  "chatgpt-slides-et-chatgpt-pour": {
+   "file": "logos/chatgpt-slides-et-chatgpt-pour.png",
+   "tried": "2026-12-18T16:37:14.310Z"
+  },
+  "genspark": {
+   "file": "logos/genspark.png",
+   "tried": "2026-12-18T16:37:14.419Z"
+  },
+  "gemini-dans-google-slides": {
+   "file": "logos/gemini-dans-google-slides.png",
+   "tried": "2026-12-18T16:37:14.911Z"
+  },
+  "canva": {
+   "file": "logos/canva.jpg",
+   "tried": "2026-12-18T16:37:15.120Z"
+  },
+  "beautiful-ai": {
+   "file": "logos/beautiful-ai.png",
+   "tried": "2026-12-18T16:37:15.414Z"
   }
  }
 }
