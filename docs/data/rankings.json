@@ -1,1 +1,388 @@
-{"domains":{}}
+{
+ "domains": {
+  "video": {
+   "updatedAt": "2026-12-18T15:42:39.247Z",
+   "method": "Classement fondé d'abord sur les votes à l'aveugle : Arena (LMArena) texte-vers-vidéo et image-vers-vidéo au 16 décembre 2026, et Artificial Analysis (vidéo avec son, décembre 2026). J'y ai ajouté les prix des pages officielles et quelques tests de presse ou de blogs. Je n'ai trouvé aucun test de Numerama, Les Numériques ou Frandroid, et les avis Reddit n'étaient pas accessibles, donc les notes pa",
+   "criteria": [
+    "Réalisme",
+    "Mouvement",
+    "Son",
+    "Contrôle"
+   ],
+   "items": [
+    {
+     "name": "Muse Video 2",
+     "maker": "Meta",
+     "score": 94,
+     "subscores": [
+      9,
+      9,
+      9,
+      9
+     ],
+     "verdict": "Premier des votes à l'aveugle sur Arena et sur Artificial Analysis en texte-vers-vidéo, avec une avance nette, mais il vient de sortir (16 décembre).",
+     "bestFor": "Pour ceux qui veulent le meilleur résultat actuel : clips de 4 à 30 secondes avec dialogues, bruitages et musique, et plusieurs plans cohérents d'un seul coup.",
+     "strengths": [
+      "Premier sur Arena texte-vidéo (1 595 contre 1 539 pour le 2e) et image-vidéo, et premier sur Artificial Analysis en texte-vidéo avec son",
+      "Son généré en même temps que l'image, jusqu'à 20 images, 5 vidéos et 5 sons de référence, modification d'un clip existant par simple texte",
+      "Prix API bas (0,08 $/seconde, audio inclus)"
+     ],
+     "weaknesses": [
+      "Sortie limitée à 720p, et l'accès en France n'est pas confirmé : l'application Muse est ouverte en France depuis le 7 décembre, mais Meta ne dit pas que la vidé",
+      "Pas de prix en euros, et les règles de données sont à lire avant tout usage pro : Meta conserve les vidéos 30 jours et l'entraînement des IA est activé par défa"
+     ],
+     "price": {
+      "plan": "Via Higgsfield (partenaire), dès 19 $/mo",
+      "text": "Environ 19 $/mois via Higgsfield",
+      "monthlyEur": 17.5
+     },
+     "free": false,
+     "url": "https://muse.ai/",
+     "prevRank": null
+    },
+    {
+     "name": "Gemini Omni Flash (dans Gemini et Flow)",
+     "maker": "Google",
+     "score": 90,
+     "subscores": [
+      9,
+      9,
+      9,
+      8
+     ],
+     "verdict": "Le plus facile à utiliser pour un particulier ou un cabinet : très bien classé aux votes (2e, 3e et 4e sur Arena avec ses trois versions), vidéo et son natifs, et accessible dans l'abonnement Google.",
+     "bestFor": "Pour toi qui veux de la bonne vidéo avec son sans outil compliqué : tu l'utilises depuis Gemini ou Flow, et un forfait Google peut déjà t'être utile au travail.",
+     "strengths": [
+      "2e sur Arena texte-vidéo (1 539) et image-vidéo (1 508)",
+      "Dialogues et sons générés avec l'image, modification d'une vidéo en discutant, texte à l'écran bien rendu d'après un test comparatif",
+      "Offre en euros et facile à prendre : à partir de 4,99 €/mois"
+     ],
+     "weaknesses": [
+      "Moins bien placé sur Artificial Analysis (1148, rang 8 à 15) que sur Arena",
+      "Avec les petits forfaits, les crédits Flow partent vite : 200 crédits avec AI Plus, 1 000 avec AI Pro (21,99 €/mois)"
+     ],
+     "price": {
+      "plan": "Google AI Plus (accès limité à Omni Flas",
+      "text": "4,99 €/mois",
+      "monthlyEur": 4.99
+     },
+     "free": false,
+     "url": "https://gemini.google/fr/subscriptions/",
+     "prevRank": null
+    },
+    {
+     "name": "Kling 4.0",
+     "maker": "Kuaishou (KlingAI)",
+     "score": 87,
+     "subscores": [
+      8,
+      9,
+      8,
+      10
+     ],
+     "verdict": "Le champion du contrôle : clips jusqu'à 30 secondes, images clés intermédiaires et nombreuses références, avec un bon classement aux votes (5e sur Arena texte-vidéo, 3e en image-vidéo).",
+     "bestFor": "Pour construire une scène précise, plan par plan, avec des personnages ou des produits qui doivent rester identiques.",
+     "strengths": [
+      "Le seul du trio Kling/Seedance qui accepte des images clés intermédiaires, avec jusqu'à 10 images et 5 vidéos de référence selon un test indépendant",
+      "30 secondes en une fois, son stéréo et synchronisation des lèvres dans plus de dix langues",
+      "Version gratuite avec des crédits quotidiens"
+     ],
+     "weaknesses": [
+      "Moins bon qu'attendu sur l'enchaînement des plans, la physique et les dialogues naturels selon The Decoder",
+      "Mince avantage aux votes : 1143 sur Artificial Analysis (rang 9 à 17)"
+     ],
+     "price": {
+      "plan": "Standard (prix relevé sur des guides tie",
+      "text": "10 $/mois",
+      "monthlyEur": 9.2
+     },
+     "free": true,
+     "url": "https://kling.ai/",
+     "prevRank": null
+    },
+    {
+     "name": "Seedance 2.5 (Dreamina)",
+     "maker": "ByteDance",
+     "score": 85,
+     "subscores": [
+      9,
+      8,
+      8,
+      7
+     ],
+     "verdict": "Très réaliste, surtout pour les visages et les scènes avec des personnes, et solide aux votes (7e sur Arena texte-vidéo, 5e en image-vidéo, 4e sur Artificial Analysis en image-vidéo).",
+     "bestFor": "Pour des vidéos d'apparence très réelle avec des personnes, par exemple des publicités ou des contenus pour les réseaux.",
+     "strengths": [
+      "Meilleur réalisme sur les visages et les gens d'après plusieurs comparatifs",
+      "Clips jusqu'à 30 secondes avec son",
+      "Disponible sur Dreamina et chez des revendeurs comme Pika dès 10 $/mois"
+     ],
+     "weaknesses": [
+      "Contrôle plus limité : seulement image de début et de fin",
+      "Le prix en euros n'est pas affiché et le coût par clip est élevé (environ 2,60 $ pour 10 secondes en 720p chez Artlist)"
+     ],
+     "price": {
+      "plan": "Dreamina Basic (prix américain après l'o",
+      "text": "15 $/mois",
+      "monthlyEur": 13.8
+     },
+     "free": false,
+     "url": "https://dreamina.capcut.com/",
+     "prevRank": null
+    },
+    {
+     "name": "Wan 3.0 / HappyWan",
+     "maker": "Alibaba",
+     "score": 83,
+     "subscores": [
+      8,
+      8,
+      8,
+      9
+     ],
+     "verdict": "Très haut dans les votes d'Artificial Analysis (HappyWan 2e en texte-vidéo, 1er en image-vidéo) mais moins fiable ailleurs, car HappyWan est très récent (8 décembre) et peu testé de façon indépendante.",
+     "bestFor": "Pour les longs clips (30 secondes pour Wan 3.0, 45 pour HappyWan) et pour ceux qui acceptent de passer par une plateforme comme Runway.",
+     "strengths": [
+      "HappyWan : 1197 sur Artificial Analysis en texte-vidéo, rang 2 à 3",
+      "Wan 3.0 est 9e sur Arena texte-vidéo et 7e en image-vidéo",
+      "Beaucoup de références possibles et son natif"
+     ],
+     "weaknesses": [
+      "Pas d'application grand public simple : wan.video est réservé aux membres, l'accès passe par l'API Alibaba ou des plateformes tierces",
+      "Les performances de HappyWan n'ont pas encore été vérifiées de façon indépendante"
+     ],
+     "price": {
+      "plan": "Runway Standard (donne accès à HappyWan)",
+      "text": "15 $/mois via Runway",
+      "monthlyEur": 13.8
+     },
+     "free": false,
+     "url": "https://www.alibabacloud.com/help/en/model-studio/wan3-0-video",
+     "prevRank": null
+    },
+    {
+     "name": "MiniMax H3 (Hailuo 3.0)",
+     "maker": "MiniMax",
+     "score": 81,
+     "subscores": [
+      8,
+      8,
+      8,
+      7
+     ],
+     "verdict": "Bien classé en image-vidéo (4e sur Arena) et correct en texte-vidéo (13e), mais pas d'abonnement Hailuo pour l'instant.",
+     "bestFor": "Pour animer une image existante avec un bon rendu, si tu acceptes de payer à l'usage ou de passer par une plateforme partenaire.",
+     "strengths": [
+      "4e sur Arena image-vidéo (1 493)",
+      "Son natif et sortie jusqu'à 2K selon les tests",
+      "Poids ouverts pour les développeurs"
+     ],
+     "weaknesses": [
+      "Payable seulement à l'usage (environ 0,13 $/seconde en 2K) : les forfaits Hailuo ne le couvrent pas encore",
+      "Plus faible en texte-vidéo (13e sur Arena)"
+     ],
+     "price": {
+      "plan": "Paiement à l'usage (API), ou via des pla",
+      "text": "Environ 0,13 $/seconde en 2K",
+      "monthlyEur": null
+     },
+     "free": false,
+     "url": "https://www.hailuoai.video/",
+     "prevRank": null
+    },
+    {
+     "name": "Grok Imagine Video 1.5",
+     "maker": "xAI",
+     "score": 78,
+     "subscores": [
+      8,
+      8,
+      8,
+      6
+     ],
+     "verdict": "Rapide et bien placé aux votes (6e sur Arena texte-vidéo), mais peu de réglages et réservé aux abonnés.",
+     "bestFor": "Pour faire vite des clips courts avec son, sans te soucier de réglages.",
+     "strengths": [
+      "6e sur Arena texte-vidéo (1 488)",
+      "Son généré avec la vidéo et version rapide (environ 25 secondes pour 6 secondes de vidéo)",
+      "Références de visage et de voix selon des présentations du modèle"
+     ],
+     "weaknesses": [
+      "Moins bien placé en image-vidéo (12e) et peu de contrôle sur la scène",
+      "Plus de version gratuite depuis mars 2026 ; prix donnés en dollars seulement, à vérifier sur grok.com"
+     ],
+     "price": {
+      "plan": "SuperGrok (les sources divergent sur une",
+      "text": "30 $/mois",
+      "monthlyEur": 27.6
+     },
+     "free": false,
+     "url": "https://grok.com/",
+     "prevRank": null
+    },
+    {
+     "name": "PixVerse V7",
+     "maker": "PixVerse",
+     "score": 77,
+     "subscores": [
+      7,
+      8,
+      8,
+      7
+     ],
+     "verdict": "2e sur Artificial Analysis en texte-vidéo avec son, mais absent du haut du tableau d'Arena que j'ai pu lire, donc à prendre avec prudence.",
+     "bestFor": "Pour tester une alternative récente et peu chère à comparer avec les grands noms.",
+     "strengths": [
+      "1209 sur Artificial Analysis en texte-vidéo (rang 2 à 3) et 1186 en image-vidéo (rang 1 à 3)",
+      "Son natif",
+      "Coût par minute plus élevé que Muse mais correct selon Artificial Analysis"
+     ],
+     "weaknesses": [
+      "Pas dans les 15 premiers d'Arena, et le classement vient en partie de la communication de l'éditeur",
+      "Je n'ai pas pu confirmer le prix de V7 sur la page officielle"
+     ],
+     "price": {
+      "plan": "Prix V7 non confirmé sur la page officie",
+      "text": "Non confirmé",
+      "monthlyEur": null
+     },
+     "free": false,
+     "url": "https://pixverse.ai/",
+     "prevRank": null
+    },
+    {
+     "name": "Runway (Gen-4.5, Aleph 2.0)",
+     "maker": "Runway",
+     "score": 74,
+     "subscores": [
+      8,
+      8,
+      6,
+      9
+     ],
+     "verdict": "Plus tout à fait au sommet pour la qualité pure, mais très bon outil de montage et de contrôle, et il donne accès à Kling 4.0 et HappyWan.",
+     "bestFor": "Pour retoucher, modifier et assembler des vidéos avec un vrai outil de création, plusieurs modèles dans un seul abonnement.",
+     "strengths": [
+      "Plusieurs modèles dans un abonnement : Gen-4.5, Aleph 2.0, HappyWan, Kling 4.0",
+      "Outils d'édition et de contrôle de plan poussés",
+      "Version gratuite pour essayer (125 crédits, une seule fois)"
+     ],
+     "weaknesses": [
+      "Gen-4.5 n'apparaît pas en haut des classements à l'aveugle que j'ai lus et ses clips sont courts (5 à 10 secondes)",
+      "Les crédits partent vite : 60 crédits pour 5 secondes en Gen-4.5, soit environ 10 clips avec 625 crédits"
+     ],
+     "price": {
+      "plan": "Standard (625 crédits/mois)",
+      "text": "15 $/mois",
+      "monthlyEur": 13.8
+     },
+     "free": true,
+     "url": "https://runway.com/",
+     "prevRank": null
+    },
+    {
+     "name": "Luma (Ray3.x)",
+     "maker": "Luma AI",
+     "score": 66,
+     "subscores": [
+      7,
+      7,
+      6,
+      7
+     ],
+     "verdict": "Je n'ai trouvé aucun classement à l'aveugle où les modèles Ray3 de Luma sont bien placés : à réserver à ceux qui l'utilisent déjà.",
+     "bestFor": "Pour ceux qui aiment l'interface de Luma et veulent plusieurs modèles (Veo 3.1, Kling, Seedance, MiniMax H3) au même endroit.",
+     "strengths": [
+      "Donne accès à plusieurs modèles tiers en plus de Ray3.2",
+      "Interface simple"
+     ],
+     "weaknesses": [
+      "Absent des classements récents que j'ai consultés",
+      "Le plus cher à l'entrée de ceux que j'ai vérifiés, sans version gratuite annoncée sur la page de tarifs"
+     ],
+     "price": {
+      "plan": "Plus (10 000 crédits)",
+      "text": "30 $/mois",
+      "monthlyEur": 27.6
+     },
+     "free": false,
+     "url": "https://lumalabs.ai/",
+     "prevRank": null
+    },
+    {
+     "name": "Pika (H3)",
+     "maker": "Pika",
+     "score": 62,
+     "subscores": [
+      6,
+      6,
+      6,
+      6
+     ],
+     "verdict": "Pas dans le haut des classements : Pika H3 Flex est 15e à 21e en image-vidéo sur Artificial Analysis, loin derrière les leaders.",
+     "bestFor": "Pour s'amuser avec des effets simples et peu chers.",
+     "strengths": [
+      "Pas cher dès 10 $/mois, avec licence commerciale",
+      "Version gratuite sans filigrane, et Seedance 2.5 accessible à partir de l'offre de 10 $"
+     ],
+     "weaknesses": [
+      "Qualité en retrait aux votes à l'aveugle (1112 sur Artificial Analysis en image-vidéo)",
+      "Peu de contrôle pour un usage professionnel"
+     ],
+     "price": {
+      "plan": "Starter (600 crédits/mois)",
+      "text": "10 $/mois",
+      "monthlyEur": 9.2
+     },
+     "free": true,
+     "url": "https://pika.art/",
+     "prevRank": null
+    }
+   ],
+   "sources": [
+    {
+     "name": "Arena (LMArena) – Text-to-Video, 16 décembre 2026",
+     "url": "https://arena.ai/leaderboard/text-to-video"
+    },
+    {
+     "name": "Arena (LMArena) – Image-to-Video, 16 décembre 2026",
+     "url": "https://arena.ai/leaderboard/image-to-video"
+    },
+    {
+     "name": "Artificial Analysis – Text to Video (avec son)",
+     "url": "https://artificialanalysis.ai/video/leaderboard/text-to-video"
+    },
+    {
+     "name": "Artificial Analysis – Image to Video",
+     "url": "https://artificialanalysis.ai/video/leaderboard/image-to-video"
+    },
+    {
+     "name": "OpenAI – fin de Sora",
+     "url": "https://help.openai.com/en/articles/20001152-what-to-know-about-the-sora-discontinuation"
+    },
+    {
+     "name": "i-SCOOP – Muse Video 2 (accès, prix API, données)",
+     "url": "https://www.i-scoop.eu/muse-video-2/"
+    },
+    {
+     "name": "CineD – Muse Video 2",
+     "url": "https://www.cined.com/meta-muse-video-2-multi-shot-ai-video-with-sound-tops-text-to-video-rankings/"
+    },
+    {
+     "name": "Google Gemini – abonnements France (prix en euros)",
+     "url": "https://gemini.google/fr/subscriptions/"
+    },
+    {
+     "name": "The Decoder – Kling 4.0",
+     "url": "https://the-decoder.com/kling-ai-drops-version-4-0-with-stereo-audio-multilingual-lip-sync-and-a-lighter-flash-variant/"
+    },
+    {
+     "name": "Runway – tarifs",
+     "url": "https://runway.com/pricing"
+    }
+   ],
+   "costEquivUsd": 0.727
+  }
+ },
+ "generatedAt": "2026-12-18T15:42:39.248Z"
+}
