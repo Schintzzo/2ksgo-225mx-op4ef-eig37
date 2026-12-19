@@ -466,17 +466,18 @@
   "https://theverge.com/podcast/1059120/ai-backlash-2026-anthropic-openai-jensen-huang-nvidia-year-end-review": "2026-12-19T16:06:19.783Z",
   "https://higgsfield.ai/anime-studio-intro": "2026-12-19T17:11:24.096Z",
   "https://9to5mac.com/2026/12/19/grok-build-virtual-mac-iphone-apps": "2026-12-19T17:11:24.096Z",
-  "https://engadget.com/2351398/google-released-gemini-decision-2-whats-new-better": "2026-12-19T17:11:24.096Z"
+  "https://engadget.com/2351398/google-released-gemini-decision-2-whats-new-better": "2026-12-19T17:11:24.096Z",
+  "https://9to5mac.com/2026/12/19/perplexity-for-mac-import-codex-claude-code": "2026-12-19T18:00:07.557Z"
  },
  "lastSearchAt": "2026-12-19T17:11:09.648Z",
  "usageWeeks": {
   "2026-S51": {
-   "runs": 27,
-   "calls": 176,
-   "input": 8074195,
-   "output": 652674,
+   "runs": 28,
+   "calls": 177,
+   "input": 8082542,
+   "output": 652822,
    "searches": 251,
-   "costEquivUsd": 5.756
+   "costEquivUsd": 5.78
   }
  },
  "usageDays": {
@@ -505,15 +506,15 @@
    "costEquivUsd": 1.741
   },
   "2026-12-19": {
-   "runs": 8,
-   "calls": 37,
-   "input": 3206087,
-   "output": 207203,
+   "runs": 9,
+   "calls": 38,
+   "input": 3214434,
+   "output": 207351,
    "searches": 105,
-   "costEquivUsd": 1.945
+   "costEquivUsd": 1.969
   }
  },
- "lastSlot": "2026-12-19T18",
+ "lastSlot": "2026-12-19T19",
  "pageLinks": {
   "https://elevenlabs.io/blog": [
    "https://elevenlabs.io/blog/elevenai",

@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-19T17:11:25.573Z",
+ "generatedAt": "2026-12-19T18:00:07.593Z",
  "themes": [
   {
    "id": "assistants",
@@ -495,7 +495,7 @@
    "name": "9to5Mac",
    "ok": true,
    "items": 100,
-   "kept": 18
+   "kept": 19
   },
   {
    "name": "Android Authority",
@@ -526,7 +526,7 @@
    "name": "Claude (articles)",
    "ok": true,
    "items": 50,
-   "kept": 10
+   "kept": 8
   },
   {
    "name": "ElevenLabs (page)",
@@ -575,7 +575,7 @@
    "name": "Google Workspace Updates",
    "ok": true,
    "items": 25,
-   "kept": 7
+   "kept": 6
   },
   {
    "name": "Hugging Face – Blog",
@@ -593,7 +593,7 @@
    "name": "Les Numériques",
    "ok": true,
    "items": 40,
-   "kept": 2
+   "kept": 1
   },
   {
    "name": "MacRumors",
@@ -692,23 +692,23 @@
  "lastSearchAt": "2026-12-19T17:11:09.648Z",
  "usageThisWeek": {
   "week": "2026-S51",
-  "runs": 27,
-  "calls": 176,
-  "input": 8074195,
-  "output": 652674,
+  "runs": 28,
+  "calls": 177,
+  "input": 8082542,
+  "output": 652822,
   "searches": 251,
-  "costEquivUsd": 5.756,
+  "costEquivUsd": 5.78,
   "capUsd": 12
  },
  "usage": {
   "weeks": {
    "2026-S51": {
-    "runs": 27,
-    "calls": 176,
-    "input": 8074195,
-    "output": 652674,
+    "runs": 28,
+    "calls": 177,
+    "input": 8082542,
+    "output": 652822,
     "searches": 251,
-    "costEquivUsd": 5.756
+    "costEquivUsd": 5.78
    }
   },
   "days": {
@@ -737,12 +737,12 @@
     "costEquivUsd": 1.741
    },
    "2026-12-19": {
-    "runs": 8,
-    "calls": 37,
-    "input": 3206087,
-    "output": 207203,
+    "runs": 9,
+    "calls": 38,
+    "input": 3214434,
+    "output": 207351,
     "searches": 105,
-    "costEquivUsd": 1.945
+    "costEquivUsd": 1.969
    }
   },
   "capUsd": 12
