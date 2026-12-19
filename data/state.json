@@ -472,17 +472,21 @@
   "https://numerama.com/sciences/2404365-appel-au-boycott-du-mathematicien-danthropic-23-millions-dhypotheses-en-biologie-a-verifier-course-au-soleil-artificiel-le-recap-sciences-de-la-semaine.html": "2026-12-19T19:17:00.816Z",
   "https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated": "2026-12-19T21:03:33.587Z",
   "https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors": "2026-12-19T21:03:33.587Z",
-  "https://presse-citron.net/astuce-bricolage-chatgpt-guider": "2026-12-19T21:03:33.587Z"
+  "https://presse-citron.net/astuce-bricolage-chatgpt-guider": "2026-12-19T21:03:33.587Z",
+  "https://engadget.com/2345312/how-ai-solved-200-year-old-art-mystery": "2026-12-19T23:02:11.295Z",
+  "https://9to5mac.com/2026/12/19/apple-siri-ai-agents-on-device": "2026-12-19T23:02:11.295Z",
+  "https://simonwillison.net/2026/Dec/19/maciej-ceglowski": "2026-12-19T23:02:11.295Z",
+  "https://frandroid.com/culture-tech/3372311_claude-rendu-plus-bete-en-secret-voici-ce-quanthropic-a-vraiment-avoue": "2026-12-19T23:02:11.295Z"
  },
  "lastSearchAt": "2026-12-19T17:11:09.648Z",
  "usageWeeks": {
   "2026-S51": {
-   "runs": 30,
-   "calls": 179,
-   "input": 8108782,
-   "output": 653388,
+   "runs": 31,
+   "calls": 180,
+   "input": 8117550,
+   "output": 653633,
    "searches": 251,
-   "costEquivUsd": 5.857
+   "costEquivUsd": 5.895
   }
  },
  "usageDays": {
@@ -517,9 +521,17 @@
    "output": 207917,
    "searches": 105,
    "costEquivUsd": 2.046
+  },
+  "2026-12-20": {
+   "runs": 1,
+   "calls": 1,
+   "input": 8768,
+   "output": 245,
+   "searches": 0,
+   "costEquivUsd": 0.038
   }
  },
- "lastSlot": "2026-12-19T22",
+ "lastSlot": "2026-12-20T00",
  "pageLinks": {
   "https://elevenlabs.io/blog": [
    "https://elevenlabs.io/blog/elevenai",
