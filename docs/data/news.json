@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-19T09:11:52.501Z",
+ "generatedAt": "2026-12-19T11:07:33.229Z",
  "themes": [
   {
    "id": "assistants",
@@ -501,7 +501,7 @@
    "name": "Android Authority",
    "ok": true,
    "items": 80,
-   "kept": 10
+   "kept": 9
   },
   {
    "name": "Anthropic (page)",
@@ -539,13 +539,13 @@
    "name": "Engadget – IA",
    "ok": true,
    "items": 20,
-   "kept": 4
+   "kept": 3
   },
   {
    "name": "Frandroid",
    "ok": true,
    "items": 15,
-   "kept": 1
+   "kept": 2
   },
   {
    "name": "Google – Blog IA",
@@ -586,7 +586,7 @@
   {
    "name": "Korben",
    "ok": true,
-   "items": 57,
+   "items": 56,
    "kept": 4
   },
   {
@@ -625,7 +625,7 @@
    "name": "Numerama",
    "ok": true,
    "items": 15,
-   "kept": 6
+   "kept": 8
   },
   {
    "name": "OpenAI",
@@ -668,7 +668,7 @@
    "name": "TestingCatalog",
    "ok": true,
    "items": 100,
-   "kept": 19
+   "kept": 17
   },
   {
    "name": "The Decoder",
@@ -689,26 +689,26 @@
    "kept": 10
   }
  ],
- "lastSearchAt": "2026-12-19T07:31:28.685Z",
+ "lastSearchAt": "2026-12-19T11:07:30.417Z",
  "usageThisWeek": {
   "week": "2026-S51",
-  "runs": 22,
-  "calls": 159,
-  "input": 6160072,
-  "output": 542171,
-  "searches": 185,
-  "costEquivUsd": 4.588,
+  "runs": 23,
+  "calls": 164,
+  "input": 7033326,
+  "output": 592951,
+  "searches": 216,
+  "costEquivUsd": 5.038,
   "capUsd": 12
  },
  "usage": {
   "weeks": {
    "2026-S51": {
-    "runs": 22,
-    "calls": 159,
-    "input": 6160072,
-    "output": 542171,
-    "searches": 185,
-    "costEquivUsd": 4.588
+    "runs": 23,
+    "calls": 164,
+    "input": 7033326,
+    "output": 592951,
+    "searches": 216,
+    "costEquivUsd": 5.038
    }
   },
   "days": {
@@ -737,12 +737,12 @@
     "costEquivUsd": 1.741
    },
    "2026-12-19": {
-    "runs": 3,
-    "calls": 20,
-    "input": 1291964,
-    "output": 96700,
-    "searches": 39,
-    "costEquivUsd": 0.777
+    "runs": 4,
+    "calls": 25,
+    "input": 2165218,
+    "output": 147480,
+    "searches": 70,
+    "costEquivUsd": 1.227
    }
   },
   "capUsd": 12
