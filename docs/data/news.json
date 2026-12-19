@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-18T23:07:27.262Z",
+ "generatedAt": "2026-12-19T07:33:16.267Z",
  "themes": [
   {
    "id": "assistants",
@@ -489,7 +489,7 @@
    "name": "9to5Google",
    "ok": true,
    "items": 100,
-   "kept": 13
+   "kept": 14
   },
   {
    "name": "9to5Mac",
@@ -507,7 +507,7 @@
    "name": "Anthropic (page)",
    "ok": true,
    "items": 25,
-   "kept": 0,
+   "kept": 1,
    "first": false
   },
   {
@@ -525,8 +525,8 @@
   {
    "name": "Claude (articles)",
    "ok": true,
-   "items": 47,
-   "kept": 8
+   "items": 50,
+   "kept": 11
   },
   {
    "name": "ElevenLabs (page)",
@@ -539,7 +539,7 @@
    "name": "Engadget – IA",
    "ok": true,
    "items": 20,
-   "kept": 5
+   "kept": 4
   },
   {
    "name": "Frandroid",
@@ -575,13 +575,13 @@
    "name": "Google Workspace Updates",
    "ok": true,
    "items": 25,
-   "kept": 8
+   "kept": 7
   },
   {
    "name": "Hugging Face – Blog",
    "ok": true,
    "items": 100,
-   "kept": 8
+   "kept": 7
   },
   {
    "name": "Korben",
@@ -599,7 +599,7 @@
    "name": "MacRumors",
    "ok": true,
    "items": 20,
-   "kept": 5
+   "kept": 7
   },
   {
    "name": "Meta AI (page)",
@@ -630,14 +630,14 @@
   {
    "name": "OpenAI",
    "ok": true,
-   "items": 1479,
+   "items": 1481,
    "kept": 9
   },
   {
    "name": "Perplexity (page)",
    "ok": true,
    "items": 14,
-   "kept": 2,
+   "kept": 0,
    "first": false
   },
   {
@@ -656,7 +656,7 @@
    "name": "Simon Willison",
    "ok": true,
    "items": 30,
-   "kept": 14
+   "kept": 16
   },
   {
    "name": "TechCrunch – IA",
@@ -689,26 +689,26 @@
    "kept": 10
   }
  ],
- "lastSearchAt": "2026-12-18T10:35:11.697Z",
+ "lastSearchAt": "2026-12-19T07:31:28.685Z",
  "usageThisWeek": {
   "week": "2026-S51",
-  "runs": 20,
-  "calls": 142,
-  "input": 4892683,
-  "output": 448668,
-  "searches": 146,
-  "costEquivUsd": 3.901,
+  "runs": 21,
+  "calls": 158,
+  "input": 6151325,
+  "output": 541948,
+  "searches": 185,
+  "costEquivUsd": 4.551,
   "capUsd": 12
  },
  "usage": {
   "weeks": {
    "2026-S51": {
-    "runs": 20,
-    "calls": 142,
-    "input": 4892683,
-    "output": 448668,
-    "searches": 146,
-    "costEquivUsd": 3.901
+    "runs": 21,
+    "calls": 158,
+    "input": 6151325,
+    "output": 541948,
+    "searches": 185,
+    "costEquivUsd": 4.551
    }
   },
   "days": {
@@ -737,12 +737,12 @@
     "costEquivUsd": 1.741
    },
    "2026-12-19": {
-    "runs": 1,
-    "calls": 3,
-    "input": 24575,
-    "output": 3197,
-    "searches": 0,
-    "costEquivUsd": 0.09
+    "runs": 2,
+    "calls": 19,
+    "input": 1283217,
+    "output": 96477,
+    "searches": 39,
+    "costEquivUsd": 0.74
    }
   },
   "capUsd": 12
@@ -768,6 +768,105 @@
   ]
  },
  "stories": [
+  {
+   "id": "1376b1c7eb83",
+   "title": "Meta va utiliser tes conversations avec Muse pour cibler les pubs Facebook et Instagram",
+   "theme": "assistants",
+   "ais": [
+    "metaai"
+   ],
+   "status": "bientot",
+   "importance": 2,
+   "summary": {
+    "quoi": "Meta ajoute à son agent IA Muse un connecteur « Interests » (centres d'intérêt). Une fois activé, Muse transmet à Facebook et Instagram un résumé de tes centres d'intérêt et de tes préférences d'achat, pour choisir les publicités qui te sont montrées. Si tu actives l'option, les conversations que tu as déjà eues avec Muse peuvent aussi être utilisées.",
+    "change": "Tes discussions avec Muse peuvent servir à te cibler de la publicité sur Facebook et Instagram, alors que tu pensais peut-être qu'elles restaient dans l'outil. Tu peux voir et modifier ce qui est partagé, et les sujets sensibles (opinions politiques, orientation sexuelle) sont filtrés. Désactiver l'option arrête le partage futur, mais Meta peut garder les informations déjà récupérées. Meta ne personnalisera pas les pubs avec Muse avant le 31 mars 2027. Au bureau, évite de saisir des données de clients dans ce genre d'outil grand public.",
+    "dispo": "Non précisé pour l'offre (gratuite ou payante) et les plateformes. Le connecteur n'a pas de date de lancement annoncée. Pour les anciens utilisateurs de Muse, l'option est à activer volontairement ; pour les nouveaux utilisateurs ayant d'autres profils Meta, elle est activée par défaut. Pays : non précisé.",
+    "essayer": "Non précisé.",
+    "intro": {
+     "ai": "Muse",
+     "text": "Muse est l'agent IA de Meta, la société qui possède Facebook et Instagram. On y discute avec une IA, et Meta s'en sert aussi pour développer ses services."
+    }
+   },
+   "date": "2026-12-19T01:56:53.000Z",
+   "addedAt": "2026-12-19T07:32:49.526Z",
+   "image": "https://images.macrumors.com/article-new/2026/12/meta-muse.jpg",
+   "video": null,
+   "sources": [
+    {
+     "name": "MacRumors",
+     "url": "https://www.macrumors.com/2026/12/18/meta-muse-chats-ad-targeting/",
+     "type": "media",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2026-12-19T07:32:49.526Z",
+   "checked": true
+  },
+  {
+   "id": "3b211ce87d49",
+   "title": "Gemini se connecte plus en profondeur à Google Messages sur Android",
+   "theme": "assistants",
+   "ais": [
+    "gemini"
+   ],
+   "status": "disponible",
+   "importance": 2,
+   "summary": {
+    "quoi": "Le site 9to5Google publie un guide pour activer une intégration plus poussée entre l'application Gemini et Google Messages, l'application de messages de Google, sur Android. Le texte fourni ne décrit pas en détail les fonctions que cela ajoute. Le même article annonce aussi « Gemini Helium », qui doit remplacer « Hydrogen », sans autre précision dans le texte.",
+    "change": "Le texte fourni ne précise pas quelles fonctions sont ajoutées ni ce qu'elles changent par rapport à aujourd'hui, donc je ne peux pas dire à quoi cela servirait concrètement au bureau. Si tu utilises Google Messages sur ton téléphone Android, l'article complet te dira ce que l'intégration permet.",
+    "dispo": "Non précisé pour l'offre et le pays. Plateforme : Android, avec l'application Google Messages.",
+    "essayer": "Non précisé : le guide de 9to5Google explique la marche à suivre, mais les étapes ne figurent pas dans le texte fourni.",
+    "intro": null
+   },
+   "date": "2026-12-18T23:41:00.000Z",
+   "addedAt": "2026-12-19T07:33:01.137Z",
+   "image": "https://9to5google.com/wp-content/uploads/sites/4/2026/03/gemini-logo.jpg?quality=82&strip=all&w=1600",
+   "video": null,
+   "sources": [
+    {
+     "name": "9to5Google",
+     "url": "https://9to5google.com/2026/12/18/gemini-integration-google-messages-android/",
+     "type": "media",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2026-12-19T07:33:01.137Z",
+   "checked": true
+  },
+  {
+   "id": "9b06f1bdb366",
+   "title": "ChatGPT Skydive : piloter ton ordinateur à la voix, maintenant sur Windows",
+   "theme": "assistants",
+   "ais": [
+    "chatgpt"
+   ],
+   "status": "disponible",
+   "importance": 2,
+   "summary": {
+    "quoi": "Skydive est le mode de contrôle vocal de ChatGPT : tu dis à voix haute ce que tu veux faire sur ton ordinateur, et il agit sur ce qui est affiché à l'écran. Lancé d'abord sur Mac, il arrive maintenant dans l'application de bureau ChatGPT pour Windows.",
+    "change": "Tu n'as plus besoin de chercher chaque commande ou de cliquer partout pour aller là où tu veux dans un logiciel ou un dossier. Le journaliste de The Verge qui l'a testé le trouve « rapide et presque troublant », mais l'article ne donne aucun chiffre de gain de temps. Au bureau, cela peut aider à naviguer dans un logiciel de gestion ou un tableur pendant que tu as les mains occupées. Il faut autoriser l'accès au micro et à l'écran, et OpenAI affirme ne pas garder les images ni le son de l'écran.",
+    "dispo": "Accès complet pour les offres ChatGPT Pro (à partir de 100 $ par mois) et Business Premium. Pour les offres ChatGPT Plus (20 $ par mois) et Business Standard, essai gratuit d'une heure par semaine jusqu'au 2 janvier. Plateformes : Mac (déjà disponible) et Windows (application de bureau ChatGPT). France/Europe : Non précisé.",
+    "essayer": "Non précisé : l'article indique seulement qu'il faut l'application de bureau ChatGPT et accorder l'accès au micro et à l'écran.",
+    "intro": null
+   },
+   "date": "2026-12-18T23:04:08.000Z",
+   "addedAt": "2026-12-19T07:33:11.418Z",
+   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/DSC04475_processed.jpg?quality=90&strip=all&crop=0,0,100,100",
+   "video": {
+    "type": "x",
+    "url": "https://x.com/ChatGPT/status/2134029835479499198"
+   },
+   "sources": [
+    {
+     "name": "The Verge – IA",
+     "url": "https://www.theverge.com/ai-artificial-intelligence/1059712/openai-chatgpt-skydive-windows-voice-control",
+     "type": "media",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2026-12-19T07:33:11.418Z",
+   "checked": true
+  },
   {
    "id": "b02f22995d4e",
    "title": "Gemini Notebook crée maintenant des BD et des audios immersifs à partir de tes notes",
@@ -1072,9 +1171,15 @@
      "url": "https://www.androidauthority.com/chatgpt-gpt-live-1-2-full-duplex-video-3748446/",
      "type": "media",
      "origin": "rss"
+    },
+    {
+     "name": "MacRumors",
+     "url": "https://www.macrumors.com/2026/12/18/chatgpt-voice-live-video/",
+     "type": "media",
+     "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-18T21:13:16.473Z",
+   "updatedAt": "2026-12-19T07:31:35.595Z",
    "checked": true,
    "aliases": [
     "4ad66e5afa6f"
@@ -1183,6 +1288,199 @@
     }
    ],
    "updatedAt": "2026-12-18T21:12:46.551Z",
+   "checked": true
+  },
+  {
+   "id": "aa16d50feadf",
+   "title": "Claude peut envoyer des fichiers directement vers tes applications connectées",
+   "theme": "pro",
+   "ais": [
+    "claude",
+    "claudework"
+   ],
+   "status": "disponible",
+   "importance": 2,
+   "summary": {
+    "quoi": "Claude peut envoyer un fichier vers une application connectée, par exemple une présentation qu'il a créée vers ton espace de stockage en ligne. Il peut aussi enregistrer un fichier que l'application lui propose. Ça ne marche qu'avec les connecteurs dont les développeurs ont ajouté la gestion de fichiers, et Claude te demande ton accord avant d'envoyer le premier fichier à chaque application.",
+    "change": "Sans cette fonction, il faut télécharger le document puis le ranger à la main dans ton outil de stockage. Ici, le transfert se fait depuis la conversation, ce qui fait gagner quelques étapes. Au cabinet, tu peux par exemple envoyer un document préparé avec Claude directement vers le dossier d'un client.",
+    "dispo": "Offres Pro, Max et Ultra : activé. Offre gratuite : uniquement dans les conversations, déploiement encore en cours. Offres Team et Enterprise : désactivé tant qu'un propriétaire du compte ne l'active pas. Plateformes : web, application Claude Desktop, iPhone, Android et Claude Code (sauf Claude Code sur le web). Pays : Non précisé.",
+    "essayer": "Non précisé.",
+    "intro": null
+   },
+   "date": "2026-12-18T00:00:00.000Z",
+   "addedAt": "2026-12-19T07:31:43.660Z",
+   "image": "https://assets.claude.com/5a868c186e695c7b873eda4fa7b54794e107d261.png?rect=0%2C72%2C3840%2C2016&w=2400&h=1260&fit=crop",
+   "video": null,
+   "sources": [
+    {
+     "name": "Claude (changelog officiel, Anthropic)",
+     "url": "https://claude.com/changelog/files-now-work-with-connectors",
+     "type": "officiel",
+     "origin": "recherche"
+    }
+   ],
+   "updatedAt": "2026-12-19T07:31:43.660Z",
+   "checked": true
+  },
+  {
+   "id": "1958d3e4bc0a",
+   "title": "Claude : tu peux saisir tes codes PIN et clés API dans un formulaire sécurisé",
+   "theme": "pro",
+   "ais": [
+    "claude",
+    "claudework"
+   ],
+   "status": "en_deploiement",
+   "importance": 2,
+   "summary": {
+    "quoi": "Quand Claude navigue à ta place sur un site web, il peut maintenant te demander les codes PIN ou les clés API nécessaires. Tu les saisis dans un formulaire dédié, et le navigateur les remplit lui-même sur la page. Tu n'as plus besoin de les coller dans la conversation.",
+    "change": "Avant, il fallait coller ces codes directement dans le chat pour que Claude puisse s'en servir. Désormais, ils passent par un formulaire séparé de la conversation. Au quotidien, cela peut servir si Claude doit se connecter à un portail qui demande un code ou une clé, par exemple pour récupérer un document ou remplir une démarche en ligne.",
+    "dispo": "En cours de déploiement sur les forfaits Pro, Max et Ultra, ainsi que sur les forfaits Team et Enterprise éligibles. Le navigateur cloud n'est pas inclus dans les forfaits Team et Enterprise. Plateformes et pays : Non précisé.",
+    "essayer": "Non précisé.",
+    "intro": null
+   },
+   "date": "2026-12-18T00:00:00.000Z",
+   "addedAt": "2026-12-19T07:32:02.115Z",
+   "image": "https://assets.claude.com/d9ad0c23ab420eaa9dbcf8eb493f6af376100e8a.png?rect=0%2C72%2C3840%2C2016&w=2400&h=1260&fit=crop",
+   "video": null,
+   "sources": [
+    {
+     "name": "Claude (changelog officiel, Anthropic)",
+     "url": "https://claude.com/changelog/secure-form-pins-and-api-keys",
+     "type": "officiel",
+     "origin": "recherche"
+    }
+   ],
+   "updatedAt": "2026-12-19T07:32:02.115Z",
+   "checked": true
+  },
+  {
+   "id": "18e9e6c2bd6b",
+   "title": "Claude peut aller chercher tes codes de validation dans tes e-mails",
+   "theme": "pro",
+   "ais": [
+    "claude",
+    "claudework"
+   ],
+   "status": "disponible",
+   "importance": 2,
+   "summary": {
+    "quoi": "Quand un site demande un code de validation en deux étapes pendant une tâche dans le navigateur de Claude, Claude peut chercher ce code dans une application connectée, comme ta messagerie, puis le saisir à ta place si tu es d'accord. Tu peux aussi saisir le code toi-même à tout moment. Claude voit les codes qu'il trouve.",
+    "change": "Sans cette option, c'est toi qui récupères le code (par e-mail ou SMS) et qui le recopies pendant que Claude travaille. Avec elle, Claude peut faire cette étape seul, à condition que tu aies donné ton accord. Au bureau, ça peut éviter des allers-retours quand Claude doit se connecter à un portail qui demande un code à chaque fois.",
+    "dispo": "Disponible en disponibilité générale sur les forfaits Team, et déjà disponible sur les forfaits Pro, Max et Ultra. Sur Enterprise, elle sera activée par défaut le 19 janvier 2027. Les forfaits Team et Enterprise n'incluent pas le navigateur cloud. Activée par défaut ; les administrateurs peuvent la désactiver dans les Paramètres de l'organisation. Plateformes et pays : Non précisé.",
+    "essayer": "Non précisé.",
+    "intro": null
+   },
+   "date": "2026-12-18T00:00:00.000Z",
+   "addedAt": "2026-12-19T07:32:11.149Z",
+   "image": "https://assets.claude.com/d9cdba30c5d563c5edd11c20aa1e4311b4181515.png?rect=0%2C72%2C3840%2C2016&w=2400&h=1260&fit=crop",
+   "video": null,
+   "sources": [
+    {
+     "name": "Claude (changelog officiel, Anthropic)",
+     "url": "https://claude.com/changelog/claude-finds-verification-codes",
+     "type": "officiel",
+     "origin": "recherche"
+    }
+   ],
+   "updatedAt": "2026-12-19T07:32:11.149Z",
+   "checked": true
+  },
+  {
+   "id": "93cc5a8701c8",
+   "title": "Claude : un mode confidentialité masque tes soldes dans Personal Finance",
+   "theme": "quotidien",
+   "ais": [
+    "claude"
+   ],
+   "status": "en_test",
+   "importance": 1,
+   "summary": {
+    "quoi": "Personal Finance, la partie de Claude consacrée à tes comptes, peut désormais cacher tes soldes d'un simple réglage. Tes conversations avec Claude restent visibles, seuls les montants sont masqués. Pour les revoir, il faut se déverrouiller avec Face ID, le code de l'iPhone, ou l'empreinte et le code sur Android.",
+    "change": "Si tu consultes tes comptes sur un écran qu'une autre personne peut voir, par exemple au bureau ou dans les transports, les montants restent cachés tant que tu ne les démasques pas. Le mode ne protège que les soldes, pas le reste de tes échanges avec Claude. Au quotidien, c'est un moyen simple de garder tes chiffres pour toi sans quitter l'application.",
+    "dispo": "Fonction en bêta, réservée aux offres Pro, Max et Ultra. Les textes ne mentionnent que les États-Unis, donc l'accès en France n'est pas confirmé. Plateformes : web, ordinateur (Mac/PC), Android 13 ou plus récent, iPhone avec la dernière version de l'application.",
+    "essayer": "Sur le web ou l'ordinateur, ouvre Personal Finance, puis le menu à trois points et Activer le mode confidentialité ; sur iPhone ou Android, va dans Personal Finance, Réglages, puis Mode confidentialité.",
+    "intro": null
+   },
+   "date": "2026-12-18T00:00:00.000Z",
+   "addedAt": "2026-12-19T07:32:20.741Z",
+   "image": "https://assets.claude.com/409aae9a01fd1c1bea3aa041845f095cbb9f2d6f.png?rect=0%2C72%2C3840%2C2016&w=2400&h=1260&fit=crop",
+   "video": null,
+   "sources": [
+    {
+     "name": "Claude (changelog officiel, Anthropic)",
+     "url": "https://claude.com/changelog/personal-finance-privacy-mode",
+     "type": "officiel",
+     "origin": "recherche"
+    }
+   ],
+   "updatedAt": "2026-12-19T07:32:20.741Z",
+   "checked": true
+  },
+  {
+   "id": "9617bd33f3c7",
+   "title": "Claude : les tags de projet arrivent pour tous les clients Enterprise éligibles",
+   "theme": "pro",
+   "ais": [
+    "claudework"
+   ],
+   "status": "disponible",
+   "importance": 2,
+   "summary": {
+    "quoi": "Un propriétaire de l'organisation peut créer des tags, c'est-à-dire des étiquettes qui reprennent un code déjà utilisé dans le cabinet (code d'imputation, numéro de dossier client). Ces étiquettes peuvent être posées sur des projets, des conversations et des sessions. On peut ensuite voir les dépenses liées à chaque tag dans les paramètres de l'organisation ou via l'API (une interface technique pour les développeurs).",
+    "change": "Si ton cabinet travaille par dossier client, tu peux rattacher tes échanges avec Claude au bon numéro de dossier et savoir combien chaque dossier consomme en IA. Rien ne change tant qu'un propriétaire n'a pas créé les tags. Ensuite, tous les membres de l'organisation peuvent voir les noms et les valeurs des tags.",
+    "dispo": "Réservé aux organisations Claude Enterprise éligibles. Plateformes et pays : Non précisé.",
+    "essayer": "Un propriétaire de l'organisation ouvre Paramètres de l'organisation > Organisation > Tags, puis sélectionne Créer un tag.",
+    "intro": null
+   },
+   "date": "2026-12-18T00:00:00.000Z",
+   "addedAt": "2026-12-19T07:32:27.553Z",
+   "image": "https://assets.claude.com/0a4a0aea7c24dd493c70e7a9d4c7fc9b339e4e71.png?rect=0%2C72%2C3840%2C2016&w=2400&h=1260&fit=crop",
+   "video": null,
+   "sources": [
+    {
+     "name": "Claude (changelog officiel, Anthropic)",
+     "url": "https://claude.com/changelog/project-tags-is-now-generally-available",
+     "type": "officiel",
+     "origin": "recherche"
+    }
+   ],
+   "updatedAt": "2026-12-19T07:32:27.553Z",
+   "checked": true
+  },
+  {
+   "id": "b7097363b385",
+   "title": "Seedance 2.6 arrive sur Higgsfield : vidéos de 30 secondes avec son",
+   "theme": "video",
+   "ais": [
+    "seedance",
+    "higgsfield"
+   ],
+   "status": "disponible",
+   "importance": 2,
+   "summary": {
+    "quoi": "Seedance 2.6 et sa version allégée Flash créent des clips vidéo de 4 à 30 secondes, avec le son généré en même temps. Tu peux partir d'un simple texte, ou ajouter des images, vidéos ou clips audio de référence que tu cites dans ta consigne avec le signe @. Elles peuvent aussi prolonger une vidéo après sa fin (Sequel) ou ajouter un passage avant son début (Prequel).",
+    "change": "Tu obtiens une vidéo avec son sans passer par un montage séparé pour la bande-son. La qualité va de 720p à 4K, avec six formats d'image, du format large 21:9 au format vertical 9:16 pour les téléphones. La version Flash est plus légère : elle va jusqu'à 1080p et accepte moins de fichiers de référence. Ça peut servir à préparer une courte vidéo d'illustration ou de présentation sans tournage.",
+    "dispo": "Accès par la plateforme Higgsfield. Offre requise (gratuit, payant, plan précis) : Non précisé. Plateformes (web, mobile) : Non précisé. Pays : Non précisé.",
+    "essayer": "Sur Higgsfield, ouvre la rubrique Video puis choisis Seedance 2.6 ou Seedance 2.6 Flash.",
+    "intro": {
+     "ai": "Seedance",
+     "text": "Seedance est une famille de modèles de génération vidéo développée par ByteDance. Elle crée de courts clips à partir d'un texte ou de fichiers de départ (images, vidéos, sons)."
+    }
+   },
+   "date": "2026-12-18T00:00:00.000Z",
+   "addedAt": "2026-12-19T07:32:38.698Z",
+   "image": "https://static.higgsfield.ai/public/thumbnail/default.jpg",
+   "video": null,
+   "sources": [
+    {
+     "name": "Higgsfield (changelog officiel)",
+     "url": "https://higgsfield.ai/creator-hub/changelog",
+     "type": "officiel",
+     "origin": "recherche"
+    }
+   ],
+   "updatedAt": "2026-12-19T07:32:38.698Z",
    "checked": true
   },
   {
@@ -2362,14 +2660,23 @@
    "video": null,
    "sources": [
     {
+     "name": "Claude (changelog officiel, Anthropic)",
+     "url": "https://claude.com/changelog/saved-logins-for-browser-tasks",
+     "type": "officiel",
+     "origin": "recherche"
+    },
+    {
      "name": "9to5Mac",
      "url": "https://9to5mac.com/2026/12/16/sign-in-with-claude-apps-websites-plugins/",
      "type": "media",
      "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-16T21:08:07.988Z",
-   "checked": true
+   "updatedAt": "2026-12-19T07:33:16.264Z",
+   "checked": true,
+   "aliases": [
+    "b44a603dfee1"
+   ]
   },
   {
    "id": "fbfc33598e6f",

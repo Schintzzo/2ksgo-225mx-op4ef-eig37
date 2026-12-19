@@ -416,17 +416,40 @@
   "https://9to5google.com/2026/12/18/pixelated-129-gemini-now-for-your-face": "2026-12-18T23:07:24.763Z",
   "https://testingcatalog.com/meta-releases-muse-glimmer-1-5-for-local-coding-and-ai-agents": "2026-12-18T23:07:24.763Z",
   "https://simonwillison.net/2026/Dec/18/search-open-data-portals": "2026-12-18T23:07:24.763Z",
-  "https://androidauthority.com/gemini-for-home-santa-3748456": "2026-12-18T23:07:24.763Z"
+  "https://androidauthority.com/gemini-for-home-santa-3748456": "2026-12-18T23:07:24.763Z",
+  "https://claude.com/resources/articles/seven-security-projects-defenders-start-now": "2026-12-19T07:33:11.418Z",
+  "https://claude.com/resources/articles/salesforce-meir-amiel-on-why-safeguards-belong-in-architecture": "2026-12-19T07:33:11.418Z",
+  "https://claude.com/resources/articles/morgan-stanley-works-with-claude": "2026-12-19T07:33:11.418Z",
+  "https://openai.com/business/customer-stories/abundance-wealth-counselors": "2026-12-19T07:33:11.418Z",
+  "https://openai.com/business/customer-stories/qodo": "2026-12-19T07:33:11.418Z",
+  "https://anthropic.com/news/expanding-safeguards-ai-research": "2026-12-19T07:33:11.418Z",
+  "https://claude.com/changelog/files-now-work-with-connectors": "2026-12-19T07:33:11.418Z",
+  "https://claude.com/changelog/saved-logins-for-browser-tasks": "2026-12-19T07:33:11.418Z",
+  "https://claude.com/changelog/secure-form-pins-and-api-keys": "2026-12-19T07:33:11.418Z",
+  "https://claude.com/changelog/claude-finds-verification-codes": "2026-12-19T07:33:11.418Z",
+  "https://claude.com/changelog/personal-finance-privacy-mode": "2026-12-19T07:33:11.418Z",
+  "https://claude.com/changelog/project-tags-is-now-generally-available": "2026-12-19T07:33:11.418Z",
+  "https://higgsfield.ai/creator-hub/changelog": "2026-12-19T07:33:11.418Z",
+  "https://macrumors.com/2026/12/18/meta-muse-chats-ad-targeting": "2026-12-19T07:33:11.418Z",
+  "https://9to5mac.com/2026/12/18/apple-cites-openais-own-defense-against-xai-in-bid-to-dismiss-countersuit": "2026-12-19T07:33:11.418Z",
+  "https://techcrunch.com/2026/12/18/a16z-star-martin-casado-on-why-we-shouldnt-fear-an-ai-security-apocalypse": "2026-12-19T07:33:11.418Z",
+  "https://9to5google.com/2026/12/18/gemini-integration-google-messages-android": "2026-12-19T07:33:11.418Z",
+  "https://macrumors.com/2026/12/18/chatgpt-voice-live-video": "2026-12-19T07:33:11.418Z",
+  "https://theverge.com/ai-artificial-intelligence/1059712/openai-chatgpt-skydive-windows-voice-control": "2026-12-19T07:33:11.418Z",
+  "https://simonwillison.net/2026/Dec/18/datasette-import-from-url": "2026-12-19T07:33:11.418Z",
+  "https://simonwillison.net/2026/Dec/18/datasette-open-data-search": "2026-12-19T07:33:11.418Z",
+  "https://simonwillison.net/2026/Dec/18/ijson-pyodide": "2026-12-19T07:33:11.418Z",
+  "https://simonwillison.net/2026/Dec/18/datasette-unsafe-root-for-all": "2026-12-19T07:33:11.418Z"
  },
- "lastSearchAt": "2026-12-18T10:35:11.697Z",
+ "lastSearchAt": "2026-12-19T07:31:28.685Z",
  "usageWeeks": {
   "2026-S51": {
-   "runs": 20,
-   "calls": 142,
-   "input": 4892683,
-   "output": 448668,
-   "searches": 146,
-   "costEquivUsd": 3.901
+   "runs": 21,
+   "calls": 158,
+   "input": 6151325,
+   "output": 541948,
+   "searches": 185,
+   "costEquivUsd": 4.551
   }
  },
  "usageDays": {
@@ -455,15 +478,15 @@
    "costEquivUsd": 1.741
   },
   "2026-12-19": {
-   "runs": 1,
-   "calls": 3,
-   "input": 24575,
-   "output": 3197,
-   "searches": 0,
-   "costEquivUsd": 0.09
+   "runs": 2,
+   "calls": 19,
+   "input": 1283217,
+   "output": 96477,
+   "searches": 39,
+   "costEquivUsd": 0.74
   }
  },
- "lastSlot": "2026-12-19T00",
+ "lastSlot": "2026-12-19T08",
  "pageLinks": {
   "https://elevenlabs.io/blog": [
    "https://elevenlabs.io/blog/elevenai",
@@ -552,6 +575,8 @@
   "https://www.anthropic.com/news": [
    "https://anthropic.com/news/risk-report-updates",
    "https://anthropic.com/news/joint-statement-cryptography",
+   "https://anthropic.com/news/expanding-safeguards-ai-research",
+   "https://anthropic.com/news/safeguards",
    "https://anthropic.com/news/model-hardware-standard-arm",
    "https://anthropic.com/news/disrupting-deceptive-recruitment-russia",
    "https://anthropic.com/news/security",
@@ -570,7 +595,6 @@
    "https://anthropic.com/news/public-benefit-fund",
    "https://anthropic.com/news/an-update-on-independent-evaluators",
    "https://anthropic.com/news/2026-us-midterms",
-   "https://anthropic.com/news/safeguards",
    "https://anthropic.com/news/singapore-office-opening",
    "https://anthropic.com/news/distillation-defenses",
    "https://anthropic.com/news/anthropic-cyber-mission",
