@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-19T11:07:33.229Z",
+ "generatedAt": "2026-12-19T13:20:16.757Z",
  "themes": [
   {
    "id": "assistants",
@@ -495,7 +495,7 @@
    "name": "9to5Mac",
    "ok": true,
    "items": 100,
-   "kept": 20
+   "kept": 19
   },
   {
    "name": "Android Authority",
@@ -539,13 +539,13 @@
    "name": "Engadget – IA",
    "ok": true,
    "items": 20,
-   "kept": 3
+   "kept": 2
   },
   {
    "name": "Frandroid",
    "ok": true,
    "items": 15,
-   "kept": 2
+   "kept": 1
   },
   {
    "name": "Google – Blog IA",
@@ -581,7 +581,7 @@
    "name": "Hugging Face – Blog",
    "ok": true,
    "items": 100,
-   "kept": 7
+   "kept": 6
   },
   {
    "name": "Korben",
@@ -625,7 +625,7 @@
    "name": "Numerama",
    "ok": true,
    "items": 15,
-   "kept": 8
+   "kept": 6
   },
   {
    "name": "OpenAI",
@@ -692,23 +692,23 @@
  "lastSearchAt": "2026-12-19T11:07:30.417Z",
  "usageThisWeek": {
   "week": "2026-S51",
-  "runs": 23,
-  "calls": 164,
-  "input": 7033326,
-  "output": 592951,
+  "runs": 24,
+  "calls": 165,
+  "input": 7052700,
+  "output": 593656,
   "searches": 216,
-  "costEquivUsd": 5.038,
+  "costEquivUsd": 5.086,
   "capUsd": 12
  },
  "usage": {
   "weeks": {
    "2026-S51": {
-    "runs": 23,
-    "calls": 164,
-    "input": 7033326,
-    "output": 592951,
+    "runs": 24,
+    "calls": 165,
+    "input": 7052700,
+    "output": 593656,
     "searches": 216,
-    "costEquivUsd": 5.038
+    "costEquivUsd": 5.086
    }
   },
   "days": {
@@ -737,12 +737,12 @@
     "costEquivUsd": 1.741
    },
    "2026-12-19": {
-    "runs": 4,
-    "calls": 25,
-    "input": 2165218,
-    "output": 147480,
+    "runs": 5,
+    "calls": 26,
+    "input": 2184592,
+    "output": 148185,
     "searches": 70,
-    "costEquivUsd": 1.227
+    "costEquivUsd": 1.275
    }
   },
   "capUsd": 12

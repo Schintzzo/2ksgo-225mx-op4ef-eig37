@@ -447,17 +447,24 @@
   "https://numerama.com/cyberguerre/2404907-je-ne-prends-pas-cette-decision-a-la-legere-accusee-de-sabotage-anthropic-va-brider-davantage-claude-pour-freiner-la-course-a-lia-sauf-dans-ses-propres-laborat.html": "2026-12-19T11:07:33.226Z",
   "https://wired.com/story/dune-ai-weapons-warfare": "2026-12-19T11:07:33.226Z",
   "https://the-decoder.com/metas-muse-glimmer-1-5-runs-locally-on-a-single-graphics-card-with-24gb-of-memory": "2026-12-19T11:07:33.226Z",
-  "https://numerama.com/sciences/2404869-il-est-temps-que-jecrive-quelque-chose-de-comprehensible-vise-par-un-appel-au-boycott-le-mathematicien-danthropic-qui-a-demontre-lhypothese-de-riemann-s.html": "2026-12-19T11:07:33.226Z"
+  "https://numerama.com/sciences/2404869-il-est-temps-que-jecrive-quelque-chose-de-comprehensible-vise-par-un-appel-au-boycott-le-mathematicien-danthropic-qui-a-demontre-lhypothese-de-riemann-s.html": "2026-12-19T11:07:33.226Z",
+  "https://theverge.com/tech/1059462/best-things-installer-2026": "2026-12-19T13:20:16.738Z",
+  "https://wired.com/story/kernel-panic-border-control-data-exposures-fallout": "2026-12-19T13:20:16.738Z",
+  "https://the-decoder.com/multi-agent-ai-systems-fall-prey-to-bureaucracy-and-herd-mentality-study-shows": "2026-12-19T13:20:16.738Z",
+  "https://the-decoder.com/us-police-use-ai-to-match-bullet-casings-in-minutes-but-federal-experts-warn-it-could-fragment-national-crime-databases": "2026-12-19T13:20:16.738Z",
+  "https://the-decoder.com/former-researchers-accuse-openai-and-anthropic-of-bending-safety-standards-to-keep-up-in-the-ai-race": "2026-12-19T13:20:16.738Z",
+  "https://the-decoder.com/anthropic-to-block-claude-users-from-ai-pretraining-research-while-exempting-its-own-labs": "2026-12-19T13:20:16.738Z",
+  "https://the-decoder.com/google-deepmind-safety-researcher-steps-down-warns-we-could-lose-control-of-ai": "2026-12-19T13:20:16.738Z"
  },
  "lastSearchAt": "2026-12-19T11:07:30.417Z",
  "usageWeeks": {
   "2026-S51": {
-   "runs": 23,
-   "calls": 164,
-   "input": 7033326,
-   "output": 592951,
+   "runs": 24,
+   "calls": 165,
+   "input": 7052700,
+   "output": 593656,
    "searches": 216,
-   "costEquivUsd": 5.038
+   "costEquivUsd": 5.086
   }
  },
  "usageDays": {
@@ -486,15 +493,15 @@
    "costEquivUsd": 1.741
   },
   "2026-12-19": {
-   "runs": 4,
-   "calls": 25,
-   "input": 2165218,
-   "output": 147480,
+   "runs": 5,
+   "calls": 26,
+   "input": 2184592,
+   "output": 148185,
    "searches": 70,
-   "costEquivUsd": 1.227
+   "costEquivUsd": 1.275
   }
  },
- "lastSlot": "2026-12-19T12",
+ "lastSlot": "2026-12-19T14",
  "pageLinks": {
   "https://elevenlabs.io/blog": [
    "https://elevenlabs.io/blog/elevenai",
