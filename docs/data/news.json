@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-19T13:20:16.757Z",
+ "generatedAt": "2026-12-19T15:05:04.428Z",
  "themes": [
   {
    "id": "assistants",
@@ -539,7 +539,7 @@
    "name": "Engadget – IA",
    "ok": true,
    "items": 20,
-   "kept": 2
+   "kept": 0
   },
   {
    "name": "Frandroid",
@@ -644,13 +644,13 @@
    "name": "Presse-citron",
    "ok": true,
    "items": 30,
-   "kept": 2
+   "kept": 3
   },
   {
    "name": "Siècle Digital",
    "ok": true,
    "items": 20,
-   "kept": 3
+   "kept": 2
   },
   {
    "name": "Simon Willison",
@@ -692,23 +692,23 @@
  "lastSearchAt": "2026-12-19T11:07:30.417Z",
  "usageThisWeek": {
   "week": "2026-S51",
-  "runs": 24,
-  "calls": 165,
-  "input": 7052700,
-  "output": 593656,
+  "runs": 25,
+  "calls": 166,
+  "input": 7061635,
+  "output": 593966,
   "searches": 216,
-  "costEquivUsd": 5.086,
+  "costEquivUsd": 5.125,
   "capUsd": 12
  },
  "usage": {
   "weeks": {
    "2026-S51": {
-    "runs": 24,
-    "calls": 165,
-    "input": 7052700,
-    "output": 593656,
+    "runs": 25,
+    "calls": 166,
+    "input": 7061635,
+    "output": 593966,
     "searches": 216,
-    "costEquivUsd": 5.086
+    "costEquivUsd": 5.125
    }
   },
   "days": {
@@ -737,12 +737,12 @@
     "costEquivUsd": 1.741
    },
    "2026-12-19": {
-    "runs": 5,
-    "calls": 26,
-    "input": 2184592,
-    "output": 148185,
+    "runs": 6,
+    "calls": 27,
+    "input": 2193527,
+    "output": 148495,
     "searches": 70,
-    "costEquivUsd": 1.275
+    "costEquivUsd": 1.314
    }
   },
   "capUsd": 12
@@ -862,9 +862,15 @@
      "url": "https://www.theverge.com/ai-artificial-intelligence/1059712/openai-chatgpt-skydive-windows-voice-control",
      "type": "media",
      "origin": "rss"
+    },
+    {
+     "name": "The Decoder",
+     "url": "https://the-decoder.com/openai-launches-skydive-to-let-chatgpt-control-computers-via-live-video/",
+     "type": "media",
+     "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-19T07:33:11.418Z",
+   "updatedAt": "2026-12-19T15:05:04.077Z",
    "checked": true
   },
   {
@@ -1066,9 +1072,15 @@
      "url": "https://arstechnica.com/ai/2026/12/google-drops-ai-version-numbers-announces-gemini-helium-as-new-lightweight-option/",
      "type": "media",
      "origin": "rss"
+    },
+    {
+     "name": "Presse-citron",
+     "url": "https://www.presse-citron.net/gemini-gratuit-helium-disponible-sans-abonnement-google/",
+     "type": "media",
+     "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-18T21:13:16.473Z",
+   "updatedAt": "2026-12-19T15:05:04.078Z",
    "checked": true,
    "aliases": [
     "a06bb67e4996"

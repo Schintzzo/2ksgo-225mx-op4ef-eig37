@@ -454,17 +454,22 @@
   "https://the-decoder.com/us-police-use-ai-to-match-bullet-casings-in-minutes-but-federal-experts-warn-it-could-fragment-national-crime-databases": "2026-12-19T13:20:16.738Z",
   "https://the-decoder.com/former-researchers-accuse-openai-and-anthropic-of-bending-safety-standards-to-keep-up-in-the-ai-race": "2026-12-19T13:20:16.738Z",
   "https://the-decoder.com/anthropic-to-block-claude-users-from-ai-pretraining-research-while-exempting-its-own-labs": "2026-12-19T13:20:16.738Z",
-  "https://the-decoder.com/google-deepmind-safety-researcher-steps-down-warns-we-could-lose-control-of-ai": "2026-12-19T13:20:16.738Z"
+  "https://the-decoder.com/google-deepmind-safety-researcher-steps-down-warns-we-could-lose-control-of-ai": "2026-12-19T13:20:16.738Z",
+  "https://the-decoder.com/openai-launches-skydive-to-let-chatgpt-control-computers-via-live-video": "2026-12-19T15:05:04.078Z",
+  "https://the-decoder.com/anthropic-built-rattle-a-rust-inspired-language-that-formally-verifies-code-down-to-machine-level": "2026-12-19T15:05:04.078Z",
+  "https://theverge.com/entertainment/1059453/gta-6-ai-epic-games": "2026-12-19T15:05:04.078Z",
+  "https://testingcatalog.com/mistral-develops-bytes-new-proactive-ai-agents-for-vibe": "2026-12-19T15:05:04.078Z",
+  "https://presse-citron.net/gemini-gratuit-helium-disponible-sans-abonnement-google": "2026-12-19T15:05:04.078Z"
  },
  "lastSearchAt": "2026-12-19T11:07:30.417Z",
  "usageWeeks": {
   "2026-S51": {
-   "runs": 24,
-   "calls": 165,
-   "input": 7052700,
-   "output": 593656,
+   "runs": 25,
+   "calls": 166,
+   "input": 7061635,
+   "output": 593966,
    "searches": 216,
-   "costEquivUsd": 5.086
+   "costEquivUsd": 5.125
   }
  },
  "usageDays": {
@@ -493,15 +498,15 @@
    "costEquivUsd": 1.741
   },
   "2026-12-19": {
-   "runs": 5,
-   "calls": 26,
-   "input": 2184592,
-   "output": 148185,
+   "runs": 6,
+   "calls": 27,
+   "input": 2193527,
+   "output": 148495,
    "searches": 70,
-   "costEquivUsd": 1.275
+   "costEquivUsd": 1.314
   }
  },
- "lastSlot": "2026-12-19T14",
+ "lastSlot": "2026-12-19T16",
  "pageLinks": {
   "https://elevenlabs.io/blog": [
    "https://elevenlabs.io/blog/elevenai",
