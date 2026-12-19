@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-19T16:06:22.968Z",
+ "generatedAt": "2026-12-19T17:11:25.573Z",
  "themes": [
   {
    "id": "assistants",
@@ -495,7 +495,7 @@
    "name": "9to5Mac",
    "ok": true,
    "items": 100,
-   "kept": 19
+   "kept": 18
   },
   {
    "name": "Android Authority",
@@ -526,7 +526,7 @@
    "name": "Claude (articles)",
    "ok": true,
    "items": 50,
-   "kept": 11
+   "kept": 10
   },
   {
    "name": "ElevenLabs (page)",
@@ -539,7 +539,7 @@
    "name": "Engadget – IA",
    "ok": true,
    "items": 20,
-   "kept": 0
+   "kept": 1
   },
   {
    "name": "Frandroid",
@@ -569,7 +569,7 @@
    "name": "Google Workspace (blog)",
    "ok": true,
    "items": 20,
-   "kept": 1
+   "kept": 0
   },
   {
    "name": "Google Workspace Updates",
@@ -587,7 +587,7 @@
    "name": "Korben",
    "ok": true,
    "items": 56,
-   "kept": 4
+   "kept": 2
   },
   {
    "name": "Les Numériques",
@@ -625,7 +625,7 @@
    "name": "Numerama",
    "ok": true,
    "items": 15,
-   "kept": 6
+   "kept": 5
   },
   {
    "name": "OpenAI",
@@ -656,7 +656,7 @@
    "name": "Simon Willison",
    "ok": true,
    "items": 30,
-   "kept": 16
+   "kept": 15
   },
   {
    "name": "TechCrunch – IA",
@@ -689,26 +689,26 @@
    "kept": 10
   }
  ],
- "lastSearchAt": "2026-12-19T11:07:30.417Z",
+ "lastSearchAt": "2026-12-19T17:11:09.648Z",
  "usageThisWeek": {
   "week": "2026-S51",
-  "runs": 26,
-  "calls": 169,
-  "input": 7094763,
-  "output": 597909,
-  "searches": 216,
-  "costEquivUsd": 5.215,
+  "runs": 27,
+  "calls": 176,
+  "input": 8074195,
+  "output": 652674,
+  "searches": 251,
+  "costEquivUsd": 5.756,
   "capUsd": 12
  },
  "usage": {
   "weeks": {
    "2026-S51": {
-    "runs": 26,
-    "calls": 169,
-    "input": 7094763,
-    "output": 597909,
-    "searches": 216,
-    "costEquivUsd": 5.215
+    "runs": 27,
+    "calls": 176,
+    "input": 8074195,
+    "output": 652674,
+    "searches": 251,
+    "costEquivUsd": 5.756
    }
   },
   "days": {
@@ -737,12 +737,12 @@
     "costEquivUsd": 1.741
    },
    "2026-12-19": {
-    "runs": 7,
-    "calls": 30,
-    "input": 2226655,
-    "output": 152438,
-    "searches": 70,
-    "costEquivUsd": 1.404
+    "runs": 8,
+    "calls": 37,
+    "input": 3206087,
+    "output": 207203,
+    "searches": 105,
+    "costEquivUsd": 1.945
    }
   },
   "capUsd": 12
@@ -834,6 +834,40 @@
     }
    ],
    "updatedAt": "2026-12-19T07:32:49.526Z",
+   "checked": true
+  },
+  {
+   "id": "36ef769ba769",
+   "title": "Higgsfield Anime Studio transforme un scénario en scènes d'animé de 45 secondes",
+   "theme": "video",
+   "ais": [
+    "higgsfield"
+   ],
+   "status": "disponible",
+   "importance": 1,
+   "summary": {
+    "quoi": "Higgsfield lance Anime Studio, un outil qui prend un scénario et le découpe automatiquement en épisodes et en scènes. Tu peux envoyer ton texte au format PDF, DOCX, FDX, Fountain ou TXT. Les scènes d'animé produites peuvent aller jusqu'à 45 secondes. Le titre cite aussi le manga et une simple idée comme point de départ, mais le texte officiel ne détaille que le cas du scénario.",
+    "change": "Sans ce type d'outil, il faut découper soi-même un scénario en scènes puis les animer une à une. Ici, ce tri se fait automatiquement à partir du fichier du scénario. Pour le cabinet, l'intérêt est faible : c'est un outil de création d'animation. Limites, qualité et prix ne sont pas précisés dans la source.",
+    "dispo": "Non précisé : la source ne dit ni l'offre concernée, ni les plateformes, ni le pays.",
+    "essayer": "Non précisé.",
+    "intro": {
+     "ai": "Higgsfield",
+     "text": "Higgsfield est une plateforme de création vidéo par intelligence artificielle, qui sert à générer et animer des scènes vidéo. Elle est référencée ici dans la catégorie vidéo."
+    }
+   },
+   "date": "2026-12-19T00:00:00.000Z",
+   "addedAt": "2026-12-19T17:11:24.095Z",
+   "image": "https://static.higgsfield.ai/anime-studio-intro/anime-studio-og-2.webp",
+   "video": null,
+   "sources": [
+    {
+     "name": "Higgsfield (changelog officiel)",
+     "url": "https://higgsfield.ai/anime-studio-intro",
+     "type": "officiel",
+     "origin": "recherche"
+    }
+   ],
+   "updatedAt": "2026-12-19T17:11:24.096Z",
    "checked": true
   },
   {
@@ -3617,9 +3651,15 @@
      "url": "https://www.testingcatalog.com/google-releases-gemini-decision-2-with-faster-scoring/",
      "type": "media",
      "origin": "rss"
+    },
+    {
+     "name": "Engadget – IA",
+     "url": "https://www.engadget.com/2351398/google-released-gemini-decision-2-whats-new-better/",
+     "type": "media",
+     "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-17T03:42:38.950Z",
+   "updatedAt": "2026-12-19T17:11:11.724Z",
    "checked": true
   },
   {
