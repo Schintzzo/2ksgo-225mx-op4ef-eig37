@@ -459,17 +459,21 @@
   "https://the-decoder.com/anthropic-built-rattle-a-rust-inspired-language-that-formally-verifies-code-down-to-machine-level": "2026-12-19T15:05:04.078Z",
   "https://theverge.com/entertainment/1059453/gta-6-ai-epic-games": "2026-12-19T15:05:04.078Z",
   "https://testingcatalog.com/mistral-develops-bytes-new-proactive-ai-agents-for-vibe": "2026-12-19T15:05:04.078Z",
-  "https://presse-citron.net/gemini-gratuit-helium-disponible-sans-abonnement-google": "2026-12-19T15:05:04.078Z"
+  "https://presse-citron.net/gemini-gratuit-helium-disponible-sans-abonnement-google": "2026-12-19T15:05:04.078Z",
+  "https://frandroid.com/culture-tech/intelligence-artificielle/openai-chatgpt/3372299_vous-utilisez-chatgpt-pour-bricoler-ou-reparer-vos-appareils-cette-nouvelle-fonction-camera-change-la-donne": "2026-12-19T16:06:19.783Z",
+  "https://frandroid.com/culture-tech/intelligence-artificielle/anthropic-claude-ai/3372291_securite-ou-monopole-anthropic-bloque-lusage-de-claude-opus-pour-la-recherche-en-ia-et-declenche-un-tolle": "2026-12-19T16:06:19.783Z",
+  "https://frandroid.com/culture-tech/intelligence-artificielle/3370459_on-a-fait-tourner-mistral-5-flash-chez-nous-que-vaut-lia-francaise-on-la-compare-aux-modeles-chinois-et-americains": "2026-12-19T16:06:19.783Z",
+  "https://theverge.com/podcast/1059120/ai-backlash-2026-anthropic-openai-jensen-huang-nvidia-year-end-review": "2026-12-19T16:06:19.783Z"
  },
  "lastSearchAt": "2026-12-19T11:07:30.417Z",
  "usageWeeks": {
   "2026-S51": {
-   "runs": 25,
-   "calls": 166,
-   "input": 7061635,
-   "output": 593966,
+   "runs": 26,
+   "calls": 169,
+   "input": 7094763,
+   "output": 597909,
    "searches": 216,
-   "costEquivUsd": 5.125
+   "costEquivUsd": 5.215
   }
  },
  "usageDays": {
@@ -498,15 +502,15 @@
    "costEquivUsd": 1.741
   },
   "2026-12-19": {
-   "runs": 6,
-   "calls": 27,
-   "input": 2193527,
-   "output": 148495,
+   "runs": 7,
+   "calls": 30,
+   "input": 2226655,
+   "output": 152438,
    "searches": 70,
-   "costEquivUsd": 1.314
+   "costEquivUsd": 1.404
   }
  },
- "lastSlot": "2026-12-19T16",
+ "lastSlot": "2026-12-19T17",
  "pageLinks": {
   "https://elevenlabs.io/blog": [
    "https://elevenlabs.io/blog/elevenai",

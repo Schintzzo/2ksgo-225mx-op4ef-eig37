@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-19T15:05:04.428Z",
+ "generatedAt": "2026-12-19T16:06:22.968Z",
  "themes": [
   {
    "id": "assistants",
@@ -489,7 +489,7 @@
    "name": "9to5Google",
    "ok": true,
    "items": 100,
-   "kept": 14
+   "kept": 13
   },
   {
    "name": "9to5Mac",
@@ -545,25 +545,25 @@
    "name": "Frandroid",
    "ok": true,
    "items": 15,
-   "kept": 1
+   "kept": 4
   },
   {
    "name": "Google – Blog IA",
    "ok": true,
    "items": 20,
-   "kept": 5
+   "kept": 4
   },
   {
    "name": "Google – Gemini",
    "ok": true,
    "items": 20,
-   "kept": 5
+   "kept": 4
   },
   {
    "name": "Google DeepMind",
    "ok": true,
    "items": 100,
-   "kept": 2
+   "kept": 1
   },
   {
    "name": "Google Workspace (blog)",
@@ -599,7 +599,7 @@
    "name": "MacRumors",
    "ok": true,
    "items": 20,
-   "kept": 7
+   "kept": 6
   },
   {
    "name": "Meta AI (page)",
@@ -650,7 +650,7 @@
    "name": "Siècle Digital",
    "ok": true,
    "items": 20,
-   "kept": 2
+   "kept": 0
   },
   {
    "name": "Simon Willison",
@@ -692,23 +692,23 @@
  "lastSearchAt": "2026-12-19T11:07:30.417Z",
  "usageThisWeek": {
   "week": "2026-S51",
-  "runs": 25,
-  "calls": 166,
-  "input": 7061635,
-  "output": 593966,
+  "runs": 26,
+  "calls": 169,
+  "input": 7094763,
+  "output": 597909,
   "searches": 216,
-  "costEquivUsd": 5.125,
+  "costEquivUsd": 5.215,
   "capUsd": 12
  },
  "usage": {
   "weeks": {
    "2026-S51": {
-    "runs": 25,
-    "calls": 166,
-    "input": 7061635,
-    "output": 593966,
+    "runs": 26,
+    "calls": 169,
+    "input": 7094763,
+    "output": 597909,
     "searches": 216,
-    "costEquivUsd": 5.125
+    "costEquivUsd": 5.215
    }
   },
   "days": {
@@ -737,12 +737,12 @@
     "costEquivUsd": 1.741
    },
    "2026-12-19": {
-    "runs": 6,
-    "calls": 27,
-    "input": 2193527,
-    "output": 148495,
+    "runs": 7,
+    "calls": 30,
+    "input": 2226655,
+    "output": 152438,
     "searches": 70,
-    "costEquivUsd": 1.314
+    "costEquivUsd": 1.404
    }
   },
   "capUsd": 12
@@ -768,6 +768,40 @@
   ]
  },
  "stories": [
+  {
+   "id": "288271651098",
+   "title": "Mistral 5 Flash : une IA française qu'on peut installer chez soi",
+   "theme": "assistants",
+   "ais": [
+    "autre"
+   ],
+   "status": "disponible",
+   "importance": 2,
+   "summary": {
+    "quoi": "Mistral 5 Flash est un modèle de langage, le type d'IA qui fait tourner ChatGPT ou Claude, sorti le 17 décembre en version préliminaire. Ses réglages sont téléchargeables, ce qui permet de le faire tourner sur sa propre machine, sans Internet ni serveur distant. Frandroid l'a installé sur un Mac Studio à 256 Go de mémoire : sur leur test maison (QIA-Bench), il obtient 706 sur 1 000 en local et 695 dans le cloud, à peu près au niveau de Claude Haiku 5.5 (699).",
+    "change": "La différence avec ChatGPT ou Claude, c'est que tes textes restent sur ta machine au lieu de partir sur les serveurs d'une entreprise. En contrepartie, il faut un matériel très coûteux (le Mac testé vaut environ 2 699 €), et le modèle est lent : les quatre épreuves ont pris 14 h en local contre 2 h 53 dans le cloud. Il invente aussi souvent des réponses (taux d'absence d'hallucinations de 54,9 % selon Artificial Analysis), donc tout ce qu'il affirme doit être vérifié sur les documents eux-mêmes. Pour un cabinet, l'usage concret serait de parcourir de longs dossiers (jusqu'à environ 500 pages testées) sans rien envoyer à l'extérieur.",
+    "dispo": "Poids du modèle téléchargeables, en version préliminaire, pour une machine très puissante (Mac avec beaucoup de mémoire ou PC équipé de cartes Nvidia). Version compressée testée : 211 Go. Accès en ligne via l'interface de Mistral : prix et formules non précisés. Offre gratuite pour le téléchargement : Non précisé pour le détail des conditions. Pays : Non précisé.",
+    "essayer": "Non précisé : l'article ne décrit ni menu ni bouton, et l'installation demande des compétences techniques et un matériel très puissant.",
+    "intro": {
+     "ai": "Mistral",
+     "text": "Mistral est une entreprise française fondée à Paris en 2023, qui développe des modèles de langage. Ses modèles lisent et écrivent du texte (e-mails, résumés, code) et peuvent, pour certains, être téléchargés pour tourner sur une machine personnelle ou sur un serveur de l'entreprise."
+    }
+   },
+   "date": "2026-12-19T15:22:38.000Z",
+   "addedAt": "2026-12-19T16:06:19.783Z",
+   "image": "https://img.frandroid.com/images.frandroid.com/wp-content/uploads/2026/12/collage-mac.png?resize=1200,675&key=f7243f76",
+   "video": null,
+   "sources": [
+    {
+     "name": "Frandroid",
+     "url": "https://www.frandroid.com/culture-tech/intelligence-artificielle/3370459_on-a-fait-tourner-mistral-5-flash-chez-nous-que-vaut-lia-francaise-on-la-compare-aux-modeles-chinois-et-americains",
+     "type": "media",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2026-12-19T16:06:19.783Z",
+   "checked": true
+  },
   {
    "id": "1376b1c7eb83",
    "title": "Meta va utiliser tes conversations avec Muse pour cibler les pubs Facebook et Instagram",
@@ -1195,9 +1229,15 @@
      "url": "https://www.numerama.com/tech/2404857-chatgpt-peut-desormais-ecouter-parler-et-voir-en-meme-temps-avec-gpt-live-1-2-il-analyse-ce-que-vous-filmez-en-temps-reel-et-intervient-de-lui-meme.html",
      "type": "media",
      "origin": "rss"
+    },
+    {
+     "name": "Frandroid",
+     "url": "https://www.frandroid.com/culture-tech/intelligence-artificielle/openai-chatgpt/3372299_vous-utilisez-chatgpt-pour-bricoler-ou-reparer-vos-appareils-cette-nouvelle-fonction-camera-change-la-donne",
+     "type": "media",
+     "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-19T09:11:52.474Z",
+   "updatedAt": "2026-12-19T16:06:03.389Z",
    "checked": true,
    "aliases": [
     "4ad66e5afa6f"
