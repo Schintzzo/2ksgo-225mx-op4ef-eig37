@@ -467,17 +467,19 @@
   "https://higgsfield.ai/anime-studio-intro": "2026-12-19T17:11:24.096Z",
   "https://9to5mac.com/2026/12/19/grok-build-virtual-mac-iphone-apps": "2026-12-19T17:11:24.096Z",
   "https://engadget.com/2351398/google-released-gemini-decision-2-whats-new-better": "2026-12-19T17:11:24.096Z",
-  "https://9to5mac.com/2026/12/19/perplexity-for-mac-import-codex-claude-code": "2026-12-19T18:00:07.557Z"
+  "https://9to5mac.com/2026/12/19/perplexity-for-mac-import-codex-claude-code": "2026-12-19T18:00:07.557Z",
+  "https://the-decoder.com/openais-ai-agents-took-on-more-research-decisions-while-humans-lost-track": "2026-12-19T19:17:00.816Z",
+  "https://numerama.com/sciences/2404365-appel-au-boycott-du-mathematicien-danthropic-23-millions-dhypotheses-en-biologie-a-verifier-course-au-soleil-artificiel-le-recap-sciences-de-la-semaine.html": "2026-12-19T19:17:00.816Z"
  },
  "lastSearchAt": "2026-12-19T17:11:09.648Z",
  "usageWeeks": {
   "2026-S51": {
-   "runs": 28,
-   "calls": 177,
-   "input": 8082542,
-   "output": 652822,
+   "runs": 29,
+   "calls": 178,
+   "input": 8100089,
+   "output": 653159,
    "searches": 251,
-   "costEquivUsd": 5.78
+   "costEquivUsd": 5.82
   }
  },
  "usageDays": {
@@ -506,15 +508,15 @@
    "costEquivUsd": 1.741
   },
   "2026-12-19": {
-   "runs": 9,
-   "calls": 38,
-   "input": 3214434,
-   "output": 207351,
+   "runs": 10,
+   "calls": 39,
+   "input": 3231981,
+   "output": 207688,
    "searches": 105,
-   "costEquivUsd": 1.969
+   "costEquivUsd": 2.009
   }
  },
- "lastSlot": "2026-12-19T19",
+ "lastSlot": "2026-12-19T20",
  "pageLinks": {
   "https://elevenlabs.io/blog": [
    "https://elevenlabs.io/blog/elevenai",

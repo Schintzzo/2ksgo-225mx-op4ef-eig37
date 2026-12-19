@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-19T18:00:07.593Z",
+ "generatedAt": "2026-12-19T19:17:00.835Z",
  "themes": [
   {
    "id": "assistants",
@@ -489,7 +489,7 @@
    "name": "9to5Google",
    "ok": true,
    "items": 100,
-   "kept": 13
+   "kept": 11
   },
   {
    "name": "9to5Mac",
@@ -586,14 +586,14 @@
   {
    "name": "Korben",
    "ok": true,
-   "items": 56,
+   "items": 55,
    "kept": 2
   },
   {
    "name": "Les Numériques",
    "ok": true,
    "items": 40,
-   "kept": 1
+   "kept": 0
   },
   {
    "name": "MacRumors",
@@ -644,7 +644,7 @@
    "name": "Presse-citron",
    "ok": true,
    "items": 30,
-   "kept": 3
+   "kept": 2
   },
   {
    "name": "Siècle Digital",
@@ -692,23 +692,23 @@
  "lastSearchAt": "2026-12-19T17:11:09.648Z",
  "usageThisWeek": {
   "week": "2026-S51",
-  "runs": 28,
-  "calls": 177,
-  "input": 8082542,
-  "output": 652822,
+  "runs": 29,
+  "calls": 178,
+  "input": 8100089,
+  "output": 653159,
   "searches": 251,
-  "costEquivUsd": 5.78,
+  "costEquivUsd": 5.82,
   "capUsd": 12
  },
  "usage": {
   "weeks": {
    "2026-S51": {
-    "runs": 28,
-    "calls": 177,
-    "input": 8082542,
-    "output": 652822,
+    "runs": 29,
+    "calls": 178,
+    "input": 8100089,
+    "output": 653159,
     "searches": 251,
-    "costEquivUsd": 5.78
+    "costEquivUsd": 5.82
    }
   },
   "days": {
@@ -737,12 +737,12 @@
     "costEquivUsd": 1.741
    },
    "2026-12-19": {
-    "runs": 9,
-    "calls": 38,
-    "input": 3214434,
-    "output": 207351,
+    "runs": 10,
+    "calls": 39,
+    "input": 3231981,
+    "output": 207688,
     "searches": 105,
-    "costEquivUsd": 1.969
+    "costEquivUsd": 2.009
    }
   },
   "capUsd": 12
