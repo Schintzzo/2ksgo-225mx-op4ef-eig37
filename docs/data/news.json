@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-19T19:17:00.835Z",
+ "generatedAt": "2026-12-19T21:03:33.597Z",
  "themes": [
   {
    "id": "assistants",
@@ -489,7 +489,7 @@
    "name": "9to5Google",
    "ok": true,
    "items": 100,
-   "kept": 11
+   "kept": 8
   },
   {
    "name": "9to5Mac",
@@ -557,13 +557,13 @@
    "name": "Google – Gemini",
    "ok": true,
    "items": 20,
-   "kept": 4
+   "kept": 3
   },
   {
    "name": "Google DeepMind",
    "ok": true,
    "items": 100,
-   "kept": 1
+   "kept": 0
   },
   {
    "name": "Google Workspace (blog)",
@@ -644,7 +644,7 @@
    "name": "Presse-citron",
    "ok": true,
    "items": 30,
-   "kept": 2
+   "kept": 3
   },
   {
    "name": "Siècle Digital",
@@ -692,23 +692,23 @@
  "lastSearchAt": "2026-12-19T17:11:09.648Z",
  "usageThisWeek": {
   "week": "2026-S51",
-  "runs": 29,
-  "calls": 178,
-  "input": 8100089,
-  "output": 653159,
+  "runs": 30,
+  "calls": 179,
+  "input": 8108782,
+  "output": 653388,
   "searches": 251,
-  "costEquivUsd": 5.82,
+  "costEquivUsd": 5.857,
   "capUsd": 12
  },
  "usage": {
   "weeks": {
    "2026-S51": {
-    "runs": 29,
-    "calls": 178,
-    "input": 8100089,
-    "output": 653159,
+    "runs": 30,
+    "calls": 179,
+    "input": 8108782,
+    "output": 653388,
     "searches": 251,
-    "costEquivUsd": 5.82
+    "costEquivUsd": 5.857
    }
   },
   "days": {
@@ -737,12 +737,12 @@
     "costEquivUsd": 1.741
    },
    "2026-12-19": {
-    "runs": 10,
-    "calls": 39,
-    "input": 3231981,
-    "output": 207688,
+    "runs": 11,
+    "calls": 40,
+    "input": 3240674,
+    "output": 207917,
     "searches": 105,
-    "costEquivUsd": 2.009
+    "costEquivUsd": 2.046
    }
   },
   "capUsd": 12
@@ -1269,9 +1269,15 @@
      "url": "https://www.frandroid.com/culture-tech/intelligence-artificielle/openai-chatgpt/3372299_vous-utilisez-chatgpt-pour-bricoler-ou-reparer-vos-appareils-cette-nouvelle-fonction-camera-change-la-donne",
      "type": "media",
      "origin": "rss"
+    },
+    {
+     "name": "Presse-citron",
+     "url": "https://www.presse-citron.net/astuce-bricolage-chatgpt-guider/",
+     "type": "media",
+     "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-19T16:06:03.389Z",
+   "updatedAt": "2026-12-19T21:03:33.587Z",
    "checked": true,
    "aliases": [
     "4ad66e5afa6f"
