@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-19T07:33:16.267Z",
+ "generatedAt": "2026-12-19T09:11:52.501Z",
  "themes": [
   {
    "id": "assistants",
@@ -483,7 +483,7 @@
    "name": "01net",
    "ok": true,
    "items": 30,
-   "kept": 4
+   "kept": 3
   },
   {
    "name": "9to5Google",
@@ -507,7 +507,7 @@
    "name": "Anthropic (page)",
    "ok": true,
    "items": 25,
-   "kept": 1,
+   "kept": 0,
    "first": false
   },
   {
@@ -586,14 +586,14 @@
   {
    "name": "Korben",
    "ok": true,
-   "items": 58,
+   "items": 57,
    "kept": 4
   },
   {
    "name": "Les Numériques",
    "ok": true,
    "items": 40,
-   "kept": 3
+   "kept": 2
   },
   {
    "name": "MacRumors",
@@ -625,7 +625,7 @@
    "name": "Numerama",
    "ok": true,
    "items": 15,
-   "kept": 5
+   "kept": 6
   },
   {
    "name": "OpenAI",
@@ -644,7 +644,7 @@
    "name": "Presse-citron",
    "ok": true,
    "items": 30,
-   "kept": 3
+   "kept": 2
   },
   {
    "name": "Siècle Digital",
@@ -692,23 +692,23 @@
  "lastSearchAt": "2026-12-19T07:31:28.685Z",
  "usageThisWeek": {
   "week": "2026-S51",
-  "runs": 21,
-  "calls": 158,
-  "input": 6151325,
-  "output": 541948,
+  "runs": 22,
+  "calls": 159,
+  "input": 6160072,
+  "output": 542171,
   "searches": 185,
-  "costEquivUsd": 4.551,
+  "costEquivUsd": 4.588,
   "capUsd": 12
  },
  "usage": {
   "weeks": {
    "2026-S51": {
-    "runs": 21,
-    "calls": 158,
-    "input": 6151325,
-    "output": 541948,
+    "runs": 22,
+    "calls": 159,
+    "input": 6160072,
+    "output": 542171,
     "searches": 185,
-    "costEquivUsd": 4.551
+    "costEquivUsd": 4.588
    }
   },
   "days": {
@@ -737,12 +737,12 @@
     "costEquivUsd": 1.741
    },
    "2026-12-19": {
-    "runs": 2,
-    "calls": 19,
-    "input": 1283217,
-    "output": 96477,
+    "runs": 3,
+    "calls": 20,
+    "input": 1291964,
+    "output": 96700,
     "searches": 39,
-    "costEquivUsd": 0.74
+    "costEquivUsd": 0.777
    }
   },
   "capUsd": 12
@@ -1177,9 +1177,15 @@
      "url": "https://www.macrumors.com/2026/12/18/chatgpt-voice-live-video/",
      "type": "media",
      "origin": "rss"
+    },
+    {
+     "name": "Numerama",
+     "url": "https://www.numerama.com/tech/2404857-chatgpt-peut-desormais-ecouter-parler-et-voir-en-meme-temps-avec-gpt-live-1-2-il-analyse-ce-que-vous-filmez-en-temps-reel-et-intervient-de-lui-meme.html",
+     "type": "media",
+     "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-19T07:31:35.595Z",
+   "updatedAt": "2026-12-19T09:11:52.474Z",
    "checked": true,
    "aliases": [
     "4ad66e5afa6f"
