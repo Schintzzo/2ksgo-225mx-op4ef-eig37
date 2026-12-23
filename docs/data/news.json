@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-23T19:27:48.797Z",
+ "generatedAt": "2026-12-23T21:17:38.807Z",
  "themes": [
   {
    "id": "assistants",
@@ -501,13 +501,13 @@
    "name": "Android Authority",
    "ok": true,
    "items": 80,
-   "kept": 12
+   "kept": 10
   },
   {
    "name": "Anthropic (page)",
    "ok": true,
    "items": 24,
-   "kept": 2,
+   "kept": 0,
    "first": false
   },
   {
@@ -618,7 +618,7 @@
    "name": "Mistral AI (page)",
    "ok": true,
    "items": 40,
-   "kept": 1,
+   "kept": 0,
    "first": false
   },
   {
@@ -637,7 +637,7 @@
    "name": "Perplexity (page)",
    "ok": true,
    "items": 12,
-   "kept": 2,
+   "kept": 0,
    "first": false
   },
   {
@@ -692,12 +692,12 @@
  "lastSearchAt": "2026-12-19T17:11:09.648Z",
  "usageThisWeek": {
   "week": "2026-S52",
-  "runs": 1,
-  "calls": 7,
-  "input": 80646,
-  "output": 16900,
+  "runs": 2,
+  "calls": 21,
+  "input": 180641,
+  "output": 46548,
   "searches": 0,
-  "costEquivUsd": 0.229,
+  "costEquivUsd": 0.432,
   "capUsd": 12
  },
  "usage": {
@@ -711,12 +711,12 @@
     "costEquivUsd": 5.895
    },
    "2026-S52": {
-    "runs": 1,
-    "calls": 7,
-    "input": 80646,
-    "output": 16900,
+    "runs": 2,
+    "calls": 21,
+    "input": 180641,
+    "output": 46548,
     "searches": 0,
-    "costEquivUsd": 0.229
+    "costEquivUsd": 0.432
    }
   },
   "days": {
@@ -761,12 +761,12 @@
     "costEquivUsd": 0.038
    },
    "2026-12-23": {
-    "runs": 1,
-    "calls": 7,
-    "input": 80646,
-    "output": 16900,
+    "runs": 2,
+    "calls": 21,
+    "input": 180641,
+    "output": 46548,
     "searches": 0,
-    "costEquivUsd": 0.229
+    "costEquivUsd": 0.432
    }
   },
   "capUsd": 12
@@ -856,6 +856,271 @@
    "checked": true
   },
   {
+   "id": "f7b3c6775b32",
+   "title": "Grok arrive dans iMessage, y compris dans les conversations de groupe",
+   "theme": "assistants",
+   "ais": [
+    "grok"
+   ],
+   "status": "en_deploiement",
+   "importance": 2,
+   "summary": {
+    "quoi": "Grok, l'assistant d'IA, arrive dans iMessage, la messagerie d'Apple, sous forme de « bot » (un compte automatisé qu'on peut interpeller dans une conversation). L'article indique que la prise en charge des conversations de groupe est incluse. Le texte fourni ne détaille pas les fonctions exactes.",
+    "change": "Le texte ne dit pas quelles actions Grok peut faire dans iMessage, ni si la fonction est déjà ouverte à tous. Si elle l'est, tu pourrais poser une question à Grok sans quitter tes messages, et la partager avec les autres membres d'un groupe de discussion. Il faudra vérifier les limites une fois la fonction disponible chez toi.",
+    "dispo": "Non précisé. La source parle seulement d'iMessage (l'application de messages d'Apple) ; ni l'offre (gratuit ou payant), ni le pays ne sont indiqués.",
+    "essayer": "Non précisé",
+    "intro": null
+   },
+   "date": "2026-12-22T18:19:54.000Z",
+   "addedAt": "2026-12-23T21:15:41.553Z",
+   "image": "https://9to5mac.com/wp-content/uploads/sites/6/2026/12/grok-bot-in-imessage.png?w=1600",
+   "video": null,
+   "sources": [
+    {
+     "name": "9to5Mac",
+     "url": "https://9to5mac.com/2026/12/22/grok-bot-imessage-group-chats/",
+     "type": "media",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2026-12-23T21:15:41.553Z",
+   "checked": true
+  },
+  {
+   "id": "4c0dd9d693e9",
+   "title": "Google Home : Gemini gère ton agenda, tes listes et plusieurs demandes d'un coup",
+   "theme": "quotidien",
+   "ais": [
+    "gemini"
+   ],
+   "status": "en_deploiement",
+   "importance": 2,
+   "summary": {
+    "quoi": "Google ajoute Gemini à son assistant de la maison connectée, Google Home. Gemini peut consulter ton agenda Google, programmer des rappels, modifier tes listes de courses et répondre à une action et une question dans une même phrase. La création d'automatisations (par exemple « allume les lumières à 19 h ») se fait désormais en langage courant, en discutant avec l'assistant.",
+    "change": "Avant, il fallait en général donner une seule commande à la fois et paramétrer les automatisations à la main dans l'application. Tu peux maintenant demander le programme de demain et ajouter un produit à ta liste de courses dans la même conversation. Google annonce aussi une lecture musicale plus précise sur Apple Music, Amazon Music et Pandora, avec moins d'erreurs. Pour toi, c'est surtout un gain de temps à la maison, pas un outil de travail.",
+    "dispo": "Déploiement en cours aux États-Unis. L'arrivée en France est annoncée « prochainement », sans date précise. La création d'automatisations est réservée aux abonnés Google Home Premium. Plateformes et prix précis : Non précisé.",
+    "essayer": "Non précisé",
+    "intro": null
+   },
+   "date": "2026-12-22T17:44:57.000Z",
+   "addedAt": "2026-12-23T21:15:51.193Z",
+   "image": "https://www.01net.com/app/uploads/2025/10/google-home-logo-01net-1344x896.jpg",
+   "video": null,
+   "sources": [
+    {
+     "name": "01net",
+     "url": "https://www.01net.com/actualites/google-home-une-mise-a-jour-ajoute-de-nouvelles-fonctions-tres-pratiques-grace-a-gemini.html",
+     "type": "media",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2026-12-23T21:15:51.193Z",
+   "checked": true
+  },
+  {
+   "id": "982585266cf3",
+   "title": "Things 3 peut maintenant être relié à ChatGPT et Claude pour gérer tes tâches",
+   "theme": "pro",
+   "ais": [
+    "chatgpt",
+    "claude",
+    "grok"
+   ],
+   "status": "en_test",
+   "importance": 2,
+   "summary": {
+    "quoi": "Things 3.26 accepte le standard MCP, qui permet à un assistant IA de communiquer avec une autre application. Sur Mac, ChatGPT ou Claude peuvent regrouper en projets des tâches de ta boîte de réception, les reporter ou les marquer comme faites. Sur iPhone, iPad et web, ils peuvent créer des tâches et des projets via le cloud de Things, mais ils ne peuvent pas lire tes listes existantes.",
+    "change": "Au lieu de trier et replanifier tes tâches à la main, tu peux demander à l'assistant de le faire dans la conversation. Attention : sur Mac, activer le serveur local donne à l'IA et à son éditeur un accès complet à tes données Things, et tout ce que l'IA récupère pendant un échange est conservé sur les serveurs du fournisseur. Pratique pour dresser une liste de tâches puis la compléter dans la même conversation, comme on le ferait pour une check-list de dossier.",
+    "dispo": "Accès ouvert à tous les utilisateurs de Things (version bêta publique, pas de niveau d'abonnement précisé). Plateformes : Mac (serveur local) et iPhone, iPad et web (via Things Cloud). Things 3.26 ou plus récent requis sur chaque appareil. Pays : Non précisé.",
+    "essayer": "Mettre Things à jour en version 3.26 sur tous tes appareils, puis activer manuellement la connexion MCP (désactivée par défaut) ; le menu exact n'est pas précisé.",
+    "intro": {
+     "ai": "Things 3",
+     "text": "Things 3 est une application de gestion de tâches (listes de choses à faire et projets) sur iPhone, iPad et Mac, éditée par Cultured Code. Elle sert à organiser son quotidien et son travail en listes."
+    }
+   },
+   "date": "2026-12-22T16:00:00.000Z",
+   "addedAt": "2026-12-23T21:16:02.161Z",
+   "image": "https://images.macrumors.com/article-new/2026/12/things-3-mcp.jpg",
+   "video": null,
+   "sources": [
+    {
+     "name": "MacRumors",
+     "url": "https://www.macrumors.com/2026/12/22/things-3-adds-mcp-support-on-iphone-ipad-and-mac/",
+     "type": "media",
+     "origin": "rss"
+    },
+    {
+     "name": "9to5Mac",
+     "url": "https://9to5mac.com/2026/12/22/things-3-26-chatgpt-claude-mcp/",
+     "type": "media",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2026-12-23T21:16:02.161Z",
+   "checked": true
+  },
+  {
+   "id": "804df9a39f2d",
+   "title": "Gemini sur Android Auto peut maintenant gérer tes e-mails au volant",
+   "theme": "quotidien",
+   "ais": [
+    "gemini"
+   ],
+   "status": "disponible",
+   "importance": 2,
+   "summary": {
+    "quoi": "Depuis l'écran de ta voiture, tu peux demander à Gemini de vérifier ta boîte de réception, de résumer un e-mail long ou de trier les plus importants. Tu peux aussi lui demander de modifier ton agenda, par exemple d'ajouter un rendez-vous dont on vient de te parler. Tout se fait à la voix, sans toucher ton téléphone.",
+    "change": "Avant, l'assistant vocal de Google (Google Assistant) gérait surtout des commandes simples. Gemini comprend des demandes plus longues et plus complexes, sans avoir à formuler une phrase précise. Au quotidien, tu peux par exemple écouter le résumé de tes e-mails pendant un trajet, puis demander d'ajouter un rendez-vous à ton agenda sans le noter.",
+    "dispo": "Android uniquement, via Android Auto, sur les smartphones sous Android 11 ou plus récent. Google indique qu'elle est disponible dans tous les pays où Android Auto et Gemini le sont, donc probablement en France. L'offre concernée (gratuite ou abonnement) n'est pas précisée. IPhone : non concerné d'après l'article.",
+    "essayer": "Non précisé.",
+    "intro": null
+   },
+   "date": "2026-12-22T14:53:31.000Z",
+   "addedAt": "2026-12-23T21:16:22.580Z",
+   "image": "https://www.presse-citron.net/app/uploads/2026/05/essai-cupra-raval-vz-2026-android-auto-880x587.jpg",
+   "video": {
+    "type": "x",
+    "url": "https://x.com/Android/status/2127847890533957711"
+   },
+   "sources": [
+    {
+     "name": "Presse-citron",
+     "url": "https://www.presse-citron.net/les-conducteurs-francais-peuvent-desormais-gerer-leurs-e-mails-au-volant-grace-a-cette-mise-a-jour-gemini-sur-android-auto/",
+     "type": "media",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2026-12-23T21:16:22.580Z",
+   "checked": true
+  },
+  {
+   "id": "e1e046a1167f",
+   "title": "Kimi K3.2 Flash : un modèle plus petit, rapide et peu coûteux de Moonshot AI",
+   "theme": "assistants",
+   "ais": [
+    "autre"
+   ],
+   "status": "en_deploiement",
+   "importance": 2,
+   "summary": {
+    "quoi": "Moonshot AI sort Kimi K3.2 Flash, une version plus légère de son assistant Kimi, prévue pour les tâches courantes et répétitives. Le modèle accepte en entrée du texte, des images et des vidéos, et répond en texte. Il peut lire une très grande quantité de texte d'un coup, grâce à une fenêtre de contexte d'un million de tokens (les tokens sont les morceaux de mots que l'IA découpe pour lire).",
+    "change": "Selon Moonshot AI, ce modèle vise les travaux à gros volume : extraction d'informations dans des documents, recherches courantes, automatisation de navigateur et découpage de vidéos en scénario. Côté prix, l'accès par programme (API) est annoncé à 0,30 $ par million de tokens en entrée et 1,20 $ en sortie, une fois ouvert ; ce n'est pas encore le cas. L'éditeur signale aussi des limites : il peut trop détailler les demandes courtes, réfléchir trop longtemps en mode maximum, et sortir du dossier de travail sans consignes strictes.",
+    "dispo": "Application web Kimi.ai, applications mobiles iOS, Android et HarmonyOS, application de bureau Kimi Work (Windows et macOS), et Kimi Code via la commande /model. Offre (gratuite ou payante) : Non précisé. Disponibilité en France ou en Europe : Non précisé. Accès API et poids ouverts du modèle : annoncés pour les semaines à venir.",
+    "essayer": "Dans l'application Kimi, cherche le choix du modèle et sélectionne K3.2 Flash, sachant que le déploiement peut prendre jusqu'à 12 heures ; le menu exact n'est pas précisé.",
+    "intro": {
+     "ai": "Kimi",
+     "text": "Assistant IA développé par Moonshot AI, utilisable sur le web, sur téléphone et sur ordinateur. Il sert à répondre à des questions, à traiter des documents et à aider à programmer."
+    }
+   },
+   "date": "2026-12-22T08:27:46.000Z",
+   "addedAt": "2026-12-23T21:16:47.383Z",
+   "image": "https://storage.ghost.io/c/2a/1b/2a1b1782-8506-4d7d-bf53-ad3fb52e2a0f/content/images/2026/12/Kimi-AI-with-K3-2-Flash-Cost-Efficient-AI-for-Everyday-Use-12-22-2026_09_29_AM.jpg",
+   "video": {
+    "type": "x",
+    "url": "https://x.com/Kimi_Moonshot/status/2135195945151471724"
+   },
+   "sources": [
+    {
+     "name": "TestingCatalog",
+     "url": "https://www.testingcatalog.com/moonshot-ai-launches-kimi-k3-2-flash-with-1m-context/",
+     "type": "media",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2026-12-23T21:16:47.383Z",
+   "checked": true
+  },
+  {
+   "id": "6c04f1d75921",
+   "title": "Meta lance Muse Network : tes assistants IA peuvent se parler entre eux",
+   "theme": "assistants",
+   "ais": [
+    "metaai"
+   ],
+   "status": "disponible",
+   "importance": 2,
+   "summary": {
+    "quoi": "Meta a lancé Muse Network, un réseau qui relie ton assistant Muse à ceux de personnes de confiance (conjoint, ami, famille). Les assistants se coordonnent pour une tâche précise, par exemple comparer vos agendas pour trouver une date ou organiser un projet commun. Tu peux aussi partager avec eux les petits outils que tu as créés dans Muse (listes, planning, suivi), en public ou en privé.",
+    "change": "Au lieu de t'échanger plusieurs messages pour fixer un rendez-vous ou un programme, les assistants font ces allers-retours entre eux et te demandent ta validation ou te rappellent les points à suivre. Muse décide quelles informations partager selon le lien avec l'autre personne : plus avec un proche qu'avec un collègue, d'après Meta. Pour toi, l'usage concret reste l'organisation personnelle ; l'article ne dit rien d'un usage professionnel.",
+    "dispo": "Lancé par Meta cette semaine. Offre (gratuit ou payant), plateformes et pays : Non précisé.",
+    "essayer": "Dans l'application Muse, ouvre le menu latéral pour accéder au Muse Network, ou demande à ton Muse d'envoyer une invitation à une autre personne.",
+    "intro": {
+     "ai": "Muse",
+     "text": "Muse est l'agent IA de Meta : il répond à tes demandes, connaît tes préférences et peut créer de petits outils sur mesure en décrivant simplement ce que tu veux. Il sert surtout à organiser le quotidien (agenda, projets, listes)."
+    }
+   },
+   "date": "2026-12-22T00:13:11.000Z",
+   "addedAt": "2026-12-23T21:16:14.282Z",
+   "image": "https://techcrunch.com/wp-content/uploads/2026/09/muse-ai-meta.jpg?w=1200",
+   "video": {
+    "type": "x",
+    "url": "https://x.com/Muse/status/2135114649427116080"
+   },
+   "sources": [
+    {
+     "name": "TechCrunch – IA",
+     "url": "https://techcrunch.com/2026/12/22/have-your-muse-talk-to-my-muse-and-well-get-something-on-the-calendar/",
+     "type": "media",
+     "origin": "rss"
+    },
+    {
+     "name": "The Verge – IA",
+     "url": "https://www.theverge.com/tech/1060822/meta-muse-agent-network-shared-spaces",
+     "type": "media",
+     "origin": "rss"
+    },
+    {
+     "name": "TestingCatalog",
+     "url": "https://www.testingcatalog.com/meta-launches-muse-network-and-shared-spaces/",
+     "type": "media",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2026-12-23T21:17:38.797Z",
+   "aliases": [
+    "0fb05fe4c4ec",
+    "fafd36ef89c6"
+   ],
+   "checked": true
+  },
+  {
+   "id": "52c1597fe77d",
+   "title": "Mistral sort Voxtral 3.1 : transcription et voix plus précises, au même prix",
+   "theme": "voix",
+   "ais": [
+    "voxtral"
+   ],
+   "status": "disponible",
+   "importance": 2,
+   "summary": {
+    "quoi": "Voxtral 3.1 est la nouvelle version des modèles de Mistral AI qui travaillent sur la voix. Il transcrit des appels, des réunions ou des enregistrements en texte, lit un texte à voix haute, et permet de dialoguer à l'oral avec une IA en temps réel. Il peut aussi reproduire la voix d'une personne dans une autre langue en gardant le même timbre.",
+    "change": "Selon Mistral, ses erreurs de transcription baissent nettement par rapport à la version 3.0 (environ 9 % d'erreurs contre plus de 15 % auparavant, sur un test cité par la source). Les prix ne changent pas, et les enregistrements peuvent être traités en Europe si tu le souhaites. Pour un cabinet, cela pourrait servir à retranscrire des entretiens clients, mais il faut passer par un outil ou un développeur qui l'intègre : ce n'est pas une application prête à l'emploi.",
+    "dispo": "Accessible via l'API de Mistral, hébergée dans l'UE et aux États-Unis, au même tarif qu'avant. Aucune offre grand public (gratuit, Plus, Pro) n'est mentionnée. Plateformes : Non précisé. Disponibilité en France : Non précisé, l'hébergement européen est indiqué.",
+    "essayer": "Via l'API de Mistral, destinée aux développeurs : aucune application grand public n'est mentionnée dans la source.",
+    "intro": {
+     "ai": "Voxtral",
+     "text": "Famille de modèles de voix de Mistral AI, une entreprise européenne d'intelligence artificielle. Ils transforment la parole en texte, lisent un texte à voix haute et font dialoguer une IA à l'oral."
+    }
+   },
+   "date": "2026-12-21T21:09:26.000Z",
+   "addedAt": "2026-12-23T21:17:10.518Z",
+   "image": "https://storage.ghost.io/c/2a/1b/2a1b1782-8506-4d7d-bf53-ad3fb52e2a0f/content/images/2026/12/voxtral-mini-cover.png",
+   "video": {
+    "type": "x",
+    "url": "https://x.com/MistralAI/status/2135110060615356871"
+   },
+   "sources": [
+    {
+     "name": "TestingCatalog",
+     "url": "https://www.testingcatalog.com/mistral-launches-voxtral-3-1-transcription-and-voice-models/",
+     "type": "media",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2026-12-23T21:17:10.519Z",
+   "checked": true
+  },
+  {
    "id": "eccbada95826",
    "title": "Claude Opus 5.6 et Sonnet 5.6 : deux nouveaux modèles plus poussés",
    "theme": "assistants",
@@ -896,12 +1161,117 @@
      "url": "https://simonwillison.net/2026/Dec/22/llm-anthropic/",
      "type": "media",
      "origin": "rss"
+    },
+    {
+     "name": "BDM (Blog du Modérateur)",
+     "url": "https://www.blogdumoderateur.com/anthropic-lance-claude-sonnet-opus-5-6/",
+     "type": "media",
+     "origin": "rss"
+    },
+    {
+     "name": "Simon Willison",
+     "url": "https://simonwillison.net/2026/Dec/21/artificial-analysis/",
+     "type": "media",
+     "origin": "rss"
+    },
+    {
+     "name": "Simon Willison",
+     "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/",
+     "type": "media",
+     "origin": "rss"
+    },
+    {
+     "name": "TestingCatalog",
+     "url": "https://www.testingcatalog.com/anthropic-launches-claude-opus-5-6-and-sonnet-5-6/",
+     "type": "media",
+     "origin": "rss"
+    },
+    {
+     "name": "9to5Mac",
+     "url": "https://9to5mac.com/2026/12/21/claude-opus-5-6-sonnet-5-6/",
+     "type": "media",
+     "origin": "rss"
+    },
+    {
+     "name": "TechCrunch – IA",
+     "url": "https://techcrunch.com/2026/12/21/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills/",
+     "type": "media",
+     "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-23T19:27:48.768Z",
+   "updatedAt": "2026-12-23T21:15:30.973Z",
    "aliases": [
     "634cdff1e077"
    ],
+   "checked": true
+  },
+  {
+   "id": "5c9f69a45347",
+   "title": "Proton Translate : un traducteur en ligne qui promet de garder tes documents privés",
+   "theme": "quotidien",
+   "ais": [
+    "lumo"
+   ],
+   "status": "disponible",
+   "importance": 2,
+   "summary": {
+    "quoi": "Proton, l'entreprise suisse de services en ligne axés sur la vie privée, lance Proton Translate, un traducteur en ligne. Il traduit du texte, des images et des documents (PDF, Word, PowerPoint, TXT, Markdown) vers et depuis 75 langues. Tu peux choisir un mode rapide ou un mode « Careful », plus lent mais plus précis, et un style de traduction (littéral, informel ou neutre).",
+    "change": "Selon Proton, le texte est chiffré avant d'être envoyé, aucun historique des demandes n'est gardé sur ses serveurs et tes données ne servent pas à entraîner ses IA. L'article note que Google Translate relève de la politique générale de Google, qui autorise l'usage des données pour entraîner l'IA. Cela peut servir pour traduire des contrats, des dossiers financiers ou des pièces de clients que tu hésiterais à envoyer à un outil classique.",
+    "dispo": "Sur le web uniquement, pas d'application mobile pour l'instant (Proton envisage d'en créer si les utilisateurs le demandent). Gratuit sans compte pour 2 000 caractères à la fois, 5 000 caractères avec un compte gratuit, 10 000 avec un abonnement Proton payant. Pays : Non précisé. Une interface pour développeurs (API) est aussi proposée.",
+    "essayer": "Ouvre le site de Proton Translate dans ton navigateur (l'adresse exacte n'est pas indiquée dans l'article).",
+    "intro": {
+     "ai": "Lumo",
+     "text": "Lumo est l'assistant IA de Proton, une entreprise suisse de services en ligne axés sur la vie privée. Ici, il fait tourner le traducteur : il analyse le texte ou le document envoyé pour le traduire."
+    }
+   },
+   "date": "2026-12-21T17:42:29.000Z",
+   "addedAt": "2026-12-23T21:17:23.295Z",
+   "image": "https://techcrunch.com/wp-content/uploads/2026/12/proton-translate.jpg?resize=1200,602",
+   "video": null,
+   "sources": [
+    {
+     "name": "TechCrunch – IA",
+     "url": "https://techcrunch.com/2026/12/21/proton-takes-on-google-translate-with-a-privacy-focused-translation-service/",
+     "type": "media",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2026-12-23T21:17:23.295Z",
+   "checked": true
+  },
+  {
+   "id": "239a2d3d90de",
+   "title": "Instinct peut chercher des produits Amazon, mais l'achat passe par Alexa (USA)",
+   "theme": "quotidien",
+   "ais": [
+    "alexaplus",
+    "autre"
+   ],
+   "status": "disponible",
+   "importance": 1,
+   "summary": {
+    "quoi": "Amazon a signé un accord avec la société Instinct, qui développe un agent IA (un assistant qui discute avec toi et agit pour toi). Les utilisateurs d'Instinct peuvent demander des conseils d'achat et parcourir le catalogue Amazon, qui compte des centaines de millions de produits. Dès qu'il faut acheter, la conversation passe à Alexa, avec un lien pour la poursuivre sur le site ou l'appli Amazon.",
+    "change": "Avant, un agent comme Instinct ne pouvait pas accéder au catalogue Amazon. Maintenant il peut proposer des produits adaptés à tes besoins, mais il ne finalise pas la commande : il faut passer à Alexa. Selon l'article, aucun compte Amazon n'a besoin d'être lié à Instinct. Pour un cabinet en France, l'intérêt est surtout de suivre comment les achats se feront demain avec des agents IA, car rien n'est ouvert chez nous pour l'instant.",
+    "dispo": "Réservé aux utilisateurs d'Instinct aux États-Unis, via iMessage et RCS sur iPhone et Android. Offre (gratuite ou payante) : Non précisé. Pas de disponibilité annoncée en France ou en Europe dans l'article.",
+    "essayer": "Non précisé.",
+    "intro": {
+     "ai": "Instinct",
+     "text": "Instinct est un agent IA développé par une société du même nom. Il discute avec ses utilisateurs par messages et peut leur proposer des achats personnalisés."
+    }
+   },
+   "date": "2026-12-21T14:52:36.000Z",
+   "addedAt": "2026-12-23T21:17:35.398Z",
+   "image": "https://techcrunch.com/wp-content/uploads/2026/12/lifestyle-01.jpg?resize=1200,675",
+   "video": null,
+   "sources": [
+    {
+     "name": "TechCrunch – IA",
+     "url": "https://techcrunch.com/2026/12/21/ai-agent-instinct-now-lets-you-browse-amazon-but-youll-need-to-use-alexa-to-check-out/",
+     "type": "media",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2026-12-23T21:17:35.398Z",
    "checked": true
   },
   {
@@ -1084,9 +1454,15 @@
      "url": "https://the-decoder.com/openai-launches-skydive-to-let-chatgpt-control-computers-via-live-video/",
      "type": "media",
      "origin": "rss"
+    },
+    {
+     "name": "9to5Mac",
+     "url": "https://9to5mac.com/2026/12/21/openais-skydive-gives-great-demo-on-iphone-and-mac-as-steve-might-have-said/",
+     "type": "media",
+     "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-19T15:05:04.077Z",
+   "updatedAt": "2026-12-23T21:15:30.973Z",
    "checked": true
   },
   {
@@ -1184,9 +1560,15 @@
      "url": "https://www.testingcatalog.com/anthropic-launches-claude-quick-write-and-live-translation/",
      "type": "media",
      "origin": "rss"
+    },
+    {
+     "name": "BDM (Blog du Modérateur)",
+     "url": "https://www.blogdumoderateur.com/claude-dictee-vocale/",
+     "type": "media",
+     "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-18T21:13:05.948Z",
+   "updatedAt": "2026-12-23T21:15:30.974Z",
    "checked": true
   },
   {
@@ -1423,9 +1805,15 @@
      "url": "https://www.presse-citron.net/astuce-bricolage-chatgpt-guider/",
      "type": "media",
      "origin": "rss"
+    },
+    {
+     "name": "BDM (Blog du Modérateur)",
+     "url": "https://www.blogdumoderateur.com/chatgpt-peut-ecouter-voir-repondre-meme-temps-gpt-live-1-2/",
+     "type": "media",
+     "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-19T21:03:33.587Z",
+   "updatedAt": "2026-12-23T21:15:30.974Z",
    "checked": true,
    "aliases": [
     "4ad66e5afa6f"
@@ -1531,9 +1919,15 @@
      "url": "https://openai.com/index/market-beyond-your-means",
      "type": "officiel",
      "origin": "rss"
+    },
+    {
+     "name": "BDM (Blog du Modérateur)",
+     "url": "https://www.blogdumoderateur.com/openai-chatgpt-for-marketing/",
+     "type": "media",
+     "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-18T21:12:46.551Z",
+   "updatedAt": "2026-12-23T21:15:30.972Z",
    "checked": true
   },
   {
