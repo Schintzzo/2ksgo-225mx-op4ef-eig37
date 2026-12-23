@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-19T23:02:11.322Z",
+ "generatedAt": "2026-12-23T19:27:48.797Z",
  "themes": [
   {
    "id": "assistants",
@@ -483,50 +483,50 @@
    "name": "01net",
    "ok": true,
    "items": 30,
-   "kept": 3
+   "kept": 2
   },
   {
    "name": "9to5Google",
    "ok": true,
    "items": 100,
-   "kept": 8
+   "kept": 1
   },
   {
    "name": "9to5Mac",
    "ok": true,
    "items": 100,
-   "kept": 20
+   "kept": 14
   },
   {
    "name": "Android Authority",
    "ok": true,
    "items": 80,
-   "kept": 9
+   "kept": 12
   },
   {
    "name": "Anthropic (page)",
    "ok": true,
-   "items": 25,
-   "kept": 0,
+   "items": 24,
+   "kept": 2,
    "first": false
   },
   {
    "name": "Ars Technica",
    "ok": true,
    "items": 20,
-   "kept": 4
+   "kept": 0
   },
   {
    "name": "BDM (Blog du Modérateur)",
    "ok": true,
    "items": 30,
-   "kept": 3
+   "kept": 4
   },
   {
    "name": "Claude (articles)",
    "ok": true,
    "items": 50,
-   "kept": 8
+   "kept": 1
   },
   {
    "name": "ElevenLabs (page)",
@@ -545,61 +545,61 @@
    "name": "Frandroid",
    "ok": true,
    "items": 15,
-   "kept": 5
+   "kept": 1
   },
   {
    "name": "Google – Blog IA",
    "ok": true,
    "items": 20,
-   "kept": 4
+   "kept": 1
   },
   {
    "name": "Google – Gemini",
    "ok": true,
    "items": 20,
-   "kept": 3
+   "kept": 2
   },
   {
    "name": "Google DeepMind",
    "ok": true,
    "items": 100,
-   "kept": 0
+   "kept": 1
   },
   {
    "name": "Google Workspace (blog)",
    "ok": true,
    "items": 20,
-   "kept": 0
+   "kept": 1
   },
   {
    "name": "Google Workspace Updates",
    "ok": true,
    "items": 25,
-   "kept": 6
+   "kept": 0
   },
   {
    "name": "Hugging Face – Blog",
    "ok": true,
    "items": 100,
-   "kept": 6
+   "kept": 2
   },
   {
    "name": "Korben",
    "ok": true,
-   "items": 55,
-   "kept": 2
+   "items": 54,
+   "kept": 1
   },
   {
    "name": "Les Numériques",
    "ok": true,
    "items": 40,
-   "kept": 0
+   "kept": 4
   },
   {
    "name": "MacRumors",
    "ok": true,
    "items": 20,
-   "kept": 6
+   "kept": 4
   },
   {
    "name": "Meta AI (page)",
@@ -618,45 +618,45 @@
    "name": "Mistral AI (page)",
    "ok": true,
    "items": 40,
-   "kept": 0,
+   "kept": 1,
    "first": false
   },
   {
    "name": "Numerama",
    "ok": true,
    "items": 15,
-   "kept": 5
+   "kept": 2
   },
   {
    "name": "OpenAI",
    "ok": true,
-   "items": 1481,
+   "items": 1491,
    "kept": 9
   },
   {
    "name": "Perplexity (page)",
    "ok": true,
-   "items": 14,
-   "kept": 0,
+   "items": 12,
+   "kept": 2,
    "first": false
   },
   {
    "name": "Presse-citron",
    "ok": true,
    "items": 30,
-   "kept": 3
+   "kept": 4
   },
   {
    "name": "Siècle Digital",
    "ok": true,
    "items": 20,
-   "kept": 0
+   "kept": 1
   },
   {
    "name": "Simon Willison",
    "ok": true,
    "items": 30,
-   "kept": 14
+   "kept": 10
   },
   {
    "name": "TechCrunch – IA",
@@ -686,18 +686,18 @@
    "name": "Wired – IA",
    "ok": true,
    "items": 10,
-   "kept": 10
+   "kept": 9
   }
  ],
  "lastSearchAt": "2026-12-19T17:11:09.648Z",
  "usageThisWeek": {
-  "week": "2026-S51",
-  "runs": 31,
-  "calls": 180,
-  "input": 8117550,
-  "output": 653633,
-  "searches": 251,
-  "costEquivUsd": 5.895,
+  "week": "2026-S52",
+  "runs": 1,
+  "calls": 7,
+  "input": 80646,
+  "output": 16900,
+  "searches": 0,
+  "costEquivUsd": 0.229,
   "capUsd": 12
  },
  "usage": {
@@ -709,6 +709,14 @@
     "output": 653633,
     "searches": 251,
     "costEquivUsd": 5.895
+   },
+   "2026-S52": {
+    "runs": 1,
+    "calls": 7,
+    "input": 80646,
+    "output": 16900,
+    "searches": 0,
+    "costEquivUsd": 0.229
    }
   },
   "days": {
@@ -751,6 +759,14 @@
     "output": 245,
     "searches": 0,
     "costEquivUsd": 0.038
+   },
+   "2026-12-23": {
+    "runs": 1,
+    "calls": 7,
+    "input": 80646,
+    "output": 16900,
+    "searches": 0,
+    "costEquivUsd": 0.229
    }
   },
   "capUsd": 12
@@ -776,6 +792,118 @@
   ]
  },
  "stories": [
+  {
+   "id": "5812cab2b376",
+   "title": "ChatGPT : l'historique partagé arrive dans Microsoft Office",
+   "theme": "pro",
+   "ais": [
+    "chatgpt"
+   ],
+   "status": "disponible",
+   "importance": 2,
+   "summary": {
+    "quoi": "D'après le seul titre de l'article 9to5Mac, OpenAI permet désormais de partager l'historique de ChatGPT avec Microsoft Office. Le texte de l'article ne détaille pas le fonctionnement.",
+    "change": "Tes conversations ChatGPT pourraient devenir accessibles depuis les applications Office, sans passer par une autre fenêtre. Les détails (quelles applications, quels comptes, quelles limites) ne sont pas précisés dans la source.",
+    "dispo": "Non précisé",
+    "essayer": "Non précisé",
+    "intro": null
+   },
+   "date": "2026-12-22T20:27:02.000Z",
+   "addedAt": "2026-12-23T19:27:46.482Z",
+   "image": "https://9to5mac.com/wp-content/uploads/sites/6/2026/12/chatgpt-microsoft-office-excel-budget.png?w=1366",
+   "video": null,
+   "sources": [
+    {
+     "name": "9to5Mac",
+     "url": "https://9to5mac.com/2026/12/22/chatgpt-microsoft-office-shared-history/",
+     "type": "media",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2026-12-23T19:27:46.482Z",
+   "checked": true
+  },
+  {
+   "id": "aeb6ccc70b9b",
+   "title": "ChatGPT pour la finance s'améliore avec le modèle GPT-6.3 Astra",
+   "theme": "pro",
+   "ais": [
+    "chatgpt",
+    "chatgptbiz"
+   ],
+   "status": "disponible",
+   "importance": 1,
+   "summary": {
+    "quoi": "OpenAI a mis à jour sa version de ChatGPT destinée aux métiers de la finance. Le modèle lit mieux les documents financiers complexes et retrouve plus facilement une information enfouie dans un rapport long ou une note de bas de page. La version ajoute aussi des outils : une liste d'entreprises filtrées selon des critères, une comparaison de contrats de prêt reçus par e-mail, et l'accès à des données financières (résultats, prévisions, sociétés non cotées).",
+    "change": "Pour toi, c'est surtout une nouveauté pour les banques, les fonds et les sociétés d'investissement, pas pour un cabinet d'expertise comptable comme le tien. Le seul point proche de ton travail est la compatibilité avec Excel, Word et PowerPoint, qui partagent l'historique et les modèles de documents de l'entreprise. Selon OpenAI, sur 56 tâches internes de banque d'investissement, le score moyen est de 50,9 % contre 46,8 % pour un modèle concurrent, à environ 70 % de coût en moins par tâche ; c'est un test interne à l'entreprise, à prendre avec prudence.",
+    "dispo": "Réservé aux établissements financiers (banques, gestionnaires d'actifs, sociétés d'investissement), annoncé disponible à partir du 22 décembre 2026. Les clients ChatGPT Enterprise existants demandent l'accès via leur interlocuteur, les nouveaux clients passent par le service commercial. Plateformes : application ChatGPT et compléments Excel, Word, PowerPoint ; pays : Non précisé.",
+    "essayer": "Non précisé : il n'y a pas d'essai public, il faut demander l'accès via son interlocuteur ChatGPT Enterprise ou le service commercial d'OpenAI.",
+    "intro": null
+   },
+   "date": "2026-12-22T19:00:00.000Z",
+   "addedAt": "2026-12-23T19:27:09.959Z",
+   "image": "https://images.ctfassets.net/kftzwdyauwt9/7grEDs8TbEn0oohKk5BL6v/557f45a869cbd24edbaeea72e960d4c0/chatgpt-financial-services-updates-social.png?w=1600&h=900&fit=fill",
+   "video": null,
+   "sources": [
+    {
+     "name": "OpenAI",
+     "url": "https://openai.com/index/chatgpt-financial-services-updates",
+     "type": "officiel",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2026-12-23T19:27:09.959Z",
+   "checked": true
+  },
+  {
+   "id": "eccbada95826",
+   "title": "Claude Opus 5.6 et Sonnet 5.6 : deux nouveaux modèles plus poussés",
+   "theme": "assistants",
+   "ais": [
+    "claude"
+   ],
+   "status": "disponible",
+   "importance": 3,
+   "summary": {
+    "quoi": "Anthropic présente deux nouveaux modèles de Claude. Opus 5.6 est décrit comme plus approfondi sur les tâches complexes, notamment le code informatique et la conception 3D. Sonnet 5.6 vise une meilleure qualité sur le travail courant : rapports, relectures et corrections de bugs.",
+    "change": "Selon l'annonce, Sonnet 5.6 doit produire des rapports et des relectures de meilleure qualité, et Opus 5.6 gère mieux les problèmes complexes. Le texte ne donne aucun chiffre de comparaison, donc il faudra juger sur tes propres usages. Pour ton travail, cela peut servir à faire relire ou structurer une note, mais les chiffres et les faits restent à vérifier.",
+    "dispo": "Non précisé (offres, plateformes et pays non indiqués dans le texte).",
+    "essayer": "Non précisé.",
+    "intro": null
+   },
+   "date": "2026-12-21T19:34:45.000Z",
+   "addedAt": "2026-12-23T19:27:27.648Z",
+   "image": "https://claude.com/fr/resources/articles/claude-3d-builds/opengraph-image/og",
+   "video": {
+    "type": "mp4",
+    "url": "https://assets.claude.com/1c470a6abee452f8d39790ae297e46a03d5d1f11.mp4"
+   },
+   "sources": [
+    {
+     "name": "Claude (articles)",
+     "url": "https://claude.com/resources/articles/claude-3d-builds",
+     "type": "officiel",
+     "origin": "rss"
+    },
+    {
+     "name": "The Verge – IA",
+     "url": "https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now",
+     "type": "media",
+     "origin": "rss"
+    },
+    {
+     "name": "Simon Willison",
+     "url": "https://simonwillison.net/2026/Dec/22/llm-anthropic/",
+     "type": "media",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2026-12-23T19:27:48.768Z",
+   "aliases": [
+    "634cdff1e077"
+   ],
+   "checked": true
+  },
   {
    "id": "288271651098",
    "title": "Mistral 5 Flash : une IA française qu'on peut installer chez soi",
@@ -904,9 +1032,21 @@
      "url": "https://9to5google.com/2026/12/18/gemini-integration-google-messages-android/",
      "type": "media",
      "origin": "rss"
+    },
+    {
+     "name": "Android Authority",
+     "url": "https://www.androidauthority.com/google-messages-gemini-connector-search-summarize-3749582/",
+     "type": "media",
+     "origin": "rss"
+    },
+    {
+     "name": "9to5Google",
+     "url": "https://9to5google.com/2026/12/22/gemini-integration-google-messages-android/",
+     "type": "media",
+     "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-19T07:33:01.137Z",
+   "updatedAt": "2026-12-23T19:26:55.342Z",
    "checked": true
   },
   {
@@ -2036,9 +2176,21 @@
      "url": "https://9to5mac.com/2026/12/17/ios-27-3-adds-new-apple-photos-feature-thats-an-instant-favorite/",
      "type": "media",
      "origin": "rss"
+    },
+    {
+     "name": "9to5Mac",
+     "url": "https://9to5mac.com/2026/12/22/this-hidden-apple-photos-feature-lets-you-share-holiday-photos-without-using-icloud-storage/",
+     "type": "media",
+     "origin": "rss"
+    },
+    {
+     "name": "9to5Mac",
+     "url": "https://9to5mac.com/2026/12/22/ios-27-3-makes-apple-photos-more-transparent-about-ai-heres-whats-new/",
+     "type": "media",
+     "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-17T15:30:53.745Z",
+   "updatedAt": "2026-12-23T19:26:55.342Z",
    "checked": true
   },
   {
@@ -2776,9 +2928,21 @@
      "url": "https://9to5mac.com/2026/12/16/sign-in-with-claude-apps-websites-plugins/",
      "type": "media",
      "origin": "rss"
+    },
+    {
+     "name": "Android Authority",
+     "url": "https://www.androidauthority.com/claude-saved-logins-feature-3749521/",
+     "type": "media",
+     "origin": "rss"
+    },
+    {
+     "name": "9to5Mac",
+     "url": "https://9to5mac.com/2026/12/22/claude-saved-logins-iphone-mac/",
+     "type": "media",
+     "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-19T07:33:16.264Z",
+   "updatedAt": "2026-12-23T19:26:55.342Z",
    "checked": true,
    "aliases": [
     "b44a603dfee1"
@@ -4179,9 +4343,15 @@
      "url": "https://siecledigital.fr/2026/12/14/avec-son-nouveau-modele-gpt-63-astra-openai-privilegie-lefficacite-plutot-que-la-course-a-la-puissance/",
      "type": "media",
      "origin": "rss"
+    },
+    {
+     "name": "Presse-citron",
+     "url": "https://www.presse-citron.net/chatgpt-automobilistes-gpt-6-3-astra-diagnostiquer-panne-bruit-de-la-voiture/",
+     "type": "media",
+     "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-17T03:42:38.951Z",
+   "updatedAt": "2026-12-23T19:26:55.341Z",
    "checked": true
   },
   {
