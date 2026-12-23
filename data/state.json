@@ -619,7 +619,9 @@
   "https://simonwillison.net/2026/Dec/20/datasette-lite-web-component": "2026-12-23T21:17:35.398Z",
   "https://testingcatalog.com/openai-prepares-loyalty-rewards-for-chatgpt-plus-and-pro": "2026-12-23T21:17:35.398Z",
   "https://9to5mac.com/2026/12/20/apple-siri-settlement-claim-deadline": "2026-12-23T21:17:35.398Z",
-  "https://testingcatalog.com/openai-prepares-biz-a-private-business-dot-for-chatgpt": "2026-12-23T21:17:35.398Z"
+  "https://testingcatalog.com/openai-prepares-biz-a-private-business-dot-for-chatgpt": "2026-12-23T21:17:35.398Z",
+  "https://9to5mac.com/2026/12/23/openai-is-dropping-intel-mac-support-for-chatgpt-and-codex-next-month": "2026-12-23T23:16:04.079Z",
+  "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government": "2026-12-23T23:16:04.079Z"
  },
  "lastSearchAt": "2026-12-19T17:11:09.648Z",
  "usageWeeks": {
@@ -632,12 +634,12 @@
    "costEquivUsd": 5.895
   },
   "2026-S52": {
-   "runs": 2,
-   "calls": 21,
-   "input": 180641,
-   "output": 46548,
+   "runs": 3,
+   "calls": 24,
+   "input": 206916,
+   "output": 48797,
    "searches": 0,
-   "costEquivUsd": 0.432
+   "costEquivUsd": 0.524
   }
  },
  "usageDays": {
@@ -688,9 +690,17 @@
    "output": 46548,
    "searches": 0,
    "costEquivUsd": 0.432
+  },
+  "2026-12-24": {
+   "runs": 1,
+   "calls": 3,
+   "input": 26275,
+   "output": 2249,
+   "searches": 0,
+   "costEquivUsd": 0.092
   }
  },
- "lastSlot": "2026-12-23T22",
+ "lastSlot": "2026-12-24T00",
  "pageLinks": {
   "https://elevenlabs.io/blog": [
    "https://elevenlabs.io/blog/elevenai",

@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-23T21:17:38.807Z",
+ "generatedAt": "2026-12-23T23:16:05.780Z",
  "themes": [
   {
    "id": "assistants",
@@ -524,9 +524,8 @@
   },
   {
    "name": "Claude (articles)",
-   "ok": true,
-   "items": 50,
-   "kept": 1
+   "ok": false,
+   "error": "fetch failed"
   },
   {
    "name": "ElevenLabs (page)",
@@ -586,7 +585,7 @@
   {
    "name": "Korben",
    "ok": true,
-   "items": 54,
+   "items": 55,
    "kept": 1
   },
   {
@@ -656,7 +655,7 @@
    "name": "Simon Willison",
    "ok": true,
    "items": 30,
-   "kept": 10
+   "kept": 9
   },
   {
    "name": "TechCrunch – IA",
@@ -668,7 +667,7 @@
    "name": "TestingCatalog",
    "ok": true,
    "items": 100,
-   "kept": 15
+   "kept": 13
   },
   {
    "name": "The Decoder",
@@ -692,12 +691,12 @@
  "lastSearchAt": "2026-12-19T17:11:09.648Z",
  "usageThisWeek": {
   "week": "2026-S52",
-  "runs": 2,
-  "calls": 21,
-  "input": 180641,
-  "output": 46548,
+  "runs": 3,
+  "calls": 24,
+  "input": 206916,
+  "output": 48797,
   "searches": 0,
-  "costEquivUsd": 0.432,
+  "costEquivUsd": 0.524,
   "capUsd": 12
  },
  "usage": {
@@ -711,12 +710,12 @@
     "costEquivUsd": 5.895
    },
    "2026-S52": {
-    "runs": 2,
-    "calls": 21,
-    "input": 180641,
-    "output": 46548,
+    "runs": 3,
+    "calls": 24,
+    "input": 206916,
+    "output": 48797,
     "searches": 0,
-    "costEquivUsd": 0.432
+    "costEquivUsd": 0.524
    }
   },
   "days": {
@@ -767,6 +766,14 @@
     "output": 46548,
     "searches": 0,
     "costEquivUsd": 0.432
+   },
+   "2026-12-24": {
+    "runs": 1,
+    "calls": 3,
+    "input": 26275,
+    "output": 2249,
+    "searches": 0,
+    "costEquivUsd": 0.092
    }
   },
   "capUsd": 12
@@ -792,6 +799,37 @@
   ]
  },
  "stories": [
+  {
+   "id": "482719583b9b",
+   "title": "OpenAI arrête le support de ChatGPT et Codex sur les Mac Intel le mois prochain",
+   "theme": "assistants",
+   "ais": [
+    "chatgpt"
+   ],
+   "status": "bientot",
+   "importance": 2,
+   "summary": {
+    "quoi": "OpenAI annonce qu'il ne fera plus fonctionner ChatGPT et Codex sur les Mac équipés d'un processeur Intel, à partir du mois prochain (janvier 2027, vu la date de l'article). Seul le titre de l'article était disponible : le texte détaillé n'a pas pu être lu.",
+    "change": "Si un ordinateur du cabinet ou le tien est un Mac Intel, ChatGPT et Codex ne seront plus pris en charge dessus, donc il faudra un autre appareil pour continuer à les utiliser. Pour savoir si c'est ton cas, regarde dans le menu Pomme > À propos de ce Mac : le type de processeur y est indiqué. Le numéro exact de version concernée et ce qui se passe pour les installations déjà en place ne sont pas précisés.",
+    "dispo": "Concerne les Mac avec processeur Intel. Offre (gratuit, Plus, Pro…) : Non précisé. Pays : Non précisé.",
+    "essayer": "Non précisé",
+    "intro": null
+   },
+   "date": "2026-12-23T22:26:32.000Z",
+   "addedAt": "2026-12-23T23:16:04.079Z",
+   "image": "https://9to5mac.com/wp-content/uploads/sites/6/2026/04/chatgpt-red.webp?w=1600",
+   "video": null,
+   "sources": [
+    {
+     "name": "9to5Mac",
+     "url": "https://9to5mac.com/2026/12/23/openai-is-dropping-intel-mac-support-for-chatgpt-and-codex-next-month/",
+     "type": "media",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2026-12-23T23:16:04.079Z",
+   "checked": true
+  },
   {
    "id": "5812cab2b376",
    "title": "ChatGPT : l'historique partagé arrive dans Microsoft Office",
