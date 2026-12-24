@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-24T14:39:54.901Z",
+ "generatedAt": "2026-12-24T15:37:42.976Z",
  "themes": [
   {
    "id": "assistants",
@@ -545,7 +545,7 @@
    "name": "Frandroid",
    "ok": true,
    "items": 15,
-   "kept": 0
+   "kept": 1
   },
   {
    "name": "Google – Blog IA",
@@ -586,7 +586,7 @@
   {
    "name": "Korben",
    "ok": true,
-   "items": 49,
+   "items": 48,
    "kept": 2
   },
   {
@@ -635,10 +635,8 @@
   },
   {
    "name": "Perplexity (page)",
-   "ok": true,
-   "items": 12,
-   "kept": 0,
-   "first": false
+   "ok": false,
+   "error": "HTTP 403"
   },
   {
    "name": "Presse-citron",
@@ -668,7 +666,7 @@
    "name": "TestingCatalog",
    "ok": true,
    "items": 100,
-   "kept": 13
+   "kept": 12
   },
   {
    "name": "The Decoder",
@@ -692,12 +690,12 @@
  "lastSearchAt": "2026-12-24T11:25:29.876Z",
  "usageThisWeek": {
   "week": "2026-S52",
-  "runs": 7,
-  "calls": 45,
-  "input": 2363133,
-  "output": 188151,
+  "runs": 8,
+  "calls": 46,
+  "input": 2373015,
+  "output": 188406,
   "searches": 75,
-  "costEquivUsd": 1.884,
+  "costEquivUsd": 1.915,
   "capUsd": 12
  },
  "usage": {
@@ -711,12 +709,12 @@
     "costEquivUsd": 5.895
    },
    "2026-S52": {
-    "runs": 7,
-    "calls": 45,
-    "input": 2363133,
-    "output": 188151,
+    "runs": 8,
+    "calls": 46,
+    "input": 2373015,
+    "output": 188406,
     "searches": 75,
-    "costEquivUsd": 1.884
+    "costEquivUsd": 1.915
    }
   },
   "days": {
@@ -769,12 +767,12 @@
     "costEquivUsd": 0.432
    },
    "2026-12-24": {
-    "runs": 5,
-    "calls": 24,
-    "input": 2182492,
-    "output": 141603,
+    "runs": 6,
+    "calls": 25,
+    "input": 2192374,
+    "output": 141858,
     "searches": 75,
-    "costEquivUsd": 1.452
+    "costEquivUsd": 1.483
    }
   },
   "capUsd": 12
@@ -1110,9 +1108,15 @@
      "url": "https://9to5mac.com/2026/12/22/things-3-26-chatgpt-claude-mcp/",
      "type": "media",
      "origin": "rss"
+    },
+    {
+     "name": "TechCrunch – IA",
+     "url": "https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/",
+     "type": "media",
+     "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-23T21:16:02.161Z",
+   "updatedAt": "2026-12-24T15:37:42.599Z",
    "checked": true
   },
   {
