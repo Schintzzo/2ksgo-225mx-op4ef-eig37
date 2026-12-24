@@ -657,7 +657,7 @@
   "https://frandroid.com/marques/3377415_payer-son-ia-a-lannee-en-2026-les-abonnes-de-chatgpt-claude-et-gemini-lont-regrette": "2026-12-24T15:37:42.599Z",
   "https://theverge.com/ai-artificial-intelligence/1062683/meta-entrepreneur-lawsuit-unredacted-quotes": "2026-12-24T15:37:42.599Z"
  },
- "lastSearchAt": "2026-12-24T11:25:29.876Z",
+ "lastSearchAt": "2026-12-24T15:47:05.363Z",
  "usageWeeks": {
   "2026-S51": {
    "runs": 31,
@@ -668,12 +668,12 @@
    "costEquivUsd": 5.895
   },
   "2026-S52": {
-   "runs": 8,
-   "calls": 46,
-   "input": 2373015,
-   "output": 188406,
-   "searches": 75,
-   "costEquivUsd": 1.915
+   "runs": 9,
+   "calls": 50,
+   "input": 3283841,
+   "output": 235745,
+   "searches": 114,
+   "costEquivUsd": 2.408
   }
  },
  "usageDays": {
@@ -726,12 +726,12 @@
    "costEquivUsd": 0.432
   },
   "2026-12-24": {
-   "runs": 6,
-   "calls": 25,
-   "input": 2192374,
-   "output": 141858,
-   "searches": 75,
-   "costEquivUsd": 1.483
+   "runs": 7,
+   "calls": 29,
+   "input": 3103200,
+   "output": 189197,
+   "searches": 114,
+   "costEquivUsd": 1.976
   }
  },
  "lastSlot": "2026-12-24T17",

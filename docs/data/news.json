@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-24T15:37:42.976Z",
+ "generatedAt": "2026-12-24T15:47:05.371Z",
  "themes": [
   {
    "id": "assistants",
@@ -635,8 +635,10 @@
   },
   {
    "name": "Perplexity (page)",
-   "ok": false,
-   "error": "HTTP 403"
+   "ok": true,
+   "items": 12,
+   "kept": 0,
+   "first": false
   },
   {
    "name": "Presse-citron",
@@ -687,15 +689,15 @@
    "kept": 7
   }
  ],
- "lastSearchAt": "2026-12-24T11:25:29.876Z",
+ "lastSearchAt": "2026-12-24T15:47:05.363Z",
  "usageThisWeek": {
   "week": "2026-S52",
-  "runs": 8,
-  "calls": 46,
-  "input": 2373015,
-  "output": 188406,
-  "searches": 75,
-  "costEquivUsd": 1.915,
+  "runs": 9,
+  "calls": 50,
+  "input": 3283841,
+  "output": 235745,
+  "searches": 114,
+  "costEquivUsd": 2.408,
   "capUsd": 12
  },
  "usage": {
@@ -709,12 +711,12 @@
     "costEquivUsd": 5.895
    },
    "2026-S52": {
-    "runs": 8,
-    "calls": 46,
-    "input": 2373015,
-    "output": 188406,
-    "searches": 75,
-    "costEquivUsd": 1.915
+    "runs": 9,
+    "calls": 50,
+    "input": 3283841,
+    "output": 235745,
+    "searches": 114,
+    "costEquivUsd": 2.408
    }
   },
   "days": {
@@ -767,12 +769,12 @@
     "costEquivUsd": 0.432
    },
    "2026-12-24": {
-    "runs": 6,
-    "calls": 25,
-    "input": 2192374,
-    "output": 141858,
-    "searches": 75,
-    "costEquivUsd": 1.483
+    "runs": 7,
+    "calls": 29,
+    "input": 3103200,
+    "output": 189197,
+    "searches": 114,
+    "costEquivUsd": 1.976
    }
   },
   "capUsd": 12
