@@ -630,7 +630,14 @@
   "https://01net.com/actualites/joyeux-noel-avec-claude-anthropic-fait-un-beau-cadeau-de-fin-dannee-aux-utilisateurs-de-son-ia.html": "2026-12-24T06:49:14.012Z",
   "https://simonwillison.net/2026/Dec/23/datasette-edit": "2026-12-24T06:49:14.012Z",
   "https://macrumors.com/2026/12/23/apple-tv-4k-upgrade-video": "2026-12-24T06:49:14.012Z",
-  "https://techcrunch.com/2026/12/23/palo-alto-networks-to-acquire-terra-security-to-tackle-ai-security-threats": "2026-12-24T06:49:14.012Z"
+  "https://techcrunch.com/2026/12/23/palo-alto-networks-to-acquire-terra-security-to-tackle-ai-security-threats": "2026-12-24T06:49:14.012Z",
+  "https://numerama.com/tech/2407803-une-bibliotheque-dor-des-maths-apres-la-polemique-sur-lhypothese-de-riemann-un-chercheur-epaule-par-anthropic-veut-rendre-verifiable-tout-le-savoir-connu-dici-un-an.html": "2026-12-24T09:25:28.564Z",
+  "https://korben.info/kassis-1-2-dictee-vocale-mac.html?amp%3Butm_medium=feed&amp%3Butm_campaign=flux-principal": "2026-12-24T09:25:28.564Z",
+  "https://the-decoder.com/chatgpt-and-codex-now-turn-text-prompts-into-layered-stereo-audio-tracks": "2026-12-24T09:25:28.564Z",
+  "https://lesnumeriques.com/intelligence-artificielle/il-trouve-l-avocat-trop-cher-et-prepare-le-proces-de-sa-femme-avec-chatgpt-le-tribunal-condamne-l-assurance-a-rembourser-toute-l-operation-n270006.html": "2026-12-24T09:25:28.564Z",
+  "https://01net.com/actualites/avec-claude-vous-navez-plus-besoin-dentrer-votre-mot-de-passe-sur-mac-et-iphone.html": "2026-12-24T09:25:28.564Z",
+  "https://frandroid.com/marques/google/3376731_google-messages-souvre-a-gemini-lassistant-peut-desormais-parcourir-tout-votre-historique-de-sms": "2026-12-24T09:25:28.564Z",
+  "https://01net.com/actualites/alors-quanthropic-restreint-lacces-a-claude-mistral-ouvre-grand-les-portes-de-lia-aux-scientifiques.html": "2026-12-24T09:25:28.564Z"
  },
  "lastSearchAt": "2026-12-24T06:48:19.417Z",
  "usageWeeks": {
@@ -643,12 +650,12 @@
    "costEquivUsd": 5.895
   },
   "2026-S52": {
-   "runs": 4,
-   "calls": 32,
-   "input": 1406202,
-   "output": 130504,
+   "runs": 5,
+   "calls": 37,
+   "input": 1448094,
+   "output": 137787,
    "searches": 40,
-   "costEquivUsd": 1.168
+   "costEquivUsd": 1.281
   }
  },
  "usageDays": {
@@ -701,15 +708,15 @@
    "costEquivUsd": 0.432
   },
   "2026-12-24": {
-   "runs": 2,
-   "calls": 11,
-   "input": 1225561,
-   "output": 83956,
+   "runs": 3,
+   "calls": 16,
+   "input": 1267453,
+   "output": 91239,
    "searches": 40,
-   "costEquivUsd": 0.736
+   "costEquivUsd": 0.849
   }
  },
- "lastSlot": "2026-12-24T08",
+ "lastSlot": "2026-12-24T10",
  "pageLinks": {
   "https://elevenlabs.io/blog": [
    "https://elevenlabs.io/blog/elevenai",

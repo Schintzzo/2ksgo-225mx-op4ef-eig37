@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-24T06:49:15.412Z",
+ "generatedAt": "2026-12-24T09:25:34.168Z",
  "themes": [
   {
    "id": "assistants",
@@ -483,7 +483,7 @@
    "name": "01net",
    "ok": true,
    "items": 30,
-   "kept": 3
+   "kept": 4
   },
   {
    "name": "9to5Google",
@@ -586,14 +586,14 @@
   {
    "name": "Korben",
    "ok": true,
-   "items": 55,
-   "kept": 1
+   "items": 52,
+   "kept": 2
   },
   {
    "name": "Les Numériques",
    "ok": true,
    "items": 40,
-   "kept": 4
+   "kept": 5
   },
   {
    "name": "MacRumors",
@@ -625,7 +625,7 @@
    "name": "Numerama",
    "ok": true,
    "items": 15,
-   "kept": 2
+   "kept": 1
   },
   {
    "name": "OpenAI",
@@ -692,12 +692,12 @@
  "lastSearchAt": "2026-12-24T06:48:19.417Z",
  "usageThisWeek": {
   "week": "2026-S52",
-  "runs": 4,
-  "calls": 32,
-  "input": 1406202,
-  "output": 130504,
+  "runs": 5,
+  "calls": 37,
+  "input": 1448094,
+  "output": 137787,
   "searches": 40,
-  "costEquivUsd": 1.168,
+  "costEquivUsd": 1.281,
   "capUsd": 12
  },
  "usage": {
@@ -711,12 +711,12 @@
     "costEquivUsd": 5.895
    },
    "2026-S52": {
-    "runs": 4,
-    "calls": 32,
-    "input": 1406202,
-    "output": 130504,
+    "runs": 5,
+    "calls": 37,
+    "input": 1448094,
+    "output": 137787,
     "searches": 40,
-    "costEquivUsd": 1.168
+    "costEquivUsd": 1.281
    }
   },
   "days": {
@@ -769,12 +769,12 @@
     "costEquivUsd": 0.432
    },
    "2026-12-24": {
-    "runs": 2,
-    "calls": 11,
-    "input": 1225561,
-    "output": 83956,
+    "runs": 3,
+    "calls": 16,
+    "input": 1267453,
+    "output": 91239,
     "searches": 40,
-    "costEquivUsd": 0.736
+    "costEquivUsd": 0.849
    }
   },
   "capUsd": 12
@@ -800,6 +800,40 @@
   ]
  },
  "stories": [
+  {
+   "id": "68a889451eea",
+   "title": "ChatGPT crée maintenant des pistes audio stéréo à partir d'une description",
+   "theme": "musique",
+   "ais": [
+    "chatgpt"
+   ],
+   "status": "en_deploiement",
+   "importance": 2,
+   "summary": {
+    "quoi": "Tu décris un son (pluie légère, porte qui grince, ambiance de forêt, petite musique instrumentale ou voix de synthèse) et ChatGPT génère une piste audio en stéréo. Tu indiques aussi quand le son doit arriver, puis tu peux ajuster le volume ou le moment avec une nouvelle consigne. Les sons peuvent se superposer, pour des vidéos, des animations ou des jeux.",
+    "change": "Tu peux habiller une vidéo, une animation ou un petit montage avec un fond sonore sans chercher de fichier libre de droits. Les limites sont réelles : pas de chanson avec paroles ni de chant, pas de musique dans le style d'un artiste précis, voix uniquement synthétiques et sans clonage de voix. Tu ne peux pas non plus modifier un fichier audio que tu importes ni t'en servir de référence. Pour le cabinet, l'usage reste surtout personnel (vidéo de présentation, support de formation interne).",
+    "dispo": "Abonnements ChatGPT payants (tous les forfaits payants), sur le web et l'application ordinateur. Application mobile : non précisé. Disponible dans le monde entier. Ne fonctionne pas en mode « Instant » ni via l'API pour l'instant, et des limites d'utilisation s'appliquent.",
+    "essayer": "Sur le web ou l'application ordinateur, passe en mode « Work » (et non « Instant »), puis décris le son voulu et le moment où il doit arriver ; l'emplacement exact du bouton n'est pas précisé.",
+    "intro": null
+   },
+   "date": "2026-12-24T08:50:06.000Z",
+   "addedAt": "2026-12-24T09:25:08.810Z",
+   "image": "https://the-decoder.com/wp-content/uploads/2026/12/openai_chatgpt-3.png",
+   "video": {
+    "type": "mp4",
+    "url": "https://the-decoder.com/wp-content/uploads/2026/12/codex_sounds.mp4"
+   },
+   "sources": [
+    {
+     "name": "The Decoder",
+     "url": "https://the-decoder.com/chatgpt-and-codex-now-turn-text-prompts-into-layered-stereo-audio-tracks/",
+     "type": "media",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2026-12-24T09:25:08.811Z",
+   "checked": true
+  },
   {
    "id": "7f7d7171a212",
    "title": "Claude : quotas doublés pour les abonnés payants jusqu'au 3 janvier 2027",
@@ -1508,7 +1542,11 @@
    "date": "2026-12-18T23:41:00.000Z",
    "addedAt": "2026-12-19T07:33:01.137Z",
    "image": "https://9to5google.com/wp-content/uploads/sites/4/2026/03/gemini-logo.jpg?quality=82&strip=all&w=1600",
-   "video": null,
+   "video": {
+    "type": "youtube",
+    "id": "3aFfz7KHNgA",
+    "url": "https://www.youtube.com/watch?v=3aFfz7KHNgA"
+   },
    "sources": [
     {
      "name": "9to5Google",
@@ -1527,10 +1565,19 @@
      "url": "https://9to5google.com/2026/12/22/gemini-integration-google-messages-android/",
      "type": "media",
      "origin": "rss"
+    },
+    {
+     "name": "Frandroid",
+     "url": "https://www.frandroid.com/marques/google/3376731_google-messages-souvre-a-gemini-lassistant-peut-desormais-parcourir-tout-votre-historique-de-sms",
+     "type": "media",
+     "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-23T19:26:55.342Z",
-   "checked": true
+   "updatedAt": "2026-12-24T09:25:34.157Z",
+   "checked": true,
+   "aliases": [
+    "1f91e9dacbc7"
+   ]
   },
   {
    "id": "9b06f1bdb366",
@@ -3422,7 +3469,10 @@
    "date": "2026-12-16T16:59:25.000Z",
    "addedAt": "2026-12-16T21:08:07.988Z",
    "image": "https://9to5mac.com/wp-content/uploads/sites/6/2026/12/sign-in-with-claude-plugins.png?w=1600",
-   "video": null,
+   "video": {
+    "type": "x",
+    "url": "https://x.com/claudeai/status/2135407515081064800"
+   },
    "sources": [
     {
      "name": "Claude (changelog officiel, Anthropic)",
@@ -3447,12 +3497,19 @@
      "url": "https://9to5mac.com/2026/12/22/claude-saved-logins-iphone-mac/",
      "type": "media",
      "origin": "rss"
+    },
+    {
+     "name": "01net",
+     "url": "https://www.01net.com/actualites/avec-claude-vous-navez-plus-besoin-dentrer-votre-mot-de-passe-sur-mac-et-iphone.html",
+     "type": "media",
+     "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-23T19:26:55.342Z",
+   "updatedAt": "2026-12-24T09:25:34.157Z",
    "checked": true,
    "aliases": [
-    "b44a603dfee1"
+    "b44a603dfee1",
+    "b6e7f131362a"
    ]
   },
   {
