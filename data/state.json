@@ -656,7 +656,8 @@
   "https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude": "2026-12-24T15:37:42.599Z",
   "https://frandroid.com/marques/3377415_payer-son-ia-a-lannee-en-2026-les-abonnes-de-chatgpt-claude-et-gemini-lont-regrette": "2026-12-24T15:37:42.599Z",
   "https://theverge.com/ai-artificial-intelligence/1062683/meta-entrepreneur-lawsuit-unredacted-quotes": "2026-12-24T15:37:42.599Z",
-  "https://techcrunch.com/2026/12/24/why-tech-made-us-feel-insane-this-year": "2026-12-24T16:39:12.161Z"
+  "https://techcrunch.com/2026/12/24/why-tech-made-us-feel-insane-this-year": "2026-12-24T16:39:12.161Z",
+  "https://theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update": "2026-12-24T19:24:18.769Z"
  },
  "lastSearchAt": "2026-12-24T16:39:09.453Z",
  "usageWeeks": {
@@ -669,12 +670,12 @@
    "costEquivUsd": 5.895
   },
   "2026-S52": {
-   "runs": 11,
-   "calls": 55,
-   "input": 4059796,
-   "output": 275326,
+   "runs": 12,
+   "calls": 58,
+   "input": 4088747,
+   "output": 277990,
    "searches": 148,
-   "costEquivUsd": 2.873
+   "costEquivUsd": 2.969
   }
  },
  "usageDays": {
@@ -727,15 +728,15 @@
    "costEquivUsd": 0.432
   },
   "2026-12-24": {
-   "runs": 9,
-   "calls": 34,
-   "input": 3879155,
-   "output": 228778,
+   "runs": 10,
+   "calls": 37,
+   "input": 3908106,
+   "output": 231442,
    "searches": 148,
-   "costEquivUsd": 2.441
+   "costEquivUsd": 2.537
   }
  },
- "lastSlot": "2026-12-24T19",
+ "lastSlot": "2026-12-24T20",
  "pageLinks": {
   "https://elevenlabs.io/blog": [
    "https://elevenlabs.io/blog/elevenai",

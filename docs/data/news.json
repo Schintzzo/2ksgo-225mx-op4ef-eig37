@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-24T17:30:32.692Z",
+ "generatedAt": "2026-12-24T19:24:20.875Z",
  "themes": [
   {
    "id": "assistants",
@@ -545,7 +545,7 @@
    "name": "Frandroid",
    "ok": true,
    "items": 15,
-   "kept": 1
+   "kept": 0
   },
   {
    "name": "Google – Blog IA",
@@ -581,7 +581,7 @@
    "name": "Hugging Face – Blog",
    "ok": true,
    "items": 100,
-   "kept": 1
+   "kept": 0
   },
   {
    "name": "Korben",
@@ -662,7 +662,7 @@
    "name": "TechCrunch – IA",
    "ok": true,
    "items": 20,
-   "kept": 19
+   "kept": 16
   },
   {
    "name": "TestingCatalog",
@@ -692,12 +692,12 @@
  "lastSearchAt": "2026-12-24T16:39:09.453Z",
  "usageThisWeek": {
   "week": "2026-S52",
-  "runs": 11,
-  "calls": 55,
-  "input": 4059796,
-  "output": 275326,
+  "runs": 12,
+  "calls": 58,
+  "input": 4088747,
+  "output": 277990,
   "searches": 148,
-  "costEquivUsd": 2.873,
+  "costEquivUsd": 2.969,
   "capUsd": 12
  },
  "usage": {
@@ -711,12 +711,12 @@
     "costEquivUsd": 5.895
    },
    "2026-S52": {
-    "runs": 11,
-    "calls": 55,
-    "input": 4059796,
-    "output": 275326,
+    "runs": 12,
+    "calls": 58,
+    "input": 4088747,
+    "output": 277990,
     "searches": 148,
-    "costEquivUsd": 2.873
+    "costEquivUsd": 2.969
    }
   },
   "days": {
@@ -769,12 +769,12 @@
     "costEquivUsd": 0.432
    },
    "2026-12-24": {
-    "runs": 9,
-    "calls": 34,
-    "input": 3879155,
-    "output": 228778,
+    "runs": 10,
+    "calls": 37,
+    "input": 3908106,
+    "output": 231442,
     "searches": 148,
-    "costEquivUsd": 2.441
+    "costEquivUsd": 2.537
    }
   },
   "capUsd": 12
@@ -800,6 +800,40 @@
   ]
  },
  "stories": [
+  {
+   "id": "6d367b67e296",
+   "title": "Rabbit R1 reçoit OS3 : un gadget IA qui pilote des agents sur tes autres appareils",
+   "theme": "assistants",
+   "ais": [
+    "autre"
+   ],
+   "status": "disponible",
+   "importance": 1,
+   "summary": {
+    "quoi": "Rabbit a mis à jour son petit appareil R1 avec un nouveau logiciel, OS3, qu'il présente comme un système d'agents IA. Ces agents, appelés Rabbits, peuvent tourner sur jusqu'à 20 appareils liés à ton compte, avec accès à leurs fichiers et applis, et le R1 sert de commande vocale à distance. Le logiciel permet aussi de créer de petits jeux ou applis en décrivant ce qu'on veut, et améliore l'autonomie de la batterie.",
+    "change": "Avant, le R1 faisait surtout quelques intégrations basiques (Spotify, Uber) et tenait environ six heures en veille ; Rabbit annonce désormais 30 à 40 heures. Selon Rabbit, les agents qui tournent directement sur ton ordinateur seraient moins chers et plus privés que ceux qui tournent dans le cloud, mais ces promesses restent à vérifier. Pour le cabinet, aucun usage précis n'est indiqué pour l'instant : c'est surtout une idée à garder en tête, celle d'un agent qui accède à tes fichiers sur plusieurs machines.",
+    "dispo": "Offre : modèles hébergés par Rabbit à partir de 20 $ par mois, ou branchement de ta propre clé API d'un autre fournisseur, ou modèle installé en local. Plateformes : le gadget R1, et ordinateurs Mac, Windows et Linux (OS3 y est sorti en septembre). Application mobile annoncée mais pas encore lancée. France/Europe : Non précisé.",
+    "essayer": "Non précisé.",
+    "intro": {
+     "ai": "Rabbit R1",
+     "text": "Petit appareil dédié à l'IA, lancé en 2024 par la société Rabbit, qui permet de parler vocalement à des agents IA. Il sert de télécommande portable pour ces agents."
+    }
+   },
+   "date": "2026-12-24T18:00:00.000Z",
+   "addedAt": "2026-12-24T19:24:18.769Z",
+   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/chorus/uploads/chorus_asset/file/25429570/Rabbit_R1_top.JPG?quality=90&strip=all&crop=0,0,100,100",
+   "video": null,
+   "sources": [
+    {
+     "name": "The Verge – IA",
+     "url": "https://www.theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update",
+     "type": "media",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2026-12-24T19:24:18.769Z",
+   "checked": true
+  },
   {
    "id": "f0ff023ded9e",
    "title": "Cyberattaque chez Cegid : des paiements bloqués pour des milliers d'entreprises",
