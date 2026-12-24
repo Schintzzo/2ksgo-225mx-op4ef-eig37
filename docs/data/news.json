@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-24T19:24:20.875Z",
+ "generatedAt": "2026-12-24T21:14:59.273Z",
  "themes": [
   {
    "id": "assistants",
@@ -495,7 +495,7 @@
    "name": "9to5Mac",
    "ok": true,
    "items": 100,
-   "kept": 11
+   "kept": 9
   },
   {
    "name": "Android Authority",
@@ -526,7 +526,7 @@
    "name": "Claude (articles)",
    "ok": true,
    "items": 50,
-   "kept": 1
+   "kept": 0
   },
   {
    "name": "ElevenLabs (page)",
@@ -586,7 +586,7 @@
   {
    "name": "Korben",
    "ok": true,
-   "items": 48,
+   "items": 47,
    "kept": 2
   },
   {
@@ -635,10 +635,8 @@
   },
   {
    "name": "Perplexity (page)",
-   "ok": true,
-   "items": 12,
-   "kept": 0,
-   "first": false
+   "ok": false,
+   "error": "HTTP 403"
   },
   {
    "name": "Presse-citron",
@@ -656,19 +654,19 @@
    "name": "Simon Willison",
    "ok": true,
    "items": 30,
-   "kept": 9
+   "kept": 8
   },
   {
    "name": "TechCrunch – IA",
    "ok": true,
    "items": 20,
-   "kept": 16
+   "kept": 14
   },
   {
    "name": "TestingCatalog",
    "ok": true,
    "items": 100,
-   "kept": 12
+   "kept": 10
   },
   {
    "name": "The Decoder",
@@ -692,7 +690,7 @@
  "lastSearchAt": "2026-12-24T16:39:09.453Z",
  "usageThisWeek": {
   "week": "2026-S52",
-  "runs": 12,
+  "runs": 13,
   "calls": 58,
   "input": 4088747,
   "output": 277990,
@@ -711,7 +709,7 @@
     "costEquivUsd": 5.895
    },
    "2026-S52": {
-    "runs": 12,
+    "runs": 13,
     "calls": 58,
     "input": 4088747,
     "output": 277990,
@@ -769,7 +767,7 @@
     "costEquivUsd": 0.432
    },
    "2026-12-24": {
-    "runs": 10,
+    "runs": 11,
     "calls": 37,
     "input": 3908106,
     "output": 231442,
