@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-23T23:16:05.780Z",
+ "generatedAt": "2026-12-24T06:49:15.412Z",
  "themes": [
   {
    "id": "assistants",
@@ -483,7 +483,7 @@
    "name": "01net",
    "ok": true,
    "items": 30,
-   "kept": 2
+   "kept": 3
   },
   {
    "name": "9to5Google",
@@ -520,12 +520,13 @@
    "name": "BDM (Blog du Modérateur)",
    "ok": true,
    "items": 30,
-   "kept": 4
+   "kept": 5
   },
   {
    "name": "Claude (articles)",
-   "ok": false,
-   "error": "fetch failed"
+   "ok": true,
+   "items": 50,
+   "kept": 1
   },
   {
    "name": "ElevenLabs (page)",
@@ -598,7 +599,7 @@
    "name": "MacRumors",
    "ok": true,
    "items": 20,
-   "kept": 4
+   "kept": 5
   },
   {
    "name": "Meta AI (page)",
@@ -629,8 +630,8 @@
   {
    "name": "OpenAI",
    "ok": true,
-   "items": 1491,
-   "kept": 9
+   "items": 1492,
+   "kept": 6
   },
   {
    "name": "Perplexity (page)",
@@ -688,15 +689,15 @@
    "kept": 9
   }
  ],
- "lastSearchAt": "2026-12-19T17:11:09.648Z",
+ "lastSearchAt": "2026-12-24T06:48:19.417Z",
  "usageThisWeek": {
   "week": "2026-S52",
-  "runs": 3,
-  "calls": 24,
-  "input": 206916,
-  "output": 48797,
-  "searches": 0,
-  "costEquivUsd": 0.524,
+  "runs": 4,
+  "calls": 32,
+  "input": 1406202,
+  "output": 130504,
+  "searches": 40,
+  "costEquivUsd": 1.168,
   "capUsd": 12
  },
  "usage": {
@@ -710,12 +711,12 @@
     "costEquivUsd": 5.895
    },
    "2026-S52": {
-    "runs": 3,
-    "calls": 24,
-    "input": 206916,
-    "output": 48797,
-    "searches": 0,
-    "costEquivUsd": 0.524
+    "runs": 4,
+    "calls": 32,
+    "input": 1406202,
+    "output": 130504,
+    "searches": 40,
+    "costEquivUsd": 1.168
    }
   },
   "days": {
@@ -768,12 +769,12 @@
     "costEquivUsd": 0.432
    },
    "2026-12-24": {
-    "runs": 1,
-    "calls": 3,
-    "input": 26275,
-    "output": 2249,
-    "searches": 0,
-    "costEquivUsd": 0.092
+    "runs": 2,
+    "calls": 11,
+    "input": 1225561,
+    "output": 83956,
+    "searches": 40,
+    "costEquivUsd": 0.736
    }
   },
   "capUsd": 12
@@ -799,6 +800,37 @@
   ]
  },
  "stories": [
+  {
+   "id": "7f7d7171a212",
+   "title": "Claude : quotas doublés pour les abonnés payants jusqu'au 3 janvier 2027",
+   "theme": "assistants",
+   "ais": [
+    "claude"
+   ],
+   "status": "disponible",
+   "importance": 2,
+   "summary": {
+    "quoi": "Du 21 décembre 2026 au 3 janvier 2027, Anthropic double les quotas d'utilisation de Claude pour les abonnés payants. Concrètement, chaque demande compte deux fois moins dans les limites de cinq heures et les limites hebdomadaires. Le doublement vaut sur le web, les applications de bureau et mobiles, et dans Claude Code (l'outil de programmation d'Anthropic). Anthropic peut mettre fin à l'opération à tout moment, selon les stocks disponibles.",
+    "change": "Pour toi, cela veut dire que tu peux utiliser Claude davantage avant d'atteindre la limite, par exemple pendant une période chargée au bureau. Les compteurs déjà en cours ne sont pas remis à zéro : l'avantage s'applique à partir de maintenant, sur ce qui reste à consommer. Si tu es en version gratuite, rien ne change pour toi.",
+    "dispo": "Abonnés payants Claude Pro, Max, Ultra, Team et Enterprise, à condition que le compte ait été créé avant le 21 décembre 2026. Non concernés : les comptes gratuits, l'accès par l'API Claude, les contrats Enterprise facturés à la consommation, les administrations et établissements publics d'enseignement, et les accès via Amazon Bedrock, Google Cloud ou Microsoft Foundry. Plateformes : web, applications de bureau et mobiles, Claude Code. France/Europe : non précisé.",
+    "essayer": "Non précisé",
+    "intro": null
+   },
+   "date": "2026-12-24T06:00:32.000Z",
+   "addedAt": "2026-12-24T06:49:14.012Z",
+   "image": "https://www.01net.com/app/uploads/2025/08/Claude-IA-Anthropic-1344x896.jpg",
+   "video": null,
+   "sources": [
+    {
+     "name": "01net",
+     "url": "https://www.01net.com/actualites/joyeux-noel-avec-claude-anthropic-fait-un-beau-cadeau-de-fin-dannee-aux-utilisateurs-de-son-ia.html",
+     "type": "media",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2026-12-24T06:49:14.012Z",
+   "checked": true
+  },
   {
    "id": "482719583b9b",
    "title": "OpenAI arrête le support de ChatGPT et Codex sur les Mac Intel le mois prochain",
@@ -888,9 +920,15 @@
      "url": "https://openai.com/index/chatgpt-financial-services-updates",
      "type": "officiel",
      "origin": "rss"
+    },
+    {
+     "name": "OpenAI Help Center (notes de version ChatGPT Enterprise et Edu)",
+     "url": "https://help.openai.com/en/articles/10128477-chatgpt-enterprise-edu-release-notes",
+     "type": "officiel",
+     "origin": "recherche"
     }
    ],
-   "updatedAt": "2026-12-23T19:27:09.959Z",
+   "updatedAt": "2026-12-24T06:48:23.512Z",
    "checked": true
   },
   {
@@ -1122,6 +1160,37 @@
    "checked": true
   },
   {
+   "id": "f748dc6f9d8c",
+   "title": "ChatGPT Business : connexion automatique aux outils comme Slack ou Notion, en bêta",
+   "theme": "pro",
+   "ais": [
+    "chatgptbiz"
+   ],
+   "status": "en_test",
+   "importance": 2,
+   "summary": {
+    "quoi": "Les administrateurs peuvent régler une fois pour toutes la connexion automatique à un module (plugin) de l'espace, et l'installer par défaut pour l'équipe. Les membres peuvent alors demander à ChatGPT de résumer un fil Slack ou de retrouver un dossier dans Notion dès leur première conversation, sans se reconnecter.",
+    "change": "Chacun n'a plus à se connecter séparément à ses outils de travail avant de pouvoir s'en servir. Les droits de chacun dans ces outils restent les mêmes : ChatGPT ne voit que ce que la personne a déjà le droit de voir. Cette fonction est encore en bêta (version de test) et ne concerne pas les modules personnalisés créés par ton espace. Elle demande une configuration soignée par l'administrateur avant activation.",
+    "dispo": "Offre ChatGPT Business, espaces de travail dans le monde entier, en bêta. La connexion automatique est désactivée par défaut. Plateformes non précisées.",
+    "essayer": "Dans les paramètres de l'espace, ouvre Workspace settings > Plugins, choisis un module et clique sur Set up sous Managed Authorization (réservé aux administrateurs).",
+    "intro": null
+   },
+   "date": "2026-12-22T00:00:00.000Z",
+   "addedAt": "2026-12-24T06:49:04.731Z",
+   "image": "/og-image.png",
+   "video": null,
+   "sources": [
+    {
+     "name": "OpenAI Help Center (notes de version ChatGPT Business)",
+     "url": "https://help.openai.com/en/articles/11391654-chatgpt-business-release-notes",
+     "type": "officiel",
+     "origin": "recherche"
+    }
+   ],
+   "updatedAt": "2026-12-24T06:49:04.731Z",
+   "checked": true
+  },
+  {
    "id": "52c1597fe77d",
    "title": "Mistral sort Voxtral 3.1 : transcription et voix plus précises, au même prix",
    "theme": "voix",
@@ -1189,6 +1258,12 @@
      "origin": "rss"
     },
     {
+     "name": "Anthropic",
+     "url": "https://www.anthropic.com/news",
+     "type": "officiel",
+     "origin": "recherche"
+    },
+    {
      "name": "The Verge – IA",
      "url": "https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now",
      "type": "media",
@@ -1237,7 +1312,7 @@
      "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-23T21:15:30.973Z",
+   "updatedAt": "2026-12-24T06:48:23.512Z",
    "aliases": [
     "634cdff1e077"
    ],
