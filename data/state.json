@@ -655,9 +655,10 @@
   "https://the-decoder.com/how-claude-codes-creator-boris-cherny-changed-the-way-he-works-with-his-own-tool": "2026-12-24T15:37:42.599Z",
   "https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude": "2026-12-24T15:37:42.599Z",
   "https://frandroid.com/marques/3377415_payer-son-ia-a-lannee-en-2026-les-abonnes-de-chatgpt-claude-et-gemini-lont-regrette": "2026-12-24T15:37:42.599Z",
-  "https://theverge.com/ai-artificial-intelligence/1062683/meta-entrepreneur-lawsuit-unredacted-quotes": "2026-12-24T15:37:42.599Z"
+  "https://theverge.com/ai-artificial-intelligence/1062683/meta-entrepreneur-lawsuit-unredacted-quotes": "2026-12-24T15:37:42.599Z",
+  "https://techcrunch.com/2026/12/24/why-tech-made-us-feel-insane-this-year": "2026-12-24T16:39:12.161Z"
  },
- "lastSearchAt": "2026-12-24T15:47:05.363Z",
+ "lastSearchAt": "2026-12-24T16:39:09.453Z",
  "usageWeeks": {
   "2026-S51": {
    "runs": 31,
@@ -668,12 +669,12 @@
    "costEquivUsd": 5.895
   },
   "2026-S52": {
-   "runs": 9,
-   "calls": 50,
-   "input": 3283841,
-   "output": 235745,
-   "searches": 114,
-   "costEquivUsd": 2.408
+   "runs": 10,
+   "calls": 55,
+   "input": 4059796,
+   "output": 275326,
+   "searches": 148,
+   "costEquivUsd": 2.873
   }
  },
  "usageDays": {
@@ -726,15 +727,15 @@
    "costEquivUsd": 0.432
   },
   "2026-12-24": {
-   "runs": 7,
-   "calls": 29,
-   "input": 3103200,
-   "output": 189197,
-   "searches": 114,
-   "costEquivUsd": 1.976
+   "runs": 8,
+   "calls": 34,
+   "input": 3879155,
+   "output": 228778,
+   "searches": 148,
+   "costEquivUsd": 2.441
   }
  },
- "lastSlot": "2026-12-24T17",
+ "lastSlot": "2026-12-24T18",
  "pageLinks": {
   "https://elevenlabs.io/blog": [
    "https://elevenlabs.io/blog/elevenai",

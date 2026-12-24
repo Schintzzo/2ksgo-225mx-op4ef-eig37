@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-24T15:47:05.371Z",
+ "generatedAt": "2026-12-24T16:39:12.164Z",
  "themes": [
   {
    "id": "assistants",
@@ -539,7 +539,7 @@
    "name": "Engadget – IA",
    "ok": true,
    "items": 20,
-   "kept": 1
+   "kept": 0
   },
   {
    "name": "Frandroid",
@@ -551,13 +551,13 @@
    "name": "Google – Blog IA",
    "ok": true,
    "items": 20,
-   "kept": 1
+   "kept": 0
   },
   {
    "name": "Google – Gemini",
    "ok": true,
    "items": 20,
-   "kept": 2
+   "kept": 1
   },
   {
    "name": "Google DeepMind",
@@ -569,7 +569,7 @@
    "name": "Google Workspace (blog)",
    "ok": true,
    "items": 20,
-   "kept": 1
+   "kept": 0
   },
   {
    "name": "Google Workspace Updates",
@@ -593,13 +593,13 @@
    "name": "Les Numériques",
    "ok": true,
    "items": 40,
-   "kept": 6
+   "kept": 5
   },
   {
    "name": "MacRumors",
    "ok": true,
    "items": 20,
-   "kept": 3
+   "kept": 2
   },
   {
    "name": "Meta AI (page)",
@@ -635,10 +635,8 @@
   },
   {
    "name": "Perplexity (page)",
-   "ok": true,
-   "items": 12,
-   "kept": 0,
-   "first": false
+   "ok": false,
+   "error": "HTTP 403"
   },
   {
    "name": "Presse-citron",
@@ -689,15 +687,15 @@
    "kept": 7
   }
  ],
- "lastSearchAt": "2026-12-24T15:47:05.363Z",
+ "lastSearchAt": "2026-12-24T16:39:09.453Z",
  "usageThisWeek": {
   "week": "2026-S52",
-  "runs": 9,
-  "calls": 50,
-  "input": 3283841,
-  "output": 235745,
-  "searches": 114,
-  "costEquivUsd": 2.408,
+  "runs": 10,
+  "calls": 55,
+  "input": 4059796,
+  "output": 275326,
+  "searches": 148,
+  "costEquivUsd": 2.873,
   "capUsd": 12
  },
  "usage": {
@@ -711,12 +709,12 @@
     "costEquivUsd": 5.895
    },
    "2026-S52": {
-    "runs": 9,
-    "calls": 50,
-    "input": 3283841,
-    "output": 235745,
-    "searches": 114,
-    "costEquivUsd": 2.408
+    "runs": 10,
+    "calls": 55,
+    "input": 4059796,
+    "output": 275326,
+    "searches": 148,
+    "costEquivUsd": 2.873
    }
   },
   "days": {
@@ -769,12 +767,12 @@
     "costEquivUsd": 0.432
    },
    "2026-12-24": {
-    "runs": 7,
-    "calls": 29,
-    "input": 3103200,
-    "output": 189197,
-    "searches": 114,
-    "costEquivUsd": 1.976
+    "runs": 8,
+    "calls": 34,
+    "input": 3879155,
+    "output": 228778,
+    "searches": 148,
+    "costEquivUsd": 2.441
    }
   },
   "capUsd": 12
