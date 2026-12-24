@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-24T16:39:12.164Z",
+ "generatedAt": "2026-12-24T17:30:32.692Z",
  "themes": [
   {
    "id": "assistants",
@@ -581,7 +581,7 @@
    "name": "Hugging Face – Blog",
    "ok": true,
    "items": 100,
-   "kept": 2
+   "kept": 1
   },
   {
    "name": "Korben",
@@ -625,7 +625,7 @@
    "name": "Numerama",
    "ok": true,
    "items": 15,
-   "kept": 3
+   "kept": 2
   },
   {
    "name": "OpenAI",
@@ -635,14 +635,16 @@
   },
   {
    "name": "Perplexity (page)",
-   "ok": false,
-   "error": "HTTP 403"
+   "ok": true,
+   "items": 12,
+   "kept": 0,
+   "first": false
   },
   {
    "name": "Presse-citron",
    "ok": true,
    "items": 30,
-   "kept": 4
+   "kept": 3
   },
   {
    "name": "Siècle Digital",
@@ -660,7 +662,7 @@
    "name": "TechCrunch – IA",
    "ok": true,
    "items": 20,
-   "kept": 20
+   "kept": 19
   },
   {
    "name": "TestingCatalog",
@@ -690,7 +692,7 @@
  "lastSearchAt": "2026-12-24T16:39:09.453Z",
  "usageThisWeek": {
   "week": "2026-S52",
-  "runs": 10,
+  "runs": 11,
   "calls": 55,
   "input": 4059796,
   "output": 275326,
@@ -709,7 +711,7 @@
     "costEquivUsd": 5.895
    },
    "2026-S52": {
-    "runs": 10,
+    "runs": 11,
     "calls": 55,
     "input": 4059796,
     "output": 275326,
@@ -767,7 +769,7 @@
     "costEquivUsd": 0.432
    },
    "2026-12-24": {
-    "runs": 8,
+    "runs": 9,
     "calls": 34,
     "input": 3879155,
     "output": 228778,

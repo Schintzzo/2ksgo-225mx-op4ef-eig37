@@ -669,7 +669,7 @@
    "costEquivUsd": 5.895
   },
   "2026-S52": {
-   "runs": 10,
+   "runs": 11,
    "calls": 55,
    "input": 4059796,
    "output": 275326,
@@ -727,7 +727,7 @@
    "costEquivUsd": 0.432
   },
   "2026-12-24": {
-   "runs": 8,
+   "runs": 9,
    "calls": 34,
    "input": 3879155,
    "output": 228778,
@@ -735,7 +735,7 @@
    "costEquivUsd": 2.441
   }
  },
- "lastSlot": "2026-12-24T18",
+ "lastSlot": "2026-12-24T19",
  "pageLinks": {
   "https://elevenlabs.io/blog": [
    "https://elevenlabs.io/blog/elevenai",
