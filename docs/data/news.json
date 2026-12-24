@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-24T11:25:33.210Z",
+ "generatedAt": "2026-12-24T14:39:54.901Z",
  "themes": [
   {
    "id": "assistants",
@@ -483,7 +483,7 @@
    "name": "01net",
    "ok": true,
    "items": 30,
-   "kept": 3
+   "kept": 4
   },
   {
    "name": "9to5Google",
@@ -495,7 +495,7 @@
    "name": "9to5Mac",
    "ok": true,
    "items": 100,
-   "kept": 14
+   "kept": 11
   },
   {
    "name": "Android Authority",
@@ -586,7 +586,7 @@
   {
    "name": "Korben",
    "ok": true,
-   "items": 52,
+   "items": 49,
    "kept": 2
   },
   {
@@ -599,7 +599,7 @@
    "name": "MacRumors",
    "ok": true,
    "items": 20,
-   "kept": 4
+   "kept": 3
   },
   {
    "name": "Meta AI (page)",
@@ -631,7 +631,7 @@
    "name": "OpenAI",
    "ok": true,
    "items": 1492,
-   "kept": 6
+   "kept": 5
   },
   {
    "name": "Perplexity (page)",
@@ -650,7 +650,7 @@
    "name": "Siècle Digital",
    "ok": true,
    "items": 20,
-   "kept": 1
+   "kept": 2
   },
   {
    "name": "Simon Willison",
@@ -686,18 +686,18 @@
    "name": "Wired – IA",
    "ok": true,
    "items": 10,
-   "kept": 8
+   "kept": 7
   }
  ],
  "lastSearchAt": "2026-12-24T11:25:29.876Z",
  "usageThisWeek": {
   "week": "2026-S52",
-  "runs": 6,
-  "calls": 42,
-  "input": 2321486,
-  "output": 184996,
+  "runs": 7,
+  "calls": 45,
+  "input": 2363133,
+  "output": 188151,
   "searches": 75,
-  "costEquivUsd": 1.775,
+  "costEquivUsd": 1.884,
   "capUsd": 12
  },
  "usage": {
@@ -711,12 +711,12 @@
     "costEquivUsd": 5.895
    },
    "2026-S52": {
-    "runs": 6,
-    "calls": 42,
-    "input": 2321486,
-    "output": 184996,
+    "runs": 7,
+    "calls": 45,
+    "input": 2363133,
+    "output": 188151,
     "searches": 75,
-    "costEquivUsd": 1.775
+    "costEquivUsd": 1.884
    }
   },
   "days": {
@@ -769,12 +769,12 @@
     "costEquivUsd": 0.432
    },
    "2026-12-24": {
-    "runs": 4,
-    "calls": 21,
-    "input": 2140845,
-    "output": 138448,
+    "runs": 5,
+    "calls": 24,
+    "input": 2182492,
+    "output": 141603,
     "searches": 75,
-    "costEquivUsd": 1.343
+    "costEquivUsd": 1.452
    }
   },
   "capUsd": 12
@@ -800,6 +800,40 @@
   ]
  },
  "stories": [
+  {
+   "id": "f0ff023ded9e",
+   "title": "Cyberattaque chez Cegid : des paiements bloqués pour des milliers d'entreprises",
+   "theme": "pro",
+   "ais": [
+    "cegid"
+   ],
+   "status": "disponible",
+   "importance": 2,
+   "summary": {
+    "quoi": "Cegid, éditeur de logiciels de comptabilité et de paie, a subi un accès non autorisé à ses systèmes, selon la néobanque Qonto qui date l'intrusion du 20 décembre. Ses plateformes CRB et CSB, qui font passer les relevés et les ordres de paiement entre les banques et les logiciels, ont été mises hors ligne par précaution. Qonto a suspendu la synchronisation et les paiements passant par Cegid pour environ 22 000 clients.",
+    "change": "Si tu as des clients qui relient leur compte Qonto à leur logiciel via Cegid, leurs relevés ne remontent plus et leurs paiements restent bloqués sans date de retour connue. Qonto demande de ne pas rétablir la connexion, de ne pas soumettre à nouveau les paiements bloqués et de ne valider aucun virement inconnu. Un paiement urgent peut se faire directement depuis l'espace de la banque, après avoir vérifié qu'il n'est pas déjà parti ; il est aussi prudent de contrôler les mouvements depuis le 20 décembre et de confirmer par téléphone tout changement de RIB. Les outils branchés sur les relevés, comme jedeclare.com ou DATEV, perdent aussi la connexion sans avoir été piratés.",
+    "dispo": "Concerne les clients de Cegid reliés à Qonto (environ 22 000 clients selon la néobanque). Cegid revendique 750 000 clients dans 130 pays, mais le nombre de clients touchés n'est pas précisé. Cegid est une entreprise lyonnaise.",
+    "essayer": "Non précisé.",
+    "intro": {
+     "ai": "Cegid",
+     "text": "Éditeur français de logiciels de comptabilité et de paie, basé à Lyon. Ses plateformes bancaires servent d'intermédiaire entre les banques et les logiciels de comptabilité des entreprises."
+    }
+   },
+   "date": "2026-12-24T12:00:14.000Z",
+   "addedAt": "2026-12-24T14:39:53.122Z",
+   "image": "https://www.01net.com/app/uploads/2026/12/Canva1920_128036-1344x896.jpg",
+   "video": null,
+   "sources": [
+    {
+     "name": "01net",
+     "url": "https://www.01net.com/actualites/cyberattaque-chez-cegid-des-milliers-dentreprises-confrontees-a-des-problemes-de-paiement.html",
+     "type": "media",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2026-12-24T14:39:53.122Z",
+   "checked": true
+  },
   {
    "id": "68a889451eea",
    "title": "ChatGPT crée maintenant des pistes audio stéréo à partir d'une description",
@@ -897,9 +931,15 @@
      "url": "https://9to5mac.com/2026/12/23/openai-is-dropping-intel-mac-support-for-chatgpt-and-codex-next-month/",
      "type": "media",
      "origin": "rss"
+    },
+    {
+     "name": "MacRumors",
+     "url": "https://www.macrumors.com/2026/12/24/openai-to-end-chatgpt-and-codex-support-for-intel-macs-on-january-15/",
+     "type": "media",
+     "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-23T23:16:04.079Z",
+   "updatedAt": "2026-12-24T14:39:42.456Z",
    "checked": true
   },
   {
@@ -2936,9 +2976,15 @@
      "url": "https://www.testingcatalog.com/elevenlabs-launches-elevencreative-mcp-for-chatgpt/",
      "type": "media",
      "origin": "rss"
+    },
+    {
+     "name": "Siècle Digital",
+     "url": "https://siecledigital.fr/2026/12/24/chatgpt-sait-desormais-generer-des-bruitages-des-musiques-et-des-voix-a-partir-dun-simple-texte/",
+     "type": "media",
+     "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-17T03:02:54.090Z",
+   "updatedAt": "2026-12-24T14:39:42.455Z",
    "checked": true
   },
   {
