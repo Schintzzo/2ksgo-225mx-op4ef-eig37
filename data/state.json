@@ -637,9 +637,17 @@
   "https://lesnumeriques.com/intelligence-artificielle/il-trouve-l-avocat-trop-cher-et-prepare-le-proces-de-sa-femme-avec-chatgpt-le-tribunal-condamne-l-assurance-a-rembourser-toute-l-operation-n270006.html": "2026-12-24T09:25:28.564Z",
   "https://01net.com/actualites/avec-claude-vous-navez-plus-besoin-dentrer-votre-mot-de-passe-sur-mac-et-iphone.html": "2026-12-24T09:25:28.564Z",
   "https://frandroid.com/marques/google/3376731_google-messages-souvre-a-gemini-lassistant-peut-desormais-parcourir-tout-votre-historique-de-sms": "2026-12-24T09:25:28.564Z",
-  "https://01net.com/actualites/alors-quanthropic-restreint-lacces-a-claude-mistral-ouvre-grand-les-portes-de-lia-aux-scientifiques.html": "2026-12-24T09:25:28.564Z"
+  "https://01net.com/actualites/alors-quanthropic-restreint-lacces-a-claude-mistral-ouvre-grand-les-portes-de-lia-aux-scientifiques.html": "2026-12-24T09:25:28.564Z",
+  "https://numerama.com/tech/2407945-jai-besoin-de-toi-openai-publie-les-poemes-chansons-et-photos-de-mariage-de-ses-agents-indisciplines-et-lun-de-ses-chercheurs-craint-une-derive-plus-grave.html": "2026-12-24T11:25:33.206Z",
+  "https://wired.com/story/expired-tired-wired-ai-memes-fake-content": "2026-12-24T11:25:33.206Z",
+  "https://wired.com/story/expired-tired-wired-ai-religion": "2026-12-24T11:25:33.206Z",
+  "https://theverge.com/ai-artificial-intelligence/1062640/openai-eim-1-model-testing-security-incident": "2026-12-24T11:25:33.206Z",
+  "https://numerama.com/tech/2407823-plus-intelligents-que-les-humains-a-certains-egards-le-patron-dopenai-veut-quon-limite-les-capacites-des-modeles-dia-et-appelle-letat-a-intervenir.html": "2026-12-24T11:25:33.206Z",
+  "https://lesnumeriques.com/intelligence-artificielle/claude-anthropic-double-les-quotas-pour-les-fetes-voici-comment-en-profiter-n270011.html": "2026-12-24T11:25:33.206Z",
+  "https://the-decoder.com/openai-is-pushing-for-a-federal-agency-to-oversee-the-worlds-most-powerful-ai": "2026-12-24T11:25:33.206Z",
+  "https://the-decoder.com/mathematicians-call-for-boycott-of-anthropic-researcher-over-millions-spent-on-supposedly-historic-proofs-they-dismiss-as-leanslop": "2026-12-24T11:25:33.206Z"
  },
- "lastSearchAt": "2026-12-24T06:48:19.417Z",
+ "lastSearchAt": "2026-12-24T11:25:29.876Z",
  "usageWeeks": {
   "2026-S51": {
    "runs": 31,
@@ -650,12 +658,12 @@
    "costEquivUsd": 5.895
   },
   "2026-S52": {
-   "runs": 5,
-   "calls": 37,
-   "input": 1448094,
-   "output": 137787,
-   "searches": 40,
-   "costEquivUsd": 1.281
+   "runs": 6,
+   "calls": 42,
+   "input": 2321486,
+   "output": 184996,
+   "searches": 75,
+   "costEquivUsd": 1.775
   }
  },
  "usageDays": {
@@ -708,15 +716,15 @@
    "costEquivUsd": 0.432
   },
   "2026-12-24": {
-   "runs": 3,
-   "calls": 16,
-   "input": 1267453,
-   "output": 91239,
-   "searches": 40,
-   "costEquivUsd": 0.849
+   "runs": 4,
+   "calls": 21,
+   "input": 2140845,
+   "output": 138448,
+   "searches": 75,
+   "costEquivUsd": 1.343
   }
  },
- "lastSlot": "2026-12-24T10",
+ "lastSlot": "2026-12-24T12",
  "pageLinks": {
   "https://elevenlabs.io/blog": [
    "https://elevenlabs.io/blog/elevenai",
