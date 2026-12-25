@@ -212,13 +212,6 @@
       "aiFocused": false
     },
     {
-      "name": "Microsoft Copilot (blog)",
-      "url": "https://www.microsoft.com/en-us/microsoft-copilot/blog/feed/",
-      "type": "officiel",
-      "lang": "en",
-      "aiFocused": true
-    },
-    {
       "name": "ActuIA",
       "url": "https://www.actuia.com/feed/",
       "type": "media",
