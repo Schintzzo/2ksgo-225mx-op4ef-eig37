@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-25T19:22:57.756Z",
+ "generatedAt": "2026-12-25T21:13:34.889Z",
  "themes": [
   {
    "id": "assistants",
@@ -495,7 +495,7 @@
    "name": "9to5Mac",
    "ok": true,
    "items": 100,
-   "kept": 6
+   "kept": 4
   },
   {
    "name": "ActuIA",
@@ -507,7 +507,7 @@
    "name": "Android Authority",
    "ok": true,
    "items": 80,
-   "kept": 9
+   "kept": 8
   },
   {
    "name": "Anthropic (page)",
@@ -605,7 +605,7 @@
    "name": "Les Numériques",
    "ok": true,
    "items": 40,
-   "kept": 4
+   "kept": 3
   },
   {
    "name": "MacRumors",
@@ -674,7 +674,7 @@
    "name": "TechCrunch – IA",
    "ok": true,
    "items": 20,
-   "kept": 9
+   "kept": 8
   },
   {
    "name": "TestingCatalog",
@@ -705,12 +705,12 @@
  "pause": null,
  "usageThisWeek": {
   "week": "2026-S52",
-  "runs": 23,
-  "calls": 73,
-  "input": 5241324,
-  "output": 340456,
+  "runs": 24,
+  "calls": 74,
+  "input": 5251051,
+  "output": 340577,
   "searches": 197,
-  "costEquivUsd": 3.94,
+  "costEquivUsd": 3.98,
   "rankingsUsd": 0,
   "capUsd": 12
  },
@@ -726,12 +726,12 @@
     "rankingsUsd": 0
    },
    "2026-S52": {
-    "runs": 23,
-    "calls": 73,
-    "input": 5241324,
-    "output": 340456,
+    "runs": 24,
+    "calls": 74,
+    "input": 5251051,
+    "output": 340577,
     "searches": 197,
-    "costEquivUsd": 3.94,
+    "costEquivUsd": 3.98,
     "rankingsUsd": 0
    }
   },
@@ -793,12 +793,12 @@
     "costEquivUsd": 2.537
    },
    "2026-12-25": {
-    "runs": 10,
-    "calls": 15,
-    "input": 1152577,
-    "output": 62466,
+    "runs": 11,
+    "calls": 16,
+    "input": 1162304,
+    "output": 62587,
     "searches": 49,
-    "costEquivUsd": 0.971
+    "costEquivUsd": 1.011
    }
   },
   "capUsd": 12
