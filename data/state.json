@@ -659,7 +659,10 @@
   "https://techcrunch.com/2026/12/24/why-tech-made-us-feel-insane-this-year": "2026-12-24T16:39:12.161Z",
   "https://theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update": "2026-12-24T19:24:18.769Z",
   "https://simonwillison.net/2026/Dec/24/dbshare-town": "2026-12-24T23:18:36.750Z",
-  "https://techcrunch.com/2026/12/24/in-defense-of-openais-anti-capitalist-poet-ai-agents": "2026-12-24T23:18:36.750Z"
+  "https://techcrunch.com/2026/12/24/in-defense-of-openais-anti-capitalist-poet-ai-agents": "2026-12-24T23:18:36.750Z",
+  "https://the-decoder.com/even-top-ai-agents-still-miss-nearly-a-third-of-everyday-tasks-new-google-deepmind-benchmark-finds": "2026-12-25T09:21:27.898Z",
+  "https://9to5google.com/2026/12/24/google-antigravity-holiday-quota-reset": "2026-12-25T09:21:27.898Z",
+  "https://testingcatalog.com/tencent-releases-open-source-hy4-1-flash-ai-model": "2026-12-25T09:21:27.898Z"
  },
  "lastSearchAt": "2026-12-24T16:39:09.453Z",
  "usageWeeks": {
@@ -672,12 +675,12 @@
    "costEquivUsd": 5.895
   },
   "2026-S52": {
-   "runs": 14,
-   "calls": 59,
-   "input": 4098362,
-   "output": 278152,
+   "runs": 15,
+   "calls": 62,
+   "input": 4137339,
+   "output": 281578,
    "searches": 148,
-   "costEquivUsd": 3.009
+   "costEquivUsd": 3.113
   }
  },
  "usageDays": {
@@ -738,15 +741,15 @@
    "costEquivUsd": 2.537
   },
   "2026-12-25": {
-   "runs": 1,
-   "calls": 1,
-   "input": 9615,
-   "output": 162,
+   "runs": 2,
+   "calls": 4,
+   "input": 48592,
+   "output": 3588,
    "searches": 0,
-   "costEquivUsd": 0.04
+   "costEquivUsd": 0.144
   }
  },
- "lastSlot": "2026-12-25T00",
+ "lastSlot": "2026-12-25T10",
  "pageLinks": {
   "https://elevenlabs.io/blog": [
    "https://elevenlabs.io/blog/elevenai",
