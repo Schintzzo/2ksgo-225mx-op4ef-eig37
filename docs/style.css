@@ -70,6 +70,9 @@ main{min-width:0;padding:20px clamp(12px,2vw,28px) 100px}
 .day .c{order:3;font-size:12px;color:var(--faint);font-variant-numeric:tabular-nums}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:12px}
 .empty{color:var(--muted);padding:40px 0;text-align:center}
+/* Veille en pause (limite de l'abonnement Claude) : une ligne discrète, seulement pendant la pause */
+.pausebar{display:flex;align-items:flex-start;gap:9px;margin:14px 0 2px;color:var(--muted);font-size:13px;line-height:1.45}
+.pausebar i{flex:none;width:7px;height:7px;margin-top:6px;border-radius:50%;background:#e0a030}
 
 /* ---------- Carte ---------- */
 .card{position:relative;isolation:isolate;display:flex;flex-direction:column;gap:9px;padding:14px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);cursor:pointer;outline:none;transition:box-shadow .3s,border-color .3s}

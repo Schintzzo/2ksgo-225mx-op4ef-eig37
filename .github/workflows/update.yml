@@ -13,6 +13,10 @@ on:
         description: "Lancer aussi la recherche web (comptes X, sites sans RSS)"
         type: boolean
         default: false
+      lookback_days:
+        description: "Rattrapage : relire les articles des N derniers jours (vide = 3 jours, 10 au plus)"
+        type: string
+        default: ""
 
 permissions:
   contents: write
@@ -27,6 +31,8 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0 (version figée : une mise à jour piégée ne peut pas s'insérer)
+        with:
+          ref: main # toujours la dernière version (un passage mis en file d'attente repartait d'un état périmé et perdait son travail)
 
       - name: Est-ce l'heure d'un créneau ?
         id: when
@@ -59,6 +65,7 @@ jobs:
           SEARCH_HOURS: ${{ vars.SEARCH_HOURS }}
           CLAUDE_MODEL: ${{ vars.CLAUDE_MODEL }}
           WEEKLY_CAP_USD: ${{ vars.WEEKLY_CAP_USD || '12' }}
+          LOOKBACK_DAYS: ${{ inputs.lookback_days || '3' }}
         run: |
           if [ -z "$CLAUDE_CODE_OAUTH_TOKEN" ]; then
             echo "::warning::Secret CLAUDE_CODE_OAUTH_TOKEN absent : ajoute-le (Settings → Secrets → Actions) pour activer la veille."
@@ -76,8 +83,7 @@ jobs:
           git add docs/data/news.json data/state.json
           git diff --cached --quiet && exit 0
           git commit -m "Veille IA : créneau ${{ steps.when.outputs.slot }}"
-          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
-          echo "published=true" >> "$GITHUB_OUTPUT"
+          if bash scripts/push.sh; then echo "published=true" >> "$GITHUB_OUTPUT"; fi
 
       - name: Notifier les téléphones abonnés
         if: steps.pub.outputs.published == 'true'
@@ -91,7 +97,7 @@ jobs:
           git add data/push.json 2>/dev/null || true
           git diff --cached --quiet && exit 0
           git commit -m "Notifications : appareils désabonnés retirés"
-          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
+          bash scripts/push.sh || true
 
       # Suggestions : préparées aux mêmes horaires que les news (0 à 3 conseils, seulement si utile).
       - name: Préparer les suggestions
@@ -104,10 +110,10 @@ jobs:
           CLAUDE_MODEL: ${{ vars.CLAUDE_MODEL }}
         run: |
           [ -z "$CLAUDE_CODE_OAUTH_TOKEN" ] && exit 0
-          git pull --rebase -q || true
+          git pull --rebase -q origin main || git rebase --abort 2>/dev/null || true
           node scripts/suggest.mjs
           git add docs/data/suggestions.json
           git add data/push.json 2>/dev/null || true
           git diff --cached --quiet && exit 0
           git commit -m "Suggestions : créneau ${{ steps.when.outputs.slot }}"
-          for i in 1 2 3 4; do git pull --rebase -q && git push -q && break; sleep 5; done
+          bash scripts/push.sh || true

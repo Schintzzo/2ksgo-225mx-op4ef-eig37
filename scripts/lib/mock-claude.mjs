@@ -1,12 +1,21 @@
 // Faux Claude pour tester le pipeline sans clé API (MOCK_CLAUDE=1). Aucune intelligence : simple et déterministe.
 import { tokens, jaccard } from "./util.mjs";
+import { LimitError, isLimit } from "./claude.mjs";
+export { isLimit };
 
 export const usage = { input: 0, output: 0, searches: 0, calls: 0, costEquivUsd: 0 };
+
+// Tests : MOCK_LIMIT=search|triage|summary|summary2|consolidate simule « limite de l'abonnement atteinte » à cette étape.
+const LIMIT_MSG = process.env.MOCK_LIMIT_MSG || "Claude : You've hit your 5-hour limit · resets 7:10am (UTC)";
+let summaries = 0;
+const limitAt = (step) => { if (process.env.MOCK_LIMIT === step) throw new LimitError(LIMIT_MSG); };
 export const estimateCost = () => 0;
 
 export async function callJSON({ user, schema }) {
   usage.calls++;
-  if (schema.properties.duplicates) return { duplicates: [] };
+  if (schema.properties.duplicates) { limitAt("consolidate"); return { duplicates: [] }; }
+  if (schema.properties.decisions) limitAt("triage");
+  if (schema.properties.quoi) { summaries++; limitAt("summary"); if (summaries >= 2) limitAt("summary2"); }
   if (schema.properties.items) // rattrapage des présentations : une IA sur deux est « peu connue »
     return { items: [...user.matchAll(/- id: (\w+)\n  titre: .*\n  IA: ([^,\n]*)/g)].map((m, i) => ({ id: m[1], presentationIa: i % 2 ? "" : m[2], presentation: i % 2 ? "" : `${m[2]} est un outil d'IA (texte de test).` })) };
   if (schema.properties.decisions) {
@@ -46,6 +55,7 @@ export async function callJSON({ user, schema }) {
 
 export async function webSearchJSON() {
   usage.calls++;
+  limitAt("search");
   return { items: [] };
 }
 

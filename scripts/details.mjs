@@ -3,7 +3,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { detailsJSON, usage } from "./lib/claude.mjs";
+import { detailsJSON, usage, isLimit } from "./lib/claude.mjs";
+import { pauseFrom } from "./lib/pause.mjs";
 import { redFlag, safeLink } from "./lib/security.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -67,5 +68,6 @@ try {
   console.log(`Réponse ajoutée (${usage.calls} appel, repère ${usage.costEquivUsd.toFixed(3)})`);
 } catch (e) {
   console.error("Échec :", e.message);
-  save({ ...base, error: "Claude n'a pas pu répondre cette fois. Réessaie dans quelques minutes." });
+  const back = isLimit(e) ? new Date(pauseFrom(e).until).toLocaleString("fr-FR", { timeZone: "Europe/Paris", weekday: "long", hour: "2-digit", minute: "2-digit" }) : "";
+  save({ ...base, error: back ? `La limite de l'abonnement Claude est atteinte : réessaie ${back.replace(/^(\S+) /, "$1 à ")}.` : "Claude n'a pas pu répondre cette fois. Réessaie dans quelques minutes." });
 }

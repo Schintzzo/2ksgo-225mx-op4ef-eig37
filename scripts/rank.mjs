@@ -2,14 +2,18 @@
 // Claude fait une recherche web approfondie (classements à l'aveugle, comparatifs, forums, X), classe les IA
 // de la meilleure à la moins bonne et relève le prix de l'abonnement payant le moins cher.
 // DOMAIN = un ou plusieurs identifiants (séparés par des virgules), « all » (tous) ou « auto » :
-// jusqu'à 2 domaines jamais classés, sinon le plus ancien s'il date de plus de refreshDays jours.
-// Un classement consomme beaucoup de l'abonnement Claude (limite sur 5 h partagée avec les news) : on étale.
+// un domaine jamais classé, sinon le plus ancien s'il date de plus de refreshDays jours.
+// Un classement consomme beaucoup de l'abonnement Claude (≈ 0,7 $ en équivalent API), partagé avec les news :
+// en « auto », un seul domaine par nuit, et rien si la veille est en pause ou si la semaine est déjà chargée.
 // Résultat : docs/data/rankings.json.
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { redFlag, safeLink } from "./lib/security.mjs";
 import { addLogos } from "./lib/logos.mjs";
+import { isoWeek } from "./lib/util.mjs";
+import { pauseActive } from "./lib/pause.mjs";
+import { loadSettings } from "./schedule.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = path.join(ROOT, "docs/data/rankings.json");
@@ -28,9 +32,21 @@ else if (want === "all") todo = cfg.domains;
 else if (want === "auto") {
   const age = (d) => Date.now() - Date.parse(data.domains[d.id]?.updatedAt ?? 0);
   const never = cfg.domains.filter((d) => !data.domains[d.id]);
-  todo = never.length ? never.slice(0, 2) : cfg.domains.filter((d) => age(d) > REFRESH).sort((a, b) => age(b) - age(a)).slice(0, 1);
+  todo = never.length ? never.slice(0, 1) : cfg.domains.filter((d) => age(d) > REFRESH).sort((a, b) => age(b) - age(a)).slice(0, 1);
 } else todo = cfg.domains.filter((d) => want.split(",").includes(d.id)); // un ou plusieurs domaines
 if (!todo.length && want !== "logos") console.log("Rien à actualiser.");
+
+// Consommation des classements par semaine : comptée avec celle des news (repère hebdo affiché dans l'appli).
+const week = isoWeek(new Date());
+data.usage ??= {};
+data.usage.weeks ??= {};
+const state = read("data/state.json", {});
+const cap = loadSettings().weeklyCapUsd || 12;
+const weekUsd = () => (state.usageWeeks?.[week]?.costEquivUsd ?? 0) + (data.usage.weeks[week] ?? 0);
+if (want === "auto" && todo.length) {
+  if (pauseActive(state.pause)) { console.log("⏸️  Abonnement Claude en pause (limite atteinte) : classement reporté."); todo = []; }
+  else if (weekUsd() >= cap / 2) { console.log(`Semaine déjà chargée (${weekUsd().toFixed(2)} $ sur un repère de ${cap} $) : classement reporté, la marge reste aux news.`); todo = []; }
+}
 
 const today = new Date().toLocaleDateString("fr-FR", { timeZone: "Europe/Paris", day: "numeric", month: "long", year: "numeric" });
 
@@ -127,7 +143,11 @@ for (const d of todo) {
     console.log(`✅ ${d.label} : ${items.map((i) => i.name).join(" > ")} (${Math.round((Date.now() - t0) / 60000)} min, ≈ ${(ai.usage.costEquivUsd - before).toFixed(2)} $)`);
   } catch (e) {
     console.log(`⚠️  ${d.label} : ${e.message} — l'ancien classement est gardé`);
-    if (/limit/i.test(e.message)) { console.log("⏸️  Limite de l'abonnement atteinte : arrêt, la suite sera faite plus tard."); break; }
+    if (ai.isLimit?.(e) ?? /limit/i.test(e.message)) { console.log("⏸️  Limite de l'abonnement atteinte : arrêt, la suite sera faite plus tard."); break; }
+  } finally {
+    const spent = ai.usage.costEquivUsd - before;
+    if (spent > 0) data.usage.weeks[week] = Math.round(((data.usage.weeks[week] ?? 0) + spent) * 1000) / 1000;
+    for (const k of Object.keys(data.usage.weeks).sort().slice(0, -8)) delete data.usage.weeks[k];
   }
   data.generatedAt = new Date().toISOString();
   data.list = cfg.domains.map(({ id, label }) => ({ id, label })); // ordre et noms des onglets dans l'appli

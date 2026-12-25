@@ -38,7 +38,7 @@ export function extractLinks(html, pageUrl, pattern) {
  * state.pageLinks garde, pour chaque page, les liens déjà vus. Au premier passage sur une page,
  * tout est mémorisé et seuls les articles de moins de `since` sont proposés.
  */
-export async function fetchPages(pages, state, since) {
+export async function fetchPages(pages, state, since, knownUrls = new Set()) {
   state.pageLinks ??= {};
   const items = [];
   const status = [];
@@ -51,20 +51,27 @@ export async function fetchPages(pages, state, since) {
         const known = state.pageLinks[p.url];
         const first = !known;
         const seen = new Set(known ?? []);
-        const fresh = links.filter((l) => !seen.has(l.key)).slice(0, first ? 4 : MAX_NEW);
+        // Mémorisés (plus jamais regardés) : les liens écartés ici et ceux déjà traités par la veille.
+        // Un article proposé n'est PAS mémorisé ici : tant que la veille ne l'a pas traité (pause, trop d'articles),
+        // il est reproposé au passage suivant ; une fois traité, il est dans les URL déjà vues.
+        const done = new Set();
+        const unseen = links.filter((l) => !seen.has(l.key));
+        for (const l of unseen) if (knownUrls.has(l.key)) done.add(l.key);
+        const todo = unseen.filter((l) => !done.has(l.key));
+        const fresh = todo.slice(0, first ? 4 : MAX_NEW);
+        if (first) for (const l of todo.slice(4)) done.add(l.key); // premier passage : seuls les plus récents comptent
         let kept = 0;
         for (const l of fresh) {
-          if (!safeLink(l.url)) continue;
+          if (!safeLink(l.url)) { done.add(l.key); continue; }
           let art = null;
           try {
             art = await fetchArticle(l.url);
           } catch {}
           const date = art?.date ? new Date(art.date) : null;
           // Article ancien remonté dans la liste, ou premier passage sans date fiable : on ne le propose pas.
-          if (date && date < since) continue;
-          if (first && !date) continue;
+          if ((date && date < since) || (first && !date)) { done.add(l.key); continue; }
           const title = (art?.title || l.text).replace(/\s+/g, " ").trim().slice(0, 200);
-          if (title.length < 8 || redFlag(title, art?.description)) continue;
+          if (title.length < 8 || redFlag(title, art?.description)) { done.add(l.key); continue; }
           items.push({
             title,
             url: l.url,
@@ -79,7 +86,7 @@ export async function fetchPages(pages, state, since) {
           });
           kept++;
         }
-        state.pageLinks[p.url] = [...new Set([...links.map((l) => l.key), ...(known ?? [])])].slice(0, MEMORY);
+        state.pageLinks[p.url] = [...new Set([...done, ...(known ?? [])])].slice(0, MEMORY);
         status.push({ name: p.name, ok: true, items: links.length, kept, first });
       } catch (e) {
         status.push({ name: p.name, ok: false, error: String(e.message ?? e) });

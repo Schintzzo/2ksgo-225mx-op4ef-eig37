@@ -44,6 +44,8 @@ html.v2{
 .v2 .ib:hover{background:var(--hover);border-color:var(--line2)}
 .v2 .updated{display:inline-flex;align-items:center;gap:7px;height:28px;padding:0 10px;border-radius:99px;background:var(--hover);font-size:12px;color:var(--muted)}
 .v2 .updated::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px color-mix(in oklch,var(--ok) 22%,transparent)}
+.v2 .updated.paused::before{background:var(--deploy);box-shadow:0 0 0 3px color-mix(in oklch,var(--deploy) 22%,transparent)}
+.v2 .pausebar i{background:var(--deploy)}
 .v2 .tri-btn{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 13px;border-radius:10px;cursor:pointer;font-weight:650;font-size:13px;white-space:nowrap;
   color:var(--accent);background:color-mix(in oklch,var(--accent) 13%,transparent);border:1px solid color-mix(in oklch,var(--accent) 40%,transparent);transition:background .2s,color .2s,transform .15s}
 .v2 .tri-btn:hover{background:var(--accent);color:var(--accent-fg)}
@@ -207,6 +209,7 @@ html.v2{
 .v2 .rc-up small{font-size:12px;color:var(--faint)}
 .v2 .live{position:relative;width:9px;height:9px;margin-top:5px;border-radius:50%;background:var(--ok);flex:0 0 auto}
 .v2 .live::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--ok);opacity:0;animation:v2ping 2.2s cubic-bezier(0,0,.2,1) infinite}
+.v2 .live.paused{background:var(--deploy)}.v2 .live.paused::after{display:none}
 @keyframes v2ping{0%{transform:scale(.6);opacity:.8}100%{transform:scale(1.8);opacity:0}}
 
 /* ---------- Lecture ---------- */

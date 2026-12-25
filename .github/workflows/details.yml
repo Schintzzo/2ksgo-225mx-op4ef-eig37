@@ -37,6 +37,8 @@ jobs:
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0 (version figée : une mise à jour piégée ne peut pas s'insérer)
+        with:
+          ref: main # toujours la dernière version (un passage mis en file d'attente repartait d'un état périmé et perdait son travail)
 
       - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
         with:
@@ -63,4 +65,4 @@ jobs:
           git add docs/data/details.json
           git diff --cached --quiet && exit 0
           git commit -m "Plus de détails : réponse à une question"
-          for i in 1 2 3 4; do git pull --rebase -q && git push -q && break; sleep 5; done
+          bash scripts/push.sh || true

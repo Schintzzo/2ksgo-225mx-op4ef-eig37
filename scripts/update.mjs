@@ -7,13 +7,15 @@ import { fileURLToPath } from "node:url";
 import { fetchFeed } from "./lib/rss.mjs";
 import { fetchArticle, videoFromUrl } from "./lib/article.mjs";
 import { fetchPages } from "./lib/pages.mjs";
-import { canonicalUrl, hash, tokens, jaccard, escapeRegex, daysAgo, log } from "./lib/util.mjs";
+import { canonicalUrl, hash, tokens, jaccard, escapeRegex, daysAgo, log, isoWeek } from "./lib/util.mjs";
 import { loadSettings } from "./schedule.mjs";
 import { runHours, searchHoursActive } from "../docs/schedule-core.js";
 
 const SETTINGS = loadSettings();
 import { CONSOLIDATE_SYSTEM, consolidateSchema, TRIAGE_SYSTEM, triageSchema, SUMMARY_SYSTEM, summarySchema, SEARCH_SYSTEM, searchSchema, searchPrompt, INTRO_SYSTEM, introSchema } from "./lib/prompts.mjs";
 import { redFlag, safeLink } from "./lib/security.mjs";
+import { isLimit } from "./lib/claude.mjs";
+import { pauseFrom, parisTime } from "./lib/pause.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const P = {
@@ -21,10 +23,12 @@ const P = {
   sources: process.env.SOURCES_FILE || path.join(ROOT, "config/sources.json"),
   state: process.env.STATE_FILE || path.join(ROOT, "data/state.json"),
   news: process.env.NEWS_FILE || path.join(ROOT, "docs/data/news.json"),
+  rankings: path.join(ROOT, "docs/data/rankings.json"),
 };
 
 const CFG = {
-  lookbackDays: Number(process.env.LOOKBACK_DAYS ?? 3), // âge max d'un article RSS pris en compte
+  lookbackDays: Math.min(10, Math.max(1, Number(process.env.LOOKBACK_DAYS) || 3)), // âge max d'un article RSS pris en compte…
+  maxLookbackDays: 10, // …ou plus, jusqu'à 10 jours, pour rattraper un passage interrompu (pause, trop d'articles)
   maxCandidates: Number(process.env.MAX_CANDIDATES ?? 80),
   maxNewStories: Number(process.env.MAX_NEW_STORIES ?? 25),
   retentionDays: Number(process.env.RETENTION_DAYS ?? 60),
@@ -47,10 +51,19 @@ const readJSON = async (p, fallback) => {
 
 const SOURCE_RANK = { officiel: 0, media: 1, x: 2, recherche: 3 };
 
+// Limite de l'abonnement Claude atteinte pendant ce passage : on enregistre l'heure de reprise et on s'arrête proprement.
+let pause = null;
+
 async function main() {
+  const startedAt = new Date().toISOString();
+  let complete = true; // tous les articles en attente ont été traités (sinon le prochain passage élargit sa fenêtre)
   const catalog = await readJSON(P.catalog);
   const sources = await readJSON(P.sources);
   const state = await readJSON(P.state, { seenUrls: {}, lastSearchAt: null });
+  const onLimit = (e) => {
+    pause = pauseFrom(e, state.pause);
+    log(`⏸️  Limite de l'abonnement Claude atteinte${pause.kind ? ` (${pause.kind})` : ""} : pause jusqu'au ${parisTime(pause.until)} (heure de Paris). Rien n'est perdu : les articles en attente seront traités à la reprise.`);
+  };
   const news = await readJSON(P.news, { stories: [] });
   const stories = news.stories ?? [];
 
@@ -62,7 +75,10 @@ async function main() {
   for (const s of stories) for (const src of s.sources) knownUrls.add(canonicalUrl(src.url));
 
   // ---------- 1. Flux RSS ----------
-  const since = daysAgo(CFG.lookbackDays);
+  // Fenêtre : les 3 derniers jours, ou depuis le dernier passage complet s'il est plus ancien (rattrapage après une pause).
+  const lastFull = state.lastFullAt ? Date.parse(state.lastFullAt) - 6 * 3600e3 : Infinity;
+  const since = new Date(Math.max(daysAgo(CFG.maxLookbackDays).getTime(), Math.min(daysAgo(CFG.lookbackDays).getTime(), lastFull)));
+  if (since < daysAgo(CFG.lookbackDays)) log(`Rattrapage : articles publiés depuis le ${parisTime(since.toISOString())}`);
   const feedStatus = [];
   const rssItems = [];
   await Promise.all(
@@ -84,20 +100,24 @@ async function main() {
   log(`RSS : ${rssItems.length} articles IA récents sur ${sources.rss.length} flux`);
 
   // ---------- 1b. Pages officielles sans flux RSS (lecture directe, gratuite) ----------
-  const pages = await fetchPages(sources.pages ?? [], state, since);
+  const pages = await fetchPages(sources.pages ?? [], state, since, knownUrls);
   const pageItems = pages.items.filter((it) => it.aiFocused || keywordRe.test(`${it.title} ${it.description}`));
   for (const s of pages.status) feedStatus.push({ ...s, name: `${s.name} (page)` });
   log(`Pages officielles : ${pageItems.length} nouveaux articles sur ${(sources.pages ?? []).length} pages${pages.status.filter((s) => !s.ok).map((s) => ` · ⚠️ ${s.name} : ${s.error}`).join("")}`);
 
   // ---------- 2. Recherche web autonome (comptes X, sites sans RSS) ----------
   const searchItems = [];
-  const weekSoFar = state.usageWeeks?.[isoWeek(new Date())]?.costEquivUsd ?? 0;
+  // Repère hebdo : news + classements (les deux puisent dans le même abonnement Claude).
+  const rankWeeks = (await readJSON(P.rankings, {})).usage?.weeks ?? {};
+  const weekSoFar = (state.usageWeeks?.[isoWeek(new Date())]?.costEquivUsd ?? 0) + (rankWeeks[isoWeek(new Date())] ?? 0);
   if (CFG.doSearch && weekSoFar >= CFG.weeklyCapUsd) log(`⏸️  Recherche web suspendue : repère hebdo atteint (${weekSoFar.toFixed(2)} / ${CFG.weeklyCapUsd} $)`);
   if (CFG.doSearch && weekSoFar < CFG.weeklyCapUsd) {
-    const groups = [["assistants"], ["images", "video"], ["musique", "voix", "quotidien"], ["pro"]];
+    // 2 appels (au lieu de 4) : la recherche coûtait ≈ 0,5 $ par passage pour très peu de résultats.
+    const groups = [["assistants", "pro"], ["images", "video", "musique", "voix", "quotidien"]];
     const sinceSearch = state.lastSearchAt ? new Date(state.lastSearchAt) : daysAgo(2);
     let okCount = 0;
     for (const g of groups) {
+      if (pause) break;
       const themes = catalog.themes.filter((t) => g.includes(t.id));
       const known = stories.filter((s) => g.includes(s.theme) && new Date(s.date) >= daysAgo(5)).map((s) => s.title);
       try {
@@ -130,12 +150,14 @@ async function main() {
           });
         }
       } catch (e) {
+        if (isLimit(e)) { onLimit(e); break; }
         log(`⚠️  Recherche ${g.join("+")} : ${e.message}`);
       }
     }
     if (okCount > 0) state.lastSearchAt = new Date().toISOString();
     log(`Recherche web : ${searchItems.length} résultats`);
   }
+  if (pause) return finish(); // rien n'a été traité : tout sera repris après la pause
 
   // ---------- 3a. Anti-doublons, étape 1 : URL déjà vue ----------
   const byUrl = new Map();
@@ -148,7 +170,8 @@ async function main() {
   let candidates = [...byUrl.values()]
     .sort((a, b) => SOURCE_RANK[a.sourceType] - SOURCE_RANK[b.sourceType] || (b.date ?? "").localeCompare(a.date ?? ""))
     .slice(0, CFG.maxCandidates);
-  log(`Après contrôle des URL déjà vues : ${candidates.length} candidats`);
+  if (byUrl.size > candidates.length) complete = false; // le reste passera au prochain passage
+  log(`Après contrôle des URL déjà vues : ${candidates.length} candidats${byUrl.size > candidates.length ? ` (${byUrl.size - candidates.length} gardés pour le prochain passage)` : ""}`);
 
   if (candidates.length === 0) return finish();
 
@@ -162,6 +185,7 @@ async function main() {
   // ---------- 3c. Anti-doublons, étape 3 : tri éditorial par Claude ----------
   const recent = stories.filter((s) => new Date(s.date) >= daysAgo(14));
   const decisions = [];
+  try {
   for (let start = 0; start < candidates.length; start += 40) {
     const chunk = candidates.slice(start, start + 40);
     const user = [
@@ -177,6 +201,11 @@ async function main() {
     ].join("\n");
     const out = await ai.callJSON({ system: TRIAGE_SYSTEM, user, schema: triageSchema, effort: "low" });
     decisions.push(...out.decisions);
+  }
+  } catch (e) {
+    if (!isLimit(e)) throw e;
+    onLimit(e);
+    return finish(); // aucun article n'est marqué comme vu : tout sera trié à la reprise
   }
 
   const storyById = new Map(stories.map((s) => [s.id, s]));
@@ -202,8 +231,10 @@ async function main() {
   const aiCatalogText = catalog.themes.map((t) => `${t.id} : ${t.ais.map((a) => `${a.id} = ${a.name}`).join(", ")}`).join("\n");
   const newGroups = [...groups.values()].slice(0, CFG.maxNewStories);
   for (const group of groups.values()) if (!newGroups.includes(group)) group.forEach((c) => (c.decided = false)); // traité au prochain passage
+  if (groups.size > newGroups.length) complete = false;
 
   for (const group of newGroups) {
+    if (pause) { group.forEach((c) => (c.decided = false)); continue; } // limite atteinte : résumé fait à la reprise
     group.sort((a, b) => SOURCE_RANK[a.sourceType] - SOURCE_RANK[b.sourceType]);
     const docs = [];
     let video = null, image = "";
@@ -249,7 +280,8 @@ async function main() {
       stories.push(story);
       storyById.set(story.id, story);
     } catch (e) {
-      log(`⚠️  Résumé impossible pour « ${group[0].title} » : ${e.message}`);
+      if (isLimit(e)) onLimit(e);
+      else log(`⚠️  Résumé impossible pour « ${group[0].title} » : ${e.message}`);
       group.forEach((c) => (c.decided = false));
     }
   }
@@ -261,8 +293,8 @@ async function main() {
   return finish();
 
   async function finish() {
-    await consolidate(stories);
-    await backfillIntros(stories, allAis);
+    if (!pause) await consolidate(stories, onLimit);
+    if (!pause) await backfillIntros(stories, allAis, onLimit);
     const cutoff = daysAgo(CFG.retentionDays).toISOString();
     for (const [u, t] of Object.entries(state.seenUrls)) if (t < cutoff) delete state.seenUrls[u];
     // Les favoris (data/reading.json, rempli par l'appli) ne sont jamais retirés : ils restent jusqu'à ce qu'on les enlève.
@@ -281,18 +313,28 @@ async function main() {
       return u;
     };
     const week = isoWeek(new Date());
+    // Affichage dans l'appli : la consommation des classements s'ajoute à celle des news.
+    const rankUsd = (await readJSON(P.rankings, {})).usage?.weeks ?? {};
+    const withRank = (k, u) => ({ ...u, rankingsUsd: rankUsd[k] ?? 0, costEquivUsd: Math.round((u.costEquivUsd + (rankUsd[k] ?? 0)) * 1000) / 1000 });
     const day = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Paris" }).format(new Date());
     const w = addUsage("usageWeeks", week, 8);
     addUsage("usageDays", day, 14);
-    if (CFG.slot) state.lastSlot = CFG.slot;
+    if (pause) {
+      state.pause = pause; // le calendrier (scripts/schedule.mjs) attend la reprise, puis rattrape aussitôt
+    } else {
+      delete state.pause;
+      if (complete) state.lastFullAt = startedAt;
+      if (CFG.slot) state.lastSlot = CFG.slot; // en pause, le créneau reste à faire
+    }
 
     const out = {
       generatedAt: new Date().toISOString(),
       themes: catalog.themes.map(({ id, label, emoji, color, ais }) => ({ id, label, emoji, color, ais: ais.map(({ id, name, maker }) => ({ id, name, maker })) })),
       feeds: feedStatus.sort((a, b) => a.name.localeCompare(b.name)),
       lastSearchAt: state.lastSearchAt,
-      usageThisWeek: { week, ...w, capUsd: CFG.weeklyCapUsd },
-      usage: { weeks: state.usageWeeks, days: state.usageDays, capUsd: CFG.weeklyCapUsd },
+      pause: pause ? { until: pause.until, kind: pause.kind, since: pause.since } : null,
+      usageThisWeek: { week, ...withRank(week, w), capUsd: CFG.weeklyCapUsd },
+      usage: { weeks: Object.fromEntries(Object.entries(state.usageWeeks).map(([k, u]) => [k, withRank(k, u)])), days: state.usageDays, capUsd: CFG.weeklyCapUsd },
       schedule: { runHours: runHours(SETTINGS), searchHours: searchHoursActive(SETTINGS) },
       stories: kept,
     };
@@ -317,7 +359,7 @@ function makeIntro(name, text) {
 }
 
 // News publiées avant la fonction « C'est quoi ? » : présentation ajoutée par lots de 15 (un petit appel par passage).
-async function backfillIntros(stories, allAis) {
+async function backfillIntros(stories, allAis, onLimit) {
   const nameOf = Object.fromEntries(allAis.map((a) => [a.id, a.name]));
   const todo = stories.filter((s) => s.summary && s.summary.intro === undefined).slice(0, 15);
   if (!todo.length) return;
@@ -334,11 +376,12 @@ async function backfillIntros(stories, allAis) {
     }
     log(`Présentations ajoutées aux anciennes news : ${n} sur ${todo.length}`);
   } catch (e) {
-    log(`⚠️  Présentations : ${e.message}`);
+    if (isLimit(e)) onLimit(e);
+    else log(`⚠️  Présentations : ${e.message}`);
   }
 }
 
-async function consolidate(stories) {
+async function consolidate(stories, onLimit) {
   const fresh = stories.filter((s) => !s.checked);
   if (!fresh.length) return;
   const recent = stories.filter((s) => new Date(s.date) >= daysAgo(14));
@@ -348,7 +391,8 @@ async function consolidate(stories) {
   try {
     out = await ai.callJSON({ system: CONSOLIDATE_SYSTEM, user, schema: consolidateSchema, effort: "low" });
   } catch (e) {
-    log(`⚠️  Contrôle final impossible : ${e.message}`);
+    if (isLimit(e)) onLimit(e);
+    else log(`⚠️  Contrôle final impossible : ${e.message}`);
     return;
   }
   const byId = new Map(stories.map((s) => [s.id, s]));
@@ -369,13 +413,6 @@ async function consolidate(stories) {
   log(`Contrôle final : ${merged} doublon(s) fusionné(s)`);
 }
 
-function isoWeek(d) {
-  const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
-  t.setUTCDate(t.getUTCDate() + 4 - (t.getUTCDay() || 7));
-  const y = t.getUTCFullYear();
-  return `${y}-S${String(Math.ceil(((t - Date.UTC(y, 0, 1)) / 86400000 + 1) / 7)).padStart(2, "0")}`;
-}
-
 function addSource(story, c) {
   const key = canonicalUrl(c.url);
   if (story.sources.some((s) => canonicalUrl(s.url) === key)) return;
@@ -386,5 +423,5 @@ function addSource(story, c) {
 
 main().catch((e) => {
   console.error(e);
-  process.exit(1);
+  process.exit(1); // vraie panne (pas une limite de l'abonnement, gérée plus haut sans erreur)
 });

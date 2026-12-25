@@ -3,7 +3,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { detailsJSON, usage } from "./lib/claude.mjs";
+import { detailsJSON, usage, isLimit } from "./lib/claude.mjs";
+import { pauseActive } from "./lib/pause.mjs";
 import { sendPush } from "./lib/push.mjs";
 import { redFlag, safeLink } from "./lib/security.mjs";
 
@@ -15,6 +16,8 @@ const catalog = read("docs/data/suggest-domains.json", []);
 const cfg = read("config/suggestions.json", { domains: [] });
 const domains = [...catalog, ...(cfg.custom ?? []).map((c) => ({ ...c, hint: c.hint || "nouveautés et astuces utiles" }))].filter((d) => (cfg.domains ?? []).includes(d.id));
 if (!domains.length) { console.log("Aucun domaine choisi : rien à faire."); process.exit(0); }
+// Veille en pause (limite de l'abonnement Claude atteinte) : les suggestions attendent la reprise, comme les news.
+if (pauseActive(read("data/state.json", {}).pause)) { console.log("⏸️  Abonnement Claude en pause : suggestions au prochain créneau."); process.exit(0); }
 
 const all = read("docs/data/suggestions.json", { days: {} });
 all.days ??= {};
@@ -80,6 +83,7 @@ try {
     }));
   console.log(`${items.length} suggestion(s) (${usage.calls} appel, repère ${usage.costEquivUsd.toFixed(3)})`);
 } catch (e) {
+  if (isLimit(e)) { console.log("⏸️  Limite de l'abonnement Claude atteinte : suggestions au prochain créneau."); process.exit(0); }
   console.error("Échec :", e.message);
 }
 

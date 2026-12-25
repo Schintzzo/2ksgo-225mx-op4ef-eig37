@@ -23,7 +23,9 @@ Créneaux (heure de Paris) : toutes les 2 h + 8 h, 12 h, 17 h, 18 h, 19 h obliga
 ```
 
 Claude est appelé via **Claude Code** avec **ton abonnement Claude** (Pro ou Max) : pas de clé API, rien à payer en plus.
-Un passage sans nouvel article ne consomme rien. Un garde-fou suspend la recherche web si la consommation de la semaine dépasse un repère (`WEEKLY_CAP_USD`, 12 par défaut).
+Un passage sans nouvel article ne consomme rien. Un garde-fou suspend la recherche web si la consommation de la semaine (news + classements) dépasse un repère (`WEEKLY_CAP_USD`, 12 par défaut).
+
+**Limite de l'abonnement atteinte** (fenêtre de 5 h ou limite de la semaine, partagées avec tout ce qui utilise le compte Claude) : la veille se met en pause sans échouer (donc sans mail « run failed »), l'appli affiche « En pause jusqu'à … », et le premier passage après la réouverture rattrape tous les articles en attente (jusqu'à 10 jours). Rattrapage manuel possible : Actions → « Mise à jour de la veille IA » → Run workflow → « Rattrapage : N jours ».
 
 ## Personnaliser
 
@@ -37,7 +39,7 @@ Un passage sans nouvel article ne consomme rien. Un garde-fou suspend la recherc
 | « Demander plus de détails » sur une news | dans l'appli : Claude répond en 1 à 3 min via `.github/workflows/details.yml` (réponses dans `docs/data/details.json`, modèle : variable `MODEL_DETAILS`, défaut `sonnet`) |
 | Notifications sur le téléphone | ⚙︎ Paramètres → Notifications (sur iPhone, depuis l'app ajoutée à l'écran d'accueil). Envoi par `scripts/notify.mjs` après chaque mise à jour qui trouve de nouvelles news ; clé privée dans le secret `VAPID_PRIVATE_KEY`, appareils dans `data/push.json` |
 | Suggestions | onglet « Suggestions » : 0 à 3 conseils utiles à chaque mise à jour des news (mêmes horaires), dans les domaines choisis (« Mes domaines », enregistrés dans `config/suggestions.json`). Préparés par `scripts/suggest.mjs` dans `.github/workflows/update.yml` ; « Nouvelle suggestion » dans l'appli lance `.github/workflows/suggest.yml`. Résultat dans `docs/data/suggestions.json` |
-| Classements | onglet « Classements » : pour chaque domaine (`config/rankings.json`), les IA classées de la meilleure à la moins bonne, avec note sur 100, notes par critère, forces et faiblesses et prix de l'abonnement payant le moins cher. Recherche approfondie par Claude (classements à l'aveugle, comparatifs, forums, X) dans `scripts/rank.mjs` via `.github/workflows/rankings.yml` : chaque nuit, le classement le plus ancien est refait s'il a plus de 14 jours ; « Actualiser » dans l'appli refait le domaine affiché. Résultat dans `docs/data/rankings.json` |
+| Classements | onglet « Classements » : pour chaque domaine (`config/rankings.json`), les IA classées de la meilleure à la moins bonne, avec note sur 100, notes par critère, forces et faiblesses et prix de l'abonnement payant le moins cher. Recherche approfondie par Claude (classements à l'aveugle, comparatifs, forums, X) dans `scripts/rank.mjs` via `.github/workflows/rankings.yml` : chaque nuit, le classement le plus ancien est refait s'il a plus de 30 jours (rien si la veille est en pause ou si la semaine a déjà consommé la moitié du repère) ; « Actualiser » dans l'appli refait le domaine affiché. Résultat dans `docs/data/rankings.json` |
 | Nouveau design | design principal ; Paramètres → « Nouveau design » le désactive (design classique, choix gardé sur l'appareil). Styles dans `docs/v2.css`. Ajoute : tableau de bord à droite (grand écran, masquable comme le menu), « Tri express » (touche T : → lu, ← plus tard, ↑ favori), repère « Nouveau » depuis la dernière visite, bouton « Écouter » dans la lecture |
 
 ## Mise en ligne (une seule fois)

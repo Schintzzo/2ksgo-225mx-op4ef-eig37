@@ -96,3 +96,11 @@ export function daysAgo(n) {
 export function log(...args) {
   console.log(new Date().toISOString().slice(11, 19), ...args);
 }
+
+/** Semaine ISO, ex. « 2026-S52 » (consommation cumulée par semaine). */
+export function isoWeek(d) {
+  const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+  t.setUTCDate(t.getUTCDate() + 4 - (t.getUTCDay() || 7));
+  const y = t.getUTCFullYear();
+  return `${y}-S${String(Math.ceil(((t - Date.UTC(y, 0, 1)) / 86400000 + 1) / 7)).padStart(2, "0")}`;
+}

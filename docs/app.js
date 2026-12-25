@@ -169,9 +169,14 @@ function when(s) {
 // « aujourd'hui à 21:04 », « hier à 18:00 », « lundi 14 décembre à 9:00 »
 const ago = (iso) => (dayDiff(iso) <= 0 ? "aujourd'hui à " + fmtTime(new Date(iso)) : when({ date: iso }));
 function renderUpdated() {
-  const d = new Date(DATA.generatedAt), diff = dayDiff(DATA.generatedAt);
-  $("updated").textContent = "Mis à jour " + (diff <= 0 ? "à " : diff === 1 ? "hier à " : `le ${d.toLocaleDateString("fr-FR", { day: "numeric", month: "long" })} à `) + fmtTime(d);
+  const d = new Date(DATA.generatedAt), diff = dayDiff(DATA.generatedAt), el = $("updated");
+  el.textContent = PAUSED() ? `En pause ${untilTxt(DATA.pause.until)}` : "Mis à jour " + (diff <= 0 ? "à " : diff === 1 ? "hier à " : `le ${d.toLocaleDateString("fr-FR", { day: "numeric", month: "long" })} à `) + fmtTime(d);
+  el.classList.toggle("paused", PAUSED());
+  el.title = PAUSED() ? `Limite de l'abonnement Claude atteinte. Dernière mise à jour ${ago(DATA.generatedAt)}.` : "";
 }
+// Limite de l'abonnement Claude atteinte : la veille reprend seule à l'heure indiquée et rattrape les news en attente.
+const PAUSED = () => !!DATA?.pause?.until && Date.parse(DATA.pause.until) > Date.now();
+const untilTxt = (iso) => { const d = new Date(iso); return dayDiff(iso) === 0 ? `jusqu'à ${fmtTime(d)}` : `jusqu'au ${d.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" })} à ${fmtTime(d)}`; };
 // Une ligne par phrase, retour à la ligne après « : ».
 // Après un « ; », la suite (souvent une précision) passe à la ligne avec une flèche.
 const lines = (txt) => txt.split(/(?<=[.!?…])\s+(?=[A-ZÀ-ÖØ-Þ«"(0-9])/).map((p) => `<p>${esc(p).replace(/\s:\s+/g, " :<br>").replace(/\s*;\s+/g, '<br><span class="arr">→</span> ')}</p>`).join("");
@@ -390,6 +395,8 @@ function render(animate) {
     (!q || [s.title, s.quoi, s.change, ...s.ais].join(" ").toLowerCase().includes(q)))
     .sort((a, b) => new Date(b.date) - new Date(a.date));
   $("title").textContent = favs ? "Favoris" : reading ? "News lues" : state.theme === "all" ? "Toutes les news" : TH[state.theme]?.label ?? "News";
+  if (!favs && !reading && PAUSED())
+    feed.insertAdjacentHTML("beforeend", `<div class="pausebar"><i></i><span>Veille en pause ${untilTxt(DATA.pause.until)} : la limite de l'abonnement Claude est atteinte. Les news en attente arriveront juste après.</span></div>`);
   if (V2() && !favs && !reading && list.length && !q) {
     const fr = list.filter(isFresh).length;
     const b = document.createElement("div"); b.className = "brief";
@@ -405,7 +412,7 @@ function render(animate) {
   const favSug = favs ? sgAll().filter((i) => FAV.has(i.id)).sort((a, b) => b.day.localeCompare(a.day)) : [];
   const sugFavs = () => { if (!favSug.length) return; const h = document.createElement("div"); h.className = "aih"; h.textContent = "Suggestions"; feed.appendChild(h); sgGrids(feed, favSug, animate); };
   if (!list.length && !favSug.length) {
-    feed.innerHTML = `<div class="empty">${q ? "Aucune news ne correspond." : favs ? "Aucun favori pour l'instant. Clique sur ☆ sur une carte pour la garder ici et la revoir plus tard." : reading ? "Aucune news lue pour l'instant. Clique sur « ✓ Lu » sur une carte." : "Tout est lu 🎉"}</div>`;
+    feed.insertAdjacentHTML("beforeend", `<div class="empty">${q ? "Aucune news ne correspond." : favs ? "Aucun favori pour l'instant. Clique sur ☆ sur une carte pour la garder ici et la revoir plus tard." : reading ? "Aucune news lue pour l'instant. Clique sur « ✓ Lu » sur une carte." : "Tout est lu 🎉"}</div>`);
     return;
   }
   const byDay = (items) => { const m = new Map(); items.forEach((s) => { const k = new Date(s.date).toDateString(); if (!m.has(k)) m.set(k, []); m.get(k).push(s); }); return m; };
@@ -798,8 +805,10 @@ function renderSources(feed) {
         <div class="s">${S.autoUpdates ? `${every} + heures obligatoires (${hl(S.mandatoryHours)})` : "Les mises à jour automatiques sont coupées"}</div></div>
       <div><div class="k">Recherche web par Claude</div><div class="v">${searchOn ? `${S.searchHours.length} fois par jour` : "Désactivée"}</div>
         <div class="s">${searchOn ? `À ${hl(S.searchHours)} · sites sans RSS et comptes X` : "Ne cherche pas sur le web"}${DATA.lastSearchAt ? ` · dernière ${ago(DATA.lastSearchAt)}` : ""}</div></div>
-      <div><div class="k">Prochaine vérification</div><div class="v">${run.length ? `${next <= now ? "Demain à " : "À "}${next === 0 ? "minuit" : next + " h"}` : "—"}</div>
-        <div class="s">Dernière ${ago(DATA.generatedAt)}${quietOn ? ` · pause de nuit de ${S.quietStart} h à ${S.quietEnd} h` : ""}</div></div>
+      ${PAUSED() ? `<div><div class="k">Prochaine vérification</div><div class="v">Reprise ${untilTxt(DATA.pause.until).replace(/^jusqu'(à|au) /, (m, w) => (w === "à" ? "à " : "le "))}</div>
+        <div class="s">Limite de l'abonnement Claude atteinte : les news en attente seront traitées à la reprise · dernière vérification ${ago(DATA.generatedAt)}</div></div>`
+      : `<div><div class="k">Prochaine vérification</div><div class="v">${run.length ? `${next <= now ? "Demain à " : "À "}${next === 0 ? "minuit" : next + " h"}` : "—"}</div>
+        <div class="s">Dernière ${ago(DATA.generatedAt)}${quietOn ? ` · pause de nuit de ${S.quietStart} h à ${S.quietEnd} h` : ""}</div></div>`}
     </div>
     <div class="addsrc" id="addsrc">
       <button class="btn" id="addOpen">+ Ajouter une source</button>
@@ -1222,7 +1231,8 @@ function renderRail() {
       ${top.map(([n, k]) => `<button class="ra" data-ai="${esc(n)}"><span class="ai2" style="--h:${hueOf(n)}"><i>${esc(n[0])}</i>${esc(n)}</span><span class="bar"><i style="width:${(k / maxA) * 100}%;background:oklch(var(--chip-l) .14 ${hueOf(n)})"></i></span><span class="rt-n">${k}</span></button>`).join("")}
     </section>
     ${sug ? `<section class="rc rc-sug" id="railSug"><h5>${BULB} Suggestion</h5><p>${esc(sug.title)}</p><small>${esc(sgDomLabel(sug.domain))}</small></section>` : ""}
-    <section class="rc rc-up"><span class="live"></span><div><b>${inMin == null ? "Mises à jour en pause" : `Prochaine mise à jour à ${next} h`}</b><small>${inMin == null ? "" : `dans ${inMin >= 60 ? Math.floor(inMin / 60) + " h " : ""}${inMin % 60} min · `}${esc($("updated").textContent || "")}</small></div></section>`;
+    ${PAUSED() ? `<section class="rc rc-up"><span class="live paused"></span><div><b>Veille en pause ${esc(untilTxt(DATA.pause.until))}</b><small>Limite de l'abonnement Claude atteinte · dernière mise à jour ${esc(ago(DATA.generatedAt))}</small></div></section>`
+    : `<section class="rc rc-up"><span class="live"></span><div><b>${inMin == null ? "Mises à jour en pause" : `Prochaine mise à jour à ${next} h`}</b><small>${inMin == null ? "" : `dans ${inMin >= 60 ? Math.floor(inMin / 60) + " h " : ""}${inMin % 60} min · `}${esc($("updated").textContent || "")}</small></div></section>`}`;
   $("railTg").onclick = () => setRail(true);
   if ($("railTri")) $("railTri").onclick = openTri;
   rail.querySelectorAll(".rt").forEach((b) => (b.onclick = () => { state.view = "feed"; state.theme = b.dataset.t; renderNav(); render(true); scrollTo({ top: 0 }); }));

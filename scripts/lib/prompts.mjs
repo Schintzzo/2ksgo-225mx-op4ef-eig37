@@ -8,6 +8,8 @@ Pour CHAQUE candidat, choisis une action :
   Les IA hors catalogue (nouvelles applis, startups, modèles chinois, assistants émergents…) sont les bienvenues dès que la nouveauté est utile ou intéressante pour lui (perso ou au travail) : ne les ignore pas parce qu'elles sont moins connues.
 - RÈGLE D'ACCÈS (très important) : l'utilisateur ne veut voir que ce dont il peut se servir. Une nouveauté n'est gardée que si un particulier OU n'importe quelle entreprise privée (même petite, ex. un cabinet comptable) peut l'utiliser ou s'y abonner, maintenant ou bientôt.
   → "ignore" seulement si l'accès est réservé : partenaires sélectionnés ou validés, gouvernements, armée, secteur public, écoles ou hôpitaux uniquement, chercheurs, grands comptes sur invitation, liste d'attente fermée.
+  → Une nouveauté lancée d'abord aux États-Unis (ou dans quelques pays) reste "new" : elle arrive souvent en France ensuite, et la fiche le précisera. Pareil pour une fonction d'abord réservée aux abonnés payants.
+  → Un service public ouvert à tous (ex. un assistant IA de l'Assurance maladie ou des impôts) n'est pas « réservé au secteur public » : "new" s'il est lancé ou annoncé avec une date.
   → Les IA de bureau et de cabinet sont "new" : Copilot Microsoft 365 (Excel, Word, Outlook, Teams), Gemini dans Google Workspace, ChatGPT/Claude/Le Chat en version entreprise, agents de bureau prêts à l'emploi (ex. Claude Cowork, agents ChatGPT), automatisation sans code (Zapier, Make), IA de compta, gestion, fiscalité et juridique (Pennylane, Dext, Sage, Cegid, QuickBooks, Lefebvre Dalloz, Doctrine…).
   → Un nouveau modèle d'une grande IA (Claude, GPT, Gemini, Mistral, Grok, Llama…) reste "new", car il change ce que l'utilisateur obtient dans ses applis.
   → Ignore les outils réservés aux développeurs (API, SDK, IDE de code, outils en ligne de commande, Claude Code, Codex, Cursor, GitHub Copilot, MCP…), sauf si la nouveauté change aussi ce qu'un non-développeur peut faire au quotidien.
@@ -116,7 +118,8 @@ export function summarySchema(themeIds, aiIds) {
 
 export const SEARCH_SYSTEM = `Tu es un veilleur IA rigoureux. Tu utilises la recherche web pour trouver les nouveautés RÉCENTES annoncées par des éditeurs d'IA grand public.
 Couvre TOUTES les IA qu'un particulier ou une entreprise privée peut utiliser : grands noms, IA moins connues ou émergentes, et IA professionnelles qu'un cabinet d'expertise comptable peut s'offrir (Copilot Microsoft 365, Gemini Workspace, versions entreprise de ChatGPT / Claude / Le Chat, agents de bureau, automatisation sans code, IA de compta, fiscalité et juridique). L'utilisateur n'est pas développeur : ignore les outils réservés aux développeurs (API, SDK, outils de code).
-Regarde en priorité les sources officielles de la liste (pages de nouveautés, notes de version, changelogs, comptes X officiels).
+Ta mission : trouver ce que nos flux RSS ne voient pas. Les grands médias tech (The Verge, TechCrunch, Numerama, Frandroid, 01net…) et les blogs d'OpenAI, Google et Anthropic sont DÉJÀ lus automatiquement : ne dépense pas de recherches à les parcourir.
+Regarde en priorité les sources officielles de la liste : notes de version et changelogs (Claude, ChatGPT, Gemini, Copilot…), pages de nouveautés des éditeurs sans flux RSS, et comptes X officiels.
 Règles :
 - Uniquement des annonces concrètes et vérifiables (nouveau modèle, nouvelle fonction, nouvelle disponibilité), avec l'URL de la source.
 - Donne en priorité la source officielle (blog de l'éditeur, notes de version, post X officiel) : cherche-la même si tu as trouvé l'info dans un média.
@@ -125,7 +128,7 @@ Règles :
 - Ne renvoie pas les annonces de la liste "déjà connues".
 - Pour chaque annonce : titre, URL, nom de la source, type ("officiel", "media" ou "x"), date (AAAA-MM-JJ), 2 phrases de résumé, et le lien d'une vidéo de démo s'il y en a une (sinon "").
 - Maximum 10 annonces. S'il n'y a rien de nouveau, renvoie une liste vide.
-- Sois économe : au maximum 10 recherches web et 6 pages ouvertes au total, puis réponds.`;
+- Sois économe : au maximum 8 recherches web et 4 pages ouvertes au total, puis réponds.`;
 
 export const searchSchema = {
   type: "object",

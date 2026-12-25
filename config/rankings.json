@@ -1,6 +1,6 @@
 {
   "_info": "Domaines de l'onglet Classements. Chaque classement est refait tous les « refreshDays » jours (un domaine par nuit), ou à la demande depuis l'appli.",
-  "refreshDays": 14,
+  "refreshDays": 30,
   "domains": [
     {
       "id": "assistants",
