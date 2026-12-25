@@ -672,7 +672,10 @@
   "https://the-decoder.com/dutch-court-orders-meta-to-stop-selling-its-ai-smart-glasses-immediately": "2026-12-25T15:21:03.236Z",
   "https://the-decoder.com/openai-explains-how-your-personal-data-shapes-what-chatgpt-finds-on-the-web": "2026-12-25T15:21:03.236Z",
   "https://theverge.com/ai-artificial-intelligence/1057707/jensen-huang-founder-myth": "2026-12-25T15:21:03.236Z",
-  "https://simonwillison.net/2026/Dec/25/building-datasette-plugins": "2026-12-25T15:21:03.236Z"
+  "https://simonwillison.net/2026/Dec/25/building-datasette-plugins": "2026-12-25T15:21:03.236Z",
+  "https://simonwillison.net/2026/Dec/25/pelican-brass-band": "2026-12-25T15:56:42.295Z",
+  "https://korben.info/yuris-revenge-code-source-reconstruit.html?amp%3Butm_medium=feed&amp%3Butm_campaign=flux-principal": "2026-12-25T15:56:42.295Z",
+  "https://simonwillison.net/2026/Dec/19/datasette-io": "2026-12-25T15:56:42.295Z"
  },
  "lastSearchAt": "2026-12-25T11:19:18.886Z",
  "usageWeeks": {
@@ -685,12 +688,12 @@
    "costEquivUsd": 5.895
   },
   "2026-S52": {
-   "runs": 17,
-   "calls": 68,
-   "input": 4916269,
-   "output": 324823,
+   "runs": 18,
+   "calls": 69,
+   "input": 4936799,
+   "output": 325204,
    "searches": 183,
-   "costEquivUsd": 3.652
+   "costEquivUsd": 3.697
   }
  },
  "usageDays": {
@@ -751,12 +754,12 @@
    "costEquivUsd": 2.537
   },
   "2026-12-25": {
-   "runs": 4,
-   "calls": 10,
-   "input": 827522,
-   "output": 46833,
+   "runs": 5,
+   "calls": 11,
+   "input": 848052,
+   "output": 47214,
    "searches": 35,
-   "costEquivUsd": 0.683
+   "costEquivUsd": 0.728
   }
  },
  "lastSlot": "2026-12-25T16",
@@ -908,5 +911,6 @@
    "https://ai.meta.com/blog/world-resources-institute-dino-canopy-height-maps-v2",
    "https://ai.meta.com/blog/alta-daily-fashion-app-segment-anything"
   ]
- }
+ },
+ "lastFullAt": "2026-12-25T15:56:35.471Z"
 }
