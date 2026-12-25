@@ -666,7 +666,13 @@
   "https://presse-citron.net/chatgpt-offre-un-cadeau-de-noel-inattendu-de-850-e-cet-internaute-nen-revient-toujours-pas": "2026-12-25T11:19:22.633Z",
   "https://the-decoder.com/ai-agents-still-struggle-to-turn-meeting-videos-into-finished-file-edits-study-shows": "2026-12-25T11:19:22.633Z",
   "https://frandroid.com/comment-faire/tutoriaux/tutoriels-intelligence-artificielle-ia/3377317_si-ton-raisonnement-tient-la-route-defends-le-voici-les-astuces-pour-bien-utiliser-gpt-6-3-astra-et-claude-opus-5-6": "2026-12-25T11:19:22.633Z",
-  "https://the-decoder.com/new-text-models-aim-to-fool-ai-detectors-into-thinking-a-human-wrote-the-text": "2026-12-25T11:19:22.633Z"
+  "https://the-decoder.com/new-text-models-aim-to-fool-ai-detectors-into-thinking-a-human-wrote-the-text": "2026-12-25T11:19:22.633Z",
+  "https://lesnumeriques.com/intelligence-artificielle/l-ia-impressionne-de-nouveau-gpt-6-3-astra-decode-ce-que-vous-ecrivez-au-stylo-a-partir-d-un-simple-enregistrement-audio-n269999.html": "2026-12-25T15:21:03.236Z",
+  "https://macrumors.com/2026/12/25/new-airpods-5-tips": "2026-12-25T15:21:03.236Z",
+  "https://the-decoder.com/dutch-court-orders-meta-to-stop-selling-its-ai-smart-glasses-immediately": "2026-12-25T15:21:03.236Z",
+  "https://the-decoder.com/openai-explains-how-your-personal-data-shapes-what-chatgpt-finds-on-the-web": "2026-12-25T15:21:03.236Z",
+  "https://theverge.com/ai-artificial-intelligence/1057707/jensen-huang-founder-myth": "2026-12-25T15:21:03.236Z",
+  "https://simonwillison.net/2026/Dec/25/building-datasette-plugins": "2026-12-25T15:21:03.236Z"
  },
  "lastSearchAt": "2026-12-25T11:19:18.886Z",
  "usageWeeks": {
@@ -679,12 +685,12 @@
    "costEquivUsd": 5.895
   },
   "2026-S52": {
-   "runs": 16,
-   "calls": 67,
-   "input": 4894666,
-   "output": 324133,
+   "runs": 17,
+   "calls": 68,
+   "input": 4916269,
+   "output": 324823,
    "searches": 183,
-   "costEquivUsd": 3.6
+   "costEquivUsd": 3.652
   }
  },
  "usageDays": {
@@ -745,15 +751,15 @@
    "costEquivUsd": 2.537
   },
   "2026-12-25": {
-   "runs": 3,
-   "calls": 9,
-   "input": 805919,
-   "output": 46143,
+   "runs": 4,
+   "calls": 10,
+   "input": 827522,
+   "output": 46833,
    "searches": 35,
-   "costEquivUsd": 0.631
+   "costEquivUsd": 0.683
   }
  },
- "lastSlot": "2026-12-25T12",
+ "lastSlot": "2026-12-25T16",
  "pageLinks": {
   "https://elevenlabs.io/blog": [
    "https://elevenlabs.io/blog/elevenai",

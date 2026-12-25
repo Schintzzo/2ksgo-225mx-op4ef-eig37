@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-25T11:19:22.636Z",
+ "generatedAt": "2026-12-25T15:21:03.266Z",
  "themes": [
   {
    "id": "assistants",
@@ -563,7 +563,7 @@
    "name": "Google DeepMind",
    "ok": true,
    "items": 100,
-   "kept": 1
+   "kept": 0
   },
   {
    "name": "Google Workspace (blog)",
@@ -599,7 +599,7 @@
    "name": "MacRumors",
    "ok": true,
    "items": 20,
-   "kept": 1
+   "kept": 2
   },
   {
    "name": "Meta AI (page)",
@@ -631,7 +631,7 @@
    "name": "OpenAI",
    "ok": true,
    "items": 1492,
-   "kept": 4
+   "kept": 3
   },
   {
    "name": "Perplexity (page)",
@@ -644,7 +644,7 @@
    "name": "Presse-citron",
    "ok": true,
    "items": 30,
-   "kept": 3
+   "kept": 2
   },
   {
    "name": "Siècle Digital",
@@ -656,19 +656,19 @@
    "name": "Simon Willison",
    "ok": true,
    "items": 30,
-   "kept": 7
+   "kept": 8
   },
   {
    "name": "TechCrunch – IA",
    "ok": true,
    "items": 20,
-   "kept": 13
+   "kept": 11
   },
   {
    "name": "TestingCatalog",
    "ok": true,
    "items": 100,
-   "kept": 7
+   "kept": 6
   },
   {
    "name": "The Decoder",
@@ -692,12 +692,12 @@
  "lastSearchAt": "2026-12-25T11:19:18.886Z",
  "usageThisWeek": {
   "week": "2026-S52",
-  "runs": 16,
-  "calls": 67,
-  "input": 4894666,
-  "output": 324133,
+  "runs": 17,
+  "calls": 68,
+  "input": 4916269,
+  "output": 324823,
   "searches": 183,
-  "costEquivUsd": 3.6,
+  "costEquivUsd": 3.652,
   "capUsd": 12
  },
  "usage": {
@@ -711,12 +711,12 @@
     "costEquivUsd": 5.895
    },
    "2026-S52": {
-    "runs": 16,
-    "calls": 67,
-    "input": 4894666,
-    "output": 324133,
+    "runs": 17,
+    "calls": 68,
+    "input": 4916269,
+    "output": 324823,
     "searches": 183,
-    "costEquivUsd": 3.6
+    "costEquivUsd": 3.652
    }
   },
   "days": {
@@ -777,12 +777,12 @@
     "costEquivUsd": 2.537
    },
    "2026-12-25": {
-    "runs": 3,
-    "calls": 9,
-    "input": 805919,
-    "output": 46143,
+    "runs": 4,
+    "calls": 10,
+    "input": 827522,
+    "output": 46833,
     "searches": 35,
-    "costEquivUsd": 0.631
+    "costEquivUsd": 0.683
    }
   },
   "capUsd": 12
