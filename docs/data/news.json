@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-25T18:10:08.716Z",
+ "generatedAt": "2026-12-25T19:22:57.756Z",
  "themes": [
   {
    "id": "assistants",
@@ -495,7 +495,7 @@
    "name": "9to5Mac",
    "ok": true,
    "items": 100,
-   "kept": 8
+   "kept": 6
   },
   {
    "name": "ActuIA",
@@ -569,7 +569,7 @@
    "name": "Google – Gemini",
    "ok": true,
    "items": 20,
-   "kept": 1
+   "kept": 0
   },
   {
    "name": "Google DeepMind",
@@ -643,7 +643,7 @@
    "name": "OpenAI",
    "ok": true,
    "items": 1492,
-   "kept": 3
+   "kept": 2
   },
   {
    "name": "Perplexity (page)",
@@ -705,12 +705,12 @@
  "pause": null,
  "usageThisWeek": {
   "week": "2026-S52",
-  "runs": 22,
-  "calls": 72,
-  "input": 5231600,
-  "output": 340322,
+  "runs": 23,
+  "calls": 73,
+  "input": 5241324,
+  "output": 340456,
   "searches": 197,
-  "costEquivUsd": 3.9,
+  "costEquivUsd": 3.94,
   "rankingsUsd": 0,
   "capUsd": 12
  },
@@ -726,12 +726,12 @@
     "rankingsUsd": 0
    },
    "2026-S52": {
-    "runs": 22,
-    "calls": 72,
-    "input": 5231600,
-    "output": 340322,
+    "runs": 23,
+    "calls": 73,
+    "input": 5241324,
+    "output": 340456,
     "searches": 197,
-    "costEquivUsd": 3.9,
+    "costEquivUsd": 3.94,
     "rankingsUsd": 0
    }
   },
@@ -793,12 +793,12 @@
     "costEquivUsd": 2.537
    },
    "2026-12-25": {
-    "runs": 9,
-    "calls": 14,
-    "input": 1142853,
-    "output": 62332,
+    "runs": 10,
+    "calls": 15,
+    "input": 1152577,
+    "output": 62466,
     "searches": 49,
-    "costEquivUsd": 0.931
+    "costEquivUsd": 0.971
    }
   },
   "capUsd": 12
