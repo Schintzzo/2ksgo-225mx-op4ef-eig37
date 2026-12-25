@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-25T15:56:42.326Z",
+ "generatedAt": "2026-12-25T16:17:53.494Z",
  "themes": [
   {
    "id": "assistants",
@@ -495,7 +495,7 @@
    "name": "9to5Mac",
    "ok": true,
    "items": 100,
-   "kept": 18
+   "kept": 8
   },
   {
    "name": "ActuIA",
@@ -532,13 +532,13 @@
    "name": "BDM (Blog du Modérateur)",
    "ok": true,
    "items": 30,
-   "kept": 5
+   "kept": 1
   },
   {
    "name": "Claude (articles)",
    "ok": true,
    "items": 50,
-   "kept": 1
+   "kept": 0
   },
   {
    "name": "ElevenLabs (page)",
@@ -563,25 +563,25 @@
    "name": "Google – Blog IA",
    "ok": true,
    "items": 20,
-   "kept": 1
+   "kept": 0
   },
   {
    "name": "Google – Gemini",
    "ok": true,
    "items": 20,
-   "kept": 2
+   "kept": 1
   },
   {
    "name": "Google DeepMind",
    "ok": true,
    "items": 100,
-   "kept": 1
+   "kept": 0
   },
   {
    "name": "Google Workspace (blog)",
    "ok": true,
    "items": 20,
-   "kept": 1
+   "kept": 0
   },
   {
    "name": "Google Workspace Updates",
@@ -593,19 +593,19 @@
    "name": "Hugging Face – Blog",
    "ok": true,
    "items": 100,
-   "kept": 2
+   "kept": 0
   },
   {
    "name": "Korben",
    "ok": true,
    "items": 40,
-   "kept": 3
+   "kept": 1
   },
   {
    "name": "Les Numériques",
    "ok": true,
    "items": 40,
-   "kept": 3
+   "kept": 4
   },
   {
    "name": "MacRumors",
@@ -627,11 +627,6 @@
    "kept": 0
   },
   {
-   "name": "Microsoft Copilot (blog)",
-   "ok": false,
-   "error": "Format de flux inconnu"
-  },
-  {
    "name": "Mistral AI (page)",
    "ok": true,
    "items": 40,
@@ -648,7 +643,7 @@
    "name": "OpenAI",
    "ok": true,
    "items": 1492,
-   "kept": 10
+   "kept": 3
   },
   {
    "name": "Perplexity (page)",
@@ -673,19 +668,19 @@
    "name": "Simon Willison",
    "ok": true,
    "items": 30,
-   "kept": 16
+   "kept": 9
   },
   {
    "name": "TechCrunch – IA",
    "ok": true,
    "items": 20,
-   "kept": 20
+   "kept": 10
   },
   {
    "name": "TestingCatalog",
    "ok": true,
    "items": 100,
-   "kept": 16
+   "kept": 5
   },
   {
    "name": "The Decoder",
@@ -703,19 +698,19 @@
    "name": "Wired – IA",
    "ok": true,
    "items": 10,
-   "kept": 10
+   "kept": 5
   }
  ],
  "lastSearchAt": "2026-12-25T11:19:18.886Z",
  "pause": null,
  "usageThisWeek": {
   "week": "2026-S52",
-  "runs": 18,
-  "calls": 69,
-  "input": 4936799,
-  "output": 325204,
+  "runs": 19,
+  "calls": 70,
+  "input": 4946487,
+  "output": 325318,
   "searches": 183,
-  "costEquivUsd": 3.697,
+  "costEquivUsd": 3.726,
   "rankingsUsd": 0,
   "capUsd": 12
  },
@@ -731,12 +726,12 @@
     "rankingsUsd": 0
    },
    "2026-S52": {
-    "runs": 18,
-    "calls": 69,
-    "input": 4936799,
-    "output": 325204,
+    "runs": 19,
+    "calls": 70,
+    "input": 4946487,
+    "output": 325318,
     "searches": 183,
-    "costEquivUsd": 3.697,
+    "costEquivUsd": 3.726,
     "rankingsUsd": 0
    }
   },
@@ -798,12 +793,12 @@
     "costEquivUsd": 2.537
    },
    "2026-12-25": {
-    "runs": 5,
-    "calls": 11,
-    "input": 848052,
-    "output": 47214,
+    "runs": 6,
+    "calls": 12,
+    "input": 857740,
+    "output": 47328,
     "searches": 35,
-    "costEquivUsd": 0.728
+    "costEquivUsd": 0.757
    }
   },
   "capUsd": 12

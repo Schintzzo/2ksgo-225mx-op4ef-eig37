@@ -675,7 +675,8 @@
   "https://simonwillison.net/2026/Dec/25/building-datasette-plugins": "2026-12-25T15:21:03.236Z",
   "https://simonwillison.net/2026/Dec/25/pelican-brass-band": "2026-12-25T15:56:42.295Z",
   "https://korben.info/yuris-revenge-code-source-reconstruit.html?amp%3Butm_medium=feed&amp%3Butm_campaign=flux-principal": "2026-12-25T15:56:42.295Z",
-  "https://simonwillison.net/2026/Dec/19/datasette-io": "2026-12-25T15:56:42.295Z"
+  "https://simonwillison.net/2026/Dec/19/datasette-io": "2026-12-25T15:56:42.295Z",
+  "https://lesnumeriques.com/intelligence-artificielle/google-devoile-ses-70-astuces-et-prompts-de-2026-a-connaitre-gemini-gmail-chrome-maps-n270022.html": "2026-12-25T16:17:53.476Z"
  },
  "lastSearchAt": "2026-12-25T11:19:18.886Z",
  "usageWeeks": {
@@ -688,12 +689,12 @@
    "costEquivUsd": 5.895
   },
   "2026-S52": {
-   "runs": 18,
-   "calls": 69,
-   "input": 4936799,
-   "output": 325204,
+   "runs": 19,
+   "calls": 70,
+   "input": 4946487,
+   "output": 325318,
    "searches": 183,
-   "costEquivUsd": 3.697
+   "costEquivUsd": 3.726
   }
  },
  "usageDays": {
@@ -754,15 +755,15 @@
    "costEquivUsd": 2.537
   },
   "2026-12-25": {
-   "runs": 5,
-   "calls": 11,
-   "input": 848052,
-   "output": 47214,
+   "runs": 6,
+   "calls": 12,
+   "input": 857740,
+   "output": 47328,
    "searches": 35,
-   "costEquivUsd": 0.728
+   "costEquivUsd": 0.757
   }
  },
- "lastSlot": "2026-12-25T16",
+ "lastSlot": "2026-12-25T17",
  "pageLinks": {
   "https://elevenlabs.io/blog": [
    "https://elevenlabs.io/blog/elevenai",
@@ -912,5 +913,5 @@
    "https://ai.meta.com/blog/alta-daily-fashion-app-segment-anything"
   ]
  },
- "lastFullAt": "2026-12-25T15:56:35.471Z"
+ "lastFullAt": "2026-12-25T16:17:48.478Z"
 }
