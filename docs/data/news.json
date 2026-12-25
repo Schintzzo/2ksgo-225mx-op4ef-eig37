@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-25T17:17:08.719Z",
+ "generatedAt": "2026-12-25T18:10:08.716Z",
  "themes": [
   {
    "id": "assistants",
@@ -698,14 +698,14 @@
    "name": "Wired – IA",
    "ok": true,
    "items": 10,
-   "kept": 5
+   "kept": 4
   }
  ],
  "lastSearchAt": "2026-12-25T17:17:08.714Z",
  "pause": null,
  "usageThisWeek": {
   "week": "2026-S52",
-  "runs": 21,
+  "runs": 22,
   "calls": 72,
   "input": 5231600,
   "output": 340322,
@@ -726,7 +726,7 @@
     "rankingsUsd": 0
    },
    "2026-S52": {
-    "runs": 21,
+    "runs": 22,
     "calls": 72,
     "input": 5231600,
     "output": 340322,
@@ -793,7 +793,7 @@
     "costEquivUsd": 2.537
    },
    "2026-12-25": {
-    "runs": 8,
+    "runs": 9,
     "calls": 14,
     "input": 1142853,
     "output": 62332,
