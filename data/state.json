@@ -662,9 +662,13 @@
   "https://techcrunch.com/2026/12/24/in-defense-of-openais-anti-capitalist-poet-ai-agents": "2026-12-24T23:18:36.750Z",
   "https://the-decoder.com/even-top-ai-agents-still-miss-nearly-a-third-of-everyday-tasks-new-google-deepmind-benchmark-finds": "2026-12-25T09:21:27.898Z",
   "https://9to5google.com/2026/12/24/google-antigravity-holiday-quota-reset": "2026-12-25T09:21:27.898Z",
-  "https://testingcatalog.com/tencent-releases-open-source-hy4-1-flash-ai-model": "2026-12-25T09:21:27.898Z"
+  "https://testingcatalog.com/tencent-releases-open-source-hy4-1-flash-ai-model": "2026-12-25T09:21:27.898Z",
+  "https://presse-citron.net/chatgpt-offre-un-cadeau-de-noel-inattendu-de-850-e-cet-internaute-nen-revient-toujours-pas": "2026-12-25T11:19:22.633Z",
+  "https://the-decoder.com/ai-agents-still-struggle-to-turn-meeting-videos-into-finished-file-edits-study-shows": "2026-12-25T11:19:22.633Z",
+  "https://frandroid.com/comment-faire/tutoriaux/tutoriels-intelligence-artificielle-ia/3377317_si-ton-raisonnement-tient-la-route-defends-le-voici-les-astuces-pour-bien-utiliser-gpt-6-3-astra-et-claude-opus-5-6": "2026-12-25T11:19:22.633Z",
+  "https://the-decoder.com/new-text-models-aim-to-fool-ai-detectors-into-thinking-a-human-wrote-the-text": "2026-12-25T11:19:22.633Z"
  },
- "lastSearchAt": "2026-12-24T16:39:09.453Z",
+ "lastSearchAt": "2026-12-25T11:19:18.886Z",
  "usageWeeks": {
   "2026-S51": {
    "runs": 31,
@@ -675,12 +679,12 @@
    "costEquivUsd": 5.895
   },
   "2026-S52": {
-   "runs": 15,
-   "calls": 62,
-   "input": 4137339,
-   "output": 281578,
-   "searches": 148,
-   "costEquivUsd": 3.113
+   "runs": 16,
+   "calls": 67,
+   "input": 4894666,
+   "output": 324133,
+   "searches": 183,
+   "costEquivUsd": 3.6
   }
  },
  "usageDays": {
@@ -741,15 +745,15 @@
    "costEquivUsd": 2.537
   },
   "2026-12-25": {
-   "runs": 2,
-   "calls": 4,
-   "input": 48592,
-   "output": 3588,
-   "searches": 0,
-   "costEquivUsd": 0.144
+   "runs": 3,
+   "calls": 9,
+   "input": 805919,
+   "output": 46143,
+   "searches": 35,
+   "costEquivUsd": 0.631
   }
  },
- "lastSlot": "2026-12-25T10",
+ "lastSlot": "2026-12-25T12",
  "pageLinks": {
   "https://elevenlabs.io/blog": [
    "https://elevenlabs.io/blog/elevenai",

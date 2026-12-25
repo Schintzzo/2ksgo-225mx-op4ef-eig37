@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-25T09:21:29.586Z",
+ "generatedAt": "2026-12-25T11:19:22.636Z",
  "themes": [
   {
    "id": "assistants",
@@ -520,7 +520,7 @@
    "name": "BDM (Blog du Modérateur)",
    "ok": true,
    "items": 30,
-   "kept": 3
+   "kept": 1
   },
   {
    "name": "Claude (articles)",
@@ -545,7 +545,7 @@
    "name": "Frandroid",
    "ok": true,
    "items": 15,
-   "kept": 0
+   "kept": 1
   },
   {
    "name": "Google – Blog IA",
@@ -586,20 +586,20 @@
   {
    "name": "Korben",
    "ok": true,
-   "items": 42,
-   "kept": 2
+   "items": 40,
+   "kept": 1
   },
   {
    "name": "Les Numériques",
    "ok": true,
    "items": 40,
-   "kept": 5
+   "kept": 3
   },
   {
    "name": "MacRumors",
    "ok": true,
    "items": 20,
-   "kept": 2
+   "kept": 1
   },
   {
    "name": "Meta AI (page)",
@@ -625,7 +625,7 @@
    "name": "Numerama",
    "ok": true,
    "items": 15,
-   "kept": 2
+   "kept": 0
   },
   {
    "name": "OpenAI",
@@ -644,7 +644,7 @@
    "name": "Presse-citron",
    "ok": true,
    "items": 30,
-   "kept": 2
+   "kept": 3
   },
   {
    "name": "Siècle Digital",
@@ -686,18 +686,18 @@
    "name": "Wired – IA",
    "ok": true,
    "items": 10,
-   "kept": 6
+   "kept": 5
   }
  ],
- "lastSearchAt": "2026-12-24T16:39:09.453Z",
+ "lastSearchAt": "2026-12-25T11:19:18.886Z",
  "usageThisWeek": {
   "week": "2026-S52",
-  "runs": 15,
-  "calls": 62,
-  "input": 4137339,
-  "output": 281578,
-  "searches": 148,
-  "costEquivUsd": 3.113,
+  "runs": 16,
+  "calls": 67,
+  "input": 4894666,
+  "output": 324133,
+  "searches": 183,
+  "costEquivUsd": 3.6,
   "capUsd": 12
  },
  "usage": {
@@ -711,12 +711,12 @@
     "costEquivUsd": 5.895
    },
    "2026-S52": {
-    "runs": 15,
-    "calls": 62,
-    "input": 4137339,
-    "output": 281578,
-    "searches": 148,
-    "costEquivUsd": 3.113
+    "runs": 16,
+    "calls": 67,
+    "input": 4894666,
+    "output": 324133,
+    "searches": 183,
+    "costEquivUsd": 3.6
    }
   },
   "days": {
@@ -777,12 +777,12 @@
     "costEquivUsd": 2.537
    },
    "2026-12-25": {
-    "runs": 2,
-    "calls": 4,
-    "input": 48592,
-    "output": 3588,
-    "searches": 0,
-    "costEquivUsd": 0.144
+    "runs": 3,
+    "calls": 9,
+    "input": 805919,
+    "output": 46143,
+    "searches": 35,
+    "costEquivUsd": 0.631
    }
   },
   "capUsd": 12
