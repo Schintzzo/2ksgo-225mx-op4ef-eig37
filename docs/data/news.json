@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-25T16:17:53.494Z",
+ "generatedAt": "2026-12-25T16:50:27.074Z",
  "themes": [
   {
    "id": "assistants",
@@ -647,10 +647,8 @@
   },
   {
    "name": "Perplexity (page)",
-   "ok": true,
-   "items": 12,
-   "kept": 0,
-   "first": false
+   "ok": false,
+   "error": "HTTP 403"
   },
   {
    "name": "Presse-citron",
@@ -674,7 +672,7 @@
    "name": "TechCrunch – IA",
    "ok": true,
    "items": 20,
-   "kept": 10
+   "kept": 9
   },
   {
    "name": "TestingCatalog",
@@ -684,9 +682,8 @@
   },
   {
    "name": "The Decoder",
-   "ok": true,
-   "items": 10,
-   "kept": 10
+   "ok": false,
+   "error": "fetch failed"
   },
   {
    "name": "The Verge – IA",
@@ -705,7 +702,7 @@
  "pause": null,
  "usageThisWeek": {
   "week": "2026-S52",
-  "runs": 19,
+  "runs": 20,
   "calls": 70,
   "input": 4946487,
   "output": 325318,
@@ -726,7 +723,7 @@
     "rankingsUsd": 0
    },
    "2026-S52": {
-    "runs": 19,
+    "runs": 20,
     "calls": 70,
     "input": 4946487,
     "output": 325318,
@@ -793,7 +790,7 @@
     "costEquivUsd": 2.537
    },
    "2026-12-25": {
-    "runs": 6,
+    "runs": 7,
     "calls": 12,
     "input": 857740,
     "output": 47328,
