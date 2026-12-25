@@ -678,7 +678,7 @@
   "https://simonwillison.net/2026/Dec/19/datasette-io": "2026-12-25T15:56:42.295Z",
   "https://lesnumeriques.com/intelligence-artificielle/google-devoile-ses-70-astuces-et-prompts-de-2026-a-connaitre-gemini-gmail-chrome-maps-n270022.html": "2026-12-25T16:17:53.476Z"
  },
- "lastSearchAt": "2026-12-25T11:19:18.886Z",
+ "lastSearchAt": "2026-12-25T17:17:08.714Z",
  "usageWeeks": {
   "2026-S51": {
    "runs": 31,
@@ -689,12 +689,12 @@
    "costEquivUsd": 5.895
   },
   "2026-S52": {
-   "runs": 20,
-   "calls": 70,
-   "input": 4946487,
-   "output": 325318,
-   "searches": 183,
-   "costEquivUsd": 3.726
+   "runs": 21,
+   "calls": 72,
+   "input": 5231600,
+   "output": 340322,
+   "searches": 197,
+   "costEquivUsd": 3.9
   }
  },
  "usageDays": {
@@ -755,15 +755,15 @@
    "costEquivUsd": 2.537
   },
   "2026-12-25": {
-   "runs": 7,
-   "calls": 12,
-   "input": 857740,
-   "output": 47328,
-   "searches": 35,
-   "costEquivUsd": 0.757
+   "runs": 8,
+   "calls": 14,
+   "input": 1142853,
+   "output": 62332,
+   "searches": 49,
+   "costEquivUsd": 0.931
   }
  },
- "lastSlot": "2026-12-25T17",
+ "lastSlot": "2026-12-25T18",
  "pageLinks": {
   "https://elevenlabs.io/blog": [
    "https://elevenlabs.io/blog/elevenai",
@@ -913,5 +913,5 @@
    "https://ai.meta.com/blog/alta-daily-fashion-app-segment-anything"
   ]
  },
- "lastFullAt": "2026-12-25T16:50:15.226Z"
+ "lastFullAt": "2026-12-25T17:16:18.243Z"
 }

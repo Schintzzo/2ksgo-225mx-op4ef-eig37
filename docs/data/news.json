@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-25T16:50:27.074Z",
+ "generatedAt": "2026-12-25T17:17:08.719Z",
  "themes": [
   {
    "id": "assistants",
@@ -647,14 +647,16 @@
   },
   {
    "name": "Perplexity (page)",
-   "ok": false,
-   "error": "HTTP 403"
+   "ok": true,
+   "items": 12,
+   "kept": 0,
+   "first": false
   },
   {
    "name": "Presse-citron",
    "ok": true,
    "items": 30,
-   "kept": 2
+   "kept": 1
   },
   {
    "name": "Siècle Digital",
@@ -682,8 +684,9 @@
   },
   {
    "name": "The Decoder",
-   "ok": false,
-   "error": "fetch failed"
+   "ok": true,
+   "items": 10,
+   "kept": 10
   },
   {
    "name": "The Verge – IA",
@@ -698,16 +701,16 @@
    "kept": 5
   }
  ],
- "lastSearchAt": "2026-12-25T11:19:18.886Z",
+ "lastSearchAt": "2026-12-25T17:17:08.714Z",
  "pause": null,
  "usageThisWeek": {
   "week": "2026-S52",
-  "runs": 20,
-  "calls": 70,
-  "input": 4946487,
-  "output": 325318,
-  "searches": 183,
-  "costEquivUsd": 3.726,
+  "runs": 21,
+  "calls": 72,
+  "input": 5231600,
+  "output": 340322,
+  "searches": 197,
+  "costEquivUsd": 3.9,
   "rankingsUsd": 0,
   "capUsd": 12
  },
@@ -723,12 +726,12 @@
     "rankingsUsd": 0
    },
    "2026-S52": {
-    "runs": 20,
-    "calls": 70,
-    "input": 4946487,
-    "output": 325318,
-    "searches": 183,
-    "costEquivUsd": 3.726,
+    "runs": 21,
+    "calls": 72,
+    "input": 5231600,
+    "output": 340322,
+    "searches": 197,
+    "costEquivUsd": 3.9,
     "rankingsUsd": 0
    }
   },
@@ -790,12 +793,12 @@
     "costEquivUsd": 2.537
    },
    "2026-12-25": {
-    "runs": 7,
-    "calls": 12,
-    "input": 857740,
-    "output": 47328,
-    "searches": 35,
-    "costEquivUsd": 0.757
+    "runs": 8,
+    "calls": 14,
+    "input": 1142853,
+    "output": 62332,
+    "searches": 49,
+    "costEquivUsd": 0.931
    }
   },
   "capUsd": 12
