@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-26T15:07:58.015Z",
+ "generatedAt": "2026-12-26T16:07:47.139Z",
  "themes": [
   {
    "id": "assistants",
@@ -692,7 +692,7 @@
    "name": "The Verge – IA",
    "ok": true,
    "items": 10,
-   "kept": 7
+   "kept": 5
   },
   {
    "name": "Wired – IA",
@@ -705,7 +705,7 @@
  "pause": null,
  "usageThisWeek": {
   "week": "2026-S52",
-  "runs": 29,
+  "runs": 30,
   "calls": 83,
   "input": 5741931,
   "output": 368025,
@@ -726,7 +726,7 @@
     "rankingsUsd": 0
    },
    "2026-S52": {
-    "runs": 29,
+    "runs": 30,
     "calls": 83,
     "input": 5741931,
     "output": 368025,
@@ -801,7 +801,7 @@
     "costEquivUsd": 1.011
    },
    "2026-12-26": {
-    "runs": 5,
+    "runs": 6,
     "calls": 9,
     "input": 490880,
     "output": 27448,
