@@ -1,15 +1,6 @@
 {
   "subs": [
     {
-      "endpoint": "https://web.push.apple.com/QEsUAU1mMjAHglkdLiAf3s4kPhd9dIJlz3ZDj5--2Jq3YNTPIqNPvhk8m0NuFaiofyrlpARIoXsj5lAQslV1C3y94EJzM88JNOt_ZXjFyBDk1ZJGq8xiWnxCHXLKQnFaBofUVqy7mwVj3Z2v8Sq9ybG84-XFVOqZ8lnGB-C1lz4",
-      "expirationTime": null,
-      "keys": {
-        "p256dh": "BKOcHBGdXMa3GZT62Rk0EBPFg6uSGXaVGXuyftLwNbYyBTRQTne7RIkooZ38pCEgEZtET-0kUP3jMqzIt_G8nqU",
-        "auth": "RGrPHfwmxdoB0aNPODwuaw"
-      },
-      "at": "2026-12-17T01:20:00.307Z"
-    },
-    {
       "endpoint": "https://web.push.apple.com/QDWfpLdN5qsrgvp4F2NZ9nYgy6zEy3LxGNoIcBGIvuqigWIxJbAaN8yUqYDMCf3J-YiK2Ny2t88tvRTKi9507cfpa93x4WR51Rcw1-yt2Ye1bnc_fnfTSSKLKJAEXVKqiQt96eLQOERCJ51PYhv1khaxZb9OASFb1aFdKiePRcg",
       "expirationTime": null,
       "keys": {
