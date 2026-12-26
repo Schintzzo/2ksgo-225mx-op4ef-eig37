@@ -693,7 +693,11 @@
   "https://numerama.com/tech/2408415-jespere-que-ce-sera-utile-le-createur-de-claude-code-affirme-avoir-transforme-sa-facon-dutiliser-son-propre-outil-et-partage-ses-conseils-pour-lui-deleguer-presque-tout.html": "2026-12-26T11:08:55.425Z",
   "https://the-decoder.com/ai-generated-more-than-100000-fake-citations-in-scientific-papers-last-year-and-peer-review-missed-nearly-half": "2026-12-26T13:24:58.935Z",
   "https://lesnumeriques.com/intelligence-artificielle/elon-musk-annonce-que-220-000-puces-nvidia-permettent-de-former-la-prochaine-generation-de-grok-en-20-jours-contre-plus-de-six-mois-auparavant-n270049.html": "2026-12-26T13:24:58.935Z",
-  "https://simonwillison.net/2026/Dec/25/datasette-sparklines": "2026-12-26T13:24:58.935Z"
+  "https://simonwillison.net/2026/Dec/25/datasette-sparklines": "2026-12-26T13:24:58.935Z",
+  "https://macrumors.com/2026/12/26/top-stories-new-things-ios-27-3": "2026-12-26T15:07:58.005Z",
+  "https://the-decoder.com/dont-push-chatgpt-and-other-chatbots-too-hard-on-medical-advice-study-warns": "2026-12-26T15:07:58.005Z",
+  "https://testingcatalog.com/anthropic-is-developing-playable-pages-for-claude": "2026-12-26T15:07:58.005Z",
+  "https://engadget.com/2352426/ring-camera-surprising-uses": "2026-12-26T15:07:58.005Z"
  },
  "lastSearchAt": "2026-12-26T11:08:31.420Z",
  "usageWeeks": {
@@ -706,12 +710,12 @@
    "costEquivUsd": 5.895
   },
   "2026-S52": {
-   "runs": 28,
-   "calls": 82,
-   "input": 5731689,
-   "output": 367771,
+   "runs": 29,
+   "calls": 83,
+   "input": 5741931,
+   "output": 368025,
    "searches": 213,
-   "costEquivUsd": 4.389
+   "costEquivUsd": 4.433
   }
  },
  "usageDays": {
@@ -780,15 +784,15 @@
    "costEquivUsd": 1.011
   },
   "2026-12-26": {
-   "runs": 4,
-   "calls": 8,
-   "input": 480638,
-   "output": 27194,
+   "runs": 5,
+   "calls": 9,
+   "input": 490880,
+   "output": 27448,
    "searches": 16,
-   "costEquivUsd": 0.409
+   "costEquivUsd": 0.453
   }
  },
- "lastSlot": "2026-12-26T14",
+ "lastSlot": "2026-12-26T16",
  "pageLinks": {
   "https://elevenlabs.io/blog": [
    "https://elevenlabs.io/blog/elevenai",
@@ -938,5 +942,5 @@
    "https://ai.meta.com/blog/alta-daily-fashion-app-segment-anything"
   ]
  },
- "lastFullAt": "2026-12-26T13:24:52.011Z"
+ "lastFullAt": "2026-12-26T15:07:51.112Z"
 }

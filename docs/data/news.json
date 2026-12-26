@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-26T13:24:58.957Z",
+ "generatedAt": "2026-12-26T15:07:58.015Z",
  "themes": [
   {
    "id": "assistants",
@@ -483,7 +483,7 @@
    "name": "01net",
    "ok": true,
    "items": 30,
-   "kept": 4
+   "kept": 3
   },
   {
    "name": "9to5Google",
@@ -507,7 +507,7 @@
    "name": "Android Authority",
    "ok": true,
    "items": 80,
-   "kept": 4
+   "kept": 3
   },
   {
    "name": "Anthropic (page)",
@@ -551,7 +551,7 @@
    "name": "Engadget – IA",
    "ok": true,
    "items": 20,
-   "kept": 0
+   "kept": 1
   },
   {
    "name": "Frandroid",
@@ -611,7 +611,7 @@
    "name": "MacRumors",
    "ok": true,
    "items": 20,
-   "kept": 1
+   "kept": 2
   },
   {
    "name": "Meta AI (page)",
@@ -662,7 +662,7 @@
    "name": "Siècle Digital",
    "ok": true,
    "items": 20,
-   "kept": 2
+   "kept": 1
   },
   {
    "name": "Simon Willison",
@@ -680,7 +680,7 @@
    "name": "TestingCatalog",
    "ok": true,
    "items": 100,
-   "kept": 4
+   "kept": 5
   },
   {
    "name": "The Decoder",
@@ -692,7 +692,7 @@
    "name": "The Verge – IA",
    "ok": true,
    "items": 10,
-   "kept": 8
+   "kept": 7
   },
   {
    "name": "Wired – IA",
@@ -705,12 +705,12 @@
  "pause": null,
  "usageThisWeek": {
   "week": "2026-S52",
-  "runs": 28,
-  "calls": 82,
-  "input": 5731689,
-  "output": 367771,
+  "runs": 29,
+  "calls": 83,
+  "input": 5741931,
+  "output": 368025,
   "searches": 213,
-  "costEquivUsd": 4.389,
+  "costEquivUsd": 4.433,
   "rankingsUsd": 0,
   "capUsd": 12
  },
@@ -726,12 +726,12 @@
     "rankingsUsd": 0
    },
    "2026-S52": {
-    "runs": 28,
-    "calls": 82,
-    "input": 5731689,
-    "output": 367771,
+    "runs": 29,
+    "calls": 83,
+    "input": 5741931,
+    "output": 368025,
     "searches": 213,
-    "costEquivUsd": 4.389,
+    "costEquivUsd": 4.433,
     "rankingsUsd": 0
    }
   },
@@ -801,12 +801,12 @@
     "costEquivUsd": 1.011
    },
    "2026-12-26": {
-    "runs": 4,
-    "calls": 8,
-    "input": 480638,
-    "output": 27194,
+    "runs": 5,
+    "calls": 9,
+    "input": 490880,
+    "output": 27448,
     "searches": 16,
-    "costEquivUsd": 0.409
+    "costEquivUsd": 0.453
    }
   },
   "capUsd": 12
