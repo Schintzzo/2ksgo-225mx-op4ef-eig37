@@ -701,7 +701,8 @@
   "https://numerama.com/sciences/2407587-une-enigme-mathematique-vacille-spacex-recupere-le-booster-du-starship-mistral-met-ses-ia-au-service-des-chercheurs-le-recap-sciences-de-la-semaine.html": "2026-12-26T17:10:04.206Z",
   "https://presse-citron.net/avertissement-ia-youtubeur-mail-claude-revele-secret": "2026-12-26T17:10:04.206Z",
   "https://engadget.com/2352575/using-chatgpt-in-carplay-great-but-limited": "2026-12-26T17:10:04.206Z",
-  "https://01net.com/actualites/revelation-choc-chez-openai-un-salarie-a-encourage-le-mariage-de-deux-ia-il-a-meme-promis-dy-aller.html": "2026-12-26T18:03:34.919Z"
+  "https://01net.com/actualites/revelation-choc-chez-openai-un-salarie-a-encourage-le-mariage-de-deux-ia-il-a-meme-promis-dy-aller.html": "2026-12-26T18:03:34.919Z",
+  "https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back": "2026-12-26T19:17:04.727Z"
  },
  "lastSearchAt": "2026-12-26T17:09:52.873Z",
  "usageWeeks": {
@@ -714,12 +715,12 @@
    "costEquivUsd": 5.895
   },
   "2026-S52": {
-   "runs": 32,
-   "calls": 89,
-   "input": 6122457,
-   "output": 390853,
+   "runs": 33,
+   "calls": 90,
+   "input": 6142388,
+   "output": 391057,
    "searches": 227,
-   "costEquivUsd": 4.749
+   "costEquivUsd": 4.793
   }
  },
  "usageDays": {
@@ -788,15 +789,15 @@
    "costEquivUsd": 1.011
   },
   "2026-12-26": {
-   "runs": 8,
-   "calls": 15,
-   "input": 871406,
-   "output": 50276,
+   "runs": 9,
+   "calls": 16,
+   "input": 891337,
+   "output": 50480,
    "searches": 30,
-   "costEquivUsd": 0.769
+   "costEquivUsd": 0.813
   }
  },
- "lastSlot": "2026-12-26T19",
+ "lastSlot": "2026-12-26T20",
  "pageLinks": {
   "https://elevenlabs.io/blog": [
    "https://elevenlabs.io/blog/elevenai",
@@ -946,5 +947,5 @@
    "https://ai.meta.com/blog/alta-daily-fashion-app-segment-anything"
   ]
  },
- "lastFullAt": "2026-12-26T18:03:28.312Z"
+ "lastFullAt": "2026-12-26T19:16:49.860Z"
 }

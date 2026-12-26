@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-26T18:03:34.954Z",
+ "generatedAt": "2026-12-26T19:17:04.966Z",
  "themes": [
   {
    "id": "assistants",
@@ -507,7 +507,7 @@
    "name": "Android Authority",
    "ok": true,
    "items": 80,
-   "kept": 2
+   "kept": 0
   },
   {
    "name": "Anthropic (page)",
@@ -647,10 +647,8 @@
   },
   {
    "name": "Perplexity (page)",
-   "ok": true,
-   "items": 12,
-   "kept": 0,
-   "first": false
+   "ok": false,
+   "error": "HTTP 403"
   },
   {
    "name": "Presse-citron",
@@ -674,19 +672,18 @@
    "name": "TechCrunch – IA",
    "ok": true,
    "items": 20,
-   "kept": 7
+   "kept": 6
   },
   {
    "name": "TestingCatalog",
    "ok": true,
    "items": 100,
-   "kept": 3
+   "kept": 2
   },
   {
    "name": "The Decoder",
-   "ok": true,
-   "items": 10,
-   "kept": 10
+   "ok": false,
+   "error": "fetch failed"
   },
   {
    "name": "The Verge – IA",
@@ -705,12 +702,12 @@
  "pause": null,
  "usageThisWeek": {
   "week": "2026-S52",
-  "runs": 32,
-  "calls": 89,
-  "input": 6122457,
-  "output": 390853,
+  "runs": 33,
+  "calls": 90,
+  "input": 6142388,
+  "output": 391057,
   "searches": 227,
-  "costEquivUsd": 4.749,
+  "costEquivUsd": 4.793,
   "rankingsUsd": 0,
   "capUsd": 12
  },
@@ -726,12 +723,12 @@
     "rankingsUsd": 0
    },
    "2026-S52": {
-    "runs": 32,
-    "calls": 89,
-    "input": 6122457,
-    "output": 390853,
+    "runs": 33,
+    "calls": 90,
+    "input": 6142388,
+    "output": 391057,
     "searches": 227,
-    "costEquivUsd": 4.749,
+    "costEquivUsd": 4.793,
     "rankingsUsd": 0
    }
   },
@@ -801,12 +798,12 @@
     "costEquivUsd": 1.011
    },
    "2026-12-26": {
-    "runs": 8,
-    "calls": 15,
-    "input": 871406,
-    "output": 50276,
+    "runs": 9,
+    "calls": 16,
+    "input": 891337,
+    "output": 50480,
     "searches": 30,
-    "costEquivUsd": 0.769
+    "costEquivUsd": 0.813
    }
   },
   "capUsd": 12
