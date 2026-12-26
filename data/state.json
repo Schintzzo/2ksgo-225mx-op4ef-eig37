@@ -702,7 +702,9 @@
   "https://presse-citron.net/avertissement-ia-youtubeur-mail-claude-revele-secret": "2026-12-26T17:10:04.206Z",
   "https://engadget.com/2352575/using-chatgpt-in-carplay-great-but-limited": "2026-12-26T17:10:04.206Z",
   "https://01net.com/actualites/revelation-choc-chez-openai-un-salarie-a-encourage-le-mariage-de-deux-ia-il-a-meme-promis-dy-aller.html": "2026-12-26T18:03:34.919Z",
-  "https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back": "2026-12-26T19:17:04.727Z"
+  "https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back": "2026-12-26T19:17:04.727Z",
+  "https://engadget.com/2352725/ios-27-coolest-new-features-released-in-2026": "2026-12-26T21:08:03.858Z",
+  "https://the-decoder.com/anthropics-internal-model-7-can-solve-complex-problems-without-showing-its-work": "2026-12-26T21:08:03.858Z"
  },
  "lastSearchAt": "2026-12-26T17:09:52.873Z",
  "usageWeeks": {
@@ -715,12 +717,12 @@
    "costEquivUsd": 5.895
   },
   "2026-S52": {
-   "runs": 33,
-   "calls": 90,
-   "input": 6142388,
-   "output": 391057,
+   "runs": 34,
+   "calls": 91,
+   "input": 6162678,
+   "output": 391395,
    "searches": 227,
-   "costEquivUsd": 4.793
+   "costEquivUsd": 4.839
   }
  },
  "usageDays": {
@@ -789,15 +791,15 @@
    "costEquivUsd": 1.011
   },
   "2026-12-26": {
-   "runs": 9,
-   "calls": 16,
-   "input": 891337,
-   "output": 50480,
+   "runs": 10,
+   "calls": 17,
+   "input": 911627,
+   "output": 50818,
    "searches": 30,
-   "costEquivUsd": 0.813
+   "costEquivUsd": 0.859
   }
  },
- "lastSlot": "2026-12-26T20",
+ "lastSlot": "2026-12-26T22",
  "pageLinks": {
   "https://elevenlabs.io/blog": [
    "https://elevenlabs.io/blog/elevenai",
@@ -947,5 +949,5 @@
    "https://ai.meta.com/blog/alta-daily-fashion-app-segment-anything"
   ]
  },
- "lastFullAt": "2026-12-26T19:16:49.860Z"
+ "lastFullAt": "2026-12-26T21:07:56.881Z"
 }

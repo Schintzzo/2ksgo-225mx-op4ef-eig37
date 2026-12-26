@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-26T19:17:04.966Z",
+ "generatedAt": "2026-12-26T21:08:04.208Z",
  "themes": [
   {
    "id": "assistants",
@@ -647,8 +647,10 @@
   },
   {
    "name": "Perplexity (page)",
-   "ok": false,
-   "error": "HTTP 403"
+   "ok": true,
+   "items": 12,
+   "kept": 0,
+   "first": false
   },
   {
    "name": "Presse-citron",
@@ -682,8 +684,9 @@
   },
   {
    "name": "The Decoder",
-   "ok": false,
-   "error": "fetch failed"
+   "ok": true,
+   "items": 10,
+   "kept": 10
   },
   {
    "name": "The Verge – IA",
@@ -702,12 +705,12 @@
  "pause": null,
  "usageThisWeek": {
   "week": "2026-S52",
-  "runs": 33,
-  "calls": 90,
-  "input": 6142388,
-  "output": 391057,
+  "runs": 34,
+  "calls": 91,
+  "input": 6162678,
+  "output": 391395,
   "searches": 227,
-  "costEquivUsd": 4.793,
+  "costEquivUsd": 4.839,
   "rankingsUsd": 0,
   "capUsd": 12
  },
@@ -723,12 +726,12 @@
     "rankingsUsd": 0
    },
    "2026-S52": {
-    "runs": 33,
-    "calls": 90,
-    "input": 6142388,
-    "output": 391057,
+    "runs": 34,
+    "calls": 91,
+    "input": 6162678,
+    "output": 391395,
     "searches": 227,
-    "costEquivUsd": 4.793,
+    "costEquivUsd": 4.839,
     "rankingsUsd": 0
    }
   },
@@ -798,12 +801,12 @@
     "costEquivUsd": 1.011
    },
    "2026-12-26": {
-    "runs": 9,
-    "calls": 16,
-    "input": 891337,
-    "output": 50480,
+    "runs": 10,
+    "calls": 17,
+    "input": 911627,
+    "output": 50818,
     "searches": 30,
-    "costEquivUsd": 0.813
+    "costEquivUsd": 0.859
    }
   },
   "capUsd": 12
