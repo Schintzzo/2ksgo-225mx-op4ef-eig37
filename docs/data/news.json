@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-26T17:10:05.774Z",
+ "generatedAt": "2026-12-26T18:03:34.954Z",
  "themes": [
   {
    "id": "assistants",
@@ -483,7 +483,7 @@
    "name": "01net",
    "ok": true,
    "items": 30,
-   "kept": 3
+   "kept": 4
   },
   {
    "name": "9to5Google",
@@ -507,7 +507,7 @@
    "name": "Android Authority",
    "ok": true,
    "items": 80,
-   "kept": 3
+   "kept": 2
   },
   {
    "name": "Anthropic (page)",
@@ -551,7 +551,7 @@
    "name": "Engadget – IA",
    "ok": true,
    "items": 20,
-   "kept": 2
+   "kept": 1
   },
   {
    "name": "Frandroid",
@@ -705,12 +705,12 @@
  "pause": null,
  "usageThisWeek": {
   "week": "2026-S52",
-  "runs": 31,
-  "calls": 88,
-  "input": 6102386,
-  "output": 390643,
+  "runs": 32,
+  "calls": 89,
+  "input": 6122457,
+  "output": 390853,
   "searches": 227,
-  "costEquivUsd": 4.716,
+  "costEquivUsd": 4.749,
   "rankingsUsd": 0,
   "capUsd": 12
  },
@@ -726,12 +726,12 @@
     "rankingsUsd": 0
    },
    "2026-S52": {
-    "runs": 31,
-    "calls": 88,
-    "input": 6102386,
-    "output": 390643,
+    "runs": 32,
+    "calls": 89,
+    "input": 6122457,
+    "output": 390853,
     "searches": 227,
-    "costEquivUsd": 4.716,
+    "costEquivUsd": 4.749,
     "rankingsUsd": 0
    }
   },
@@ -801,12 +801,12 @@
     "costEquivUsd": 1.011
    },
    "2026-12-26": {
-    "runs": 7,
-    "calls": 14,
-    "input": 851335,
-    "output": 50066,
+    "runs": 8,
+    "calls": 15,
+    "input": 871406,
+    "output": 50276,
     "searches": 30,
-    "costEquivUsd": 0.736
+    "costEquivUsd": 0.769
    }
   },
   "capUsd": 12
