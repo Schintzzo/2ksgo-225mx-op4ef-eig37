@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-26T21:08:04.208Z",
+ "generatedAt": "2026-12-26T23:05:34.821Z",
  "themes": [
   {
    "id": "assistants",
@@ -495,7 +495,7 @@
    "name": "9to5Mac",
    "ok": true,
    "items": 100,
-   "kept": 1
+   "kept": 0
   },
   {
    "name": "ActuIA",
@@ -705,12 +705,12 @@
  "pause": null,
  "usageThisWeek": {
   "week": "2026-S52",
-  "runs": 34,
-  "calls": 91,
-  "input": 6162678,
-  "output": 391395,
+  "runs": 35,
+  "calls": 92,
+  "input": 6182695,
+  "output": 391633,
   "searches": 227,
-  "costEquivUsd": 4.839,
+  "costEquivUsd": 4.883,
   "rankingsUsd": 0,
   "capUsd": 12
  },
@@ -726,12 +726,12 @@
     "rankingsUsd": 0
    },
    "2026-S52": {
-    "runs": 34,
-    "calls": 91,
-    "input": 6162678,
-    "output": 391395,
+    "runs": 35,
+    "calls": 92,
+    "input": 6182695,
+    "output": 391633,
     "searches": 227,
-    "costEquivUsd": 4.839,
+    "costEquivUsd": 4.883,
     "rankingsUsd": 0
    }
   },
@@ -807,6 +807,14 @@
     "output": 50818,
     "searches": 30,
     "costEquivUsd": 0.859
+   },
+   "2026-12-27": {
+    "runs": 1,
+    "calls": 1,
+    "input": 20017,
+    "output": 238,
+    "searches": 0,
+    "costEquivUsd": 0.044
    }
   },
   "capUsd": 12

@@ -704,7 +704,8 @@
   "https://01net.com/actualites/revelation-choc-chez-openai-un-salarie-a-encourage-le-mariage-de-deux-ia-il-a-meme-promis-dy-aller.html": "2026-12-26T18:03:34.919Z",
   "https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back": "2026-12-26T19:17:04.727Z",
   "https://engadget.com/2352725/ios-27-coolest-new-features-released-in-2026": "2026-12-26T21:08:03.858Z",
-  "https://the-decoder.com/anthropics-internal-model-7-can-solve-complex-problems-without-showing-its-work": "2026-12-26T21:08:03.858Z"
+  "https://the-decoder.com/anthropics-internal-model-7-can-solve-complex-problems-without-showing-its-work": "2026-12-26T21:08:03.858Z",
+  "https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering": "2026-12-26T23:05:34.558Z"
  },
  "lastSearchAt": "2026-12-26T17:09:52.873Z",
  "usageWeeks": {
@@ -717,12 +718,12 @@
    "costEquivUsd": 5.895
   },
   "2026-S52": {
-   "runs": 34,
-   "calls": 91,
-   "input": 6162678,
-   "output": 391395,
+   "runs": 35,
+   "calls": 92,
+   "input": 6182695,
+   "output": 391633,
    "searches": 227,
-   "costEquivUsd": 4.839
+   "costEquivUsd": 4.883
   }
  },
  "usageDays": {
@@ -797,9 +798,17 @@
    "output": 50818,
    "searches": 30,
    "costEquivUsd": 0.859
+  },
+  "2026-12-27": {
+   "runs": 1,
+   "calls": 1,
+   "input": 20017,
+   "output": 238,
+   "searches": 0,
+   "costEquivUsd": 0.044
   }
  },
- "lastSlot": "2026-12-26T22",
+ "lastSlot": "2026-12-27T00",
  "pageLinks": {
   "https://elevenlabs.io/blog": [
    "https://elevenlabs.io/blog/elevenai",
@@ -949,5 +958,5 @@
    "https://ai.meta.com/blog/alta-daily-fashion-app-segment-anything"
   ]
  },
- "lastFullAt": "2026-12-26T21:07:56.881Z"
+ "lastFullAt": "2026-12-26T23:05:28.040Z"
 }
