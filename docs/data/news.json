@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-26T16:07:47.139Z",
+ "generatedAt": "2026-12-26T17:10:05.774Z",
  "themes": [
   {
    "id": "assistants",
@@ -551,7 +551,7 @@
    "name": "Engadget – IA",
    "ok": true,
    "items": 20,
-   "kept": 1
+   "kept": 2
   },
   {
    "name": "Frandroid",
@@ -637,7 +637,7 @@
    "name": "Numerama",
    "ok": true,
    "items": 15,
-   "kept": 2
+   "kept": 3
   },
   {
    "name": "OpenAI",
@@ -656,7 +656,7 @@
    "name": "Presse-citron",
    "ok": true,
    "items": 30,
-   "kept": 1
+   "kept": 2
   },
   {
    "name": "Siècle Digital",
@@ -674,13 +674,13 @@
    "name": "TechCrunch – IA",
    "ok": true,
    "items": 20,
-   "kept": 8
+   "kept": 7
   },
   {
    "name": "TestingCatalog",
    "ok": true,
    "items": 100,
-   "kept": 5
+   "kept": 3
   },
   {
    "name": "The Decoder",
@@ -701,16 +701,16 @@
    "kept": 4
   }
  ],
- "lastSearchAt": "2026-12-26T11:08:31.420Z",
+ "lastSearchAt": "2026-12-26T17:09:52.873Z",
  "pause": null,
  "usageThisWeek": {
   "week": "2026-S52",
-  "runs": 30,
-  "calls": 83,
-  "input": 5741931,
-  "output": 368025,
-  "searches": 213,
-  "costEquivUsd": 4.433,
+  "runs": 31,
+  "calls": 88,
+  "input": 6102386,
+  "output": 390643,
+  "searches": 227,
+  "costEquivUsd": 4.716,
   "rankingsUsd": 0,
   "capUsd": 12
  },
@@ -726,12 +726,12 @@
     "rankingsUsd": 0
    },
    "2026-S52": {
-    "runs": 30,
-    "calls": 83,
-    "input": 5741931,
-    "output": 368025,
-    "searches": 213,
-    "costEquivUsd": 4.433,
+    "runs": 31,
+    "calls": 88,
+    "input": 6102386,
+    "output": 390643,
+    "searches": 227,
+    "costEquivUsd": 4.716,
     "rankingsUsd": 0
    }
   },
@@ -801,12 +801,12 @@
     "costEquivUsd": 1.011
    },
    "2026-12-26": {
-    "runs": 6,
-    "calls": 9,
-    "input": 490880,
-    "output": 27448,
-    "searches": 16,
-    "costEquivUsd": 0.453
+    "runs": 7,
+    "calls": 14,
+    "input": 851335,
+    "output": 50066,
+    "searches": 30,
+    "costEquivUsd": 0.736
    }
   },
   "capUsd": 12
@@ -832,6 +832,39 @@
   ]
  },
  "stories": [
+  {
+   "id": "83200e72fc17",
+   "title": "ChatGPT dans CarPlay : voix uniquement, et il ne peut pas commander la voiture",
+   "theme": "assistants",
+   "ais": [
+    "chatgpt",
+    "claude",
+    "perplexity"
+   ],
+   "status": "disponible",
+   "importance": 2,
+   "summary": {
+    "quoi": "Sur iPhone, l'application ChatGPT peut maintenant s'utiliser sur l'écran CarPlay de la voiture, en mode voix, pour poser des questions sans toucher le téléphone. Tu peux lui demander des conseils, t'entraîner à une langue ou reprendre une conversation commencée sur ton téléphone. En revanche, il ne montre ni texte ni images et ne peut ni piloter la voiture ni utiliser d'autres applis.",
+    "change": "Avant, la voix de la voiture passait surtout par Siri, qui reste l'assistant par défaut. ChatGPT ne le remplace pas : il faut toucher son icône sur l'écran pour le lancer, et il ne fonctionne pas si le réseau mobile est faible, car il a besoin d'internet en permanence. Au quotidien, c'est pratique pour préparer un trajet ou réviser une langue en conduisant, mais pour une liste à lire ou une image, mieux vaut regarder ton téléphone une fois arrêté.",
+    "dispo": "iPhone avec iOS 26.4 ou plus récent, et voiture compatible CarPlay. Fonctionne avec tous les abonnements ChatGPT, y compris la version gratuite. Pays : Non précisé.",
+    "essayer": "Dans l'application ChatGPT sur ton iPhone, va dans Réglages > Voix, active « Démarrer automatiquement dans CarPlay », puis touche l'icône ChatGPT sur l'écran CarPlay de la voiture.",
+    "intro": null
+   },
+   "date": "2026-12-26T16:00:00.000Z",
+   "addedAt": "2026-12-26T17:10:04.206Z",
+   "image": "https://www.engadget.com/img/gallery/using-chatgpt-in-carplay-is-great-but-there-are-some-limitations/l-intro-1797518154.jpg",
+   "video": null,
+   "sources": [
+    {
+     "name": "Engadget – IA",
+     "url": "https://www.engadget.com/2352575/using-chatgpt-in-carplay-great-but-limited/",
+     "type": "media",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2026-12-26T17:10:04.206Z",
+   "checked": true
+  },
   {
    "id": "fa6de52358d4",
    "title": "Gemini remplace ses Gems par des « Skills », accessibles à tous",

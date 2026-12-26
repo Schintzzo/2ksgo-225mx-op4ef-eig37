@@ -697,9 +697,12 @@
   "https://macrumors.com/2026/12/26/top-stories-new-things-ios-27-3": "2026-12-26T15:07:58.005Z",
   "https://the-decoder.com/dont-push-chatgpt-and-other-chatbots-too-hard-on-medical-advice-study-warns": "2026-12-26T15:07:58.005Z",
   "https://testingcatalog.com/anthropic-is-developing-playable-pages-for-claude": "2026-12-26T15:07:58.005Z",
-  "https://engadget.com/2352426/ring-camera-surprising-uses": "2026-12-26T15:07:58.005Z"
+  "https://engadget.com/2352426/ring-camera-surprising-uses": "2026-12-26T15:07:58.005Z",
+  "https://numerama.com/sciences/2407587-une-enigme-mathematique-vacille-spacex-recupere-le-booster-du-starship-mistral-met-ses-ia-au-service-des-chercheurs-le-recap-sciences-de-la-semaine.html": "2026-12-26T17:10:04.206Z",
+  "https://presse-citron.net/avertissement-ia-youtubeur-mail-claude-revele-secret": "2026-12-26T17:10:04.206Z",
+  "https://engadget.com/2352575/using-chatgpt-in-carplay-great-but-limited": "2026-12-26T17:10:04.206Z"
  },
- "lastSearchAt": "2026-12-26T11:08:31.420Z",
+ "lastSearchAt": "2026-12-26T17:09:52.873Z",
  "usageWeeks": {
   "2026-S51": {
    "runs": 31,
@@ -710,12 +713,12 @@
    "costEquivUsd": 5.895
   },
   "2026-S52": {
-   "runs": 30,
-   "calls": 83,
-   "input": 5741931,
-   "output": 368025,
-   "searches": 213,
-   "costEquivUsd": 4.433
+   "runs": 31,
+   "calls": 88,
+   "input": 6102386,
+   "output": 390643,
+   "searches": 227,
+   "costEquivUsd": 4.716
   }
  },
  "usageDays": {
@@ -784,15 +787,15 @@
    "costEquivUsd": 1.011
   },
   "2026-12-26": {
-   "runs": 6,
-   "calls": 9,
-   "input": 490880,
-   "output": 27448,
-   "searches": 16,
-   "costEquivUsd": 0.453
+   "runs": 7,
+   "calls": 14,
+   "input": 851335,
+   "output": 50066,
+   "searches": 30,
+   "costEquivUsd": 0.736
   }
  },
- "lastSlot": "2026-12-26T17",
+ "lastSlot": "2026-12-26T18",
  "pageLinks": {
   "https://elevenlabs.io/blog": [
    "https://elevenlabs.io/blog/elevenai",
@@ -942,5 +945,5 @@
    "https://ai.meta.com/blog/alta-daily-fashion-app-segment-anything"
   ]
  },
- "lastFullAt": "2026-12-26T16:07:44.305Z"
+ "lastFullAt": "2026-12-26T17:08:59.793Z"
 }
