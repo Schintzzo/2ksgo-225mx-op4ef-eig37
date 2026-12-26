@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-26T11:08:57.368Z",
+ "generatedAt": "2026-12-26T13:24:58.957Z",
  "themes": [
   {
    "id": "assistants",
@@ -507,7 +507,7 @@
    "name": "Android Authority",
    "ok": true,
    "items": 80,
-   "kept": 5
+   "kept": 4
   },
   {
    "name": "Anthropic (page)",
@@ -605,7 +605,7 @@
    "name": "Les Numériques",
    "ok": true,
    "items": 40,
-   "kept": 2
+   "kept": 3
   },
   {
    "name": "MacRumors",
@@ -668,7 +668,7 @@
    "name": "Simon Willison",
    "ok": true,
    "items": 30,
-   "kept": 5
+   "kept": 6
   },
   {
    "name": "TechCrunch – IA",
@@ -692,7 +692,7 @@
    "name": "The Verge – IA",
    "ok": true,
    "items": 10,
-   "kept": 10
+   "kept": 8
   },
   {
    "name": "Wired – IA",
@@ -705,12 +705,12 @@
  "pause": null,
  "usageThisWeek": {
   "week": "2026-S52",
-  "runs": 27,
-  "calls": 81,
-  "input": 5711165,
-  "output": 367386,
+  "runs": 28,
+  "calls": 82,
+  "input": 5731689,
+  "output": 367771,
   "searches": 213,
-  "costEquivUsd": 4.343,
+  "costEquivUsd": 4.389,
   "rankingsUsd": 0,
   "capUsd": 12
  },
@@ -726,12 +726,12 @@
     "rankingsUsd": 0
    },
    "2026-S52": {
-    "runs": 27,
-    "calls": 81,
-    "input": 5711165,
-    "output": 367386,
+    "runs": 28,
+    "calls": 82,
+    "input": 5731689,
+    "output": 367771,
     "searches": 213,
-    "costEquivUsd": 4.343,
+    "costEquivUsd": 4.389,
     "rankingsUsd": 0
    }
   },
@@ -801,12 +801,12 @@
     "costEquivUsd": 1.011
    },
    "2026-12-26": {
-    "runs": 3,
-    "calls": 7,
-    "input": 460114,
-    "output": 26809,
+    "runs": 4,
+    "calls": 8,
+    "input": 480638,
+    "output": 27194,
     "searches": 16,
-    "costEquivUsd": 0.363
+    "costEquivUsd": 0.409
    }
   },
   "capUsd": 12

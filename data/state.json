@@ -690,7 +690,10 @@
   "https://the-decoder.com/tencent-claims-hy4-1-flash-nearly-matches-deepseek-on-office-work-for-far-less": "2026-12-26T11:08:55.425Z",
   "https://the-decoder.com/claude-opus-5-6-takes-rule-following-too-far-and-silently-deletes-research-data": "2026-12-26T11:08:55.425Z",
   "https://the-decoder.com/mistral-5-nano-jumps-11-points-in-coding-agent-test-after-vibe-update": "2026-12-26T11:08:55.425Z",
-  "https://numerama.com/tech/2408415-jespere-que-ce-sera-utile-le-createur-de-claude-code-affirme-avoir-transforme-sa-facon-dutiliser-son-propre-outil-et-partage-ses-conseils-pour-lui-deleguer-presque-tout.html": "2026-12-26T11:08:55.425Z"
+  "https://numerama.com/tech/2408415-jespere-que-ce-sera-utile-le-createur-de-claude-code-affirme-avoir-transforme-sa-facon-dutiliser-son-propre-outil-et-partage-ses-conseils-pour-lui-deleguer-presque-tout.html": "2026-12-26T11:08:55.425Z",
+  "https://the-decoder.com/ai-generated-more-than-100000-fake-citations-in-scientific-papers-last-year-and-peer-review-missed-nearly-half": "2026-12-26T13:24:58.935Z",
+  "https://lesnumeriques.com/intelligence-artificielle/elon-musk-annonce-que-220-000-puces-nvidia-permettent-de-former-la-prochaine-generation-de-grok-en-20-jours-contre-plus-de-six-mois-auparavant-n270049.html": "2026-12-26T13:24:58.935Z",
+  "https://simonwillison.net/2026/Dec/25/datasette-sparklines": "2026-12-26T13:24:58.935Z"
  },
  "lastSearchAt": "2026-12-26T11:08:31.420Z",
  "usageWeeks": {
@@ -703,12 +706,12 @@
    "costEquivUsd": 5.895
   },
   "2026-S52": {
-   "runs": 27,
-   "calls": 81,
-   "input": 5711165,
-   "output": 367386,
+   "runs": 28,
+   "calls": 82,
+   "input": 5731689,
+   "output": 367771,
    "searches": 213,
-   "costEquivUsd": 4.343
+   "costEquivUsd": 4.389
   }
  },
  "usageDays": {
@@ -777,15 +780,15 @@
    "costEquivUsd": 1.011
   },
   "2026-12-26": {
-   "runs": 3,
-   "calls": 7,
-   "input": 460114,
-   "output": 26809,
+   "runs": 4,
+   "calls": 8,
+   "input": 480638,
+   "output": 27194,
    "searches": 16,
-   "costEquivUsd": 0.363
+   "costEquivUsd": 0.409
   }
  },
- "lastSlot": "2026-12-26T12",
+ "lastSlot": "2026-12-26T14",
  "pageLinks": {
   "https://elevenlabs.io/blog": [
    "https://elevenlabs.io/blog/elevenai",
@@ -935,5 +938,5 @@
    "https://ai.meta.com/blog/alta-daily-fashion-app-segment-anything"
   ]
  },
- "lastFullAt": "2026-12-26T11:07:35.233Z"
+ "lastFullAt": "2026-12-26T13:24:52.011Z"
 }
