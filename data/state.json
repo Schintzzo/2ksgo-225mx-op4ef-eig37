@@ -678,7 +678,11 @@
   "https://simonwillison.net/2026/Dec/19/datasette-io": "2026-12-25T15:56:42.295Z",
   "https://lesnumeriques.com/intelligence-artificielle/google-devoile-ses-70-astuces-et-prompts-de-2026-a-connaitre-gemini-gmail-chrome-maps-n270022.html": "2026-12-25T16:17:53.476Z",
   "https://the-decoder.com/nvidias-open-source-nano-code2video-agent-turns-code-into-editable-3d-scenes": "2026-12-25T19:22:57.744Z",
-  "https://the-decoder.com/flashcua-is-a-fast-open-source-alternative-to-openais-skydive-for-computer-use": "2026-12-25T21:13:34.861Z"
+  "https://the-decoder.com/flashcua-is-a-fast-open-source-alternative-to-openais-skydive-for-computer-use": "2026-12-25T21:13:34.861Z",
+  "https://the-decoder.com/researchers-test-ai-agents-on-cloning-popular-open-source-software-without-source-code": "2026-12-26T08:32:17.818Z",
+  "https://the-decoder.com/researchers-strip-97-of-neurons-from-alibabas-qwen-model-and-find-its-reasoning-core-still-intact": "2026-12-26T08:32:17.818Z",
+  "https://simonwillison.net/2026/Dec/26/sholto-douglas": "2026-12-26T08:32:17.818Z",
+  "https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing": "2026-12-26T08:32:17.818Z"
  },
  "lastSearchAt": "2026-12-25T17:17:08.714Z",
  "usageWeeks": {
@@ -691,12 +695,12 @@
    "costEquivUsd": 5.895
   },
   "2026-S52": {
-   "runs": 25,
-   "calls": 74,
-   "input": 5251051,
-   "output": 340577,
+   "runs": 26,
+   "calls": 75,
+   "input": 5271848,
+   "output": 341062,
    "searches": 197,
-   "costEquivUsd": 3.98
+   "costEquivUsd": 4.028
   }
  },
  "usageDays": {
@@ -765,15 +769,15 @@
    "costEquivUsd": 1.011
   },
   "2026-12-26": {
-   "runs": 1,
-   "calls": 0,
-   "input": 0,
-   "output": 0,
+   "runs": 2,
+   "calls": 1,
+   "input": 20797,
+   "output": 485,
    "searches": 0,
-   "costEquivUsd": 0
+   "costEquivUsd": 0.048
   }
  },
- "lastSlot": "2026-12-26T00",
+ "lastSlot": "2026-12-26T10",
  "pageLinks": {
   "https://elevenlabs.io/blog": [
    "https://elevenlabs.io/blog/elevenai",
@@ -923,5 +927,5 @@
    "https://ai.meta.com/blog/alta-daily-fashion-app-segment-anything"
   ]
  },
- "lastFullAt": "2026-12-25T23:10:47.121Z"
+ "lastFullAt": "2026-12-26T08:32:10.510Z"
 }

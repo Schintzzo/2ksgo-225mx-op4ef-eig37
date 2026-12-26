@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-25T23:10:49.416Z",
+ "generatedAt": "2026-12-26T08:32:17.825Z",
  "themes": [
   {
    "id": "assistants",
@@ -495,7 +495,7 @@
    "name": "9to5Mac",
    "ok": true,
    "items": 100,
-   "kept": 2
+   "kept": 1
   },
   {
    "name": "ActuIA",
@@ -507,7 +507,7 @@
    "name": "Android Authority",
    "ok": true,
    "items": 80,
-   "kept": 8
+   "kept": 7
   },
   {
    "name": "Anthropic (page)",
@@ -557,7 +557,7 @@
    "name": "Frandroid",
    "ok": true,
    "items": 15,
-   "kept": 1
+   "kept": 0
   },
   {
    "name": "Google – Blog IA",
@@ -605,7 +605,7 @@
    "name": "Les Numériques",
    "ok": true,
    "items": 40,
-   "kept": 3
+   "kept": 2
   },
   {
    "name": "MacRumors",
@@ -643,7 +643,7 @@
    "name": "OpenAI",
    "ok": true,
    "items": 1492,
-   "kept": 2
+   "kept": 0
   },
   {
    "name": "Perplexity (page)",
@@ -668,13 +668,13 @@
    "name": "Simon Willison",
    "ok": true,
    "items": 30,
-   "kept": 9
+   "kept": 6
   },
   {
    "name": "TechCrunch – IA",
    "ok": true,
    "items": 20,
-   "kept": 7
+   "kept": 8
   },
   {
    "name": "TestingCatalog",
@@ -698,19 +698,19 @@
    "name": "Wired – IA",
    "ok": true,
    "items": 10,
-   "kept": 4
+   "kept": 3
   }
  ],
  "lastSearchAt": "2026-12-25T17:17:08.714Z",
  "pause": null,
  "usageThisWeek": {
   "week": "2026-S52",
-  "runs": 25,
-  "calls": 74,
-  "input": 5251051,
-  "output": 340577,
+  "runs": 26,
+  "calls": 75,
+  "input": 5271848,
+  "output": 341062,
   "searches": 197,
-  "costEquivUsd": 3.98,
+  "costEquivUsd": 4.028,
   "rankingsUsd": 0,
   "capUsd": 12
  },
@@ -726,12 +726,12 @@
     "rankingsUsd": 0
    },
    "2026-S52": {
-    "runs": 25,
-    "calls": 74,
-    "input": 5251051,
-    "output": 340577,
+    "runs": 26,
+    "calls": 75,
+    "input": 5271848,
+    "output": 341062,
     "searches": 197,
-    "costEquivUsd": 3.98,
+    "costEquivUsd": 4.028,
     "rankingsUsd": 0
    }
   },
@@ -801,12 +801,12 @@
     "costEquivUsd": 1.011
    },
    "2026-12-26": {
-    "runs": 1,
-    "calls": 0,
-    "input": 0,
-    "output": 0,
+    "runs": 2,
+    "calls": 1,
+    "input": 20797,
+    "output": 485,
     "searches": 0,
-    "costEquivUsd": 0
+    "costEquivUsd": 0.048
    }
   },
   "capUsd": 12
