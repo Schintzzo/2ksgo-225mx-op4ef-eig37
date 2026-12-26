@@ -682,9 +682,17 @@
   "https://the-decoder.com/researchers-test-ai-agents-on-cloning-popular-open-source-software-without-source-code": "2026-12-26T08:32:17.818Z",
   "https://the-decoder.com/researchers-strip-97-of-neurons-from-alibabas-qwen-model-and-find-its-reasoning-core-still-intact": "2026-12-26T08:32:17.818Z",
   "https://simonwillison.net/2026/Dec/26/sholto-douglas": "2026-12-26T08:32:17.818Z",
-  "https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing": "2026-12-26T08:32:17.818Z"
+  "https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing": "2026-12-26T08:32:17.818Z",
+  "https://numerama.com/cyberguerre/2408433-si-vous-perdez-votre-telephone-google-publie-une-copieuse-liste-de-conseils-de-fin-dannee-et-certains-peuvent-sauver-votre-compte.html": "2026-12-26T11:08:55.425Z",
+  "https://wired.com/story/google-gemini-ai-gems-are-becoming-skills-and-theyre-free-for-everyone-to-use": "2026-12-26T11:08:55.425Z",
+  "https://the-decoder.com/alibaba-says-its-new-ai-music-model-happyshrimp-2-0-can-copy-a-singers-voice-accent-and-all": "2026-12-26T11:08:55.425Z",
+  "https://wired.com/story/youll-need-to-update-your-phone-more-often-now": "2026-12-26T11:08:55.425Z",
+  "https://the-decoder.com/tencent-claims-hy4-1-flash-nearly-matches-deepseek-on-office-work-for-far-less": "2026-12-26T11:08:55.425Z",
+  "https://the-decoder.com/claude-opus-5-6-takes-rule-following-too-far-and-silently-deletes-research-data": "2026-12-26T11:08:55.425Z",
+  "https://the-decoder.com/mistral-5-nano-jumps-11-points-in-coding-agent-test-after-vibe-update": "2026-12-26T11:08:55.425Z",
+  "https://numerama.com/tech/2408415-jespere-que-ce-sera-utile-le-createur-de-claude-code-affirme-avoir-transforme-sa-facon-dutiliser-son-propre-outil-et-partage-ses-conseils-pour-lui-deleguer-presque-tout.html": "2026-12-26T11:08:55.425Z"
  },
- "lastSearchAt": "2026-12-25T17:17:08.714Z",
+ "lastSearchAt": "2026-12-26T11:08:31.420Z",
  "usageWeeks": {
   "2026-S51": {
    "runs": 31,
@@ -695,12 +703,12 @@
    "costEquivUsd": 5.895
   },
   "2026-S52": {
-   "runs": 26,
-   "calls": 75,
-   "input": 5271848,
-   "output": 341062,
-   "searches": 197,
-   "costEquivUsd": 4.028
+   "runs": 27,
+   "calls": 81,
+   "input": 5711165,
+   "output": 367386,
+   "searches": 213,
+   "costEquivUsd": 4.343
   }
  },
  "usageDays": {
@@ -769,15 +777,15 @@
    "costEquivUsd": 1.011
   },
   "2026-12-26": {
-   "runs": 2,
-   "calls": 1,
-   "input": 20797,
-   "output": 485,
-   "searches": 0,
-   "costEquivUsd": 0.048
+   "runs": 3,
+   "calls": 7,
+   "input": 460114,
+   "output": 26809,
+   "searches": 16,
+   "costEquivUsd": 0.363
   }
  },
- "lastSlot": "2026-12-26T10",
+ "lastSlot": "2026-12-26T12",
  "pageLinks": {
   "https://elevenlabs.io/blog": [
    "https://elevenlabs.io/blog/elevenai",
@@ -927,5 +935,5 @@
    "https://ai.meta.com/blog/alta-daily-fashion-app-segment-anything"
   ]
  },
- "lastFullAt": "2026-12-26T08:32:10.510Z"
+ "lastFullAt": "2026-12-26T11:07:35.233Z"
 }

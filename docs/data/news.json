@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-26T08:32:17.825Z",
+ "generatedAt": "2026-12-26T11:08:57.368Z",
  "themes": [
   {
    "id": "assistants",
@@ -507,7 +507,7 @@
    "name": "Android Authority",
    "ok": true,
    "items": 80,
-   "kept": 7
+   "kept": 5
   },
   {
    "name": "Anthropic (page)",
@@ -611,7 +611,7 @@
    "name": "MacRumors",
    "ok": true,
    "items": 20,
-   "kept": 2
+   "kept": 1
   },
   {
    "name": "Meta AI (page)",
@@ -637,7 +637,7 @@
    "name": "Numerama",
    "ok": true,
    "items": 15,
-   "kept": 0
+   "kept": 2
   },
   {
    "name": "OpenAI",
@@ -668,7 +668,7 @@
    "name": "Simon Willison",
    "ok": true,
    "items": 30,
-   "kept": 6
+   "kept": 5
   },
   {
    "name": "TechCrunch – IA",
@@ -698,19 +698,19 @@
    "name": "Wired – IA",
    "ok": true,
    "items": 10,
-   "kept": 3
+   "kept": 4
   }
  ],
- "lastSearchAt": "2026-12-25T17:17:08.714Z",
+ "lastSearchAt": "2026-12-26T11:08:31.420Z",
  "pause": null,
  "usageThisWeek": {
   "week": "2026-S52",
-  "runs": 26,
-  "calls": 75,
-  "input": 5271848,
-  "output": 341062,
-  "searches": 197,
-  "costEquivUsd": 4.028,
+  "runs": 27,
+  "calls": 81,
+  "input": 5711165,
+  "output": 367386,
+  "searches": 213,
+  "costEquivUsd": 4.343,
   "rankingsUsd": 0,
   "capUsd": 12
  },
@@ -726,12 +726,12 @@
     "rankingsUsd": 0
    },
    "2026-S52": {
-    "runs": 26,
-    "calls": 75,
-    "input": 5271848,
-    "output": 341062,
-    "searches": 197,
-    "costEquivUsd": 4.028,
+    "runs": 27,
+    "calls": 81,
+    "input": 5711165,
+    "output": 367386,
+    "searches": 213,
+    "costEquivUsd": 4.343,
     "rankingsUsd": 0
    }
   },
@@ -801,12 +801,12 @@
     "costEquivUsd": 1.011
    },
    "2026-12-26": {
-    "runs": 2,
-    "calls": 1,
-    "input": 20797,
-    "output": 485,
-    "searches": 0,
-    "costEquivUsd": 0.048
+    "runs": 3,
+    "calls": 7,
+    "input": 460114,
+    "output": 26809,
+    "searches": 16,
+    "costEquivUsd": 0.363
    }
   },
   "capUsd": 12
@@ -832,6 +832,74 @@
   ]
  },
  "stories": [
+  {
+   "id": "fa6de52358d4",
+   "title": "Gemini remplace ses Gems par des « Skills », accessibles à tous",
+   "theme": "assistants",
+   "ais": [
+    "gemini"
+   ],
+   "status": "disponible",
+   "importance": 2,
+   "summary": {
+    "quoi": "Les Gems étaient des versions de Gemini configurées pour une tâche précise, comme un coach sportif ou un professeur de sciences. Google les remplace par des « Skills », qui reprennent le même principe : un nom, une description et des consignes écrites. Les Skills se déclenchent dans n'importe quelle conversation, en tapant la touche antislash suivie du nom du Skill, ou automatiquement quand Gemini juge qu'il en a besoin.",
+    "change": "Pour toi, l'intérêt est qu'un même Skill (par exemple un générateur d'idées ou une préparation de réunion avec un format fixe) peut servir dans toutes tes conversations, et que plusieurs Skills peuvent être combinés. Par rapport aux Gems, il manque encore le partage avec d'autres personnes, l'ajout de fichiers venant de Google Drive et l'accès depuis Gemini Notebook, que Google promet pour plus tard. Si tu as déjà des Gems, ils seront convertis automatiquement en Skills, sauf si tu les supprimes avant ; tu peux aussi les convertir toi-même pour vérifier qu'ils fonctionnent.",
+    "dispo": "Accessible à tous les utilisateurs de Gemini, avec ou sans abonnement payant. Création possible depuis l'interface web de Gemini ; les autres plateformes (mobile, application) ne sont pas précisées dans l'article. Pays : Non précisé.",
+    "essayer": "Sur la version web de Gemini, clique sur l'icône de réglages (roue dentée) à gauche, choisis « Skills », puis « Créer manuellement » ou « Créer avec Gemini ».",
+    "intro": null
+   },
+   "date": "2026-12-26T10:30:00.000Z",
+   "addedAt": "2026-12-26T11:08:43.290Z",
+   "image": "https://media.wired.com/photos/6b21cb93aba24828fc30b415/master/pass/GettyImages-2248947426.jpg",
+   "video": null,
+   "sources": [
+    {
+     "name": "Wired – IA",
+     "url": "https://www.wired.com/story/google-gemini-ai-gems-are-becoming-skills-and-theyre-free-for-everyone-to-use/",
+     "type": "media",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2026-12-26T11:08:43.290Z",
+   "checked": true
+  },
+  {
+   "id": "a841a80c1c0c",
+   "title": "HappyShrimp 2.0 (Alibaba) imite une voix chantée, accent compris",
+   "theme": "musique",
+   "ais": [
+    "autre"
+   ],
+   "status": "disponible",
+   "importance": 2,
+   "summary": {
+    "quoi": "HappyShrimp 2.0 est un modèle d'IA musicale d'Alibaba qui reproduit une voix chantée à partir d'enregistrements de référence, en gardant la technique vocale, la prononciation et l'accent régional. Il génère des chansons pouvant aller jusqu'à dix minutes, et peut mélanger jusqu'à trois enregistrements, par exemple la mélodie de l'un et la voix de l'autre. Une consigne écrite permet de modifier certaines paroles ou une partie de la mélodie, le reste du morceau étant censé rester identique.",
+    "change": "Le modèle impose de la prudence : la documentation de l'API exige d'obtenir la permission avant d'utiliser la voix, la chanson ou les paroles d'autrui. Par défaut, chaque chanson se termine par une mention audible indiquant qu'elle est générée par IA, sauf si un développeur désactive cette mention. Pour un cabinet d'expertise comptable, l'intérêt pratique est faible ; c'est surtout un signe de l'avancée de la voix de synthèse, à garder en tête.",
+    "dispo": "Hors Chine, gratuit pour essayer avec jusqu'à deux enregistrements de référence ; les abonnements payants commencent à 5 $ par mois en facturation mensuelle. En Chine, une application Android est aussi disponible. Plateformes hors Android (iPhone, web) : Non précisé. Accès en France : Non précisé.",
+    "essayer": "Rends-toi sur happyshrimp.ai (version gratuite limitée à deux enregistrements de référence).",
+    "intro": {
+     "ai": "HappyShrimp",
+     "text": "Modèle d'intelligence artificielle musicale développé par Alibaba, le groupe technologique chinois. Il crée des chansons à partir d'extraits audio de voix existantes, pour des usages de création musicale."
+    }
+   },
+   "date": "2026-12-26T10:19:36.000Z",
+   "addedAt": "2026-12-26T11:08:55.424Z",
+   "image": "https://the-decoder.com/wp-content/uploads/2026/12/happyshrimp-20-01-voice-imitation.jpg",
+   "video": {
+    "type": "mp4",
+    "url": "https://the-decoder.de/wp-content/uploads/2026/12/HappyShrimp-2.0-komprimiert.mp4"
+   },
+   "sources": [
+    {
+     "name": "The Decoder",
+     "url": "https://the-decoder.com/alibaba-says-its-new-ai-music-model-happyshrimp-2-0-can-copy-a-singers-voice-accent-and-all/",
+     "type": "media",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2026-12-26T11:08:55.424Z",
+   "checked": true
+  },
   {
    "id": "37faecf7a55c",
    "title": "Tencent sort Hy4.1 flash, un modèle gratuit pour les tâches de bureau courantes",
@@ -864,9 +932,15 @@
      "url": "https://www.testingcatalog.com/tencent-releases-open-source-hy4-1-flash-ai-model/",
      "type": "media",
      "origin": "rss"
+    },
+    {
+     "name": "The Decoder",
+     "url": "https://the-decoder.com/tencent-claims-hy4-1-flash-nearly-matches-deepseek-on-office-work-for-far-less/",
+     "type": "media",
+     "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-25T09:21:27.898Z",
+   "updatedAt": "2026-12-26T11:08:35.008Z",
    "checked": true
   },
   {
