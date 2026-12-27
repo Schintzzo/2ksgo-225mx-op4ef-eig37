@@ -735,7 +735,8 @@
   "https://frandroid.com/culture-tech/intelligence-artificielle/3378151_mistral-ai-confirme-une-intrusion-et-reconnait-ignorer-ce-qui-a-ete-copie": "2026-12-27T19:17:05.301Z",
   "https://9to5google.com/2026/12/27/gemini-neon-carbon-safeguards": "2026-12-27T19:17:05.301Z",
   "https://the-decoder.com/google-deepmind-rolls-out-new-safeguards-to-stop-gemini-from-helping-break-encryption": "2026-12-27T19:17:05.301Z",
-  "https://engadget.com/2354318/important-chatgpt-security-settings-should-be-using": "2026-12-27T19:17:05.301Z"
+  "https://engadget.com/2354318/important-chatgpt-security-settings-should-be-using": "2026-12-27T19:17:05.301Z",
+  "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography": "2026-12-27T21:09:20.190Z"
  },
  "lastSearchAt": "2026-12-27T17:09:53.238Z",
  "usageWeeks": {
@@ -748,12 +749,12 @@
    "costEquivUsd": 5.895
   },
   "2026-S52": {
-   "runs": 43,
-   "calls": 109,
-   "input": 6924846,
-   "output": 432501,
+   "runs": 44,
+   "calls": 110,
+   "input": 6934815,
+   "output": 432627,
    "searches": 254,
-   "costEquivUsd": 5.702
+   "costEquivUsd": 5.743
   }
  },
  "usageDays": {
@@ -830,15 +831,15 @@
    "costEquivUsd": 0.859
   },
   "2026-12-27": {
-   "runs": 9,
-   "calls": 18,
-   "input": 762168,
-   "output": 41106,
+   "runs": 10,
+   "calls": 19,
+   "input": 772137,
+   "output": 41232,
    "searches": 27,
-   "costEquivUsd": 0.863
+   "costEquivUsd": 0.904
   }
  },
- "lastSlot": "2026-12-27T20",
+ "lastSlot": "2026-12-27T22",
  "pageLinks": {
   "https://elevenlabs.io/blog": [
    "https://elevenlabs.io/blog/elevenai",
@@ -988,5 +989,5 @@
    "https://ai.meta.com/blog/alta-daily-fashion-app-segment-anything"
   ]
  },
- "lastFullAt": "2026-12-27T19:16:44.019Z"
+ "lastFullAt": "2026-12-27T21:09:14.464Z"
 }

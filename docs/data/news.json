@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-27T19:17:07.129Z",
+ "generatedAt": "2026-12-27T21:09:20.207Z",
  "themes": [
   {
    "id": "assistants",
@@ -551,7 +551,7 @@
    "name": "Engadget – IA",
    "ok": true,
    "items": 20,
-   "kept": 3
+   "kept": 1
   },
   {
    "name": "Frandroid",
@@ -647,8 +647,10 @@
   },
   {
    "name": "Perplexity (page)",
-   "ok": false,
-   "error": "HTTP 403"
+   "ok": true,
+   "items": 12,
+   "kept": 0,
+   "first": false
   },
   {
    "name": "Presse-citron",
@@ -672,7 +674,7 @@
    "name": "TechCrunch – IA",
    "ok": true,
    "items": 20,
-   "kept": 5
+   "kept": 6
   },
   {
    "name": "TestingCatalog",
@@ -703,12 +705,12 @@
  "pause": null,
  "usageThisWeek": {
   "week": "2026-S52",
-  "runs": 43,
-  "calls": 109,
-  "input": 6924846,
-  "output": 432501,
+  "runs": 44,
+  "calls": 110,
+  "input": 6934815,
+  "output": 432627,
   "searches": 254,
-  "costEquivUsd": 5.702,
+  "costEquivUsd": 5.743,
   "rankingsUsd": 0,
   "capUsd": 12
  },
@@ -724,12 +726,12 @@
     "rankingsUsd": 0
    },
    "2026-S52": {
-    "runs": 43,
-    "calls": 109,
-    "input": 6924846,
-    "output": 432501,
+    "runs": 44,
+    "calls": 110,
+    "input": 6934815,
+    "output": 432627,
     "searches": 254,
-    "costEquivUsd": 5.702,
+    "costEquivUsd": 5.743,
     "rankingsUsd": 0
    }
   },
@@ -807,12 +809,12 @@
     "costEquivUsd": 0.859
    },
    "2026-12-27": {
-    "runs": 9,
-    "calls": 18,
-    "input": 762168,
-    "output": 41106,
+    "runs": 10,
+    "calls": 19,
+    "input": 772137,
+    "output": 41232,
     "searches": 27,
-    "costEquivUsd": 0.863
+    "costEquivUsd": 0.904
    }
   },
   "capUsd": 12
@@ -905,9 +907,15 @@
      "url": "https://the-decoder.com/google-deepmind-rolls-out-new-safeguards-to-stop-gemini-from-helping-break-encryption/",
      "type": "media",
      "origin": "rss"
+    },
+    {
+     "name": "TechCrunch – IA",
+     "url": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/",
+     "type": "media",
+     "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-27T19:17:05.301Z",
+   "updatedAt": "2026-12-27T21:09:20.189Z",
    "checked": true
   },
   {
