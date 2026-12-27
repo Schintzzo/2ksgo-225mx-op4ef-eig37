@@ -731,7 +731,11 @@
   "https://the-decoder.com/ai-models-think-gpt-6-2-astra-is-hilarious-humans-dont": "2026-12-27T16:08:59.064Z",
   "https://numerama.com/tech/2407275-son-cout-obsede-les-geants-de-lia-cest-quoi-linference.html": "2026-12-27T17:09:56.543Z",
   "https://engadget.com/2353362/claude-meaner-than-chatgpt-for-own-good": "2026-12-27T17:09:56.543Z",
-  "https://techcrunch.com/2026/12/27/asia-pacific-ends-2026-on-high-cyber-alert": "2026-12-27T18:05:17.550Z"
+  "https://techcrunch.com/2026/12/27/asia-pacific-ends-2026-on-high-cyber-alert": "2026-12-27T18:05:17.550Z",
+  "https://frandroid.com/culture-tech/intelligence-artificielle/3378151_mistral-ai-confirme-une-intrusion-et-reconnait-ignorer-ce-qui-a-ete-copie": "2026-12-27T19:17:05.301Z",
+  "https://9to5google.com/2026/12/27/gemini-neon-carbon-safeguards": "2026-12-27T19:17:05.301Z",
+  "https://the-decoder.com/google-deepmind-rolls-out-new-safeguards-to-stop-gemini-from-helping-break-encryption": "2026-12-27T19:17:05.301Z",
+  "https://engadget.com/2354318/important-chatgpt-security-settings-should-be-using": "2026-12-27T19:17:05.301Z"
  },
  "lastSearchAt": "2026-12-27T17:09:53.238Z",
  "usageWeeks": {
@@ -744,12 +748,12 @@
    "costEquivUsd": 5.895
   },
   "2026-S52": {
-   "runs": 42,
-   "calls": 105,
-   "input": 6887382,
-   "output": 428605,
+   "runs": 43,
+   "calls": 109,
+   "input": 6924846,
+   "output": 432501,
    "searches": 254,
-   "costEquivUsd": 5.596
+   "costEquivUsd": 5.702
   }
  },
  "usageDays": {
@@ -826,15 +830,15 @@
    "costEquivUsd": 0.859
   },
   "2026-12-27": {
-   "runs": 8,
-   "calls": 14,
-   "input": 724704,
-   "output": 37210,
+   "runs": 9,
+   "calls": 18,
+   "input": 762168,
+   "output": 41106,
    "searches": 27,
-   "costEquivUsd": 0.757
+   "costEquivUsd": 0.863
   }
  },
- "lastSlot": "2026-12-27T19",
+ "lastSlot": "2026-12-27T20",
  "pageLinks": {
   "https://elevenlabs.io/blog": [
    "https://elevenlabs.io/blog/elevenai",
@@ -984,5 +988,5 @@
    "https://ai.meta.com/blog/alta-daily-fashion-app-segment-anything"
   ]
  },
- "lastFullAt": "2026-12-27T18:05:11.882Z"
+ "lastFullAt": "2026-12-27T19:16:44.019Z"
 }

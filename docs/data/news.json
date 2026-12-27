@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-27T18:05:17.580Z",
+ "generatedAt": "2026-12-27T19:17:07.129Z",
  "themes": [
   {
    "id": "assistants",
@@ -489,7 +489,7 @@
    "name": "9to5Google",
    "ok": true,
    "items": 100,
-   "kept": 1
+   "kept": 2
   },
   {
    "name": "9to5Mac",
@@ -551,7 +551,7 @@
    "name": "Engadget – IA",
    "ok": true,
    "items": 20,
-   "kept": 4
+   "kept": 3
   },
   {
    "name": "Frandroid",
@@ -647,10 +647,8 @@
   },
   {
    "name": "Perplexity (page)",
-   "ok": true,
-   "items": 12,
-   "kept": 0,
-   "first": false
+   "ok": false,
+   "error": "HTTP 403"
   },
   {
    "name": "Presse-citron",
@@ -705,12 +703,12 @@
  "pause": null,
  "usageThisWeek": {
   "week": "2026-S52",
-  "runs": 42,
-  "calls": 105,
-  "input": 6887382,
-  "output": 428605,
+  "runs": 43,
+  "calls": 109,
+  "input": 6924846,
+  "output": 432501,
   "searches": 254,
-  "costEquivUsd": 5.596,
+  "costEquivUsd": 5.702,
   "rankingsUsd": 0,
   "capUsd": 12
  },
@@ -726,12 +724,12 @@
     "rankingsUsd": 0
    },
    "2026-S52": {
-    "runs": 42,
-    "calls": 105,
-    "input": 6887382,
-    "output": 428605,
+    "runs": 43,
+    "calls": 109,
+    "input": 6924846,
+    "output": 432501,
     "searches": 254,
-    "costEquivUsd": 5.596,
+    "costEquivUsd": 5.702,
     "rankingsUsd": 0
    }
   },
@@ -809,12 +807,12 @@
     "costEquivUsd": 0.859
    },
    "2026-12-27": {
-    "runs": 8,
-    "calls": 14,
-    "input": 724704,
-    "output": 37210,
+    "runs": 9,
+    "calls": 18,
+    "input": 762168,
+    "output": 41106,
     "searches": 27,
-    "costEquivUsd": 0.757
+    "costEquivUsd": 0.863
    }
   },
   "capUsd": 12
@@ -840,6 +838,78 @@
   ]
  },
  "stories": [
+  {
+   "id": "b500bde41c42",
+   "title": "Mistral : intrusion dans Vibe (ex-Le Chat), vérifie tes fichiers et tes mots de passe",
+   "theme": "assistants",
+   "ais": [
+    "lechat"
+   ],
+   "status": "disponible",
+   "importance": 2,
+   "summary": {
+    "quoi": "Mistral AI, l'entreprise française, a découvert une intrusion dans son service d'intelligence artificielle, qui s'appelle Vibe depuis mai (c'était Le Chat). Un intrus a pu entrer dans un nombre limité d'espaces de travail temporaires et consulter du code, des fichiers envoyés à l'IA et l'historique des sessions. Mistral ne sait pas précisément ce qui a été copié.",
+    "change": "Si tu as confié des documents professionnels ou du code à Vibe les 3 et 4 novembre 2026, fais des vérifications : change les mots de passe qui figuraient dans tes fichiers ou tes conversations, et remplace les clés d'accès exposées (ce sont les identifiants qui connectent une application à un autre service). Selon Mistral, ce que tu as partagé après le 4 novembre est hors de cause. Au cabinet, si des fichiers clients ou des données confidentielles ont été envoyés, préviens ton responsable informatique.",
+    "dispo": "Les utilisateurs de Vibe (Mistral) dont les espaces de travail ont été créés les 3 et 4 novembre 2026 et étaient actifs pendant l'attaque. Offre, plateformes et pays : Non précisé.",
+    "essayer": "Non précisé",
+    "intro": null
+   },
+   "date": "2026-12-27T19:07:24.000Z",
+   "addedAt": "2026-12-27T19:16:58.523Z",
+   "image": "https://img.frandroid.com/images.frandroid.com/wp-content/uploads/2025/02/mistral.jpg?resize=1200,675&key=149304e1",
+   "video": {
+    "type": "youtube",
+    "id": "LEVIhnpm0mM",
+    "url": "https://www.youtube.com/watch?v=LEVIhnpm0mM"
+   },
+   "sources": [
+    {
+     "name": "Frandroid",
+     "url": "https://www.frandroid.com/culture-tech/intelligence-artificielle/3378151_mistral-ai-confirme-une-intrusion-et-reconnait-ignorer-ce-qui-a-ete-copie",
+     "type": "media",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2026-12-27T19:16:58.523Z",
+   "checked": true
+  },
+  {
+   "id": "e5adf5e4c447",
+   "title": "Gemini bloque désormais l'aide pour casser le chiffrement sur Carbon et Neon",
+   "theme": "assistants",
+   "ais": [
+    "gemini"
+   ],
+   "status": "en_deploiement",
+   "importance": 2,
+   "summary": {
+    "quoi": "Google commence à déployer de nouvelles protections sur ses derniers modèles Gemini, appelés Carbon et Neon. Elles visent à empêcher Gemini d'aider à casser le chiffrement, c'est-à-dire les méthodes qui protègent les données pour qu'elles restent illisibles pour les autres. Google prévoit aussi de mettre à jour sa politique d'utilisation en conséquence.",
+    "change": "Pour toi, cela signifie que Gemini refusera les demandes qui cherchent à contourner des protections de données largement utilisées. Les usages défensifs restent possibles : sécurité informatique, formation, démonstrations mathématiques et préparation au chiffrement résistant à l'informatique quantique. Google reconnaît que Gemini peut parfois refuser une demande légitime, donc il faudra reformuler ou vérifier avec un spécialiste si cela arrive.",
+    "dispo": "Non précisé. L'annonce ne précise ni l'offre (gratuite ou payante), ni les plateformes, ni les pays concernés.",
+    "essayer": "Non précisé.",
+    "intro": null
+   },
+   "date": "2026-12-27T18:35:03.000Z",
+   "addedAt": "2026-12-27T19:17:05.300Z",
+   "image": "https://9to5google.com/wp-content/uploads/sites/4/2026/07/gemini-logo.jpg?quality=82&strip=all&w=1600",
+   "video": null,
+   "sources": [
+    {
+     "name": "9to5Google",
+     "url": "https://9to5google.com/2026/12/27/gemini-neon-carbon-safeguards/",
+     "type": "media",
+     "origin": "rss"
+    },
+    {
+     "name": "The Decoder",
+     "url": "https://the-decoder.com/google-deepmind-rolls-out-new-safeguards-to-stop-gemini-from-helping-break-encryption/",
+     "type": "media",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2026-12-27T19:17:05.301Z",
+   "checked": true
+  },
   {
    "id": "c0bd46eda748",
    "title": "Tencent Hy World 3 transforme un texte ou une image en monde 3D modifiable",
