@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-27T21:09:20.207Z",
+ "generatedAt": "2026-12-27T23:08:09.330Z",
  "themes": [
   {
    "id": "assistants",
@@ -647,10 +647,8 @@
   },
   {
    "name": "Perplexity (page)",
-   "ok": true,
-   "items": 12,
-   "kept": 0,
-   "first": false
+   "ok": false,
+   "error": "HTTP 403"
   },
   {
    "name": "Presse-citron",
@@ -668,7 +666,7 @@
    "name": "Simon Willison",
    "ok": true,
    "items": 30,
-   "kept": 8
+   "kept": 7
   },
   {
    "name": "TechCrunch – IA",
@@ -680,7 +678,7 @@
    "name": "TestingCatalog",
    "ok": true,
    "items": 100,
-   "kept": 6
+   "kept": 7
   },
   {
    "name": "The Decoder",
@@ -705,12 +703,12 @@
  "pause": null,
  "usageThisWeek": {
   "week": "2026-S52",
-  "runs": 44,
-  "calls": 110,
-  "input": 6934815,
-  "output": 432627,
+  "runs": 45,
+  "calls": 111,
+  "input": 6944900,
+  "output": 432800,
   "searches": 254,
-  "costEquivUsd": 5.743,
+  "costEquivUsd": 5.785,
   "rankingsUsd": 0,
   "capUsd": 12
  },
@@ -726,12 +724,12 @@
     "rankingsUsd": 0
    },
    "2026-S52": {
-    "runs": 44,
-    "calls": 110,
-    "input": 6934815,
-    "output": 432627,
+    "runs": 45,
+    "calls": 111,
+    "input": 6944900,
+    "output": 432800,
     "searches": 254,
-    "costEquivUsd": 5.743,
+    "costEquivUsd": 5.785,
     "rankingsUsd": 0
    }
   },
@@ -815,6 +813,14 @@
     "output": 41232,
     "searches": 27,
     "costEquivUsd": 0.904
+   },
+   "2026-12-28": {
+    "runs": 1,
+    "calls": 1,
+    "input": 10085,
+    "output": 173,
+    "searches": 0,
+    "costEquivUsd": 0.042
    }
   },
   "capUsd": 12
