@@ -720,7 +720,11 @@
   "https://simonwillison.net/2026/Dec/27/git-repos-static": "2026-12-27T13:27:04.424Z",
   "https://simonwillison.net/2026/Dec/27/endings-and-beginnings": "2026-12-27T13:27:04.424Z",
   "https://lesnumeriques.com/intelligence-artificielle/il-trouve-l-avocat-trop-cher-et-prepare-le-proces-de-sa-femme-avec-chatgpt-le-tribunal-condamne-l-assurance-a-rembourser-toute-l-operation-420-n270006.html": "2026-12-27T13:27:04.424Z",
-  "https://simonwillison.net/2026/Dec/27/hn-51072289": "2026-12-27T13:27:04.424Z"
+  "https://simonwillison.net/2026/Dec/27/hn-51072289": "2026-12-27T13:27:04.424Z",
+  "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini": "2026-12-27T15:08:45.709Z",
+  "https://engadget.com/2353339/turn-google-photos-into-stickers-android": "2026-12-27T15:08:45.709Z",
+  "https://the-decoder.com/poisonless-poisoning-lets-researchers-plant-backdoors-in-ai-models-with-tiny-tweaks-to-training-prompts": "2026-12-27T15:08:45.709Z",
+  "https://engadget.com/2353314/claude-chatgpt-why-you-should-use-both": "2026-12-27T15:08:45.709Z"
  },
  "lastSearchAt": "2026-12-27T11:15:05.312Z",
  "usageWeeks": {
@@ -733,12 +737,12 @@
    "costEquivUsd": 5.895
   },
   "2026-S52": {
-   "runs": 38,
-   "calls": 99,
-   "input": 6564738,
-   "output": 412874,
+   "runs": 39,
+   "calls": 100,
+   "input": 6585699,
+   "output": 413371,
    "searches": 242,
-   "costEquivUsd": 5.268
+   "costEquivUsd": 5.317
   }
  },
  "usageDays": {
@@ -815,15 +819,15 @@
    "costEquivUsd": 0.859
   },
   "2026-12-27": {
-   "runs": 4,
-   "calls": 8,
-   "input": 402060,
-   "output": 21479,
+   "runs": 5,
+   "calls": 9,
+   "input": 423021,
+   "output": 21976,
    "searches": 15,
-   "costEquivUsd": 0.429
+   "costEquivUsd": 0.478
   }
  },
- "lastSlot": "2026-12-27T14",
+ "lastSlot": "2026-12-27T16",
  "pageLinks": {
   "https://elevenlabs.io/blog": [
    "https://elevenlabs.io/blog/elevenai",
@@ -973,5 +977,5 @@
    "https://ai.meta.com/blog/alta-daily-fashion-app-segment-anything"
   ]
  },
- "lastFullAt": "2026-12-27T13:26:58.251Z"
+ "lastFullAt": "2026-12-27T15:08:38.926Z"
 }

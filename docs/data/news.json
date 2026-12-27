@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-27T13:27:04.458Z",
+ "generatedAt": "2026-12-27T15:08:45.739Z",
  "themes": [
   {
    "id": "assistants",
@@ -551,7 +551,7 @@
    "name": "Engadget – IA",
    "ok": true,
    "items": 20,
-   "kept": 1
+   "kept": 2
   },
   {
    "name": "Frandroid",
@@ -575,7 +575,7 @@
    "name": "Google DeepMind",
    "ok": true,
    "items": 100,
-   "kept": 0
+   "kept": 1
   },
   {
    "name": "Google Workspace (blog)",
@@ -662,7 +662,7 @@
    "name": "Siècle Digital",
    "ok": true,
    "items": 20,
-   "kept": 1
+   "kept": 0
   },
   {
    "name": "Simon Willison",
@@ -674,7 +674,7 @@
    "name": "TechCrunch – IA",
    "ok": true,
    "items": 20,
-   "kept": 6
+   "kept": 5
   },
   {
    "name": "TestingCatalog",
@@ -705,12 +705,12 @@
  "pause": null,
  "usageThisWeek": {
   "week": "2026-S52",
-  "runs": 38,
-  "calls": 99,
-  "input": 6564738,
-  "output": 412874,
+  "runs": 39,
+  "calls": 100,
+  "input": 6585699,
+  "output": 413371,
   "searches": 242,
-  "costEquivUsd": 5.268,
+  "costEquivUsd": 5.317,
   "rankingsUsd": 0,
   "capUsd": 12
  },
@@ -726,12 +726,12 @@
     "rankingsUsd": 0
    },
    "2026-S52": {
-    "runs": 38,
-    "calls": 99,
-    "input": 6564738,
-    "output": 412874,
+    "runs": 39,
+    "calls": 100,
+    "input": 6585699,
+    "output": 413371,
     "searches": 242,
-    "costEquivUsd": 5.268,
+    "costEquivUsd": 5.317,
     "rankingsUsd": 0
    }
   },
@@ -809,12 +809,12 @@
     "costEquivUsd": 0.859
    },
    "2026-12-27": {
-    "runs": 4,
-    "calls": 8,
-    "input": 402060,
-    "output": 21479,
+    "runs": 5,
+    "calls": 9,
+    "input": 423021,
+    "output": 21976,
     "searches": 15,
-    "costEquivUsd": 0.429
+    "costEquivUsd": 0.478
    }
   },
   "capUsd": 12
