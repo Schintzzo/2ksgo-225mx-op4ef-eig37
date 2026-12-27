@@ -708,9 +708,17 @@
   "https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering": "2026-12-26T23:05:34.558Z",
   "https://testingcatalog.com/grok-4-8-artificial-analysis-scores-revealed-before-launch": "2026-12-27T09:15:41.870Z",
   "https://testingcatalog.com/openai-reportedly-tests-new-sol-model-with-selected-partners": "2026-12-27T09:15:41.870Z",
-  "https://testingcatalog.com/google-testers-spot-gemini-4-neon-routing-and-hydrogen-fast": "2026-12-27T09:15:41.870Z"
+  "https://testingcatalog.com/google-testers-spot-gemini-4-neon-routing-and-hydrogen-fast": "2026-12-27T09:15:41.870Z",
+  "https://01net.com/tests/test-msi-edgemesa-n-ai-plus-avis-spark.html": "2026-12-27T11:15:19.127Z",
+  "https://frandroid.com/actualites-generales/3377581_nos-tests-de-mistral-5-nano-un-revers-pour-meta-une-mauvaise-passe-pour-dreame-et-une-hausse-de-prix-chez-canal-le-recap-des-actus-tech": "2026-12-27T11:15:19.127Z",
+  "https://wired.com/story/expired-tired-wired-ai-home-manufacturing": "2026-12-27T11:15:19.127Z",
+  "https://the-decoder.com/openai-says-its-ai-has-now-solved-the-stronger-version-of-a-millennium-prize-problem": "2026-12-27T11:15:19.127Z",
+  "https://wired.com/story/its-official-im-a-widget-guy-now-anthropic-claude": "2026-12-27T11:15:19.127Z",
+  "https://the-decoder.com/tencents-hy-world-3-turns-text-or-images-into-editable-3d-worlds": "2026-12-27T11:15:19.127Z",
+  "https://the-decoder.com/pangrams-ai-detector-isnt-nearly-as-trustworthy-as-some-people-think-new-testing-shows": "2026-12-27T11:15:19.127Z",
+  "https://numerama.com/cyberguerre/2408475-le-patron-de-mistral-tacle-anthropic-claude-publie-222-notes-de-cryptographie-dun-coup-et-des-agents-dopenai-se-prennent-pour-des-poetes-on-vous-raconte-la-semaine-cyberguerre.html": "2026-12-27T11:15:19.127Z"
  },
- "lastSearchAt": "2026-12-26T17:09:52.873Z",
+ "lastSearchAt": "2026-12-27T11:15:05.312Z",
  "usageWeeks": {
   "2026-S51": {
    "runs": 31,
@@ -721,12 +729,12 @@
    "costEquivUsd": 5.895
   },
   "2026-S52": {
-   "runs": 36,
-   "calls": 93,
-   "input": 6192743,
-   "output": 391834,
-   "searches": 227,
-   "costEquivUsd": 4.925
+   "runs": 37,
+   "calls": 98,
+   "input": 6554249,
+   "output": 412605,
+   "searches": 242,
+   "costEquivUsd": 5.223
   }
  },
  "usageDays": {
@@ -803,15 +811,15 @@
    "costEquivUsd": 0.859
   },
   "2026-12-27": {
-   "runs": 2,
-   "calls": 2,
-   "input": 30065,
-   "output": 439,
-   "searches": 0,
-   "costEquivUsd": 0.086
+   "runs": 3,
+   "calls": 7,
+   "input": 391571,
+   "output": 21210,
+   "searches": 15,
+   "costEquivUsd": 0.384
   }
  },
- "lastSlot": "2026-12-27T10",
+ "lastSlot": "2026-12-27T12",
  "pageLinks": {
   "https://elevenlabs.io/blog": [
    "https://elevenlabs.io/blog/elevenai",
@@ -961,5 +969,5 @@
    "https://ai.meta.com/blog/alta-daily-fashion-app-segment-anything"
   ]
  },
- "lastFullAt": "2026-12-27T09:15:35.596Z"
+ "lastFullAt": "2026-12-27T11:14:24.623Z"
 }
