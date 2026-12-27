@@ -724,7 +724,11 @@
   "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini": "2026-12-27T15:08:45.709Z",
   "https://engadget.com/2353339/turn-google-photos-into-stickers-android": "2026-12-27T15:08:45.709Z",
   "https://the-decoder.com/poisonless-poisoning-lets-researchers-plant-backdoors-in-ai-models-with-tiny-tweaks-to-training-prompts": "2026-12-27T15:08:45.709Z",
-  "https://engadget.com/2353314/claude-chatgpt-why-you-should-use-both": "2026-12-27T15:08:45.709Z"
+  "https://engadget.com/2353314/claude-chatgpt-why-you-should-use-both": "2026-12-27T15:08:45.709Z",
+  "https://testingcatalog.com/google-deepmind-adds-cryptanalysis-safeguards-to-gemini": "2026-12-27T16:08:59.064Z",
+  "https://actuia.com/actualite/mistral-ai-previent-des-utilisateurs-de-vibe-dune-intrusion-survenue-debut-novembre": "2026-12-27T16:08:59.064Z",
+  "https://engadget.com/2352441/iphone-calendar-pro-tips-organize-life": "2026-12-27T16:08:59.064Z",
+  "https://the-decoder.com/ai-models-think-gpt-6-2-astra-is-hilarious-humans-dont": "2026-12-27T16:08:59.064Z"
  },
  "lastSearchAt": "2026-12-27T11:15:05.312Z",
  "usageWeeks": {
@@ -737,12 +741,12 @@
    "costEquivUsd": 5.895
   },
   "2026-S52": {
-   "runs": 39,
-   "calls": 100,
-   "input": 6585699,
-   "output": 413371,
+   "runs": 40,
+   "calls": 101,
+   "input": 6607037,
+   "output": 413914,
    "searches": 242,
-   "costEquivUsd": 5.317
+   "costEquivUsd": 5.367
   }
  },
  "usageDays": {
@@ -819,15 +823,15 @@
    "costEquivUsd": 0.859
   },
   "2026-12-27": {
-   "runs": 5,
-   "calls": 9,
-   "input": 423021,
-   "output": 21976,
+   "runs": 6,
+   "calls": 10,
+   "input": 444359,
+   "output": 22519,
    "searches": 15,
-   "costEquivUsd": 0.478
+   "costEquivUsd": 0.528
   }
  },
- "lastSlot": "2026-12-27T16",
+ "lastSlot": "2026-12-27T17",
  "pageLinks": {
   "https://elevenlabs.io/blog": [
    "https://elevenlabs.io/blog/elevenai",
@@ -977,5 +981,5 @@
    "https://ai.meta.com/blog/alta-daily-fashion-app-segment-anything"
   ]
  },
- "lastFullAt": "2026-12-27T15:08:38.926Z"
+ "lastFullAt": "2026-12-27T16:08:50.652Z"
 }
