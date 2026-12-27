@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-27T11:15:20.969Z",
+ "generatedAt": "2026-12-27T13:27:04.458Z",
  "themes": [
   {
    "id": "assistants",
@@ -483,7 +483,7 @@
    "name": "01net",
    "ok": true,
    "items": 30,
-   "kept": 3
+   "kept": 2
   },
   {
    "name": "9to5Google",
@@ -605,7 +605,7 @@
    "name": "Les Numériques",
    "ok": true,
    "items": 40,
-   "kept": 3
+   "kept": 2
   },
   {
    "name": "MacRumors",
@@ -647,8 +647,10 @@
   },
   {
    "name": "Perplexity (page)",
-   "ok": false,
-   "error": "HTTP 403"
+   "ok": true,
+   "items": 12,
+   "kept": 0,
+   "first": false
   },
   {
    "name": "Presse-citron",
@@ -666,7 +668,7 @@
    "name": "Simon Willison",
    "ok": true,
    "items": 30,
-   "kept": 5
+   "kept": 8
   },
   {
    "name": "TechCrunch – IA",
@@ -690,7 +692,7 @@
    "name": "The Verge – IA",
    "ok": true,
    "items": 10,
-   "kept": 4
+   "kept": 2
   },
   {
    "name": "Wired – IA",
@@ -703,12 +705,12 @@
  "pause": null,
  "usageThisWeek": {
   "week": "2026-S52",
-  "runs": 37,
-  "calls": 98,
-  "input": 6554249,
-  "output": 412605,
+  "runs": 38,
+  "calls": 99,
+  "input": 6564738,
+  "output": 412874,
   "searches": 242,
-  "costEquivUsd": 5.223,
+  "costEquivUsd": 5.268,
   "rankingsUsd": 0,
   "capUsd": 12
  },
@@ -724,12 +726,12 @@
     "rankingsUsd": 0
    },
    "2026-S52": {
-    "runs": 37,
-    "calls": 98,
-    "input": 6554249,
-    "output": 412605,
+    "runs": 38,
+    "calls": 99,
+    "input": 6564738,
+    "output": 412874,
     "searches": 242,
-    "costEquivUsd": 5.223,
+    "costEquivUsd": 5.268,
     "rankingsUsd": 0
    }
   },
@@ -807,12 +809,12 @@
     "costEquivUsd": 0.859
    },
    "2026-12-27": {
-    "runs": 3,
-    "calls": 7,
-    "input": 391571,
-    "output": 21210,
+    "runs": 4,
+    "calls": 8,
+    "input": 402060,
+    "output": 21479,
     "searches": 15,
-    "costEquivUsd": 0.384
+    "costEquivUsd": 0.429
    }
   },
   "capUsd": 12

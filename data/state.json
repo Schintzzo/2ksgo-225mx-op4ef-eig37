@@ -716,7 +716,11 @@
   "https://wired.com/story/its-official-im-a-widget-guy-now-anthropic-claude": "2026-12-27T11:15:19.127Z",
   "https://the-decoder.com/tencents-hy-world-3-turns-text-or-images-into-editable-3d-worlds": "2026-12-27T11:15:19.127Z",
   "https://the-decoder.com/pangrams-ai-detector-isnt-nearly-as-trustworthy-as-some-people-think-new-testing-shows": "2026-12-27T11:15:19.127Z",
-  "https://numerama.com/cyberguerre/2408475-le-patron-de-mistral-tacle-anthropic-claude-publie-222-notes-de-cryptographie-dun-coup-et-des-agents-dopenai-se-prennent-pour-des-poetes-on-vous-raconte-la-semaine-cyberguerre.html": "2026-12-27T11:15:19.127Z"
+  "https://numerama.com/cyberguerre/2408475-le-patron-de-mistral-tacle-anthropic-claude-publie-222-notes-de-cryptographie-dun-coup-et-des-agents-dopenai-se-prennent-pour-des-poetes-on-vous-raconte-la-semaine-cyberguerre.html": "2026-12-27T11:15:19.127Z",
+  "https://simonwillison.net/2026/Dec/27/git-repos-static": "2026-12-27T13:27:04.424Z",
+  "https://simonwillison.net/2026/Dec/27/endings-and-beginnings": "2026-12-27T13:27:04.424Z",
+  "https://lesnumeriques.com/intelligence-artificielle/il-trouve-l-avocat-trop-cher-et-prepare-le-proces-de-sa-femme-avec-chatgpt-le-tribunal-condamne-l-assurance-a-rembourser-toute-l-operation-420-n270006.html": "2026-12-27T13:27:04.424Z",
+  "https://simonwillison.net/2026/Dec/27/hn-51072289": "2026-12-27T13:27:04.424Z"
  },
  "lastSearchAt": "2026-12-27T11:15:05.312Z",
  "usageWeeks": {
@@ -729,12 +733,12 @@
    "costEquivUsd": 5.895
   },
   "2026-S52": {
-   "runs": 37,
-   "calls": 98,
-   "input": 6554249,
-   "output": 412605,
+   "runs": 38,
+   "calls": 99,
+   "input": 6564738,
+   "output": 412874,
    "searches": 242,
-   "costEquivUsd": 5.223
+   "costEquivUsd": 5.268
   }
  },
  "usageDays": {
@@ -811,15 +815,15 @@
    "costEquivUsd": 0.859
   },
   "2026-12-27": {
-   "runs": 3,
-   "calls": 7,
-   "input": 391571,
-   "output": 21210,
+   "runs": 4,
+   "calls": 8,
+   "input": 402060,
+   "output": 21479,
    "searches": 15,
-   "costEquivUsd": 0.384
+   "costEquivUsd": 0.429
   }
  },
- "lastSlot": "2026-12-27T12",
+ "lastSlot": "2026-12-27T14",
  "pageLinks": {
   "https://elevenlabs.io/blog": [
    "https://elevenlabs.io/blog/elevenai",
@@ -969,5 +973,5 @@
    "https://ai.meta.com/blog/alta-daily-fashion-app-segment-anything"
   ]
  },
- "lastFullAt": "2026-12-27T11:14:24.623Z"
+ "lastFullAt": "2026-12-27T13:26:58.251Z"
 }
