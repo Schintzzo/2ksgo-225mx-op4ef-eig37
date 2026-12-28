@@ -765,9 +765,13 @@
   "https://theverge.com/ai-artificial-intelligence/1062169/gmail-ai-inbox-meta-muse-chatgpt-dots-agents": "2026-12-28T14:49:52.427Z",
   "https://the-decoder.com/users-could-be-liable-for-what-ai-agents-do-even-when-they-have-little-control-over-them": "2026-12-28T15:39:56.909Z",
   "https://theverge.com/ai-artificial-intelligence/1062867/trump-export-controls-modernization-act": "2026-12-28T15:39:56.909Z",
-  "https://lesnumeriques.com/intelligence-artificielle/totalement-inacceptable-un-chercheur-de-stanford-confie-ses-donnees-a-claude-et-accuse-l-ia-d-en-avoir-efface-une-partie-sans-rien-dire-n270100.html": "2026-12-28T15:39:56.909Z"
+  "https://lesnumeriques.com/intelligence-artificielle/totalement-inacceptable-un-chercheur-de-stanford-confie-ses-donnees-a-claude-et-accuse-l-ia-d-en-avoir-efface-une-partie-sans-rien-dire-n270100.html": "2026-12-28T15:39:56.909Z",
+  "https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027": "2026-12-28T16:41:18.130Z",
+  "https://perplexity.ai/hub/blog/perplexity-academy-practical-ai-skills-a-few-minutes-at-a-time": "2026-12-28T16:41:18.130Z",
+  "https://lesnumeriques.com/intelligence-artificielle/nous-pourrions-avoir-l-equivalent-de-tchernobyl-le-parrain-de-l-ia-redoute-une-catastrophe-des-2027-n270105.html": "2026-12-28T16:41:18.130Z",
+  "https://the-decoder.com/anthropic-faces-criticism-over-hidden-data-collection-in-claude-apps": "2026-12-28T16:41:18.130Z"
  },
- "lastSearchAt": "2026-12-28T10:44:54.464Z",
+ "lastSearchAt": "2026-12-28T16:41:13.761Z",
  "usageWeeks": {
   "2026-S51": {
    "runs": 31,
@@ -786,12 +790,12 @@
    "costEquivUsd": 5.785
   },
   "2026-S53": {
-   "runs": 4,
-   "calls": 9,
-   "input": 580539,
-   "output": 31774,
-   "searches": 16,
-   "costEquivUsd": 0.458
+   "runs": 5,
+   "calls": 12,
+   "input": 1006158,
+   "output": 52361,
+   "searches": 32,
+   "costEquivUsd": 0.712
   }
  },
  "usageDays": {
@@ -876,15 +880,15 @@
    "costEquivUsd": 0.904
   },
   "2026-12-28": {
-   "runs": 5,
-   "calls": 10,
-   "input": 590624,
-   "output": 31947,
-   "searches": 16,
-   "costEquivUsd": 0.5
+   "runs": 6,
+   "calls": 13,
+   "input": 1016243,
+   "output": 52534,
+   "searches": 32,
+   "costEquivUsd": 0.754
   }
  },
- "lastSlot": "2026-12-28T17",
+ "lastSlot": "2026-12-28T18",
  "pageLinks": {
   "https://elevenlabs.io/blog": [
    "https://elevenlabs.io/blog/elevenai",
@@ -1034,5 +1038,5 @@
    "https://ai.meta.com/blog/alta-daily-fashion-app-segment-anything"
   ]
  },
- "lastFullAt": "2026-12-28T15:39:30.282Z"
+ "lastFullAt": "2026-12-28T16:40:08.403Z"
 }

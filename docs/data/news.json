@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-28T15:39:56.916Z",
+ "generatedAt": "2026-12-28T16:41:18.134Z",
  "themes": [
   {
    "id": "assistants",
@@ -557,17 +557,19 @@
    "name": "Frandroid",
    "ok": true,
    "items": 15,
-   "kept": 2
+   "kept": 1
   },
   {
    "name": "Google – Blog IA",
-   "ok": false,
-   "error": "The operation was aborted due to timeout"
+   "ok": true,
+   "items": 20,
+   "kept": 1
   },
   {
    "name": "Google – Gemini",
-   "ok": false,
-   "error": "The operation was aborted due to timeout"
+   "ok": true,
+   "items": 20,
+   "kept": 0
   },
   {
    "name": "Google DeepMind",
@@ -603,7 +605,7 @@
    "name": "Les Numériques",
    "ok": true,
    "items": 40,
-   "kept": 6
+   "kept": 7
   },
   {
    "name": "MacRumors",
@@ -646,8 +648,8 @@
   {
    "name": "Perplexity (page)",
    "ok": true,
-   "items": 12,
-   "kept": 0,
+   "items": 11,
+   "kept": 1,
    "first": false
   },
   {
@@ -666,7 +668,7 @@
    "name": "Simon Willison",
    "ok": true,
    "items": 30,
-   "kept": 5
+   "kept": 4
   },
   {
    "name": "TechCrunch – IA",
@@ -699,16 +701,16 @@
    "kept": 6
   }
  ],
- "lastSearchAt": "2026-12-28T10:44:54.464Z",
+ "lastSearchAt": "2026-12-28T16:41:13.761Z",
  "pause": null,
  "usageThisWeek": {
   "week": "2026-S53",
-  "runs": 4,
-  "calls": 9,
-  "input": 580539,
-  "output": 31774,
-  "searches": 16,
-  "costEquivUsd": 0.458,
+  "runs": 5,
+  "calls": 12,
+  "input": 1006158,
+  "output": 52361,
+  "searches": 32,
+  "costEquivUsd": 0.712,
   "rankingsUsd": 0,
   "capUsd": 12
  },
@@ -733,12 +735,12 @@
     "rankingsUsd": 0
    },
    "2026-S53": {
-    "runs": 4,
-    "calls": 9,
-    "input": 580539,
-    "output": 31774,
-    "searches": 16,
-    "costEquivUsd": 0.458,
+    "runs": 5,
+    "calls": 12,
+    "input": 1006158,
+    "output": 52361,
+    "searches": 32,
+    "costEquivUsd": 0.712,
     "rankingsUsd": 0
    }
   },
@@ -824,12 +826,12 @@
     "costEquivUsd": 0.904
    },
    "2026-12-28": {
-    "runs": 5,
-    "calls": 10,
-    "input": 590624,
-    "output": 31947,
-    "searches": 16,
-    "costEquivUsd": 0.5
+    "runs": 6,
+    "calls": 13,
+    "input": 1016243,
+    "output": 52534,
+    "searches": 32,
+    "costEquivUsd": 0.754
    }
   },
   "capUsd": 12
@@ -896,9 +898,15 @@
      "url": "https://www.frandroid.com/culture-tech/intelligence-artificielle/anthropic-claude-ai/3378487_claude-desktop-inspectait-en-douce-certains-pc-anthropic-sexplique",
      "type": "media",
      "origin": "rss"
+    },
+    {
+     "name": "The Decoder",
+     "url": "https://the-decoder.com/anthropic-faces-criticism-over-hidden-data-collection-in-claude-apps/",
+     "type": "media",
+     "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-28T12:42:42.060Z",
+   "updatedAt": "2026-12-28T16:41:18.130Z",
    "aliases": [
     "a99b2bc577d0"
    ],
