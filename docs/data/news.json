@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-28T21:15:36.719Z",
+ "generatedAt": "2026-12-28T23:19:45.372Z",
  "themes": [
   {
    "id": "assistants",
@@ -507,7 +507,7 @@
    "name": "Android Authority",
    "ok": true,
    "items": 80,
-   "kept": 2
+   "kept": 3
   },
   {
    "name": "Anthropic (page)",
@@ -674,13 +674,13 @@
    "name": "TechCrunch – IA",
    "ok": true,
    "items": 20,
-   "kept": 8
+   "kept": 9
   },
   {
    "name": "TestingCatalog",
    "ok": true,
    "items": 100,
-   "kept": 6
+   "kept": 8
   },
   {
    "name": "The Decoder",
@@ -705,12 +705,12 @@
  "pause": null,
  "usageThisWeek": {
   "week": "2026-S53",
-  "runs": 8,
-  "calls": 15,
-  "input": 1044490,
-  "output": 54573,
+  "runs": 9,
+  "calls": 18,
+  "input": 1072488,
+  "output": 56920,
   "searches": 32,
-  "costEquivUsd": 0.819,
+  "costEquivUsd": 0.915,
   "rankingsUsd": 0,
   "capUsd": 12
  },
@@ -735,12 +735,12 @@
     "rankingsUsd": 0
    },
    "2026-S53": {
-    "runs": 8,
-    "calls": 15,
-    "input": 1044490,
-    "output": 54573,
+    "runs": 9,
+    "calls": 18,
+    "input": 1072488,
+    "output": 56920,
     "searches": 32,
-    "costEquivUsd": 0.819,
+    "costEquivUsd": 0.915,
     "rankingsUsd": 0
    }
   },
@@ -832,6 +832,14 @@
     "output": 54746,
     "searches": 32,
     "costEquivUsd": 0.861
+   },
+   "2026-12-29": {
+    "runs": 1,
+    "calls": 3,
+    "input": 27998,
+    "output": 2347,
+    "searches": 0,
+    "costEquivUsd": 0.096
    }
   },
   "capUsd": 12
@@ -858,6 +866,40 @@
  },
  "stories": [
   {
+   "id": "7c459e1d0a5a",
+   "title": "SpaceXSI teste un éditeur de diaporamas intégré à Grok Bot",
+   "theme": "pro",
+   "ais": [
+    "grok"
+   ],
+   "status": "en_test",
+   "importance": 2,
+   "summary": {
+    "quoi": "Grok Bot est en train de tester un éditeur de présentations qui permet de créer, modifier et présenter des diaporamas complets sans quitter l'outil. On peut y ajouter textes, images, formes et tableaux, rédiger des notes pour l'orateur, et demander à Grok de modifier une diapositive en la mentionnant directement. Le diaporama peut ensuite être exporté en PowerPoint, PDF, PNG, HTML ou Google Slides.",
+    "change": "Pour l'instant, le changelog officiel indique déjà que Grok Bot peut construire des diaporamas avec toi et les livrer en PowerPoint ou Google Slides. La nouveauté serait de les retoucher directement dans l'application, avec un historique des versions pour revenir en arrière. Au cabinet, cela pourrait servir à préparer rapidement un support de réunion client ou un point d'équipe, puis à l'ajuster sans tout refaire.",
+    "dispo": "Non précisé. Fonction pas encore sortie : elle apparaît dans des tests de la version 1.16.0 de Grok Bot, sans date de sortie annoncée.",
+    "essayer": "Non précisé",
+    "intro": null
+   },
+   "date": "2026-12-28T21:30:42.000Z",
+   "addedAt": "2026-12-28T23:19:43.823Z",
+   "image": "https://storage.ghost.io/c/2a/1b/2a1b1782-8506-4d7d-bf53-ad3fb52e2a0f/content/images/2026/12/HapheYPbsAAtbow.jpeg",
+   "video": {
+    "type": "x",
+    "url": "https://x.com/XFreeze/status/2137628167573787060"
+   },
+   "sources": [
+    {
+     "name": "TestingCatalog",
+     "url": "https://www.testingcatalog.com/spacexsi-testing-built-in-presentation-editor-for-grok-bot/",
+     "type": "media",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2026-12-28T23:19:43.823Z",
+   "checked": true
+  },
+  {
    "id": "eb92f4eb7f0c",
    "title": "ChatGPT permet maintenant de prototyper des apps iPhone directement sur l'iPhone",
    "theme": "assistants",
@@ -883,9 +925,15 @@
      "url": "https://9to5mac.com/2026/12/28/codex-cloud-iphone-ipad-app-previews/",
      "type": "media",
      "origin": "rss"
+    },
+    {
+     "name": "TestingCatalog",
+     "url": "https://www.testingcatalog.com/openai-adds-iphone-and-ipad-app-previews-to-codex-cloud/",
+     "type": "media",
+     "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-28T21:15:34.339Z",
+   "updatedAt": "2026-12-28T23:19:34.737Z",
    "checked": true
   },
   {

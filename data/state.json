@@ -776,7 +776,11 @@
   "https://9to5mac.com/2026/12/28/ai-for-family-research-mac": "2026-12-28T21:15:34.339Z",
   "https://9to5mac.com/2026/12/28/codex-cloud-iphone-ipad-app-previews": "2026-12-28T21:15:34.339Z",
   "https://the-decoder.com/vague-prompts-are-holding-your-ai-coding-agent-back-new-benchmark-shows": "2026-12-28T21:15:34.339Z",
-  "https://techcrunch.com/2026/12/28/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots": "2026-12-28T21:15:34.339Z"
+  "https://techcrunch.com/2026/12/28/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots": "2026-12-28T21:15:34.339Z",
+  "https://techcrunch.com/2026/12/28/ais-gift-to-workers-in-2027-could-be-more-security-holes-to-patch": "2026-12-28T23:19:43.823Z",
+  "https://androidauthority.com/chatgpt-spotify-built-in-music-player-3750349": "2026-12-28T23:19:43.823Z",
+  "https://testingcatalog.com/spacexsi-testing-built-in-presentation-editor-for-grok-bot": "2026-12-28T23:19:43.823Z",
+  "https://testingcatalog.com/openai-adds-iphone-and-ipad-app-previews-to-codex-cloud": "2026-12-28T23:19:43.823Z"
  },
  "lastSearchAt": "2026-12-28T16:41:13.761Z",
  "usageWeeks": {
@@ -797,12 +801,12 @@
    "costEquivUsd": 5.785
   },
   "2026-S53": {
-   "runs": 8,
-   "calls": 15,
-   "input": 1044490,
-   "output": 54573,
+   "runs": 9,
+   "calls": 18,
+   "input": 1072488,
+   "output": 56920,
    "searches": 32,
-   "costEquivUsd": 0.819
+   "costEquivUsd": 0.915
   }
  },
  "usageDays": {
@@ -893,9 +897,17 @@
    "output": 54746,
    "searches": 32,
    "costEquivUsd": 0.861
+  },
+  "2026-12-29": {
+   "runs": 1,
+   "calls": 3,
+   "input": 27998,
+   "output": 2347,
+   "searches": 0,
+   "costEquivUsd": 0.096
   }
  },
- "lastSlot": "2026-12-28T22",
+ "lastSlot": "2026-12-29T00",
  "pageLinks": {
   "https://elevenlabs.io/blog": [
    "https://elevenlabs.io/blog/elevenai",
@@ -1046,5 +1058,5 @@
    "https://ai.meta.com/blog/alta-daily-fashion-app-segment-anything"
   ]
  },
- "lastFullAt": "2026-12-28T21:15:17.613Z"
+ "lastFullAt": "2026-12-28T23:19:28.364Z"
 }
