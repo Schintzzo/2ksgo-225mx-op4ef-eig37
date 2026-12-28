@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-28T10:45:21.682Z",
+ "generatedAt": "2026-12-28T12:42:42.071Z",
  "themes": [
   {
    "id": "assistants",
@@ -483,7 +483,7 @@
    "name": "01net",
    "ok": true,
    "items": 30,
-   "kept": 3
+   "kept": 4
   },
   {
    "name": "9to5Google",
@@ -557,7 +557,7 @@
    "name": "Frandroid",
    "ok": true,
    "items": 15,
-   "kept": 2
+   "kept": 4
   },
   {
    "name": "Google – Blog IA",
@@ -605,7 +605,7 @@
    "name": "Les Numériques",
    "ok": true,
    "items": 40,
-   "kept": 5
+   "kept": 4
   },
   {
    "name": "MacRumors",
@@ -637,7 +637,7 @@
    "name": "Numerama",
    "ok": true,
    "items": 15,
-   "kept": 5
+   "kept": 4
   },
   {
    "name": "OpenAI",
@@ -656,7 +656,7 @@
    "name": "Presse-citron",
    "ok": true,
    "items": 30,
-   "kept": 2
+   "kept": 1
   },
   {
    "name": "Siècle Digital",
@@ -668,7 +668,7 @@
    "name": "Simon Willison",
    "ok": true,
    "items": 30,
-   "kept": 6
+   "kept": 5
   },
   {
    "name": "TechCrunch – IA",
@@ -692,25 +692,25 @@
    "name": "The Verge – IA",
    "ok": true,
    "items": 10,
-   "kept": 1
+   "kept": 2
   },
   {
    "name": "Wired – IA",
    "ok": true,
    "items": 10,
-   "kept": 5
+   "kept": 6
   }
  ],
  "lastSearchAt": "2026-12-28T10:44:54.464Z",
  "pause": null,
  "usageThisWeek": {
   "week": "2026-S53",
-  "runs": 1,
-  "calls": 6,
-  "input": 538786,
-  "output": 30677,
+  "runs": 2,
+  "calls": 7,
+  "input": 549523,
+  "output": 31039,
   "searches": 16,
-  "costEquivUsd": 0.33,
+  "costEquivUsd": 0.377,
   "rankingsUsd": 0,
   "capUsd": 12
  },
@@ -735,12 +735,12 @@
     "rankingsUsd": 0
    },
    "2026-S53": {
-    "runs": 1,
-    "calls": 6,
-    "input": 538786,
-    "output": 30677,
+    "runs": 2,
+    "calls": 7,
+    "input": 549523,
+    "output": 31039,
     "searches": 16,
-    "costEquivUsd": 0.33,
+    "costEquivUsd": 0.377,
     "rankingsUsd": 0
    }
   },
@@ -826,12 +826,12 @@
     "costEquivUsd": 0.904
    },
    "2026-12-28": {
-    "runs": 2,
-    "calls": 7,
-    "input": 548871,
-    "output": 30850,
+    "runs": 3,
+    "calls": 8,
+    "input": 559608,
+    "output": 31212,
     "searches": 16,
-    "costEquivUsd": 0.372
+    "costEquivUsd": 0.419
    }
   },
   "capUsd": 12
@@ -892,9 +892,15 @@
      "url": "https://www.numerama.com/tech/2408639-cetait-un-test-un-ingenieur-danthropic-admet-que-claude-desktop-inspectait-en-douce-le-pc-de-certains-utilisateurs.html",
      "type": "media",
      "origin": "rss"
+    },
+    {
+     "name": "Frandroid",
+     "url": "https://www.frandroid.com/culture-tech/intelligence-artificielle/anthropic-claude-ai/3378487_claude-desktop-inspectait-en-douce-certains-pc-anthropic-sexplique",
+     "type": "media",
+     "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-28T10:45:21.677Z",
+   "updatedAt": "2026-12-28T12:42:42.060Z",
    "aliases": [
     "a99b2bc577d0"
    ],
@@ -942,9 +948,15 @@
      "url": "https://www.lesnumeriques.com/intelligence-artificielle/nous-regrettons-sincerement-cet-incident-mistral-le-chatgpt-francais-a-ete-pirate-n270072.html",
      "type": "media",
      "origin": "rss"
+    },
+    {
+     "name": "01net",
+     "url": "https://www.01net.com/actualites/mistral-victime-dune-cyberattaque-quelles-mesures-doivent-prendre-les-utilisateurs.html",
+     "type": "media",
+     "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-28T10:44:59.198Z",
+   "updatedAt": "2026-12-28T12:42:42.060Z",
    "checked": true
   },
   {
