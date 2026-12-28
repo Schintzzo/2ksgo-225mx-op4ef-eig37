@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-28T12:42:42.071Z",
+ "generatedAt": "2026-12-28T14:49:52.718Z",
  "themes": [
   {
    "id": "assistants",
@@ -557,7 +557,7 @@
    "name": "Frandroid",
    "ok": true,
    "items": 15,
-   "kept": 4
+   "kept": 3
   },
   {
    "name": "Google – Blog IA",
@@ -605,7 +605,7 @@
    "name": "Les Numériques",
    "ok": true,
    "items": 40,
-   "kept": 4
+   "kept": 5
   },
   {
    "name": "MacRumors",
@@ -692,7 +692,7 @@
    "name": "The Verge – IA",
    "ok": true,
    "items": 10,
-   "kept": 2
+   "kept": 3
   },
   {
    "name": "Wired – IA",
@@ -705,12 +705,12 @@
  "pause": null,
  "usageThisWeek": {
   "week": "2026-S53",
-  "runs": 2,
-  "calls": 7,
-  "input": 549523,
-  "output": 31039,
+  "runs": 3,
+  "calls": 8,
+  "input": 559897,
+  "output": 31342,
   "searches": 16,
-  "costEquivUsd": 0.377,
+  "costEquivUsd": 0.422,
   "rankingsUsd": 0,
   "capUsd": 12
  },
@@ -735,12 +735,12 @@
     "rankingsUsd": 0
    },
    "2026-S53": {
-    "runs": 2,
-    "calls": 7,
-    "input": 549523,
-    "output": 31039,
+    "runs": 3,
+    "calls": 8,
+    "input": 559897,
+    "output": 31342,
     "searches": 16,
-    "costEquivUsd": 0.377,
+    "costEquivUsd": 0.422,
     "rankingsUsd": 0
    }
   },
@@ -826,12 +826,12 @@
     "costEquivUsd": 0.904
    },
    "2026-12-28": {
-    "runs": 3,
-    "calls": 8,
-    "input": 559608,
-    "output": 31212,
+    "runs": 4,
+    "calls": 9,
+    "input": 569982,
+    "output": 31515,
     "searches": 16,
-    "costEquivUsd": 0.419
+    "costEquivUsd": 0.464
    }
   },
   "capUsd": 12
@@ -1132,9 +1132,15 @@
      "url": "https://the-decoder.com/alibaba-says-its-new-ai-music-model-happyshrimp-2-0-can-copy-a-singers-voice-accent-and-all/",
      "type": "media",
      "origin": "rss"
+    },
+    {
+     "name": "Frandroid",
+     "url": "https://www.frandroid.com/culture-tech/intelligence-artificielle/3378317_suno-a-un-nouveau-concurrent-lia-musicale-dalibaba-copie-meme-les-accents-regionaux-et-fait-des-chansons-de-10-minutes",
+     "type": "media",
+     "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-26T11:08:55.424Z",
+   "updatedAt": "2026-12-28T14:49:52.427Z",
    "checked": true
   },
   {
@@ -1277,9 +1283,15 @@
      "url": "https://the-decoder.com/chatgpt-and-codex-now-turn-text-prompts-into-layered-stereo-audio-tracks/",
      "type": "media",
      "origin": "rss"
+    },
+    {
+     "name": "Frandroid",
+     "url": "https://www.frandroid.com/marques/openai/3378681_chatgpt-et-codex-peuvent-generer-des-sons-des-musiques-ou-des-dialogues-sous-conditions",
+     "type": "media",
+     "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-24T09:25:08.811Z",
+   "updatedAt": "2026-12-28T14:49:52.427Z",
    "checked": true
   },
   {

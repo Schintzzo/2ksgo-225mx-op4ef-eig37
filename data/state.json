@@ -757,7 +757,12 @@
   "https://frandroid.com/marques/apple/3378547_il-installe-macos-27-sur-un-pc-portable-nvidia-avec-lia-et-ca-marche-presque-comme-sur-un-mac": "2026-12-28T12:42:42.060Z",
   "https://the-decoder.com/your-job-is-safe-for-now-only-because-ai-is-still-terrible-at-working-together-deepmind-researchers-say": "2026-12-28T12:42:42.060Z",
   "https://wired.com/story/expired-tired-wired-ai-has-made-math-spicy": "2026-12-28T12:42:42.060Z",
-  "https://frandroid.com/culture-tech/intelligence-artificielle/anthropic-claude-ai/3378487_claude-desktop-inspectait-en-douce-certains-pc-anthropic-sexplique": "2026-12-28T12:42:42.060Z"
+  "https://frandroid.com/culture-tech/intelligence-artificielle/anthropic-claude-ai/3378487_claude-desktop-inspectait-en-douce-certains-pc-anthropic-sexplique": "2026-12-28T12:42:42.060Z",
+  "https://frandroid.com/culture-tech/intelligence-artificielle/3378317_suno-a-un-nouveau-concurrent-lia-musicale-dalibaba-copie-meme-les-accents-regionaux-et-fait-des-chansons-de-10-minutes": "2026-12-28T14:49:52.427Z",
+  "https://numerama.com/tech/2408881-je-ne-vous-pensais-pas-si-occupes-openai-remet-encore-les-compteurs-de-codex-a-zero-et-ses-serveurs-commencent-a-le-sentir.html": "2026-12-28T14:49:52.427Z",
+  "https://frandroid.com/marques/openai/3378681_chatgpt-et-codex-peuvent-generer-des-sons-des-musiques-ou-des-dialogues-sous-conditions": "2026-12-28T14:49:52.427Z",
+  "https://lesnumeriques.com/intelligence-artificielle/ia-et-conseils-medicaux-pourquoi-chatgpt-gemini-et-claude-cedent-quand-un-patient-conteste-leurs-avis-n270094.html": "2026-12-28T14:49:52.427Z",
+  "https://theverge.com/ai-artificial-intelligence/1062169/gmail-ai-inbox-meta-muse-chatgpt-dots-agents": "2026-12-28T14:49:52.427Z"
  },
  "lastSearchAt": "2026-12-28T10:44:54.464Z",
  "usageWeeks": {
@@ -778,12 +783,12 @@
    "costEquivUsd": 5.785
   },
   "2026-S53": {
-   "runs": 2,
-   "calls": 7,
-   "input": 549523,
-   "output": 31039,
+   "runs": 3,
+   "calls": 8,
+   "input": 559897,
+   "output": 31342,
    "searches": 16,
-   "costEquivUsd": 0.377
+   "costEquivUsd": 0.422
   }
  },
  "usageDays": {
@@ -868,15 +873,15 @@
    "costEquivUsd": 0.904
   },
   "2026-12-28": {
-   "runs": 3,
-   "calls": 8,
-   "input": 559608,
-   "output": 31212,
+   "runs": 4,
+   "calls": 9,
+   "input": 569982,
+   "output": 31515,
    "searches": 16,
-   "costEquivUsd": 0.419
+   "costEquivUsd": 0.464
   }
  },
- "lastSlot": "2026-12-28T14",
+ "lastSlot": "2026-12-28T16",
  "pageLinks": {
   "https://elevenlabs.io/blog": [
    "https://elevenlabs.io/blog/elevenai",
@@ -1026,5 +1031,5 @@
    "https://ai.meta.com/blog/alta-daily-fashion-app-segment-anything"
   ]
  },
- "lastFullAt": "2026-12-28T12:42:35.342Z"
+ "lastFullAt": "2026-12-28T14:49:45.943Z"
 }
