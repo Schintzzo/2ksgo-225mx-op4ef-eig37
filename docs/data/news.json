@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-28T17:37:40.837Z",
+ "generatedAt": "2026-12-28T18:35:47.120Z",
  "themes": [
   {
    "id": "assistants",
@@ -483,7 +483,7 @@
    "name": "01net",
    "ok": true,
    "items": 30,
-   "kept": 4
+   "kept": 3
   },
   {
    "name": "9to5Google",
@@ -557,7 +557,7 @@
    "name": "Frandroid",
    "ok": true,
    "items": 15,
-   "kept": 1
+   "kept": 0
   },
   {
    "name": "Google – Blog IA",
@@ -705,7 +705,7 @@
  "pause": null,
  "usageThisWeek": {
   "week": "2026-S53",
-  "runs": 6,
+  "runs": 7,
   "calls": 12,
   "input": 1006158,
   "output": 52361,
@@ -735,7 +735,7 @@
     "rankingsUsd": 0
    },
    "2026-S53": {
-    "runs": 6,
+    "runs": 7,
     "calls": 12,
     "input": 1006158,
     "output": 52361,
@@ -826,7 +826,7 @@
     "costEquivUsd": 0.904
    },
    "2026-12-28": {
-    "runs": 7,
+    "runs": 8,
     "calls": 13,
     "input": 1016243,
     "output": 52534,
