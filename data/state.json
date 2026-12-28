@@ -790,7 +790,7 @@
    "costEquivUsd": 5.785
   },
   "2026-S53": {
-   "runs": 5,
+   "runs": 6,
    "calls": 12,
    "input": 1006158,
    "output": 52361,
@@ -880,7 +880,7 @@
    "costEquivUsd": 0.904
   },
   "2026-12-28": {
-   "runs": 6,
+   "runs": 7,
    "calls": 13,
    "input": 1016243,
    "output": 52534,
@@ -888,7 +888,7 @@
    "costEquivUsd": 0.754
   }
  },
- "lastSlot": "2026-12-28T18",
+ "lastSlot": "2026-12-28T19",
  "pageLinks": {
   "https://elevenlabs.io/blog": [
    "https://elevenlabs.io/blog/elevenai",
@@ -1006,6 +1006,7 @@
    "https://anthropic.com/news/2026-usage-policy-update"
   ],
   "https://www.perplexity.ai/hub/blog": [
+   "https://perplexity.ai/hub/blog/perplexity-academy-practical-ai-skills-a-few-minutes-at-a-time",
    "https://perplexity.ai/hub/blog/improving-perplexity-search-api",
    "https://perplexity.ai/hub/blog/introducing-perplexity-for-engineering",
    "https://perplexity.ai/hub/blog/engineering-teammates-take-on-everyday-work",
@@ -1038,5 +1039,5 @@
    "https://ai.meta.com/blog/alta-daily-fashion-app-segment-anything"
   ]
  },
- "lastFullAt": "2026-12-28T16:40:08.403Z"
+ "lastFullAt": "2026-12-28T17:37:37.307Z"
 }

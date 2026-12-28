@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-28T16:41:18.134Z",
+ "generatedAt": "2026-12-28T17:37:40.837Z",
  "themes": [
   {
    "id": "assistants",
@@ -637,7 +637,7 @@
    "name": "Numerama",
    "ok": true,
    "items": 15,
-   "kept": 3
+   "kept": 2
   },
   {
    "name": "OpenAI",
@@ -649,7 +649,7 @@
    "name": "Perplexity (page)",
    "ok": true,
    "items": 11,
-   "kept": 1,
+   "kept": 0,
    "first": false
   },
   {
@@ -705,7 +705,7 @@
  "pause": null,
  "usageThisWeek": {
   "week": "2026-S53",
-  "runs": 5,
+  "runs": 6,
   "calls": 12,
   "input": 1006158,
   "output": 52361,
@@ -735,7 +735,7 @@
     "rankingsUsd": 0
    },
    "2026-S53": {
-    "runs": 5,
+    "runs": 6,
     "calls": 12,
     "input": 1006158,
     "output": 52361,
@@ -826,7 +826,7 @@
     "costEquivUsd": 0.904
    },
    "2026-12-28": {
-    "runs": 6,
+    "runs": 7,
     "calls": 13,
     "input": 1016243,
     "output": 52534,
