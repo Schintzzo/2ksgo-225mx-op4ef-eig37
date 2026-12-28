@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-27T23:08:09.330Z",
+ "generatedAt": "2026-12-28T10:45:21.682Z",
  "themes": [
   {
    "id": "assistants",
@@ -483,13 +483,13 @@
    "name": "01net",
    "ok": true,
    "items": 30,
-   "kept": 2
+   "kept": 3
   },
   {
    "name": "9to5Google",
    "ok": true,
    "items": 100,
-   "kept": 2
+   "kept": 1
   },
   {
    "name": "9to5Mac",
@@ -507,7 +507,7 @@
    "name": "Android Authority",
    "ok": true,
    "items": 80,
-   "kept": 0
+   "kept": 1
   },
   {
    "name": "Anthropic (page)",
@@ -551,13 +551,13 @@
    "name": "Engadget – IA",
    "ok": true,
    "items": 20,
-   "kept": 1
+   "kept": 0
   },
   {
    "name": "Frandroid",
    "ok": true,
    "items": 15,
-   "kept": 1
+   "kept": 2
   },
   {
    "name": "Google – Blog IA",
@@ -605,7 +605,7 @@
    "name": "Les Numériques",
    "ok": true,
    "items": 40,
-   "kept": 2
+   "kept": 5
   },
   {
    "name": "MacRumors",
@@ -647,8 +647,10 @@
   },
   {
    "name": "Perplexity (page)",
-   "ok": false,
-   "error": "HTTP 403"
+   "ok": true,
+   "items": 12,
+   "kept": 0,
+   "first": false
   },
   {
    "name": "Presse-citron",
@@ -666,7 +668,7 @@
    "name": "Simon Willison",
    "ok": true,
    "items": 30,
-   "kept": 7
+   "kept": 6
   },
   {
    "name": "TechCrunch – IA",
@@ -678,7 +680,7 @@
    "name": "TestingCatalog",
    "ok": true,
    "items": 100,
-   "kept": 7
+   "kept": 6
   },
   {
    "name": "The Decoder",
@@ -696,19 +698,19 @@
    "name": "Wired – IA",
    "ok": true,
    "items": 10,
-   "kept": 4
+   "kept": 5
   }
  ],
- "lastSearchAt": "2026-12-27T17:09:53.238Z",
+ "lastSearchAt": "2026-12-28T10:44:54.464Z",
  "pause": null,
  "usageThisWeek": {
-  "week": "2026-S52",
-  "runs": 45,
-  "calls": 111,
-  "input": 6944900,
-  "output": 432800,
-  "searches": 254,
-  "costEquivUsd": 5.785,
+  "week": "2026-S53",
+  "runs": 1,
+  "calls": 6,
+  "input": 538786,
+  "output": 30677,
+  "searches": 16,
+  "costEquivUsd": 0.33,
   "rankingsUsd": 0,
   "capUsd": 12
  },
@@ -730,6 +732,15 @@
     "output": 432800,
     "searches": 254,
     "costEquivUsd": 5.785,
+    "rankingsUsd": 0
+   },
+   "2026-S53": {
+    "runs": 1,
+    "calls": 6,
+    "input": 538786,
+    "output": 30677,
+    "searches": 16,
+    "costEquivUsd": 0.33,
     "rankingsUsd": 0
    }
   },
@@ -815,12 +826,12 @@
     "costEquivUsd": 0.904
    },
    "2026-12-28": {
-    "runs": 1,
-    "calls": 1,
-    "input": 10085,
-    "output": 173,
-    "searches": 0,
-    "costEquivUsd": 0.042
+    "runs": 2,
+    "calls": 7,
+    "input": 548871,
+    "output": 30850,
+    "searches": 16,
+    "costEquivUsd": 0.372
    }
   },
   "capUsd": 12
@@ -846,6 +857,49 @@
   ]
  },
  "stories": [
+  {
+   "id": "3ce9fa8cdbec",
+   "title": "Claude Desktop : Anthropic désactive un module qui collectait des données de l'appareil",
+   "theme": "assistants",
+   "ais": [
+    "claude"
+   ],
+   "status": "disponible",
+   "importance": 2,
+   "summary": {
+    "quoi": "Sur l'application Claude Desktop (Windows et macOS), un module de test nommé Umber Finch relevait de nombreuses informations sur l'ordinateur : localisation approximative, langue, identifiants de la machine, caractéristiques du matériel et de Windows, réseau et proxy, et comportement de l'utilisateur. Selon Anthropic, ce test visait à repérer les comptes en surnombre et la revente d'accès à Claude, et il n'a pas lu les conversations. Anthropic a désactivé ce test, sans exclure de le réintroduire plus tard.",
+    "change": "Pour toi, cela veut dire que ce module ne devrait plus tourner sur les ordinateurs concernés, d'après Anthropic. L'information vient d'un utilisateur qui a repéré le module avec un outil tiers, puis de la réponse d'Anthropic, donc elle n'a pas été vérifiée de façon indépendante. Avant d'installer une application de ce type sur un poste qui traite des dossiers clients, mieux vaut regarder ce qu'elle envoie en ligne.",
+    "dispo": "Non précisé pour l'offre (gratuit, Plus, Pro…). Plateformes : Windows et macOS (application Claude Desktop). Pays : Non précisé.",
+    "essayer": "Non précisé : il n'y a rien à essayer, le module de test est désactivé selon Anthropic.",
+    "intro": null
+   },
+   "date": "2026-12-28T08:56:54.000Z",
+   "addedAt": "2026-12-28T10:45:08.714Z",
+   "image": "https://cdn.lesnumeriques.com/optim/news/27/270082/741733ea-claude-sur-desktop-anthropic-a-desactive-un-module-de-l-application-qui-collectait-des-donnees-sur-la-machine__1200_678__604-647-5442-3375.jpg",
+   "video": {
+    "type": "x",
+    "url": "https://x.com/addyosmani/status/2137276318526148657"
+   },
+   "sources": [
+    {
+     "name": "Les Numériques",
+     "url": "https://www.lesnumeriques.com/intelligence-artificielle/claude-sur-desktop-anthropic-a-desactive-un-module-de-l-application-qui-collectait-de-nombreuses-donnees-sur-la-machine-n270082.html",
+     "type": "media",
+     "origin": "rss"
+    },
+    {
+     "name": "Numerama",
+     "url": "https://www.numerama.com/tech/2408639-cetait-un-test-un-ingenieur-danthropic-admet-que-claude-desktop-inspectait-en-douce-le-pc-de-certains-utilisateurs.html",
+     "type": "media",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2026-12-28T10:45:21.677Z",
+   "aliases": [
+    "a99b2bc577d0"
+   ],
+   "checked": true
+  },
   {
    "id": "b500bde41c42",
    "title": "Mistral : intrusion dans Vibe (ex-Le Chat), vérifie tes fichiers et tes mots de passe",
@@ -876,9 +930,21 @@
      "url": "https://www.frandroid.com/culture-tech/intelligence-artificielle/3378151_mistral-ai-confirme-une-intrusion-et-reconnait-ignorer-ce-qui-a-ete-copie",
      "type": "media",
      "origin": "rss"
+    },
+    {
+     "name": "Numerama",
+     "url": "https://www.numerama.com/cyberguerre/2408713-cinquante-jours-plus-tard-mistral-ai-previent-des-utilisateurs-de-son-assistant-ia-vibe-quun-intrus-a-pu-acceder-a-leurs-fichiers-sans-savoir-dire-lesquels-ont-ete-copies.html",
+     "type": "media",
+     "origin": "rss"
+    },
+    {
+     "name": "Les Numériques",
+     "url": "https://www.lesnumeriques.com/intelligence-artificielle/nous-regrettons-sincerement-cet-incident-mistral-le-chatgpt-francais-a-ete-pirate-n270072.html",
+     "type": "media",
+     "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-27T19:16:58.523Z",
+   "updatedAt": "2026-12-28T10:44:59.198Z",
    "checked": true
   },
   {
@@ -3087,9 +3153,15 @@
      "url": "https://the-decoder.com/mistral-5-flash-scores-40-on-the-intelligence-index-making-it-the-top-open-model-built-outside-china/",
      "type": "media",
      "origin": "rss"
+    },
+    {
+     "name": "Frandroid",
+     "url": "https://www.frandroid.com/culture-tech/intelligence-artificielle/3372379_on-ne-pensait-pas-que-nano-allait-etre-si-bon-meme-mistral-a-ete-surpris-par-son-ia",
+     "type": "media",
+     "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-18T15:19:55.155Z",
+   "updatedAt": "2026-12-28T10:44:59.197Z",
    "checked": true
   },
   {

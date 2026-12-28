@@ -738,9 +738,21 @@
   "https://engadget.com/2354318/important-chatgpt-security-settings-should-be-using": "2026-12-27T19:17:05.301Z",
   "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography": "2026-12-27T21:09:20.190Z",
   "https://testingcatalog.com/chatgpt-is-working-on-a-built-in-spotify-music-player": "2026-12-27T23:08:08.817Z",
-  "https://techcrunch.com/2026/12/27/trump-warns-republicans-that-chip-export-bill-would-make-attack-on-taiwan-inevitable": "2026-12-27T23:08:08.817Z"
+  "https://techcrunch.com/2026/12/27/trump-warns-republicans-that-chip-export-bill-would-make-attack-on-taiwan-inevitable": "2026-12-27T23:08:08.817Z",
+  "https://the-decoder.com/ai-agents-and-ai-assisted-peer-reviews-are-standardizing-statistical-methods-across-science": "2026-12-28T10:45:19.730Z",
+  "https://numerama.com/cyberguerre/2408713-cinquante-jours-plus-tard-mistral-ai-previent-des-utilisateurs-de-son-assistant-ia-vibe-quun-intrus-a-pu-acceder-a-leurs-fichiers-sans-savoir-dire-lesquels-ont-ete-copies.html": "2026-12-28T10:45:19.730Z",
+  "https://frandroid.com/culture-tech/intelligence-artificielle/3372379_on-ne-pensait-pas-que-nano-allait-etre-si-bon-meme-mistral-a-ete-surpris-par-son-ia": "2026-12-28T10:45:19.730Z",
+  "https://lesnumeriques.com/intelligence-artificielle/claude-sur-desktop-anthropic-a-desactive-un-module-de-l-application-qui-collectait-de-nombreuses-donnees-sur-la-machine-n270082.html": "2026-12-28T10:45:19.730Z",
+  "https://wired.com/story/the-most-dangerous-people-on-the-internet-in-2026": "2026-12-28T10:45:19.730Z",
+  "https://numerama.com/tech/2408635-inutilement-difficile-pourquoi-les-mathematiques-de-claude-lia-danthropic-exasperent-jusqua-des-medailles-fields.html": "2026-12-28T10:45:19.730Z",
+  "https://the-decoder.com/trump-warns-tighter-us-chip-export-controls-could-trigger-world-war-iii-and-a-taiwan-attack": "2026-12-28T10:45:19.730Z",
+  "https://numerama.com/tech/2408639-cetait-un-test-un-ingenieur-danthropic-admet-que-claude-desktop-inspectait-en-douce-le-pc-de-certains-utilisateurs.html": "2026-12-28T10:45:19.730Z",
+  "https://lesnumeriques.com/intelligence-artificielle/chatgpt-derape-l-ia-prend-l-identite-d-une-therapeute-et-lui-soutient-que-le-robot-c-est-elle-n270078.html": "2026-12-28T10:45:19.730Z",
+  "https://01net.com/actualites/un-detail-passe-inapercu-depuis-1968-claude-decouvre-un-etrange-eclair-sur-une-photo-de-la-nasa.html": "2026-12-28T10:45:19.730Z",
+  "https://lesnumeriques.com/intelligence-artificielle/nous-regrettons-sincerement-cet-incident-mistral-le-chatgpt-francais-a-ete-pirate-n270072.html": "2026-12-28T10:45:19.730Z",
+  "https://androidauthority.com/gemini-chrome-style-dino-game-apk-teardown-3749974": "2026-12-28T10:45:19.730Z"
  },
- "lastSearchAt": "2026-12-27T17:09:53.238Z",
+ "lastSearchAt": "2026-12-28T10:44:54.464Z",
  "usageWeeks": {
   "2026-S51": {
    "runs": 31,
@@ -757,6 +769,14 @@
    "output": 432800,
    "searches": 254,
    "costEquivUsd": 5.785
+  },
+  "2026-S53": {
+   "runs": 1,
+   "calls": 6,
+   "input": 538786,
+   "output": 30677,
+   "searches": 16,
+   "costEquivUsd": 0.33
   }
  },
  "usageDays": {
@@ -841,15 +861,15 @@
    "costEquivUsd": 0.904
   },
   "2026-12-28": {
-   "runs": 1,
-   "calls": 1,
-   "input": 10085,
-   "output": 173,
-   "searches": 0,
-   "costEquivUsd": 0.042
+   "runs": 2,
+   "calls": 7,
+   "input": 548871,
+   "output": 30850,
+   "searches": 16,
+   "costEquivUsd": 0.372
   }
  },
- "lastSlot": "2026-12-28T00",
+ "lastSlot": "2026-12-28T12",
  "pageLinks": {
   "https://elevenlabs.io/blog": [
    "https://elevenlabs.io/blog/elevenai",
@@ -999,5 +1019,5 @@
    "https://ai.meta.com/blog/alta-daily-fashion-app-segment-anything"
   ]
  },
- "lastFullAt": "2026-12-27T23:08:03.690Z"
+ "lastFullAt": "2026-12-28T10:43:34.925Z"
 }
