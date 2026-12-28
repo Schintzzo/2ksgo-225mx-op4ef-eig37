@@ -769,7 +769,14 @@
   "https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027": "2026-12-28T16:41:18.130Z",
   "https://perplexity.ai/hub/blog/perplexity-academy-practical-ai-skills-a-few-minutes-at-a-time": "2026-12-28T16:41:18.130Z",
   "https://lesnumeriques.com/intelligence-artificielle/nous-pourrions-avoir-l-equivalent-de-tchernobyl-le-parrain-de-l-ia-redoute-une-catastrophe-des-2027-n270105.html": "2026-12-28T16:41:18.130Z",
-  "https://the-decoder.com/anthropic-faces-criticism-over-hidden-data-collection-in-claude-apps": "2026-12-28T16:41:18.130Z"
+  "https://the-decoder.com/anthropic-faces-criticism-over-hidden-data-collection-in-claude-apps": "2026-12-28T16:41:18.130Z",
+  "https://techcrunch.com/2026/12/28/when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-2027": "2026-12-28T21:15:34.339Z",
+  "https://9to5mac.com/2026/12/28/apple-wins-document-order-against-openai-but-must-narrow-its-searches": "2026-12-28T21:15:34.339Z",
+  "https://androidauthority.com/claude-desktop-hidden-device-scanner-removed-3750308": "2026-12-28T21:15:34.339Z",
+  "https://9to5mac.com/2026/12/28/ai-for-family-research-mac": "2026-12-28T21:15:34.339Z",
+  "https://9to5mac.com/2026/12/28/codex-cloud-iphone-ipad-app-previews": "2026-12-28T21:15:34.339Z",
+  "https://the-decoder.com/vague-prompts-are-holding-your-ai-coding-agent-back-new-benchmark-shows": "2026-12-28T21:15:34.339Z",
+  "https://techcrunch.com/2026/12/28/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots": "2026-12-28T21:15:34.339Z"
  },
  "lastSearchAt": "2026-12-28T16:41:13.761Z",
  "usageWeeks": {
@@ -790,12 +797,12 @@
    "costEquivUsd": 5.785
   },
   "2026-S53": {
-   "runs": 7,
-   "calls": 12,
-   "input": 1006158,
-   "output": 52361,
+   "runs": 8,
+   "calls": 15,
+   "input": 1044490,
+   "output": 54573,
    "searches": 32,
-   "costEquivUsd": 0.712
+   "costEquivUsd": 0.819
   }
  },
  "usageDays": {
@@ -880,15 +887,15 @@
    "costEquivUsd": 0.904
   },
   "2026-12-28": {
-   "runs": 8,
-   "calls": 13,
-   "input": 1016243,
-   "output": 52534,
+   "runs": 9,
+   "calls": 16,
+   "input": 1054575,
+   "output": 54746,
    "searches": 32,
-   "costEquivUsd": 0.754
+   "costEquivUsd": 0.861
   }
  },
- "lastSlot": "2026-12-28T20",
+ "lastSlot": "2026-12-28T22",
  "pageLinks": {
   "https://elevenlabs.io/blog": [
    "https://elevenlabs.io/blog/elevenai",
@@ -1039,5 +1046,5 @@
    "https://ai.meta.com/blog/alta-daily-fashion-app-segment-anything"
   ]
  },
- "lastFullAt": "2026-12-28T18:35:44.151Z"
+ "lastFullAt": "2026-12-28T21:15:17.613Z"
 }

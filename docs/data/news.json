@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-28T18:35:47.120Z",
+ "generatedAt": "2026-12-28T21:15:36.719Z",
  "themes": [
   {
    "id": "assistants",
@@ -495,7 +495,7 @@
    "name": "9to5Mac",
    "ok": true,
    "items": 100,
-   "kept": 0
+   "kept": 3
   },
   {
    "name": "ActuIA",
@@ -507,7 +507,7 @@
    "name": "Android Authority",
    "ok": true,
    "items": 80,
-   "kept": 1
+   "kept": 2
   },
   {
    "name": "Anthropic (page)",
@@ -605,7 +605,7 @@
    "name": "Les Numériques",
    "ok": true,
    "items": 40,
-   "kept": 7
+   "kept": 6
   },
   {
    "name": "MacRumors",
@@ -674,7 +674,7 @@
    "name": "TechCrunch – IA",
    "ok": true,
    "items": 20,
-   "kept": 6
+   "kept": 8
   },
   {
    "name": "TestingCatalog",
@@ -705,12 +705,12 @@
  "pause": null,
  "usageThisWeek": {
   "week": "2026-S53",
-  "runs": 7,
-  "calls": 12,
-  "input": 1006158,
-  "output": 52361,
+  "runs": 8,
+  "calls": 15,
+  "input": 1044490,
+  "output": 54573,
   "searches": 32,
-  "costEquivUsd": 0.712,
+  "costEquivUsd": 0.819,
   "rankingsUsd": 0,
   "capUsd": 12
  },
@@ -735,12 +735,12 @@
     "rankingsUsd": 0
    },
    "2026-S53": {
-    "runs": 7,
-    "calls": 12,
-    "input": 1006158,
-    "output": 52361,
+    "runs": 8,
+    "calls": 15,
+    "input": 1044490,
+    "output": 54573,
     "searches": 32,
-    "costEquivUsd": 0.712,
+    "costEquivUsd": 0.819,
     "rankingsUsd": 0
    }
   },
@@ -826,12 +826,12 @@
     "costEquivUsd": 0.904
    },
    "2026-12-28": {
-    "runs": 8,
-    "calls": 13,
-    "input": 1016243,
-    "output": 52534,
+    "runs": 9,
+    "calls": 16,
+    "input": 1054575,
+    "output": 54746,
     "searches": 32,
-    "costEquivUsd": 0.754
+    "costEquivUsd": 0.861
    }
   },
   "capUsd": 12
@@ -857,6 +857,37 @@
   ]
  },
  "stories": [
+  {
+   "id": "eb92f4eb7f0c",
+   "title": "ChatGPT permet maintenant de prototyper des apps iPhone directement sur l'iPhone",
+   "theme": "assistants",
+   "ais": [
+    "chatgpt"
+   ],
+   "status": "disponible",
+   "importance": 1,
+   "summary": {
+    "quoi": "Selon le titre de l'article de 9to5Mac, ChatGPT permet désormais de créer un prototype d'application iPhone directement sur le téléphone. Un prototype est une première version de test, qui sert à voir si une idée fonctionne avant de la développer pour de bon. L'article fourni ne détaille pas les étapes.",
+    "change": "Le texte fourni ne précise ni les limites, ni la qualité du résultat, ni le prix. Concrètement, cela permet de tester une idée d'application sans passer par un ordinateur. Pour le cabinet, l'intérêt direct paraît limité à ce stade, sauf si tu veux explorer un outil ou une idée pour un usage interne.",
+    "dispo": "Plateforme : iPhone (d'après le titre). Offre concernée : non précisée. Pays : non précisé.",
+    "essayer": "Non précisé",
+    "intro": null
+   },
+   "date": "2026-12-28T18:52:22.000Z",
+   "addedAt": "2026-12-28T21:15:34.339Z",
+   "image": "https://9to5mac.com/wp-content/uploads/sites/6/2026/12/codex-cloud-iphone-app-previews.jpg?quality=82&strip=all&w=1600",
+   "video": null,
+   "sources": [
+    {
+     "name": "9to5Mac",
+     "url": "https://9to5mac.com/2026/12/28/codex-cloud-iphone-ipad-app-previews/",
+     "type": "media",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2026-12-28T21:15:34.339Z",
+   "checked": true
+  },
   {
    "id": "3ce9fa8cdbec",
    "title": "Claude Desktop : Anthropic désactive un module qui collectait des données de l'appareil",
@@ -904,9 +935,15 @@
      "url": "https://the-decoder.com/anthropic-faces-criticism-over-hidden-data-collection-in-claude-apps/",
      "type": "media",
      "origin": "rss"
+    },
+    {
+     "name": "Android Authority",
+     "url": "https://www.androidauthority.com/claude-desktop-hidden-device-scanner-removed-3750308/",
+     "type": "media",
+     "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-28T16:41:18.130Z",
+   "updatedAt": "2026-12-28T21:15:27.199Z",
    "aliases": [
     "a99b2bc577d0"
    ],
