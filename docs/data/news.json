@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-28T14:49:52.718Z",
+ "generatedAt": "2026-12-28T15:39:56.916Z",
  "themes": [
   {
    "id": "assistants",
@@ -557,19 +557,17 @@
    "name": "Frandroid",
    "ok": true,
    "items": 15,
-   "kept": 3
+   "kept": 2
   },
   {
    "name": "Google – Blog IA",
-   "ok": true,
-   "items": 20,
-   "kept": 0
+   "ok": false,
+   "error": "The operation was aborted due to timeout"
   },
   {
    "name": "Google – Gemini",
-   "ok": true,
-   "items": 20,
-   "kept": 0
+   "ok": false,
+   "error": "The operation was aborted due to timeout"
   },
   {
    "name": "Google DeepMind",
@@ -605,13 +603,13 @@
    "name": "Les Numériques",
    "ok": true,
    "items": 40,
-   "kept": 5
+   "kept": 6
   },
   {
    "name": "MacRumors",
    "ok": true,
    "items": 20,
-   "kept": 2
+   "kept": 1
   },
   {
    "name": "Meta AI (page)",
@@ -637,7 +635,7 @@
    "name": "Numerama",
    "ok": true,
    "items": 15,
-   "kept": 4
+   "kept": 3
   },
   {
    "name": "OpenAI",
@@ -692,7 +690,7 @@
    "name": "The Verge – IA",
    "ok": true,
    "items": 10,
-   "kept": 3
+   "kept": 4
   },
   {
    "name": "Wired – IA",
@@ -705,12 +703,12 @@
  "pause": null,
  "usageThisWeek": {
   "week": "2026-S53",
-  "runs": 3,
-  "calls": 8,
-  "input": 559897,
-  "output": 31342,
+  "runs": 4,
+  "calls": 9,
+  "input": 580539,
+  "output": 31774,
   "searches": 16,
-  "costEquivUsd": 0.422,
+  "costEquivUsd": 0.458,
   "rankingsUsd": 0,
   "capUsd": 12
  },
@@ -735,12 +733,12 @@
     "rankingsUsd": 0
    },
    "2026-S53": {
-    "runs": 3,
-    "calls": 8,
-    "input": 559897,
-    "output": 31342,
+    "runs": 4,
+    "calls": 9,
+    "input": 580539,
+    "output": 31774,
     "searches": 16,
-    "costEquivUsd": 0.422,
+    "costEquivUsd": 0.458,
     "rankingsUsd": 0
    }
   },
@@ -826,12 +824,12 @@
     "costEquivUsd": 0.904
    },
    "2026-12-28": {
-    "runs": 4,
-    "calls": 9,
-    "input": 569982,
-    "output": 31515,
+    "runs": 5,
+    "calls": 10,
+    "input": 590624,
+    "output": 31947,
     "searches": 16,
-    "costEquivUsd": 0.464
+    "costEquivUsd": 0.5
    }
   },
   "capUsd": 12
