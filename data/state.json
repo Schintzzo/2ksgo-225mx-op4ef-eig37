@@ -801,8 +801,8 @@
    "costEquivUsd": 5.785
   },
   "2026-S53": {
-   "runs": 9,
-   "calls": 18,
+   "runs": 10,
+   "calls": 19,
    "input": 1072488,
    "output": 56920,
    "searches": 32,
@@ -899,8 +899,8 @@
    "costEquivUsd": 0.861
   },
   "2026-12-29": {
-   "runs": 1,
-   "calls": 3,
+   "runs": 2,
+   "calls": 4,
    "input": 27998,
    "output": 2347,
    "searches": 0,
@@ -1058,5 +1058,10 @@
    "https://ai.meta.com/blog/alta-daily-fashion-app-segment-anything"
   ]
  },
- "lastFullAt": "2026-12-28T23:19:28.364Z"
+ "lastFullAt": "2026-12-28T23:19:28.364Z",
+ "pause": {
+  "until": "2026-12-30T19:05:00.000Z",
+  "kind": "semaine",
+  "since": "2026-12-29T08:50:15.010Z"
+ }
 }

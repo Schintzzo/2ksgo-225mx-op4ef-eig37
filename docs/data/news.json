@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-28T23:19:45.372Z",
+ "generatedAt": "2026-12-29T08:50:15.014Z",
  "themes": [
   {
    "id": "assistants",
@@ -483,7 +483,7 @@
    "name": "01net",
    "ok": true,
    "items": 30,
-   "kept": 3
+   "kept": 2
   },
   {
    "name": "9to5Google",
@@ -557,7 +557,7 @@
    "name": "Frandroid",
    "ok": true,
    "items": 15,
-   "kept": 0
+   "kept": 1
   },
   {
    "name": "Google – Blog IA",
@@ -668,13 +668,13 @@
    "name": "Simon Willison",
    "ok": true,
    "items": 30,
-   "kept": 4
+   "kept": 3
   },
   {
    "name": "TechCrunch – IA",
    "ok": true,
    "items": 20,
-   "kept": 9
+   "kept": 8
   },
   {
    "name": "TestingCatalog",
@@ -702,11 +702,15 @@
   }
  ],
  "lastSearchAt": "2026-12-28T16:41:13.761Z",
- "pause": null,
+ "pause": {
+  "until": "2026-12-30T19:05:00.000Z",
+  "kind": "semaine",
+  "since": "2026-12-29T08:50:15.010Z"
+ },
  "usageThisWeek": {
   "week": "2026-S53",
-  "runs": 9,
-  "calls": 18,
+  "runs": 10,
+  "calls": 19,
   "input": 1072488,
   "output": 56920,
   "searches": 32,
@@ -735,8 +739,8 @@
     "rankingsUsd": 0
    },
    "2026-S53": {
-    "runs": 9,
-    "calls": 18,
+    "runs": 10,
+    "calls": 19,
     "input": 1072488,
     "output": 56920,
     "searches": 32,
@@ -834,8 +838,8 @@
     "costEquivUsd": 0.861
    },
    "2026-12-29": {
-    "runs": 1,
-    "calls": 3,
+    "runs": 2,
+    "calls": 4,
     "input": 27998,
     "output": 2347,
     "searches": 0,
