@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-29T08:50:15.014Z",
+ "generatedAt": "2026-12-30T19:30:39.432Z",
  "themes": [
   {
    "id": "assistants",
@@ -495,19 +495,19 @@
    "name": "9to5Mac",
    "ok": true,
    "items": 100,
-   "kept": 3
+   "kept": 5
   },
   {
    "name": "ActuIA",
    "ok": true,
    "items": 15,
-   "kept": 1
+   "kept": 0
   },
   {
    "name": "Android Authority",
    "ok": true,
    "items": 80,
-   "kept": 3
+   "kept": 11
   },
   {
    "name": "Anthropic (page)",
@@ -551,31 +551,31 @@
    "name": "Engadget – IA",
    "ok": true,
    "items": 20,
-   "kept": 0
+   "kept": 3
   },
   {
    "name": "Frandroid",
    "ok": true,
    "items": 15,
-   "kept": 1
+   "kept": 2
   },
   {
    "name": "Google – Blog IA",
    "ok": true,
    "items": 20,
-   "kept": 1
+   "kept": 3
   },
   {
    "name": "Google – Gemini",
    "ok": true,
    "items": 20,
-   "kept": 0
+   "kept": 2
   },
   {
    "name": "Google DeepMind",
    "ok": true,
    "items": 100,
-   "kept": 1
+   "kept": 0
   },
   {
    "name": "Google Workspace (blog)",
@@ -605,13 +605,13 @@
    "name": "Les Numériques",
    "ok": true,
    "items": 40,
-   "kept": 6
+   "kept": 3
   },
   {
    "name": "MacRumors",
    "ok": true,
    "items": 20,
-   "kept": 1
+   "kept": 2
   },
   {
    "name": "Meta AI (page)",
@@ -637,7 +637,7 @@
    "name": "Numerama",
    "ok": true,
    "items": 15,
-   "kept": 2
+   "kept": 1
   },
   {
    "name": "OpenAI",
@@ -656,7 +656,7 @@
    "name": "Presse-citron",
    "ok": true,
    "items": 30,
-   "kept": 1
+   "kept": 0
   },
   {
    "name": "Siècle Digital",
@@ -668,19 +668,19 @@
    "name": "Simon Willison",
    "ok": true,
    "items": 30,
-   "kept": 3
+   "kept": 4
   },
   {
    "name": "TechCrunch – IA",
    "ok": true,
    "items": 20,
-   "kept": 8
+   "kept": 11
   },
   {
    "name": "TestingCatalog",
    "ok": true,
    "items": 100,
-   "kept": 8
+   "kept": 7
   },
   {
    "name": "The Decoder",
@@ -692,29 +692,25 @@
    "name": "The Verge – IA",
    "ok": true,
    "items": 10,
-   "kept": 4
+   "kept": 10
   },
   {
    "name": "Wired – IA",
    "ok": true,
    "items": 10,
-   "kept": 6
+   "kept": 5
   }
  ],
  "lastSearchAt": "2026-12-28T16:41:13.761Z",
- "pause": {
-  "until": "2026-12-30T19:05:00.000Z",
-  "kind": "semaine",
-  "since": "2026-12-29T08:50:15.010Z"
- },
+ "pause": null,
  "usageThisWeek": {
   "week": "2026-S53",
-  "runs": 10,
-  "calls": 19,
-  "input": 1072488,
-  "output": 56920,
+  "runs": 11,
+  "calls": 29,
+  "input": 1143355,
+  "output": 72769,
   "searches": 32,
-  "costEquivUsd": 0.915,
+  "costEquivUsd": 1.082,
   "rankingsUsd": 0,
   "capUsd": 12
  },
@@ -739,12 +735,12 @@
     "rankingsUsd": 0
    },
    "2026-S53": {
-    "runs": 10,
-    "calls": 19,
-    "input": 1072488,
-    "output": 56920,
+    "runs": 11,
+    "calls": 29,
+    "input": 1143355,
+    "output": 72769,
     "searches": 32,
-    "costEquivUsd": 0.915,
+    "costEquivUsd": 1.082,
     "rankingsUsd": 0
    }
   },
@@ -844,6 +840,14 @@
     "output": 2347,
     "searches": 0,
     "costEquivUsd": 0.096
+   },
+   "2026-12-30": {
+    "runs": 1,
+    "calls": 10,
+    "input": 70867,
+    "output": 15849,
+    "searches": 0,
+    "costEquivUsd": 0.167
    }
   },
   "capUsd": 12
@@ -869,6 +873,236 @@
   ]
  },
  "stories": [
+  {
+   "id": "fb83fdaf1b30",
+   "title": "Qwen-Image-3.5 : Alibaba promet des retouches d'image en chaîne sans dégradation",
+   "theme": "images",
+   "ais": [
+    "qwenimage"
+   ],
+   "status": "disponible",
+   "importance": 2,
+   "summary": {
+    "quoi": "Qwen-Image-3.5 est un nouveau modèle d'Alibaba qui crée et retouche des images à partir d'une description écrite ou d'autres images. Selon Alibaba, il garde intacts les éléments déjà retouchés sur plus de 100 modifications successives. Il peut aussi mélanger jusqu'à 10 images de référence (personnes, vêtements, objets, décors) et générer directement une image au fond transparent.",
+    "change": "D'après Alibaba, le modèle génère plus vite que la version précédente et suit mieux les consignes, mais aucun test indépendant n'est encore disponible pour le vérifier. Pour toi, l'intérêt concret est le fond transparent généré directement : plus besoin de découper un logo ou un visuel à la main avant de le poser sur une présentation ou un document. Le texte peut aussi être écrit dans plusieurs langues sur une même image, utile pour un document destiné à des clients étrangers.",
+    "dispo": "Accès par API payante via QwenCloud et Alibaba Cloud Model Studio, tarifs en dollars (0,012 $ par image en 1K pour les clients internationaux). Aucune offre grand public n'est mentionnée et le modèle n'est pas téléchargeable pour un usage local. Plateformes et pays (France/Europe) : Non précisé.",
+    "essayer": "Non précisé : l'article renvoie vers QwenCloud et Alibaba Cloud Model Studio, mais l'accès décrit est surtout destiné aux développeurs.",
+    "intro": {
+     "ai": "Qwen Image",
+     "text": "Qwen Image est la famille de modèles de création d'images du groupe chinois Alibaba. Elle sert à créer une image à partir d'une description écrite, ou à modifier une image existante."
+    }
+   },
+   "date": "2026-12-30T13:26:54.000Z",
+   "addedAt": "2026-12-30T19:29:49.091Z",
+   "image": "https://the-decoder.com/wp-content/uploads/2026/12/qwen_dogs_image_35.png",
+   "video": {
+    "type": "mp4",
+    "url": "https://the-decoder.com/wp-content/uploads/2026/12/qwen35_trailer.mp4"
+   },
+   "sources": [
+    {
+     "name": "The Decoder",
+     "url": "https://the-decoder.com/alibaba-says-qwen-image-3-5-can-preserve-image-details-through-hundreds-of-edits/",
+     "type": "media",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2026-12-30T19:29:49.091Z",
+   "checked": true
+  },
+  {
+   "id": "124e8a9ddc1d",
+   "title": "Claude Opus 5.6 : Anthropic limite la non-conservation des données pour les entreprises",
+   "theme": "pro",
+   "ais": [
+    "claude",
+    "claudework"
+   ],
+   "status": "disponible",
+   "importance": 2,
+   "summary": {
+    "quoi": "Pour les entreprises qui ont un accord « Zero Data Retention » (ZDR, c'est-à-dire un accord où les échanges ne sont pas gardés), Anthropic conserve désormais les requêtes et les réponses pendant 30 jours quand elles passent par Claude Opus 5.6. Anthropic dit le faire pour repérer des attaques qui n'apparaissent qu'en regardant plusieurs requêtes à la fois. Une petite équipe autorisée consulte les journaux seulement quand un risque de sécurité est signalé, et les données sont supprimées automatiquement après 30 jours, sauf alerte de sécurité ou obligation légale.",
+    "change": "Avant, un accord ZDR garantissait que les échanges n'étaient pas gardés ; avec Opus 5.6, ils le sont pendant 30 jours. Pour un cabinet, cela demande de vérifier quels dossiers clients peuvent être envoyés à ce modèle. Opus 5.5 reste exempté, et Anthropic cite d'autres pistes : un usage interne ou dans des applications où les utilisateurs n'écrivent pas directement, ou une version bêta nommée « Enterprise Frontier Safeguards ». Les applications Claude grand public ne sont pas touchées.",
+    "dispo": "Entreprises ayant un accord ZDR, via l'API, Claude Code, AWS Bedrock, Google Cloud ou Microsoft Foundry. Non concernés : les particuliers qui utilisent les applications Claude. Offre et pays : Non précisé.",
+    "essayer": "Non applicable : il s'agit d'une règle de conservation des données, rien à activer ; le plus utile est de vérifier avec Anthropic ou ton fournisseur cloud quel modèle est couvert par ton accord ZDR.",
+    "intro": null
+   },
+   "date": "2026-12-30T11:21:33.000Z",
+   "addedAt": "2026-12-30T19:30:02.044Z",
+   "image": "https://the-decoder.com/wp-content/uploads/2026/09/claude_code_logo.png",
+   "video": null,
+   "sources": [
+    {
+     "name": "The Decoder",
+     "url": "https://the-decoder.com/anthropic-limits-zero-data-retention-for-businesses-using-claude-opus-5-6/",
+     "type": "media",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2026-12-30T19:30:02.044Z",
+   "checked": true
+  },
+  {
+   "id": "f3d6bb3eee00",
+   "title": "Gemini Live pourrait bientôt piloter les applis Android à la voix",
+   "theme": "voix",
+   "ais": [
+    "geminilive"
+   ],
+   "status": "bientot",
+   "importance": 2,
+   "summary": {
+    "quoi": "Selon Android Authority, Gemini Live pourrait bientôt contrôler certaines applis Android en temps réel, uniquement avec ta voix. Ta voix remplacerait les appuis et les glissements du doigt sur l'écran. L'article ne donne pas davantage de détails sur le fonctionnement.",
+    "change": "Aujourd'hui, pour faire quelque chose dans une appli, il faut toucher l'écran. Si la fonction arrive, tu pourrais dire à voix haute ce que tu veux faire, les mains occupées par exemple. L'article ne précise ni la liste des applis compatibles, ni la qualité de la reconnaissance, ni les limites de la fonction.",
+    "dispo": "Non précisé. L'article cite seulement les applis Android compatibles, sans préciser l'offre (gratuite ou payante), ni les pays concernés.",
+    "essayer": "Non précisé",
+    "intro": null
+   },
+   "date": "2026-12-30T07:50:36.000Z",
+   "addedAt": "2026-12-30T19:30:08.377Z",
+   "image": "https://www.androidauthority.com/wp-content/uploads/2025/09/gemini-live-defining-a-word-in-afrikaans-scaled.jpg",
+   "video": null,
+   "sources": [
+    {
+     "name": "Android Authority",
+     "url": "https://www.androidauthority.com/gemini-live-real-time-android-app-voice-control-3750849/",
+     "type": "media",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2026-12-30T19:30:08.377Z",
+   "checked": true
+  },
+  {
+   "id": "e670b08340f3",
+   "title": "WorkBuddy (Tencent) transforme une phrase en présentation ou en fichier fini",
+   "theme": "pro",
+   "ais": [
+    "autre"
+   ],
+   "status": "disponible",
+   "importance": 2,
+   "summary": {
+    "quoi": "WorkBuddy est un agent IA : tu décris une tâche en une phrase, il la réalise seul et te rend un fichier prêt à l'emploi (rapport, présentation ou page web). Dans le test de TestingCatalog, il a ouvert chaque lien source pour vérifier les faits, complété une info manquante et fait une présentation de 7 diapositives en environ 12 minutes. Tu peux aussi lui envoyer des tâches depuis Telegram, Slack ou Discord sur ton téléphone.",
+    "change": "D'habitude, tu rassembles les sources, vérifies les faits et mets en forme toi-même ; ici, l'agent fait cette première version à ta place et tu relis le résultat. Le test montre un gain de temps sur une présentation complète, mais il ne dit rien de la fiabilité des vérifications sur la durée, donc relis toujours les chiffres et les sources. Au bureau, cela peut servir à transformer des notes de veille ou des éléments de dossier en support de réunion.",
+    "dispo": "Disponible dans le monde depuis mai 2026. Téléchargement gratuit sur Mac, Windows et web. Offre gratuite de 100 crédits par mois ; offre Pro à 10 dollars par mois pour 2 000 crédits. Le modèle Hy4 Flash est gratuit jusqu'au 30 décembre 2026. Pays européens : non précisé.",
+    "essayer": "Télécharge l'application sur Mac ou Windows (ou ouvre la version web), puis décris ta tâche en une phrase dans la zone de saisie.",
+    "intro": {
+     "ai": "WorkBuddy",
+     "text": "WorkBuddy est un agent IA développé par Tencent, le groupe chinois derrière WeChat. Il exécute seul une tâche donnée en une phrase (rapport, présentation, petit programme) et te rend le fichier terminé."
+    }
+   },
+   "date": "2026-12-29T21:33:28.000Z",
+   "addedAt": "2026-12-30T19:30:17.399Z",
+   "image": "https://storage.ghost.io/c/2a/1b/2a1b1782-8506-4d7d-bf53-ad3fb52e2a0f/content/images/2026/12/workbuddy-blog-thumbnail.webp",
+   "video": {
+    "type": "mp4",
+    "url": "https://storage.ghost.io/c/2a/1b/2a1b1782-8506-4d7d-bf53-ad3fb52e2a0f/content/media/2026/12/Workbuddy-2.mp4"
+   },
+   "sources": [
+    {
+     "name": "TestingCatalog",
+     "url": "https://www.testingcatalog.com/tencent-workbuddy-builds-a-slide-deck-and-a-3d-game/",
+     "type": "media",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2026-12-30T19:30:17.399Z",
+   "checked": true
+  },
+  {
+   "id": "92faf92dbcdc",
+   "title": "Gemini pourrait bientôt envoyer jusqu'à 10 fichiers via Quick Share",
+   "theme": "assistants",
+   "ais": [
+    "gemini"
+   ],
+   "status": "bientot",
+   "importance": 1,
+   "summary": {
+    "quoi": "Selon Android Authority, Gemini pourrait prochainement permettre d'envoyer des fichiers grâce à Quick Share, le système de partage de fichiers de Google. L'article indique qu'il serait possible d'en envoyer jusqu'à 10 à la fois. C'est une annonce à venir, pas encore une fonction confirmée et disponible.",
+    "change": "Si la fonction arrive, tu pourrais partager plusieurs documents d'un coup depuis Gemini, sans passer par une messagerie. Au bureau, cela pourrait servir à transmettre rapidement quelques fichiers à un collègue ou à un client proche de toi. L'article ne précise pas le fonctionnement exact ni les limites au-delà du nombre de fichiers.",
+    "dispo": "Non précisé. L'article ne dit rien sur l'offre (gratuite ou payante), les téléphones concernés ni les pays.",
+    "essayer": "Non précisé.",
+    "intro": null
+   },
+   "date": "2026-12-29T14:50:54.000Z",
+   "addedAt": "2026-12-30T19:30:24.860Z",
+   "image": "https://www.androidauthority.com/wp-content/uploads/2026/05/Gemini-Neural-Expressive-7-scaled.jpg",
+   "video": null,
+   "sources": [
+    {
+     "name": "Android Authority",
+     "url": "https://www.androidauthority.com/google-gemini-quick-share-files-apk-teardown-3750654/",
+     "type": "media",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2026-12-30T19:30:24.860Z",
+   "checked": true
+  },
+  {
+   "id": "66c9181689de",
+   "title": "Claude crée et modifie maintenant documents, tableurs et diapositives",
+   "theme": "pro",
+   "ais": [
+    "claude"
+   ],
+   "status": "disponible",
+   "importance": 2,
+   "summary": {
+    "quoi": "Claude dispose désormais d'une petite suite bureautique intégrée : traitement de texte, tableur et présentations. Tu peux écrire un document toi-même, ou demander à Claude de le remplir à partir de tes consignes. Il peut aussi transformer une conversation en document, ou un document en diaporama.",
+    "change": "Pour une note de réunion, un plan ou un récapitulatif, tu gagnes le temps de la mise en forme et des premiers jets. Le journaliste de The Verge souligne toutefois qu'il devient difficile de savoir ce qui vient de toi et ce qui vient de l'IA, et qu'un diaporama soigné peut cacher un contenu vide. Relis et réécris toujours ce que tu comptes présenter à tes collègues.",
+    "dispo": "Non précisé (l'article ne dit pas quelle offre y donne accès, ni sur quelles plateformes ni dans quels pays).",
+    "essayer": "Ouvre Claude sur le web et clique sur l'onglet « Artifacts » ou la bibliothèque, puis ouvre un nouveau document (si l'onglet n'apparaît pas chez toi, il n'est peut-être pas encore disponible sur ton compte).",
+    "intro": null
+   },
+   "date": "2026-12-29T13:00:00.000Z",
+   "addedAt": "2026-12-30T19:30:31.785Z",
+   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/Screenshot-2026-12-22-at-11.13.22-AM.png?quality=90&strip=all&crop=0,0,100,100",
+   "video": null,
+   "sources": [
+    {
+     "name": "The Verge – IA",
+     "url": "https://www.theverge.com/ai-artificial-intelligence/1058674/claude-docs-slides-office-suite-ai-slop",
+     "type": "media",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2026-12-30T19:30:31.785Z",
+   "checked": true
+  },
+  {
+   "id": "5a1dd8954a1d",
+   "title": "Gemini pourrait bientôt fonctionner hors connexion sur ton téléphone",
+   "theme": "assistants",
+   "ais": [
+    "gemini"
+   ],
+   "status": "bientot",
+   "importance": 1,
+   "summary": {
+    "quoi": "Selon Android Authority, Google pourrait bientôt permettre de discuter avec Gemini même quand le téléphone n'a pas de connexion internet. L'article ne donne pas de détails sur le fonctionnement ni sur les fonctions disponibles hors ligne.",
+    "change": "Aujourd'hui, Gemini a besoin d'internet pour répondre, donc il ne sert à rien dans le train sans réseau ou à l'étranger sans forfait data. Si la fonction arrive, tu pourrais poser une question ou relire une conversation sans connexion. Pour le cabinet, l'intérêt concret reste limité tant qu'on ne sait pas ce qui marche hors ligne.",
+    "dispo": "Non précisé",
+    "essayer": "Non précisé",
+    "intro": null
+   },
+   "date": "2026-12-29T12:52:29.000Z",
+   "addedAt": "2026-12-30T19:30:37.972Z",
+   "image": "https://www.androidauthority.com/wp-content/uploads/2024/02/Google-Gemini-logo-on-smartphone-stock-photo-2.jpg",
+   "video": null,
+   "sources": [
+    {
+     "name": "Android Authority",
+     "url": "https://www.androidauthority.com/google-gemini-offline-chat-apk-teardown-3750608/",
+     "type": "media",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2026-12-30T19:30:37.972Z",
+   "checked": true
+  },
   {
    "id": "7c459e1d0a5a",
    "title": "SpaceXSI teste un éditeur de diaporamas intégré à Grok Bot",
@@ -935,9 +1169,15 @@
      "url": "https://www.testingcatalog.com/openai-adds-iphone-and-ipad-app-previews-to-codex-cloud/",
      "type": "media",
      "origin": "rss"
+    },
+    {
+     "name": "01net",
+     "url": "https://www.01net.com/actualites/codex-cloud-openai-veut-simplifier-la-creation-dapplications-ios-depuis-un-iphone.html",
+     "type": "media",
+     "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-28T23:19:34.737Z",
+   "updatedAt": "2026-12-30T19:29:35.608Z",
    "checked": true
   },
   {
@@ -993,9 +1233,33 @@
      "url": "https://www.androidauthority.com/claude-desktop-hidden-device-scanner-removed-3750308/",
      "type": "media",
      "origin": "rss"
+    },
+    {
+     "name": "MacRumors",
+     "url": "https://www.macrumors.com/2026/12/29/anthropic-removes-claude-spyware/",
+     "type": "media",
+     "origin": "rss"
+    },
+    {
+     "name": "Android Authority",
+     "url": "https://www.androidauthority.com/claude-device-snooping-3750704/",
+     "type": "media",
+     "origin": "rss"
+    },
+    {
+     "name": "The Decoder",
+     "url": "https://the-decoder.com/anthropic-apologizes-for-secretly-collecting-claude-users-device-data-and-says-its-deleting-it/",
+     "type": "media",
+     "origin": "rss"
+    },
+    {
+     "name": "The Verge – IA",
+     "url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner",
+     "type": "media",
+     "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-28T21:15:27.199Z",
+   "updatedAt": "2026-12-30T19:29:35.609Z",
    "aliases": [
     "a99b2bc577d0"
    ],
@@ -1092,9 +1356,15 @@
      "url": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/",
      "type": "media",
      "origin": "rss"
+    },
+    {
+     "name": "9to5Google",
+     "url": "https://9to5google.com/2026/12/29/google-intrusion-gemini-copied/",
+     "type": "media",
+     "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-27T21:09:20.189Z",
+   "updatedAt": "2026-12-30T19:29:35.609Z",
    "checked": true
   },
   {
