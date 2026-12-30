@@ -842,7 +842,8 @@
   "https://theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner": "2026-12-30T19:30:37.972Z",
   "https://wired.com/story/expired-tired-wired-brain-computer-interfaces-ai": "2026-12-30T19:30:37.972Z",
   "https://01net.com/actualites/plus-de-21-000-failles-corrigees-en-deux-mois-le-scanner-cybersecurite-danthropic-fait-ses-preuves.html": "2026-12-30T19:30:37.972Z",
-  "https://wired.com/story/the-worst-hacks-of-2026": "2026-12-30T19:30:37.972Z"
+  "https://wired.com/story/the-worst-hacks-of-2026": "2026-12-30T19:30:37.972Z",
+  "https://lesnumeriques.com/societe-numerique/anthropic-propose-un-salaire-annuel-de-pres-de-277-000-pour-convaincre-les-riverains-d-accepter-l-installation-de-centres-de-donnees-n270196.html": "2026-12-30T21:18:02.565Z"
  },
  "lastSearchAt": "2026-12-28T16:41:13.761Z",
  "usageWeeks": {
@@ -863,12 +864,12 @@
    "costEquivUsd": 5.785
   },
   "2026-S53": {
-   "runs": 11,
-   "calls": 29,
-   "input": 1143355,
-   "output": 72769,
+   "runs": 12,
+   "calls": 30,
+   "input": 1159444,
+   "output": 72983,
    "searches": 32,
-   "costEquivUsd": 1.082
+   "costEquivUsd": 1.118
   }
  },
  "usageDays": {
@@ -969,15 +970,15 @@
    "costEquivUsd": 0.096
   },
   "2026-12-30": {
-   "runs": 1,
-   "calls": 10,
-   "input": 70867,
-   "output": 15849,
+   "runs": 2,
+   "calls": 11,
+   "input": 86956,
+   "output": 16063,
    "searches": 0,
-   "costEquivUsd": 0.167
+   "costEquivUsd": 0.203
   }
  },
- "lastSlot": "2026-12-30T20",
+ "lastSlot": "2026-12-30T22",
  "pageLinks": {
   "https://elevenlabs.io/blog": [
    "https://elevenlabs.io/blog/elevenai",
@@ -1128,5 +1129,5 @@
    "https://ai.meta.com/blog/alta-daily-fashion-app-segment-anything"
   ]
  },
- "lastFullAt": "2026-12-30T19:29:17.964Z"
+ "lastFullAt": "2026-12-30T21:17:55.918Z"
 }

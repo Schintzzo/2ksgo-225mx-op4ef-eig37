@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-30T19:30:39.432Z",
+ "generatedAt": "2026-12-30T21:18:02.595Z",
  "themes": [
   {
    "id": "assistants",
@@ -605,7 +605,7 @@
    "name": "Les Numériques",
    "ok": true,
    "items": 40,
-   "kept": 3
+   "kept": 4
   },
   {
    "name": "MacRumors",
@@ -674,7 +674,7 @@
    "name": "TechCrunch – IA",
    "ok": true,
    "items": 20,
-   "kept": 11
+   "kept": 10
   },
   {
    "name": "TestingCatalog",
@@ -705,12 +705,12 @@
  "pause": null,
  "usageThisWeek": {
   "week": "2026-S53",
-  "runs": 11,
-  "calls": 29,
-  "input": 1143355,
-  "output": 72769,
+  "runs": 12,
+  "calls": 30,
+  "input": 1159444,
+  "output": 72983,
   "searches": 32,
-  "costEquivUsd": 1.082,
+  "costEquivUsd": 1.118,
   "rankingsUsd": 0,
   "capUsd": 12
  },
@@ -735,12 +735,12 @@
     "rankingsUsd": 0
    },
    "2026-S53": {
-    "runs": 11,
-    "calls": 29,
-    "input": 1143355,
-    "output": 72769,
+    "runs": 12,
+    "calls": 30,
+    "input": 1159444,
+    "output": 72983,
     "searches": 32,
-    "costEquivUsd": 1.082,
+    "costEquivUsd": 1.118,
     "rankingsUsd": 0
    }
   },
@@ -842,12 +842,12 @@
     "costEquivUsd": 0.096
    },
    "2026-12-30": {
-    "runs": 1,
-    "calls": 10,
-    "input": 70867,
-    "output": 15849,
+    "runs": 2,
+    "calls": 11,
+    "input": 86956,
+    "output": 16063,
     "searches": 0,
-    "costEquivUsd": 0.167
+    "costEquivUsd": 0.203
    }
   },
   "capUsd": 12
