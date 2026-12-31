@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-31T16:40:12.799Z",
+ "generatedAt": "2026-12-31T17:37:30.047Z",
  "themes": [
   {
    "id": "assistants",
@@ -647,10 +647,8 @@
   },
   {
    "name": "Perplexity (page)",
-   "ok": true,
-   "items": 11,
-   "kept": 0,
-   "first": false
+   "ok": false,
+   "error": "HTTP 403"
   },
   {
    "name": "Presse-citron",
@@ -705,7 +703,7 @@
  "pause": null,
  "usageThisWeek": {
   "week": "2026-S53",
-  "runs": 19,
+  "runs": 20,
   "calls": 45,
   "input": 2147689,
   "output": 133050,
@@ -735,7 +733,7 @@
     "rankingsUsd": 0
    },
    "2026-S53": {
-    "runs": 19,
+    "runs": 20,
     "calls": 45,
     "input": 2147689,
     "output": 133050,
@@ -850,7 +848,7 @@
     "costEquivUsd": 0.203
    },
    "2026-12-31": {
-    "runs": 7,
+    "runs": 8,
     "calls": 15,
     "input": 988245,
     "output": 60067,
