@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-31T15:38:52.945Z",
+ "generatedAt": "2026-12-31T16:40:12.799Z",
  "themes": [
   {
    "id": "assistants",
@@ -551,7 +551,7 @@
    "name": "Engadget – IA",
    "ok": true,
    "items": 20,
-   "kept": 2
+   "kept": 1
   },
   {
    "name": "Frandroid",
@@ -563,7 +563,7 @@
    "name": "Google – Blog IA",
    "ok": true,
    "items": 20,
-   "kept": 3
+   "kept": 2
   },
   {
    "name": "Google – Gemini",
@@ -611,7 +611,7 @@
    "name": "MacRumors",
    "ok": true,
    "items": 20,
-   "kept": 5
+   "kept": 3
   },
   {
    "name": "Meta AI (page)",
@@ -647,8 +647,10 @@
   },
   {
    "name": "Perplexity (page)",
-   "ok": false,
-   "error": "HTTP 403"
+   "ok": true,
+   "items": 11,
+   "kept": 0,
+   "first": false
   },
   {
    "name": "Presse-citron",
@@ -699,16 +701,16 @@
    "kept": 5
   }
  ],
- "lastSearchAt": "2026-12-31T11:23:11.059Z",
+ "lastSearchAt": "2026-12-31T16:40:12.792Z",
  "pause": null,
  "usageThisWeek": {
   "week": "2026-S53",
-  "runs": 18,
-  "calls": 43,
-  "input": 1887897,
-  "output": 118208,
-  "searches": 60,
-  "costEquivUsd": 1.734,
+  "runs": 19,
+  "calls": 45,
+  "input": 2147689,
+  "output": 133050,
+  "searches": 73,
+  "costEquivUsd": 1.897,
   "rankingsUsd": 0,
   "capUsd": 12
  },
@@ -733,12 +735,12 @@
     "rankingsUsd": 0
    },
    "2026-S53": {
-    "runs": 18,
-    "calls": 43,
-    "input": 1887897,
-    "output": 118208,
-    "searches": 60,
-    "costEquivUsd": 1.734,
+    "runs": 19,
+    "calls": 45,
+    "input": 2147689,
+    "output": 133050,
+    "searches": 73,
+    "costEquivUsd": 1.897,
     "rankingsUsd": 0
    }
   },
@@ -848,12 +850,12 @@
     "costEquivUsd": 0.203
    },
    "2026-12-31": {
-    "runs": 6,
-    "calls": 13,
-    "input": 728453,
-    "output": 45225,
-    "searches": 28,
-    "costEquivUsd": 0.616
+    "runs": 7,
+    "calls": 15,
+    "input": 988245,
+    "output": 60067,
+    "searches": 41,
+    "costEquivUsd": 0.779
    }
   },
   "capUsd": 12

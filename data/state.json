@@ -865,7 +865,7 @@
   "https://numerama.com/tech/2411009-nous-sommes-desoles-openai-parodie-les-excuses-danthropic-et-profite-du-scandale-umber-finch-pour-draguer-les-decus-de-claude.html": "2026-12-31T14:43:34.881Z",
   "https://macrumors.com/2026/12/31/second-payouts-begin-apple-siri-privacy-settlement": "2026-12-31T15:38:52.931Z"
  },
- "lastSearchAt": "2026-12-31T11:23:11.059Z",
+ "lastSearchAt": "2026-12-31T16:40:12.792Z",
  "usageWeeks": {
   "2026-S51": {
    "runs": 31,
@@ -884,12 +884,12 @@
    "costEquivUsd": 5.785
   },
   "2026-S53": {
-   "runs": 18,
-   "calls": 43,
-   "input": 1887897,
-   "output": 118208,
-   "searches": 60,
-   "costEquivUsd": 1.734
+   "runs": 19,
+   "calls": 45,
+   "input": 2147689,
+   "output": 133050,
+   "searches": 73,
+   "costEquivUsd": 1.897
   }
  },
  "usageDays": {
@@ -998,15 +998,15 @@
    "costEquivUsd": 0.203
   },
   "2026-12-31": {
-   "runs": 6,
-   "calls": 13,
-   "input": 728453,
-   "output": 45225,
-   "searches": 28,
-   "costEquivUsd": 0.616
+   "runs": 7,
+   "calls": 15,
+   "input": 988245,
+   "output": 60067,
+   "searches": 41,
+   "costEquivUsd": 0.779
   }
  },
- "lastSlot": "2026-12-31T17",
+ "lastSlot": "2026-12-31T18",
  "pageLinks": {
   "https://elevenlabs.io/blog": [
    "https://elevenlabs.io/blog/elevenai",
@@ -1157,5 +1157,5 @@
    "https://ai.meta.com/blog/alta-daily-fashion-app-segment-anything"
   ]
  },
- "lastFullAt": "2026-12-31T15:38:46.973Z"
+ "lastFullAt": "2026-12-31T16:39:31.704Z"
 }
