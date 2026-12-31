@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-31T09:26:09.322Z",
+ "generatedAt": "2026-12-31T11:23:15.937Z",
  "themes": [
   {
    "id": "assistants",
@@ -483,7 +483,7 @@
    "name": "01net",
    "ok": true,
    "items": 30,
-   "kept": 4
+   "kept": 3
   },
   {
    "name": "9to5Google",
@@ -557,7 +557,7 @@
    "name": "Frandroid",
    "ok": true,
    "items": 15,
-   "kept": 1
+   "kept": 0
   },
   {
    "name": "Google – Blog IA",
@@ -605,7 +605,7 @@
    "name": "Les Numériques",
    "ok": true,
    "items": 40,
-   "kept": 5
+   "kept": 4
   },
   {
    "name": "MacRumors",
@@ -637,7 +637,7 @@
    "name": "Numerama",
    "ok": true,
    "items": 15,
-   "kept": 0
+   "kept": 1
   },
   {
    "name": "OpenAI",
@@ -701,16 +701,16 @@
    "kept": 5
   }
  ],
- "lastSearchAt": "2026-12-31T06:51:09.024Z",
+ "lastSearchAt": "2026-12-31T11:23:11.059Z",
  "pause": null,
  "usageThisWeek": {
   "week": "2026-S53",
-  "runs": 15,
-  "calls": 38,
-  "input": 1559838,
-  "output": 102044,
-  "searches": 48,
-  "costEquivUsd": 1.476,
+  "runs": 16,
+  "calls": 41,
+  "input": 1863848,
+  "output": 117515,
+  "searches": 60,
+  "costEquivUsd": 1.671,
   "rankingsUsd": 0,
   "capUsd": 12
  },
@@ -735,12 +735,12 @@
     "rankingsUsd": 0
    },
    "2026-S53": {
-    "runs": 15,
-    "calls": 38,
-    "input": 1559838,
-    "output": 102044,
-    "searches": 48,
-    "costEquivUsd": 1.476,
+    "runs": 16,
+    "calls": 41,
+    "input": 1863848,
+    "output": 117515,
+    "searches": 60,
+    "costEquivUsd": 1.671,
     "rankingsUsd": 0
    }
   },
@@ -850,12 +850,12 @@
     "costEquivUsd": 0.203
    },
    "2026-12-31": {
-    "runs": 3,
-    "calls": 8,
-    "input": 400394,
-    "output": 29061,
-    "searches": 16,
-    "costEquivUsd": 0.358
+    "runs": 4,
+    "calls": 11,
+    "input": 704404,
+    "output": 44532,
+    "searches": 28,
+    "costEquivUsd": 0.553
    }
   },
   "capUsd": 12

@@ -848,9 +848,14 @@
   "https://macrumors.com/2026/12/31/26-ways-apple-broke-with-the-past-in-2026": "2026-12-31T09:26:07.836Z",
   "https://frandroid.com/os/ios/3381549_ios-28-siri-pourrait-enfin-agir-a-votre-place-mais-pas-forcement-en-france": "2026-12-31T09:26:07.836Z",
   "https://lesnumeriques.com/intelligence-artificielle/elon-musk-grok-aurait-copie-en-secret-claude-l-ia-d-un-rival-qu-il-jugeait-malefique-n270205.html": "2026-12-31T09:26:07.836Z",
-  "https://01net.com/actualites/google-va-supprimer-une-fonctionnalite-photo-pourtant-tres-pratique-de-ses-pixel.html": "2026-12-31T09:26:07.836Z"
+  "https://01net.com/actualites/google-va-supprimer-une-fonctionnalite-photo-pourtant-tres-pratique-de-ses-pixel.html": "2026-12-31T09:26:07.836Z",
+  "https://the-decoder.com/anthropic-fends-off-hackers-as-ceo-dario-amodei-pledges-to-make-security-its-top-priority": "2026-12-31T11:23:15.932Z",
+  "https://wired.com/story/expired-tired-wired-2026-news-quiz": "2026-12-31T11:23:15.932Z",
+  "https://wired.com/story/nurse-advice-about-ai-medical-scribes": "2026-12-31T11:23:15.932Z",
+  "https://numerama.com/tech/2410987-des-demi-verites-et-de-purs-mensonges-elon-musk-sen-prend-au-new-york-times-qui-accuse-spacex-davoir-copie-claude.html": "2026-12-31T11:23:15.932Z",
+  "https://the-decoder.com/washingtons-latest-encryption-warning-names-the-algorithms-companies-should-replace-first": "2026-12-31T11:23:15.932Z"
  },
- "lastSearchAt": "2026-12-31T06:51:09.024Z",
+ "lastSearchAt": "2026-12-31T11:23:11.059Z",
  "usageWeeks": {
   "2026-S51": {
    "runs": 31,
@@ -869,12 +874,12 @@
    "costEquivUsd": 5.785
   },
   "2026-S53": {
-   "runs": 15,
-   "calls": 38,
-   "input": 1559838,
-   "output": 102044,
-   "searches": 48,
-   "costEquivUsd": 1.476
+   "runs": 16,
+   "calls": 41,
+   "input": 1863848,
+   "output": 117515,
+   "searches": 60,
+   "costEquivUsd": 1.671
   }
  },
  "usageDays": {
@@ -983,15 +988,15 @@
    "costEquivUsd": 0.203
   },
   "2026-12-31": {
-   "runs": 3,
-   "calls": 8,
-   "input": 400394,
-   "output": 29061,
-   "searches": 16,
-   "costEquivUsd": 0.358
+   "runs": 4,
+   "calls": 11,
+   "input": 704404,
+   "output": 44532,
+   "searches": 28,
+   "costEquivUsd": 0.553
   }
  },
- "lastSlot": "2026-12-31T10",
+ "lastSlot": "2026-12-31T12",
  "pageLinks": {
   "https://elevenlabs.io/blog": [
    "https://elevenlabs.io/blog/elevenai",
@@ -1142,5 +1147,5 @@
    "https://ai.meta.com/blog/alta-daily-fashion-app-segment-anything"
   ]
  },
- "lastFullAt": "2026-12-31T09:25:53.492Z"
+ "lastFullAt": "2026-12-31T11:22:25.951Z"
 }
