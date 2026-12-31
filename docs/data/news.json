@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-30T23:13:08.148Z",
+ "generatedAt": "2026-12-31T06:51:23.053Z",
  "themes": [
   {
    "id": "assistants",
@@ -483,7 +483,7 @@
    "name": "01net",
    "ok": true,
    "items": 30,
-   "kept": 2
+   "kept": 3
   },
   {
    "name": "9to5Google",
@@ -507,7 +507,7 @@
    "name": "Android Authority",
    "ok": true,
    "items": 80,
-   "kept": 11
+   "kept": 10
   },
   {
    "name": "Anthropic (page)",
@@ -701,16 +701,16 @@
    "kept": 5
   }
  ],
- "lastSearchAt": "2026-12-28T16:41:13.761Z",
+ "lastSearchAt": "2026-12-31T06:51:09.024Z",
  "pause": null,
  "usageThisWeek": {
   "week": "2026-S53",
-  "runs": 13,
-  "calls": 30,
-  "input": 1159444,
-  "output": 72983,
-  "searches": 32,
-  "costEquivUsd": 1.118,
+  "runs": 14,
+  "calls": 35,
+  "input": 1535807,
+  "output": 99900,
+  "searches": 48,
+  "costEquivUsd": 1.399,
   "rankingsUsd": 0,
   "capUsd": 12
  },
@@ -735,12 +735,12 @@
     "rankingsUsd": 0
    },
    "2026-S53": {
-    "runs": 13,
-    "calls": 30,
-    "input": 1159444,
-    "output": 72983,
-    "searches": 32,
-    "costEquivUsd": 1.118,
+    "runs": 14,
+    "calls": 35,
+    "input": 1535807,
+    "output": 99900,
+    "searches": 48,
+    "costEquivUsd": 1.399,
     "rankingsUsd": 0
    }
   },
@@ -850,12 +850,12 @@
     "costEquivUsd": 0.203
    },
    "2026-12-31": {
-    "runs": 1,
-    "calls": 0,
-    "input": 0,
-    "output": 0,
-    "searches": 0,
-    "costEquivUsd": 0
+    "runs": 2,
+    "calls": 5,
+    "input": 376363,
+    "output": 26917,
+    "searches": 16,
+    "costEquivUsd": 0.281
    }
   },
   "capUsd": 12
@@ -881,6 +881,40 @@
   ]
  },
  "stories": [
+  {
+   "id": "034d58f63cc3",
+   "title": "ChatGPT (GPT-6.3 Astra) pourrait repérer une panne de voiture en écoutant le moteur",
+   "theme": "assistants",
+   "ais": [
+    "chatgpt"
+   ],
+   "status": "disponible",
+   "importance": 3,
+   "summary": {
+    "quoi": "Le nouveau modèle GPT-6.3 Astra de ChatGPT peut analyser directement un enregistrement sonore, sans le convertir d'abord en texte. Selon un utilisateur qui a testé l'outil sur six enregistrements de moteurs, il a trouvé la pièce en panne dès le premier essai pour cinq véhicules sur six. Ce test est une expérience isolée, pas une évaluation officielle.",
+    "change": "Avant, il fallait décrire le bruit avec des mots, ce qui pouvait faire perdre des détails. Ici, l'IA écoute le son lui-même et peut reconnaître, par exemple, un cliquetis répétitif typique d'une pièce usée. Pour toi, c'est surtout utile pour mieux comprendre un bruit suspect sur ta voiture avant d'aller au garage ; au cabinet, aucun usage direct n'est identifié, et l'IA ne remplace ni le mécanicien ni la pièce à changer.",
+    "dispo": "Non précisé",
+    "essayer": "Non précisé",
+    "intro": null
+   },
+   "date": "2026-12-31T05:40:13.000Z",
+   "addedAt": "2026-12-31T06:51:21.612Z",
+   "image": "https://www.01net.com/app/uploads/2026/12/garage-garagiste-voiture-1344x896.jpg",
+   "video": {
+    "type": "x",
+    "url": "https://x.com/atareh/status/2132229301802295714"
+   },
+   "sources": [
+    {
+     "name": "01net",
+     "url": "https://www.01net.com/actualites/jai-un-bruit-chatgpt-pourrait-bientot-trouver-la-panne-a-votre-place.html",
+     "type": "media",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2026-12-31T06:51:21.612Z",
+   "checked": true
+  },
   {
    "id": "fb83fdaf1b30",
    "title": "Qwen-Image-3.5 : Alibaba promet des retouches d'image en chaîne sans dégradation",
