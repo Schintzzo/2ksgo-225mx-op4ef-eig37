@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-31T18:34:18.241Z",
+ "generatedAt": "2026-12-31T21:14:57.097Z",
  "themes": [
   {
    "id": "assistants",
@@ -495,7 +495,7 @@
    "name": "9to5Mac",
    "ok": true,
    "items": 100,
-   "kept": 6
+   "kept": 5
   },
   {
    "name": "ActuIA",
@@ -507,7 +507,7 @@
    "name": "Android Authority",
    "ok": true,
    "items": 80,
-   "kept": 10
+   "kept": 9
   },
   {
    "name": "Anthropic (page)",
@@ -593,7 +593,7 @@
    "name": "Hugging Face – Blog",
    "ok": true,
    "items": 100,
-   "kept": 0
+   "kept": 1
   },
   {
    "name": "Korben",
@@ -611,7 +611,7 @@
    "name": "MacRumors",
    "ok": true,
    "items": 20,
-   "kept": 3
+   "kept": 4
   },
   {
    "name": "Meta AI (page)",
@@ -674,7 +674,7 @@
    "name": "TechCrunch – IA",
    "ok": true,
    "items": 20,
-   "kept": 9
+   "kept": 10
   },
   {
    "name": "TestingCatalog",
@@ -705,12 +705,12 @@
  "pause": null,
  "usageThisWeek": {
   "week": "2026-S53",
-  "runs": 21,
-  "calls": 45,
-  "input": 2147689,
-  "output": 133050,
+  "runs": 22,
+  "calls": 48,
+  "input": 2168132,
+  "output": 135016,
   "searches": 73,
-  "costEquivUsd": 1.897,
+  "costEquivUsd": 1.967,
   "rankingsUsd": 0,
   "capUsd": 12
  },
@@ -735,12 +735,12 @@
     "rankingsUsd": 0
    },
    "2026-S53": {
-    "runs": 21,
-    "calls": 45,
-    "input": 2147689,
-    "output": 133050,
+    "runs": 22,
+    "calls": 48,
+    "input": 2168132,
+    "output": 135016,
     "searches": 73,
-    "costEquivUsd": 1.897,
+    "costEquivUsd": 1.967,
     "rankingsUsd": 0
    }
   },
@@ -850,12 +850,12 @@
     "costEquivUsd": 0.203
    },
    "2026-12-31": {
-    "runs": 9,
-    "calls": 15,
-    "input": 988245,
-    "output": 60067,
+    "runs": 10,
+    "calls": 18,
+    "input": 1008688,
+    "output": 62033,
     "searches": 41,
-    "costEquivUsd": 0.779
+    "costEquivUsd": 0.849
    }
   },
   "capUsd": 12
@@ -881,6 +881,37 @@
   ]
  },
  "stories": [
+  {
+   "id": "bb7dd75a9b4b",
+   "title": "SpaceX lance la bêta de Grok 5 : voici qui peut l'essayer",
+   "theme": "assistants",
+   "ais": [
+    "grok"
+   ],
+   "status": "en_test",
+   "importance": 3,
+   "summary": {
+    "quoi": "Une version test (bêta) de Grok 5, le nouveau modèle de l'assistant Grok, vient d'être lancée. Une bêta, c'est une version encore en essai, avant l'ouverture à tout le monde. Le texte de la source ne décrit pas les fonctions de ce modèle.",
+    "change": "Le titre indique que seul un groupe d'utilisateurs peut tester Grok 5 pour l'instant, sans préciser lesquels. Pour toi, cela veut dire qu'il n'est pas encore certain d'être utilisable au cabinet, et qu'il faudra attendre une annonce plus détaillée pour savoir ce qu'il apporte vraiment. Si l'accès s'ouvre, tu pourras le comparer à ce que tu utilises déjà pour rédiger ou résumer.",
+    "dispo": "Non précisé. Le texte fourni ne contient que le titre et la date de l'article, sans détails sur l'offre, les plateformes ni les pays.",
+    "essayer": "Non précisé",
+    "intro": null
+   },
+   "date": "2026-12-31T20:58:52.000Z",
+   "addedAt": "2026-12-31T21:14:55.504Z",
+   "image": "https://9to5mac.com/wp-content/uploads/sites/6/2026/12/grok-5.png?w=1600",
+   "video": null,
+   "sources": [
+    {
+     "name": "9to5Mac",
+     "url": "https://9to5mac.com/2026/12/31/grok-5-beta-access/",
+     "type": "media",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2026-12-31T21:14:55.504Z",
+   "checked": true
+  },
   {
    "id": "1b15eb50c537",
    "title": "Google retire Camera Coach, son conseil photo par Gemini, de ses Pixel 10 et 11",

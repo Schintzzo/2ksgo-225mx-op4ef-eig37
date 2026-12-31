@@ -863,7 +863,13 @@
   "https://macrumors.com/2026/12/31/chatgpt-now-lets-you-build-iphone-apps": "2026-12-31T14:43:34.881Z",
   "https://theverge.com/report/1057753/ai-tech-data-center-influence-energy-electricity-grids": "2026-12-31T14:43:34.881Z",
   "https://numerama.com/tech/2411009-nous-sommes-desoles-openai-parodie-les-excuses-danthropic-et-profite-du-scandale-umber-finch-pour-draguer-les-decus-de-claude.html": "2026-12-31T14:43:34.881Z",
-  "https://macrumors.com/2026/12/31/second-payouts-begin-apple-siri-privacy-settlement": "2026-12-31T15:38:52.931Z"
+  "https://macrumors.com/2026/12/31/second-payouts-begin-apple-siri-privacy-settlement": "2026-12-31T15:38:52.931Z",
+  "https://huggingface.co/blog/agentic-resource-discovery": "2026-12-31T21:14:55.504Z",
+  "https://9to5mac.com/2026/12/31/grok-5-beta-access": "2026-12-31T21:14:55.504Z",
+  "https://9to5mac.com/2026/12/31/apple-pushes-back-as-openai-seeks-more-time-to-turn-over-documents": "2026-12-31T21:14:55.504Z",
+  "https://techcrunch.com/2026/12/31/ai-is-coming-up-with-math-that-even-experts-find-strange": "2026-12-31T21:14:55.504Z",
+  "https://macrumors.com/guide/2027-apple-wishlist": "2026-12-31T21:14:55.504Z",
+  "https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it": "2026-12-31T21:14:55.504Z"
  },
  "lastSearchAt": "2026-12-31T16:40:12.792Z",
  "usageWeeks": {
@@ -884,12 +890,12 @@
    "costEquivUsd": 5.785
   },
   "2026-S53": {
-   "runs": 21,
-   "calls": 45,
-   "input": 2147689,
-   "output": 133050,
+   "runs": 22,
+   "calls": 48,
+   "input": 2168132,
+   "output": 135016,
    "searches": 73,
-   "costEquivUsd": 1.897
+   "costEquivUsd": 1.967
   }
  },
  "usageDays": {
@@ -998,15 +1004,15 @@
    "costEquivUsd": 0.203
   },
   "2026-12-31": {
-   "runs": 9,
-   "calls": 15,
-   "input": 988245,
-   "output": 60067,
+   "runs": 10,
+   "calls": 18,
+   "input": 1008688,
+   "output": 62033,
    "searches": 41,
-   "costEquivUsd": 0.779
+   "costEquivUsd": 0.849
   }
  },
- "lastSlot": "2026-12-31T20",
+ "lastSlot": "2026-12-31T22",
  "pageLinks": {
   "https://elevenlabs.io/blog": [
    "https://elevenlabs.io/blog/elevenai",
@@ -1157,5 +1163,5 @@
    "https://ai.meta.com/blog/alta-daily-fashion-app-segment-anything"
   ]
  },
- "lastFullAt": "2026-12-31T18:34:15.409Z"
+ "lastFullAt": "2026-12-31T21:14:41.541Z"
 }
