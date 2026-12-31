@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-31T14:43:35.123Z",
+ "generatedAt": "2026-12-31T15:38:52.945Z",
  "themes": [
   {
    "id": "assistants",
@@ -611,7 +611,7 @@
    "name": "MacRumors",
    "ok": true,
    "items": 20,
-   "kept": 4
+   "kept": 5
   },
   {
    "name": "Meta AI (page)",
@@ -647,10 +647,8 @@
   },
   {
    "name": "Perplexity (page)",
-   "ok": true,
-   "items": 11,
-   "kept": 0,
-   "first": false
+   "ok": false,
+   "error": "HTTP 403"
   },
   {
    "name": "Presse-citron",
@@ -705,12 +703,12 @@
  "pause": null,
  "usageThisWeek": {
   "week": "2026-S53",
-  "runs": 17,
-  "calls": 42,
-  "input": 1872716,
-  "output": 117974,
+  "runs": 18,
+  "calls": 43,
+  "input": 1887897,
+  "output": 118208,
   "searches": 60,
-  "costEquivUsd": 1.711,
+  "costEquivUsd": 1.734,
   "rankingsUsd": 0,
   "capUsd": 12
  },
@@ -735,12 +733,12 @@
     "rankingsUsd": 0
    },
    "2026-S53": {
-    "runs": 17,
-    "calls": 42,
-    "input": 1872716,
-    "output": 117974,
+    "runs": 18,
+    "calls": 43,
+    "input": 1887897,
+    "output": 118208,
     "searches": 60,
-    "costEquivUsd": 1.711,
+    "costEquivUsd": 1.734,
     "rankingsUsd": 0
    }
   },
@@ -850,12 +848,12 @@
     "costEquivUsd": 0.203
    },
    "2026-12-31": {
-    "runs": 5,
-    "calls": 12,
-    "input": 713272,
-    "output": 44991,
+    "runs": 6,
+    "calls": 13,
+    "input": 728453,
+    "output": 45225,
     "searches": 28,
-    "costEquivUsd": 0.593
+    "costEquivUsd": 0.616
    }
   },
   "capUsd": 12

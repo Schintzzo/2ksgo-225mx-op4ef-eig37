@@ -862,7 +862,8 @@
   "https://the-decoder.com/changing-one-word-flips-ai-detector-pangrams-verdict-from-100-percent-ai-to-fully-human": "2026-12-31T14:43:34.881Z",
   "https://macrumors.com/2026/12/31/chatgpt-now-lets-you-build-iphone-apps": "2026-12-31T14:43:34.881Z",
   "https://theverge.com/report/1057753/ai-tech-data-center-influence-energy-electricity-grids": "2026-12-31T14:43:34.881Z",
-  "https://numerama.com/tech/2411009-nous-sommes-desoles-openai-parodie-les-excuses-danthropic-et-profite-du-scandale-umber-finch-pour-draguer-les-decus-de-claude.html": "2026-12-31T14:43:34.881Z"
+  "https://numerama.com/tech/2411009-nous-sommes-desoles-openai-parodie-les-excuses-danthropic-et-profite-du-scandale-umber-finch-pour-draguer-les-decus-de-claude.html": "2026-12-31T14:43:34.881Z",
+  "https://macrumors.com/2026/12/31/second-payouts-begin-apple-siri-privacy-settlement": "2026-12-31T15:38:52.931Z"
  },
  "lastSearchAt": "2026-12-31T11:23:11.059Z",
  "usageWeeks": {
@@ -883,12 +884,12 @@
    "costEquivUsd": 5.785
   },
   "2026-S53": {
-   "runs": 17,
-   "calls": 42,
-   "input": 1872716,
-   "output": 117974,
+   "runs": 18,
+   "calls": 43,
+   "input": 1887897,
+   "output": 118208,
    "searches": 60,
-   "costEquivUsd": 1.711
+   "costEquivUsd": 1.734
   }
  },
  "usageDays": {
@@ -997,15 +998,15 @@
    "costEquivUsd": 0.203
   },
   "2026-12-31": {
-   "runs": 5,
-   "calls": 12,
-   "input": 713272,
-   "output": 44991,
+   "runs": 6,
+   "calls": 13,
+   "input": 728453,
+   "output": 45225,
    "searches": 28,
-   "costEquivUsd": 0.593
+   "costEquivUsd": 0.616
   }
  },
- "lastSlot": "2026-12-31T16",
+ "lastSlot": "2026-12-31T17",
  "pageLinks": {
   "https://elevenlabs.io/blog": [
    "https://elevenlabs.io/blog/elevenai",
@@ -1156,5 +1157,5 @@
    "https://ai.meta.com/blog/alta-daily-fashion-app-segment-anything"
   ]
  },
- "lastFullAt": "2026-12-31T14:43:28.245Z"
+ "lastFullAt": "2026-12-31T15:38:46.973Z"
 }
