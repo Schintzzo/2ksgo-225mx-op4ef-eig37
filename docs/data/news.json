@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-31T11:23:15.937Z",
+ "generatedAt": "2026-12-31T14:43:35.123Z",
  "themes": [
   {
    "id": "assistants",
@@ -495,7 +495,7 @@
    "name": "9to5Mac",
    "ok": true,
    "items": 100,
-   "kept": 5
+   "kept": 6
   },
   {
    "name": "ActuIA",
@@ -551,7 +551,7 @@
    "name": "Engadget – IA",
    "ok": true,
    "items": 20,
-   "kept": 3
+   "kept": 2
   },
   {
    "name": "Frandroid",
@@ -611,7 +611,7 @@
    "name": "MacRumors",
    "ok": true,
    "items": 20,
-   "kept": 3
+   "kept": 4
   },
   {
    "name": "Meta AI (page)",
@@ -637,7 +637,7 @@
    "name": "Numerama",
    "ok": true,
    "items": 15,
-   "kept": 1
+   "kept": 2
   },
   {
    "name": "OpenAI",
@@ -656,7 +656,7 @@
    "name": "Presse-citron",
    "ok": true,
    "items": 30,
-   "kept": 0
+   "kept": 1
   },
   {
    "name": "Siècle Digital",
@@ -705,12 +705,12 @@
  "pause": null,
  "usageThisWeek": {
   "week": "2026-S53",
-  "runs": 16,
-  "calls": 41,
-  "input": 1863848,
-  "output": 117515,
+  "runs": 17,
+  "calls": 42,
+  "input": 1872716,
+  "output": 117974,
   "searches": 60,
-  "costEquivUsd": 1.671,
+  "costEquivUsd": 1.711,
   "rankingsUsd": 0,
   "capUsd": 12
  },
@@ -735,12 +735,12 @@
     "rankingsUsd": 0
    },
    "2026-S53": {
-    "runs": 16,
-    "calls": 41,
-    "input": 1863848,
-    "output": 117515,
+    "runs": 17,
+    "calls": 42,
+    "input": 1872716,
+    "output": 117974,
     "searches": 60,
-    "costEquivUsd": 1.671,
+    "costEquivUsd": 1.711,
     "rankingsUsd": 0
    }
   },
@@ -850,12 +850,12 @@
     "costEquivUsd": 0.203
    },
    "2026-12-31": {
-    "runs": 4,
-    "calls": 11,
-    "input": 704404,
-    "output": 44532,
+    "runs": 5,
+    "calls": 12,
+    "input": 713272,
+    "output": 44991,
     "searches": 28,
-    "costEquivUsd": 0.553
+    "costEquivUsd": 0.593
    }
   },
   "capUsd": 12
@@ -1248,9 +1248,15 @@
      "url": "https://www.01net.com/actualites/codex-cloud-openai-veut-simplifier-la-creation-dapplications-ios-depuis-un-iphone.html",
      "type": "media",
      "origin": "rss"
+    },
+    {
+     "name": "MacRumors",
+     "url": "https://www.macrumors.com/2026/12/31/chatgpt-now-lets-you-build-iphone-apps/",
+     "type": "media",
+     "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-30T19:29:35.608Z",
+   "updatedAt": "2026-12-31T14:43:34.880Z",
    "checked": true
   },
   {

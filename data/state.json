@@ -853,7 +853,16 @@
   "https://wired.com/story/expired-tired-wired-2026-news-quiz": "2026-12-31T11:23:15.932Z",
   "https://wired.com/story/nurse-advice-about-ai-medical-scribes": "2026-12-31T11:23:15.932Z",
   "https://numerama.com/tech/2410987-des-demi-verites-et-de-purs-mensonges-elon-musk-sen-prend-au-new-york-times-qui-accuse-spacex-davoir-copie-claude.html": "2026-12-31T11:23:15.932Z",
-  "https://the-decoder.com/washingtons-latest-encryption-warning-names-the-algorithms-companies-should-replace-first": "2026-12-31T11:23:15.932Z"
+  "https://the-decoder.com/washingtons-latest-encryption-warning-names-the-algorithms-companies-should-replace-first": "2026-12-31T11:23:15.932Z",
+  "https://9to5mac.com/2026/12/31/iphone-users-begin-receiving-new-payout-from-95-million-siri-settlement": "2026-12-31T14:43:34.881Z",
+  "https://lesnumeriques.com/telephone-portable/ios-28-les-trois-nouveautes-majeures-attendues-sur-iphone-en-2027-n270224.html": "2026-12-31T14:43:34.881Z",
+  "https://the-decoder.com/thinking-in-the-age-of-its-technological-reproducibility": "2026-12-31T14:43:34.881Z",
+  "https://the-decoder.com/claude-made-a-biology-problem-more-complicated-than-it-needed-to-be-critics-say": "2026-12-31T14:43:34.881Z",
+  "https://presse-citron.net/elon-musk-a-t-il-secretement-utilise-claude-pour-rendre-grok-plus-intelligent": "2026-12-31T14:43:34.881Z",
+  "https://the-decoder.com/changing-one-word-flips-ai-detector-pangrams-verdict-from-100-percent-ai-to-fully-human": "2026-12-31T14:43:34.881Z",
+  "https://macrumors.com/2026/12/31/chatgpt-now-lets-you-build-iphone-apps": "2026-12-31T14:43:34.881Z",
+  "https://theverge.com/report/1057753/ai-tech-data-center-influence-energy-electricity-grids": "2026-12-31T14:43:34.881Z",
+  "https://numerama.com/tech/2411009-nous-sommes-desoles-openai-parodie-les-excuses-danthropic-et-profite-du-scandale-umber-finch-pour-draguer-les-decus-de-claude.html": "2026-12-31T14:43:34.881Z"
  },
  "lastSearchAt": "2026-12-31T11:23:11.059Z",
  "usageWeeks": {
@@ -874,12 +883,12 @@
    "costEquivUsd": 5.785
   },
   "2026-S53": {
-   "runs": 16,
-   "calls": 41,
-   "input": 1863848,
-   "output": 117515,
+   "runs": 17,
+   "calls": 42,
+   "input": 1872716,
+   "output": 117974,
    "searches": 60,
-   "costEquivUsd": 1.671
+   "costEquivUsd": 1.711
   }
  },
  "usageDays": {
@@ -988,15 +997,15 @@
    "costEquivUsd": 0.203
   },
   "2026-12-31": {
-   "runs": 4,
-   "calls": 11,
-   "input": 704404,
-   "output": 44532,
+   "runs": 5,
+   "calls": 12,
+   "input": 713272,
+   "output": 44991,
    "searches": 28,
-   "costEquivUsd": 0.553
+   "costEquivUsd": 0.593
   }
  },
- "lastSlot": "2026-12-31T12",
+ "lastSlot": "2026-12-31T16",
  "pageLinks": {
   "https://elevenlabs.io/blog": [
    "https://elevenlabs.io/blog/elevenai",
@@ -1147,5 +1156,5 @@
    "https://ai.meta.com/blog/alta-daily-fashion-app-segment-anything"
   ]
  },
- "lastFullAt": "2026-12-31T11:22:25.951Z"
+ "lastFullAt": "2026-12-31T14:43:28.245Z"
 }
