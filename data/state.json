@@ -869,7 +869,9 @@
   "https://9to5mac.com/2026/12/31/apple-pushes-back-as-openai-seeks-more-time-to-turn-over-documents": "2026-12-31T21:14:55.504Z",
   "https://techcrunch.com/2026/12/31/ai-is-coming-up-with-math-that-even-experts-find-strange": "2026-12-31T21:14:55.504Z",
   "https://macrumors.com/guide/2027-apple-wishlist": "2026-12-31T21:14:55.504Z",
-  "https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it": "2026-12-31T21:14:55.504Z"
+  "https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it": "2026-12-31T21:14:55.504Z",
+  "https://testingcatalog.com/spacexsi-launches-grok-5-in-closed-beta-and-ultra-users": "2026-12-31T23:12:18.586Z",
+  "https://9to5mac.com/2026/12/31/9to5mac-overtime-096-favorite-apple-products-of-2026": "2026-12-31T23:12:18.586Z"
  },
  "lastSearchAt": "2026-12-31T16:40:12.792Z",
  "usageWeeks": {
@@ -890,23 +892,15 @@
    "costEquivUsd": 5.785
   },
   "2026-S53": {
-   "runs": 22,
-   "calls": 48,
-   "input": 2168132,
-   "output": 135016,
+   "runs": 23,
+   "calls": 49,
+   "input": 2175264,
+   "output": 135179,
    "searches": 73,
-   "costEquivUsd": 1.967
+   "costEquivUsd": 1.997
   }
  },
  "usageDays": {
-  "2026-12-16": {
-   "runs": 1,
-   "calls": 25,
-   "input": 865580,
-   "output": 113684,
-   "searches": 23,
-   "costEquivUsd": 0.441
-  },
   "2026-12-17": {
    "runs": 11,
    "calls": 70,
@@ -1010,9 +1004,17 @@
    "output": 62033,
    "searches": 41,
    "costEquivUsd": 0.849
+  },
+  "2027-01-01": {
+   "runs": 1,
+   "calls": 1,
+   "input": 7132,
+   "output": 163,
+   "searches": 0,
+   "costEquivUsd": 0.03
   }
  },
- "lastSlot": "2026-12-31T22",
+ "lastSlot": "2027-01-01T00",
  "pageLinks": {
   "https://elevenlabs.io/blog": [
    "https://elevenlabs.io/blog/elevenai",
@@ -1163,5 +1165,5 @@
    "https://ai.meta.com/blog/alta-daily-fashion-app-segment-anything"
   ]
  },
- "lastFullAt": "2026-12-31T21:14:41.541Z"
+ "lastFullAt": "2026-12-31T23:12:13.004Z"
 }

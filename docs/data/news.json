@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-31T21:14:57.097Z",
+ "generatedAt": "2026-12-31T23:12:18.626Z",
  "themes": [
   {
    "id": "assistants",
@@ -495,7 +495,7 @@
    "name": "9to5Mac",
    "ok": true,
    "items": 100,
-   "kept": 5
+   "kept": 6
   },
   {
    "name": "ActuIA",
@@ -507,7 +507,7 @@
    "name": "Android Authority",
    "ok": true,
    "items": 80,
-   "kept": 9
+   "kept": 8
   },
   {
    "name": "Anthropic (page)",
@@ -674,13 +674,13 @@
    "name": "TechCrunch – IA",
    "ok": true,
    "items": 20,
-   "kept": 10
+   "kept": 8
   },
   {
    "name": "TestingCatalog",
    "ok": true,
    "items": 100,
-   "kept": 6
+   "kept": 5
   },
   {
    "name": "The Decoder",
@@ -705,12 +705,12 @@
  "pause": null,
  "usageThisWeek": {
   "week": "2026-S53",
-  "runs": 22,
-  "calls": 48,
-  "input": 2168132,
-  "output": 135016,
+  "runs": 23,
+  "calls": 49,
+  "input": 2175264,
+  "output": 135179,
   "searches": 73,
-  "costEquivUsd": 1.967,
+  "costEquivUsd": 1.997,
   "rankingsUsd": 0,
   "capUsd": 12
  },
@@ -735,24 +735,16 @@
     "rankingsUsd": 0
    },
    "2026-S53": {
-    "runs": 22,
-    "calls": 48,
-    "input": 2168132,
-    "output": 135016,
+    "runs": 23,
+    "calls": 49,
+    "input": 2175264,
+    "output": 135179,
     "searches": 73,
-    "costEquivUsd": 1.967,
+    "costEquivUsd": 1.997,
     "rankingsUsd": 0
    }
   },
   "days": {
-   "2026-12-16": {
-    "runs": 1,
-    "calls": 25,
-    "input": 865580,
-    "output": 113684,
-    "searches": 23,
-    "costEquivUsd": 0.441
-   },
    "2026-12-17": {
     "runs": 11,
     "calls": 70,
@@ -856,6 +848,14 @@
     "output": 62033,
     "searches": 41,
     "costEquivUsd": 0.849
+   },
+   "2027-01-01": {
+    "runs": 1,
+    "calls": 1,
+    "input": 7132,
+    "output": 163,
+    "searches": 0,
+    "costEquivUsd": 0.03
    }
   },
   "capUsd": 12
@@ -907,9 +907,15 @@
      "url": "https://9to5mac.com/2026/12/31/grok-5-beta-access/",
      "type": "media",
      "origin": "rss"
+    },
+    {
+     "name": "TestingCatalog",
+     "url": "https://www.testingcatalog.com/spacexsi-launches-grok-5-in-closed-beta-and-ultra-users/",
+     "type": "media",
+     "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-31T21:14:55.504Z",
+   "updatedAt": "2026-12-31T23:12:18.586Z",
    "checked": true
   },
   {
