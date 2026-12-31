@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-31T06:51:23.053Z",
+ "generatedAt": "2026-12-31T09:26:09.322Z",
  "themes": [
   {
    "id": "assistants",
@@ -483,7 +483,7 @@
    "name": "01net",
    "ok": true,
    "items": 30,
-   "kept": 3
+   "kept": 4
   },
   {
    "name": "9to5Google",
@@ -557,7 +557,7 @@
    "name": "Frandroid",
    "ok": true,
    "items": 15,
-   "kept": 2
+   "kept": 1
   },
   {
    "name": "Google – Blog IA",
@@ -605,13 +605,13 @@
    "name": "Les Numériques",
    "ok": true,
    "items": 40,
-   "kept": 4
+   "kept": 5
   },
   {
    "name": "MacRumors",
    "ok": true,
    "items": 20,
-   "kept": 2
+   "kept": 3
   },
   {
    "name": "Meta AI (page)",
@@ -637,7 +637,7 @@
    "name": "Numerama",
    "ok": true,
    "items": 15,
-   "kept": 1
+   "kept": 0
   },
   {
    "name": "OpenAI",
@@ -705,12 +705,12 @@
  "pause": null,
  "usageThisWeek": {
   "week": "2026-S53",
-  "runs": 14,
-  "calls": 35,
-  "input": 1535807,
-  "output": 99900,
+  "runs": 15,
+  "calls": 38,
+  "input": 1559838,
+  "output": 102044,
   "searches": 48,
-  "costEquivUsd": 1.399,
+  "costEquivUsd": 1.476,
   "rankingsUsd": 0,
   "capUsd": 12
  },
@@ -735,12 +735,12 @@
     "rankingsUsd": 0
    },
    "2026-S53": {
-    "runs": 14,
-    "calls": 35,
-    "input": 1535807,
-    "output": 99900,
+    "runs": 15,
+    "calls": 38,
+    "input": 1559838,
+    "output": 102044,
     "searches": 48,
-    "costEquivUsd": 1.399,
+    "costEquivUsd": 1.476,
     "rankingsUsd": 0
    }
   },
@@ -850,12 +850,12 @@
     "costEquivUsd": 0.203
    },
    "2026-12-31": {
-    "runs": 2,
-    "calls": 5,
-    "input": 376363,
-    "output": 26917,
+    "runs": 3,
+    "calls": 8,
+    "input": 400394,
+    "output": 29061,
     "searches": 16,
-    "costEquivUsd": 0.281
+    "costEquivUsd": 0.358
    }
   },
   "capUsd": 12
@@ -881,6 +881,37 @@
   ]
  },
  "stories": [
+  {
+   "id": "1b15eb50c537",
+   "title": "Google retire Camera Coach, son conseil photo par Gemini, de ses Pixel 10 et 11",
+   "theme": "quotidien",
+   "ais": [
+    "gemini"
+   ],
+   "status": "bientot",
+   "importance": 1,
+   "summary": {
+    "quoi": "Camera Coach donnait des conseils en temps réel sur l'écran de l'appareil photo pendant la prise de vue : cadrage, composition, luminosité. Google le supprime à partir du 31 janvier 2027 sur les Pixel 10 et Pixel 11, parce qu'il a été peu utilisé. Google dit vouloir se concentrer sur ses autres fonctions photo.",
+    "change": "Si tu utilises Camera Coach, il te reste un mois avant sa disparition. Les conseils photo ne disparaissent pas tous : Google les garde dans l'application My Pixel et via le bouton ? en haut à droite du viseur. Pour le bureau, cela n'a pas d'impact direct, mais c'est un rappel qu'une fonction IA peut être retirée si elle ne trouve pas son public.",
+    "dispo": "Réservé aux Pixel 10 et Pixel 11 (fin de l'accès le 31 janvier 2027). Offre et pays non précisés.",
+    "essayer": "Non précisé",
+    "intro": null
+   },
+   "date": "2026-12-31T07:03:39.000Z",
+   "addedAt": "2026-12-31T09:26:07.835Z",
+   "image": "https://www.01net.com/app/uploads/2026/08/test-google-pixel-11-camera-1344x896.jpg",
+   "video": null,
+   "sources": [
+    {
+     "name": "01net",
+     "url": "https://www.01net.com/actualites/google-va-supprimer-une-fonctionnalite-photo-pourtant-tres-pratique-de-ses-pixel.html",
+     "type": "media",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2026-12-31T09:26:07.835Z",
+   "checked": true
+  },
   {
    "id": "034d58f63cc3",
    "title": "ChatGPT (GPT-6.3 Astra) pourrait repérer une panne de voiture en écoutant le moteur",

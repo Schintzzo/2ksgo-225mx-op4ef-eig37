@@ -844,7 +844,11 @@
   "https://01net.com/actualites/plus-de-21-000-failles-corrigees-en-deux-mois-le-scanner-cybersecurite-danthropic-fait-ses-preuves.html": "2026-12-30T19:30:37.972Z",
   "https://wired.com/story/the-worst-hacks-of-2026": "2026-12-30T19:30:37.972Z",
   "https://lesnumeriques.com/societe-numerique/anthropic-propose-un-salaire-annuel-de-pres-de-277-000-pour-convaincre-les-riverains-d-accepter-l-installation-de-centres-de-donnees-n270196.html": "2026-12-30T21:18:02.565Z",
-  "https://01net.com/actualites/jai-un-bruit-chatgpt-pourrait-bientot-trouver-la-panne-a-votre-place.html": "2026-12-31T06:51:21.613Z"
+  "https://01net.com/actualites/jai-un-bruit-chatgpt-pourrait-bientot-trouver-la-panne-a-votre-place.html": "2026-12-31T06:51:21.613Z",
+  "https://macrumors.com/2026/12/31/26-ways-apple-broke-with-the-past-in-2026": "2026-12-31T09:26:07.836Z",
+  "https://frandroid.com/os/ios/3381549_ios-28-siri-pourrait-enfin-agir-a-votre-place-mais-pas-forcement-en-france": "2026-12-31T09:26:07.836Z",
+  "https://lesnumeriques.com/intelligence-artificielle/elon-musk-grok-aurait-copie-en-secret-claude-l-ia-d-un-rival-qu-il-jugeait-malefique-n270205.html": "2026-12-31T09:26:07.836Z",
+  "https://01net.com/actualites/google-va-supprimer-une-fonctionnalite-photo-pourtant-tres-pratique-de-ses-pixel.html": "2026-12-31T09:26:07.836Z"
  },
  "lastSearchAt": "2026-12-31T06:51:09.024Z",
  "usageWeeks": {
@@ -865,12 +869,12 @@
    "costEquivUsd": 5.785
   },
   "2026-S53": {
-   "runs": 14,
-   "calls": 35,
-   "input": 1535807,
-   "output": 99900,
+   "runs": 15,
+   "calls": 38,
+   "input": 1559838,
+   "output": 102044,
    "searches": 48,
-   "costEquivUsd": 1.399
+   "costEquivUsd": 1.476
   }
  },
  "usageDays": {
@@ -979,15 +983,15 @@
    "costEquivUsd": 0.203
   },
   "2026-12-31": {
-   "runs": 2,
-   "calls": 5,
-   "input": 376363,
-   "output": 26917,
+   "runs": 3,
+   "calls": 8,
+   "input": 400394,
+   "output": 29061,
    "searches": 16,
-   "costEquivUsd": 0.281
+   "costEquivUsd": 0.358
   }
  },
- "lastSlot": "2026-12-31T08",
+ "lastSlot": "2026-12-31T10",
  "pageLinks": {
   "https://elevenlabs.io/blog": [
    "https://elevenlabs.io/blog/elevenai",
@@ -1138,5 +1142,5 @@
    "https://ai.meta.com/blog/alta-daily-fashion-app-segment-anything"
   ]
  },
- "lastFullAt": "2026-12-31T06:50:07.165Z"
+ "lastFullAt": "2026-12-31T09:25:53.492Z"
 }
