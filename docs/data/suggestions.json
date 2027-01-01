@@ -245,8 +245,26 @@
    "at": "2026-12-31T21:16:09.178Z"
   },
   "2027-01-01": {
-   "items": [],
-   "at": "2027-01-01T06:55:29.624Z"
+   "items": [
+    {
+     "id": "2027-01-01-mycsjwpk-0",
+     "domain": "iphone",
+     "title": "iPhone : laisse-le patienter à ta place quand tu es en attente au téléphone",
+     "why": "Fini de coller l'oreille à la musique d'attente d'un service client : ton iPhone te prévient dès qu'une vraie personne décroche et tu peux faire autre chose.",
+     "steps": [
+      "Pendant un appel mis en attente, attends 10 à 15 secondes : une notification « Hold this Call? » s'affiche.",
+      "Touche « Hold » (ou « Attendre ») pour activer la fonction, puis reviens à l'écran d'accueil.",
+      "Si tu as fermé la notification, touche les trois points (Plus) pendant l'appel, puis « Hold Assist ».",
+      "Quand quelqu'un répond, touche la notification pour reprendre l'appel."
+     ],
+     "importance": 1,
+     "source": {
+      "name": "MacRumors",
+      "url": "https://www.macrumors.com/how-to/ios-26-make-your-iphone-wait-on-hold-for-you/"
+     }
+    }
+   ],
+   "at": "2027-01-01T09:28:56.862Z"
   }
  }
 }
