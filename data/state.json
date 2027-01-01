@@ -875,7 +875,9 @@
   "https://simonwillison.net/2027/Jan/1/ben-collins": "2027-01-01T06:54:16.081Z",
   "https://macrumors.com/2026/12/31/how-to-turn-2026-photos-into-a-movie": "2027-01-01T06:54:16.081Z",
   "https://simonwillison.net/2026/Dec/31/unkernel": "2027-01-01T06:54:16.081Z",
-  "https://simonwillison.net/2026/Dec/31/grok-5-river-1": "2027-01-01T06:54:16.081Z"
+  "https://simonwillison.net/2026/Dec/31/grok-5-river-1": "2027-01-01T06:54:16.081Z",
+  "https://the-decoder.com/openais-desktop-app-kept-sending-local-code-to-its-servers-despite-privacy-opt-outs": "2027-01-01T09:27:42.977Z",
+  "https://the-decoder.com/anthropic-discloses-a-second-claude-data-leak-involving-fraud-detection-vendor-sift": "2027-01-01T09:27:42.977Z"
  },
  "lastSearchAt": "2027-01-01T06:54:01.404Z",
  "usageWeeks": {
@@ -896,12 +898,12 @@
    "costEquivUsd": 5.785
   },
   "2026-S53": {
-   "runs": 24,
-   "calls": 54,
-   "input": 2566170,
-   "output": 154695,
+   "runs": 25,
+   "calls": 58,
+   "input": 2600300,
+   "output": 160720,
    "searches": 85,
-   "costEquivUsd": 2.225
+   "costEquivUsd": 2.293
   }
  },
  "usageDays": {
@@ -1010,15 +1012,15 @@
    "costEquivUsd": 0.849
   },
   "2027-01-01": {
-   "runs": 2,
-   "calls": 6,
-   "input": 398038,
-   "output": 19679,
+   "runs": 3,
+   "calls": 10,
+   "input": 432168,
+   "output": 25704,
    "searches": 12,
-   "costEquivUsd": 0.258
+   "costEquivUsd": 0.326
   }
  },
- "lastSlot": "2027-01-01T08",
+ "lastSlot": "2027-01-01T10",
  "pageLinks": {
   "https://elevenlabs.io/blog": [
    "https://elevenlabs.io/blog/elevenai",
@@ -1169,5 +1171,5 @@
    "https://ai.meta.com/blog/alta-daily-fashion-app-segment-anything"
   ]
  },
- "lastFullAt": "2027-01-01T06:53:02.648Z"
+ "lastFullAt": "2027-01-01T09:27:10.234Z"
 }

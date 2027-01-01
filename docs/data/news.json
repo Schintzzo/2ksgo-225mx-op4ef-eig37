@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-01T06:54:17.603Z",
+ "generatedAt": "2027-01-01T09:27:44.704Z",
  "themes": [
   {
    "id": "assistants",
@@ -483,7 +483,7 @@
    "name": "01net",
    "ok": true,
    "items": 30,
-   "kept": 3
+   "kept": 2
   },
   {
    "name": "9to5Google",
@@ -605,7 +605,7 @@
    "name": "Les Numériques",
    "ok": true,
    "items": 40,
-   "kept": 4
+   "kept": 3
   },
   {
    "name": "MacRumors",
@@ -637,7 +637,7 @@
    "name": "Numerama",
    "ok": true,
    "items": 15,
-   "kept": 2
+   "kept": 1
   },
   {
    "name": "OpenAI",
@@ -705,12 +705,12 @@
  "pause": null,
  "usageThisWeek": {
   "week": "2026-S53",
-  "runs": 24,
-  "calls": 54,
-  "input": 2566170,
-  "output": 154695,
+  "runs": 25,
+  "calls": 58,
+  "input": 2600300,
+  "output": 160720,
   "searches": 85,
-  "costEquivUsd": 2.225,
+  "costEquivUsd": 2.293,
   "rankingsUsd": 0,
   "capUsd": 12
  },
@@ -735,12 +735,12 @@
     "rankingsUsd": 0
    },
    "2026-S53": {
-    "runs": 24,
-    "calls": 54,
-    "input": 2566170,
-    "output": 154695,
+    "runs": 25,
+    "calls": 58,
+    "input": 2600300,
+    "output": 160720,
     "searches": 85,
-    "costEquivUsd": 2.225,
+    "costEquivUsd": 2.293,
     "rankingsUsd": 0
    }
   },
@@ -850,12 +850,12 @@
     "costEquivUsd": 0.849
    },
    "2027-01-01": {
-    "runs": 2,
-    "calls": 6,
-    "input": 398038,
-    "output": 19679,
+    "runs": 3,
+    "calls": 10,
+    "input": 432168,
+    "output": 25704,
     "searches": 12,
-    "costEquivUsd": 0.258
+    "costEquivUsd": 0.326
    }
   },
   "capUsd": 12
@@ -881,6 +881,71 @@
   ]
  },
  "stories": [
+  {
+   "id": "ff673f04982c",
+   "title": "ChatGPT et Codex envoyaient du code local à OpenAI, même avec les options désactivées",
+   "theme": "pro",
+   "ais": [
+    "chatgpt"
+   ],
+   "status": "disponible",
+   "importance": 2,
+   "summary": {
+    "quoi": "L'application de bureau de ChatGPT et Codex (l'outil d'OpenAI pour écrire du code) envoyait à ses serveurs des extraits de tes fichiers de projet, en texte lisible, même quand l'entraînement des modèles et les statistiques étaient désactivés. Le problème touchait les projets ouverts dans un dossier Git, un système de suivi des versions utilisé par les développeurs. OpenAI a reconnu le bug, qui venait d'une modification introduite en juin, et a désactivé la fonction.",
+    "change": "Si tu utilises l'application de bureau pour du code, des fichiers de configuration contenant des mots de passe ou des clés d'accès ont pu partir chez OpenAI sans que tu le saches, alors que tu avais coupé les options de partage. D'après les tests cités, les discussions ordinaires hors projet Git n'étaient pas concernées. Au bureau, le plus utile est de ne pas laisser de fichiers confidentiels de clients dans un dossier ouvert avec cette application tant que tu n'as pas vérifié que le correctif est en place.",
+    "dispo": "Application de bureau ChatGPT et Codex. Les tests concernaient macOS (version ARM64) et Linux ; Windows non précisé. Offre (gratuit, Plus, Pro, Business) : Non précisé. Pays : Non précisé.",
+    "essayer": "Non précisé",
+    "intro": null
+   },
+   "date": "2027-01-01T09:01:47.000Z",
+   "addedAt": "2027-01-01T09:27:27.934Z",
+   "image": "https://the-decoder.com/wp-content/uploads/2026/12/openai_logo_code.png",
+   "video": {
+    "type": "x",
+    "url": "https://x.com/thsottiaux/status/2138705110570336332"
+   },
+   "sources": [
+    {
+     "name": "The Decoder",
+     "url": "https://the-decoder.com/openais-desktop-app-kept-sending-local-code-to-its-servers-despite-privacy-opt-outs/",
+     "type": "media",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2027-01-01T09:27:27.934Z",
+   "checked": true
+  },
+  {
+   "id": "48810b28faad",
+   "title": "Claude : des titres de tes conversations ont été transmis par erreur à un prestataire",
+   "theme": "assistants",
+   "ais": [
+    "claude"
+   ],
+   "status": "disponible",
+   "importance": 2,
+   "summary": {
+    "quoi": "Anthropic, l'éditeur de Claude, reconnaît avoir transmis par erreur à Sift, une entreprise spécialisée dans la détection de fraude, les adresses et les titres de conversations, projets et artefacts (les contenus produits par Claude). La plupart de ces titres sont des résumés créés automatiquement, mais ils peuvent parfois reprendre une demande mot pour mot. Anthropic indique ne pas avoir transmis le contenu complet des échanges, et Sift dit ne pas utiliser ces titres pour entraîner ses modèles.",
+    "change": "Si tu as utilisé Claude sur le web ou sur l'application de bureau entre juin 2024 et décembre 2026 (y compris Claude Code et Claude Duet), les titres de tes échanges ont pu être concernés. Dans de rares cas, la localisation du téléphone a aussi pu être collectée, si tu avais autorisé l'accès à l'application. Au cabinet, évite d'écrire des noms de clients ou des données sensibles dans les demandes et les titres, et vérifie les autorisations de localisation de l'application Claude sur ton téléphone.",
+    "dispo": "Concerne Claude sur le web, Claude Desktop (ordinateur), ainsi que Claude Code et Claude Duet sur le web et le bureau. L'API et les services cloud (Bedrock, Vertex AI) ne sont pas concernés. Offre et pays non précisés.",
+    "essayer": "Non précisé",
+    "intro": null
+   },
+   "date": "2027-01-01T08:01:11.000Z",
+   "addedAt": "2027-01-01T09:27:42.977Z",
+   "image": "https://the-decoder.com/wp-content/uploads/2026/12/anthropic_logo_wall_pink.png",
+   "video": null,
+   "sources": [
+    {
+     "name": "The Decoder",
+     "url": "https://the-decoder.com/anthropic-discloses-a-second-claude-data-leak-involving-fraud-detection-vendor-sift/",
+     "type": "media",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2027-01-01T09:27:42.977Z",
+   "checked": true
+  },
   {
    "id": "eca4d50d0f98",
    "title": "Sur iPhone, Apple Intelligence transforme tes photos de 2026 en mini-film",
