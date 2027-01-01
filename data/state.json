@@ -871,9 +871,13 @@
   "https://macrumors.com/guide/2027-apple-wishlist": "2026-12-31T21:14:55.504Z",
   "https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it": "2026-12-31T21:14:55.504Z",
   "https://testingcatalog.com/spacexsi-launches-grok-5-in-closed-beta-and-ultra-users": "2026-12-31T23:12:18.586Z",
-  "https://9to5mac.com/2026/12/31/9to5mac-overtime-096-favorite-apple-products-of-2026": "2026-12-31T23:12:18.586Z"
+  "https://9to5mac.com/2026/12/31/9to5mac-overtime-096-favorite-apple-products-of-2026": "2026-12-31T23:12:18.586Z",
+  "https://simonwillison.net/2027/Jan/1/ben-collins": "2027-01-01T06:54:16.081Z",
+  "https://macrumors.com/2026/12/31/how-to-turn-2026-photos-into-a-movie": "2027-01-01T06:54:16.081Z",
+  "https://simonwillison.net/2026/Dec/31/unkernel": "2027-01-01T06:54:16.081Z",
+  "https://simonwillison.net/2026/Dec/31/grok-5-river-1": "2027-01-01T06:54:16.081Z"
  },
- "lastSearchAt": "2026-12-31T16:40:12.792Z",
+ "lastSearchAt": "2027-01-01T06:54:01.404Z",
  "usageWeeks": {
   "2026-S51": {
    "runs": 31,
@@ -892,12 +896,12 @@
    "costEquivUsd": 5.785
   },
   "2026-S53": {
-   "runs": 23,
-   "calls": 49,
-   "input": 2175264,
-   "output": 135179,
-   "searches": 73,
-   "costEquivUsd": 1.997
+   "runs": 24,
+   "calls": 54,
+   "input": 2566170,
+   "output": 154695,
+   "searches": 85,
+   "costEquivUsd": 2.225
   }
  },
  "usageDays": {
@@ -1006,15 +1010,15 @@
    "costEquivUsd": 0.849
   },
   "2027-01-01": {
-   "runs": 1,
-   "calls": 1,
-   "input": 7132,
-   "output": 163,
-   "searches": 0,
-   "costEquivUsd": 0.03
+   "runs": 2,
+   "calls": 6,
+   "input": 398038,
+   "output": 19679,
+   "searches": 12,
+   "costEquivUsd": 0.258
   }
  },
- "lastSlot": "2027-01-01T00",
+ "lastSlot": "2027-01-01T08",
  "pageLinks": {
   "https://elevenlabs.io/blog": [
    "https://elevenlabs.io/blog/elevenai",
@@ -1165,5 +1169,5 @@
    "https://ai.meta.com/blog/alta-daily-fashion-app-segment-anything"
   ]
  },
- "lastFullAt": "2026-12-31T23:12:13.004Z"
+ "lastFullAt": "2027-01-01T06:53:02.648Z"
 }

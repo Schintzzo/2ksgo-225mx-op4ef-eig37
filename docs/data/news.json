@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-31T23:12:18.626Z",
+ "generatedAt": "2027-01-01T06:54:17.603Z",
  "themes": [
   {
    "id": "assistants",
@@ -611,7 +611,7 @@
    "name": "MacRumors",
    "ok": true,
    "items": 20,
-   "kept": 4
+   "kept": 5
   },
   {
    "name": "Meta AI (page)",
@@ -668,7 +668,7 @@
    "name": "Simon Willison",
    "ok": true,
    "items": 30,
-   "kept": 4
+   "kept": 7
   },
   {
    "name": "TechCrunch – IA",
@@ -701,16 +701,16 @@
    "kept": 5
   }
  ],
- "lastSearchAt": "2026-12-31T16:40:12.792Z",
+ "lastSearchAt": "2027-01-01T06:54:01.404Z",
  "pause": null,
  "usageThisWeek": {
   "week": "2026-S53",
-  "runs": 23,
-  "calls": 49,
-  "input": 2175264,
-  "output": 135179,
-  "searches": 73,
-  "costEquivUsd": 1.997,
+  "runs": 24,
+  "calls": 54,
+  "input": 2566170,
+  "output": 154695,
+  "searches": 85,
+  "costEquivUsd": 2.225,
   "rankingsUsd": 0,
   "capUsd": 12
  },
@@ -735,12 +735,12 @@
     "rankingsUsd": 0
    },
    "2026-S53": {
-    "runs": 23,
-    "calls": 49,
-    "input": 2175264,
-    "output": 135179,
-    "searches": 73,
-    "costEquivUsd": 1.997,
+    "runs": 24,
+    "calls": 54,
+    "input": 2566170,
+    "output": 154695,
+    "searches": 85,
+    "costEquivUsd": 2.225,
     "rankingsUsd": 0
    }
   },
@@ -850,12 +850,12 @@
     "costEquivUsd": 0.849
    },
    "2027-01-01": {
-    "runs": 1,
-    "calls": 1,
-    "input": 7132,
-    "output": 163,
-    "searches": 0,
-    "costEquivUsd": 0.03
+    "runs": 2,
+    "calls": 6,
+    "input": 398038,
+    "output": 19679,
+    "searches": 12,
+    "costEquivUsd": 0.258
    }
   },
   "capUsd": 12
@@ -881,6 +881,40 @@
   ]
  },
  "stories": [
+  {
+   "id": "eca4d50d0f98",
+   "title": "Sur iPhone, Apple Intelligence transforme tes photos de 2026 en mini-film",
+   "theme": "quotidien",
+   "ais": [
+    "appleintelligence"
+   ],
+   "status": "disponible",
+   "importance": 2,
+   "summary": {
+    "quoi": "Dans l'application Photos, tu décris en quelques mots le souvenir voulu, par exemple « Week-ends entre amis en 2026, sur une musique entraînante ». Apple Intelligence assemble alors tes photos et vidéos de 2026 en un court film. Sans Apple Intelligence, tu peux aussi lancer un album de photos de 2026 en mode lecture, comme un diaporama animé.",
+    "change": "Au lieu de trier et monter toi-même tes photos et vidéos, tu obtiens un premier montage sans effort. C'est pratique pour faire un bilan d'année à partager avec la famille ou des amis. Le résultat dépend de ce que tu décris et de ce qui se trouve dans ta photothèque, donc il reste un point de départ à retoucher si besoin.",
+    "dispo": "Offre : Non précisé (fonction liée à Apple Intelligence, à activer sur l'iPhone). Plateforme : iPhone, dans l'application Photos. Pays : Non précisé.",
+    "essayer": "Ouvre l'application Photos, touche « Collections », puis « Souvenirs », puis « Créer », et décris le film que tu veux.",
+    "intro": {
+     "ai": "Apple Intelligence",
+     "text": "Apple Intelligence est l'ensemble des fonctions d'intelligence artificielle intégrées aux iPhone d'Apple. Il doit être activé sur l'iPhone pour créer un film à partir de tes photos et vidéos."
+    }
+   },
+   "date": "2027-01-01T01:00:17.000Z",
+   "addedAt": "2027-01-01T06:54:16.081Z",
+   "image": "https://images.macrumors.com/article-new/2025/08/iOS-26-Glass-Photos-Feature.jpg",
+   "video": null,
+   "sources": [
+    {
+     "name": "MacRumors",
+     "url": "https://www.macrumors.com/2026/12/31/how-to-turn-2026-photos-into-a-movie/",
+     "type": "media",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2027-01-01T06:54:16.081Z",
+   "checked": true
+  },
   {
    "id": "bb7dd75a9b4b",
    "title": "SpaceX lance la bêta de Grok 5 : voici qui peut l'essayer",
@@ -913,9 +947,15 @@
      "url": "https://www.testingcatalog.com/spacexsi-launches-grok-5-in-closed-beta-and-ultra-users/",
      "type": "media",
      "origin": "rss"
+    },
+    {
+     "name": "Simon Willison",
+     "url": "https://simonwillison.net/2026/Dec/31/grok-5-river-1/",
+     "type": "media",
+     "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-31T23:12:18.586Z",
+   "updatedAt": "2027-01-01T06:54:05.674Z",
    "checked": true
   },
   {
