@@ -878,7 +878,11 @@
   "https://simonwillison.net/2026/Dec/31/grok-5-river-1": "2027-01-01T06:54:16.081Z",
   "https://the-decoder.com/openais-desktop-app-kept-sending-local-code-to-its-servers-despite-privacy-opt-outs": "2027-01-01T09:27:42.977Z",
   "https://the-decoder.com/anthropic-discloses-a-second-claude-data-leak-involving-fraud-detection-vendor-sift": "2027-01-01T09:27:42.977Z",
-  "https://frandroid.com/culture-tech/intelligence-artificielle/3382639_grok-5-est-lance-elon-musk-revient-enfin-dans-la-course-a-lia": "2027-01-01T11:23:05.329Z"
+  "https://frandroid.com/culture-tech/intelligence-artificielle/3382639_grok-5-est-lance-elon-musk-revient-enfin-dans-la-course-a-lia": "2027-01-01T11:23:05.329Z",
+  "https://the-decoder.com/spacexsi-launches-grok-5-in-beta-narrowing-the-gap-with-openai-and-anthropic": "2027-01-01T14:41:42.234Z",
+  "https://theverge.com/policy/1062472/state-tech-ai-laws-2027": "2027-01-01T14:41:42.234Z",
+  "https://testingcatalog.com/bytedance-introduces-seedworld-programmable-world-model": "2027-01-01T14:41:42.234Z",
+  "https://testingcatalog.com/icymi-alibaba-launched-qwen-image-3-5-image-editing-model": "2027-01-01T14:41:42.234Z"
  },
  "lastSearchAt": "2027-01-01T11:23:02.063Z",
  "usageWeeks": {
@@ -899,12 +903,12 @@
    "costEquivUsd": 5.785
   },
   "2026-S53": {
-   "runs": 26,
-   "calls": 61,
-   "input": 2821878,
-   "output": 171467,
+   "runs": 27,
+   "calls": 64,
+   "input": 2841945,
+   "output": 174092,
    "searches": 92,
-   "costEquivUsd": 2.419
+   "costEquivUsd": 2.484
   }
  },
  "usageDays": {
@@ -1013,15 +1017,15 @@
    "costEquivUsd": 0.849
   },
   "2027-01-01": {
-   "runs": 4,
-   "calls": 13,
-   "input": 653746,
-   "output": 36451,
+   "runs": 5,
+   "calls": 16,
+   "input": 673813,
+   "output": 39076,
    "searches": 19,
-   "costEquivUsd": 0.452
+   "costEquivUsd": 0.517
   }
  },
- "lastSlot": "2027-01-01T12",
+ "lastSlot": "2027-01-01T16",
  "pageLinks": {
   "https://elevenlabs.io/blog": [
    "https://elevenlabs.io/blog/elevenai",
@@ -1172,5 +1176,5 @@
    "https://ai.meta.com/blog/alta-daily-fashion-app-segment-anything"
   ]
  },
- "lastFullAt": "2027-01-01T11:22:16.398Z"
+ "lastFullAt": "2027-01-01T14:41:24.888Z"
 }

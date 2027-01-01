@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-01T11:23:05.334Z",
+ "generatedAt": "2027-01-01T14:41:44.147Z",
  "themes": [
   {
    "id": "assistants",
@@ -507,7 +507,7 @@
    "name": "Android Authority",
    "ok": true,
    "items": 80,
-   "kept": 8
+   "kept": 7
   },
   {
    "name": "Anthropic (page)",
@@ -605,13 +605,13 @@
    "name": "Les Numériques",
    "ok": true,
    "items": 40,
-   "kept": 3
+   "kept": 2
   },
   {
    "name": "MacRumors",
    "ok": true,
    "items": 20,
-   "kept": 5
+   "kept": 4
   },
   {
    "name": "Meta AI (page)",
@@ -647,8 +647,10 @@
   },
   {
    "name": "Perplexity (page)",
-   "ok": false,
-   "error": "HTTP 403"
+   "ok": true,
+   "items": 11,
+   "kept": 0,
+   "first": false
   },
   {
    "name": "Presse-citron",
@@ -678,18 +680,19 @@
    "name": "TestingCatalog",
    "ok": true,
    "items": 100,
-   "kept": 5
+   "kept": 7
   },
   {
    "name": "The Decoder",
-   "ok": false,
-   "error": "fetch failed"
+   "ok": true,
+   "items": 10,
+   "kept": 10
   },
   {
    "name": "The Verge – IA",
    "ok": true,
    "items": 10,
-   "kept": 9
+   "kept": 7
   },
   {
    "name": "Wired – IA",
@@ -702,12 +705,12 @@
  "pause": null,
  "usageThisWeek": {
   "week": "2026-S53",
-  "runs": 26,
-  "calls": 61,
-  "input": 2821878,
-  "output": 171467,
+  "runs": 27,
+  "calls": 64,
+  "input": 2841945,
+  "output": 174092,
   "searches": 92,
-  "costEquivUsd": 2.419,
+  "costEquivUsd": 2.484,
   "rankingsUsd": 0,
   "capUsd": 12
  },
@@ -732,12 +735,12 @@
     "rankingsUsd": 0
    },
    "2026-S53": {
-    "runs": 26,
-    "calls": 61,
-    "input": 2821878,
-    "output": 171467,
+    "runs": 27,
+    "calls": 64,
+    "input": 2841945,
+    "output": 174092,
     "searches": 92,
-    "costEquivUsd": 2.419,
+    "costEquivUsd": 2.484,
     "rankingsUsd": 0
    }
   },
@@ -847,12 +850,12 @@
     "costEquivUsd": 0.849
    },
    "2027-01-01": {
-    "runs": 4,
-    "calls": 13,
-    "input": 653746,
-    "output": 36451,
+    "runs": 5,
+    "calls": 16,
+    "input": 673813,
+    "output": 39076,
     "searches": 19,
-    "costEquivUsd": 0.452
+    "costEquivUsd": 0.517
    }
   },
   "capUsd": 12
@@ -878,6 +881,43 @@
   ]
  },
  "stories": [
+  {
+   "id": "00811332edd6",
+   "title": "SeedWorld de ByteDance : une IA qui génère des mondes virtuels explorables",
+   "theme": "video",
+   "ais": [
+    "autre"
+   ],
+   "status": "en_test",
+   "importance": 1,
+   "summary": {
+    "quoi": "SeedWorld part de quelques images, vidéos ou croquis et construit un environnement virtuel qui évolue dans le temps. On peut se déplacer dedans au clavier et à la souris, déplacer des objets, décider quand des événements se produisent et donner des consignes en langage courant. Selon ByteDance, les objets y respectent la physique et le modèle se souvient des lieux quittés.",
+    "change": "Un générateur de vidéo classique produit un film qu'on ne peut plus modifier, alors qu'ici la scène reste interactive. Pour toi, l'usage reste lointain : on n'y voit pas d'application directe pour un cabinet d'expertise comptable, c'est plutôt un outil pour concevoir des simulations (3D, robots). Les scores de test annoncés par ByteDance sont ses propres mesures.",
+    "dispo": "Accès réservé à des partenaires entreprises invités (version 1.0 Preview) ; une liste d'attente est ouverte pour les autres. Offre, plateformes et pays : Non précisé.",
+    "essayer": "Inscris-toi sur la liste d'attente accessible depuis le site du modèle (adresse non précisée dans l'article).",
+    "intro": {
+     "ai": "SeedWorld",
+     "text": "Modèle d'IA de l'équipe Seed de ByteDance qui génère un monde virtuel en vidéo et en son, qu'on peut explorer et contrôler. Il sert aussi à simuler des environnements pour entraîner des robots."
+    }
+   },
+   "date": "2027-01-01T12:25:04.000Z",
+   "addedAt": "2027-01-01T14:41:42.234Z",
+   "image": "https://storage.ghost.io/c/2a/1b/2a1b1782-8506-4d7d-bf53-ad3fb52e2a0f/content/images/2026/12/seedworld-banner.webp",
+   "video": {
+    "type": "x",
+    "url": "https://x.com/ByteDanceSeed_/status/2138299437063733306"
+   },
+   "sources": [
+    {
+     "name": "TestingCatalog",
+     "url": "https://www.testingcatalog.com/bytedance-introduces-seedworld-programmable-world-model/",
+     "type": "media",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2027-01-01T14:41:42.234Z",
+   "checked": true
+  },
   {
    "id": "ff673f04982c",
    "title": "ChatGPT et Codex envoyaient du code local à OpenAI, même avec les options désactivées",
@@ -1021,9 +1061,15 @@
      "url": "https://www.frandroid.com/culture-tech/intelligence-artificielle/3382639_grok-5-est-lance-elon-musk-revient-enfin-dans-la-course-a-lia",
      "type": "media",
      "origin": "rss"
+    },
+    {
+     "name": "The Decoder",
+     "url": "https://the-decoder.com/spacexsi-launches-grok-5-in-beta-narrowing-the-gap-with-openai-and-anthropic/",
+     "type": "media",
+     "origin": "rss"
     }
    ],
-   "updatedAt": "2027-01-01T11:23:05.329Z",
+   "updatedAt": "2027-01-01T14:41:31.385Z",
    "checked": true
   },
   {
@@ -1123,9 +1169,15 @@
      "url": "https://the-decoder.com/alibaba-says-qwen-image-3-5-can-preserve-image-details-through-hundreds-of-edits/",
      "type": "media",
      "origin": "rss"
+    },
+    {
+     "name": "TestingCatalog",
+     "url": "https://www.testingcatalog.com/icymi-alibaba-launched-qwen-image-3-5-image-editing-model/",
+     "type": "media",
+     "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-30T19:29:49.091Z",
+   "updatedAt": "2027-01-01T14:41:31.385Z",
    "checked": true
   },
   {
