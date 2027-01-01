@@ -882,7 +882,8 @@
   "https://the-decoder.com/spacexsi-launches-grok-5-in-beta-narrowing-the-gap-with-openai-and-anthropic": "2027-01-01T14:41:42.234Z",
   "https://theverge.com/policy/1062472/state-tech-ai-laws-2027": "2027-01-01T14:41:42.234Z",
   "https://testingcatalog.com/bytedance-introduces-seedworld-programmable-world-model": "2027-01-01T14:41:42.234Z",
-  "https://testingcatalog.com/icymi-alibaba-launched-qwen-image-3-5-image-editing-model": "2027-01-01T14:41:42.234Z"
+  "https://testingcatalog.com/icymi-alibaba-launched-qwen-image-3-5-image-editing-model": "2027-01-01T14:41:42.234Z",
+  "https://the-decoder.com/four-people-a-few-weeks-and-under-8-million-in-hardware-river-1-marks-river-ais-first-push-for-more-efficient-ai-training": "2027-01-01T15:39:43.346Z"
  },
  "lastSearchAt": "2027-01-01T11:23:02.063Z",
  "usageWeeks": {
@@ -903,12 +904,12 @@
    "costEquivUsd": 5.785
   },
   "2026-S53": {
-   "runs": 27,
-   "calls": 64,
-   "input": 2841945,
-   "output": 174092,
+   "runs": 28,
+   "calls": 65,
+   "input": 2848580,
+   "output": 174230,
    "searches": 92,
-   "costEquivUsd": 2.484
+   "costEquivUsd": 2.501
   }
  },
  "usageDays": {
@@ -1017,15 +1018,15 @@
    "costEquivUsd": 0.849
   },
   "2027-01-01": {
-   "runs": 5,
-   "calls": 16,
-   "input": 673813,
-   "output": 39076,
+   "runs": 6,
+   "calls": 17,
+   "input": 680448,
+   "output": 39214,
    "searches": 19,
-   "costEquivUsd": 0.517
+   "costEquivUsd": 0.534
   }
  },
- "lastSlot": "2027-01-01T16",
+ "lastSlot": "2027-01-01T17",
  "pageLinks": {
   "https://elevenlabs.io/blog": [
    "https://elevenlabs.io/blog/elevenai",
@@ -1176,5 +1177,5 @@
    "https://ai.meta.com/blog/alta-daily-fashion-app-segment-anything"
   ]
  },
- "lastFullAt": "2027-01-01T14:41:24.888Z"
+ "lastFullAt": "2027-01-01T15:39:37.765Z"
 }

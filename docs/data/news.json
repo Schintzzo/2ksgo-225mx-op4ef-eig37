@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-01T14:41:44.147Z",
+ "generatedAt": "2027-01-01T15:39:43.375Z",
  "themes": [
   {
    "id": "assistants",
@@ -507,7 +507,7 @@
    "name": "Android Authority",
    "ok": true,
    "items": 80,
-   "kept": 7
+   "kept": 6
   },
   {
    "name": "Anthropic (page)",
@@ -563,13 +563,13 @@
    "name": "Google – Blog IA",
    "ok": true,
    "items": 20,
-   "kept": 2
+   "kept": 0
   },
   {
    "name": "Google – Gemini",
    "ok": true,
    "items": 20,
-   "kept": 2
+   "kept": 0
   },
   {
    "name": "Google DeepMind",
@@ -637,7 +637,7 @@
    "name": "Numerama",
    "ok": true,
    "items": 15,
-   "kept": 1
+   "kept": 0
   },
   {
    "name": "OpenAI",
@@ -705,12 +705,12 @@
  "pause": null,
  "usageThisWeek": {
   "week": "2026-S53",
-  "runs": 27,
-  "calls": 64,
-  "input": 2841945,
-  "output": 174092,
+  "runs": 28,
+  "calls": 65,
+  "input": 2848580,
+  "output": 174230,
   "searches": 92,
-  "costEquivUsd": 2.484,
+  "costEquivUsd": 2.501,
   "rankingsUsd": 0,
   "capUsd": 12
  },
@@ -735,12 +735,12 @@
     "rankingsUsd": 0
    },
    "2026-S53": {
-    "runs": 27,
-    "calls": 64,
-    "input": 2841945,
-    "output": 174092,
+    "runs": 28,
+    "calls": 65,
+    "input": 2848580,
+    "output": 174230,
     "searches": 92,
-    "costEquivUsd": 2.484,
+    "costEquivUsd": 2.501,
     "rankingsUsd": 0
    }
   },
@@ -850,12 +850,12 @@
     "costEquivUsd": 0.849
    },
    "2027-01-01": {
-    "runs": 5,
-    "calls": 16,
-    "input": 673813,
-    "output": 39076,
+    "runs": 6,
+    "calls": 17,
+    "input": 680448,
+    "output": 39214,
     "searches": 19,
-    "costEquivUsd": 0.517
+    "costEquivUsd": 0.534
    }
   },
   "capUsd": 12
