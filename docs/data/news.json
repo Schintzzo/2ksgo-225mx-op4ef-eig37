@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-01T19:24:22.056Z",
+ "generatedAt": "2027-01-01T21:13:36.860Z",
  "themes": [
   {
    "id": "assistants",
@@ -668,13 +668,13 @@
    "name": "Simon Willison",
    "ok": true,
    "items": 30,
-   "kept": 7
+   "kept": 6
   },
   {
    "name": "TechCrunch – IA",
    "ok": true,
    "items": 20,
-   "kept": 7
+   "kept": 6
   },
   {
    "name": "TestingCatalog",
@@ -705,7 +705,7 @@
  "pause": null,
  "usageThisWeek": {
   "week": "2026-S53",
-  "runs": 31,
+  "runs": 32,
   "calls": 69,
   "input": 3011169,
   "output": 182399,
@@ -735,7 +735,7 @@
     "rankingsUsd": 0
    },
    "2026-S53": {
-    "runs": 31,
+    "runs": 32,
     "calls": 69,
     "input": 3011169,
     "output": 182399,
@@ -850,7 +850,7 @@
     "costEquivUsd": 0.849
    },
    "2027-01-01": {
-    "runs": 9,
+    "runs": 10,
     "calls": 21,
     "input": 843037,
     "output": 47383,
