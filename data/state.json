@@ -883,7 +883,9 @@
   "https://theverge.com/policy/1062472/state-tech-ai-laws-2027": "2027-01-01T14:41:42.234Z",
   "https://testingcatalog.com/bytedance-introduces-seedworld-programmable-world-model": "2027-01-01T14:41:42.234Z",
   "https://testingcatalog.com/icymi-alibaba-launched-qwen-image-3-5-image-editing-model": "2027-01-01T14:41:42.234Z",
-  "https://the-decoder.com/four-people-a-few-weeks-and-under-8-million-in-hardware-river-1-marks-river-ais-first-push-for-more-efficient-ai-training": "2027-01-01T15:39:43.346Z"
+  "https://the-decoder.com/four-people-a-few-weeks-and-under-8-million-in-hardware-river-1-marks-river-ais-first-push-for-more-efficient-ai-training": "2027-01-01T15:39:43.346Z",
+  "https://the-decoder.com/hackers-had-a-busy-holiday-season-as-ai-made-cyberattacks-cheaper-and-easier-to-automate": "2027-01-01T18:09:01.773Z",
+  "https://theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift": "2027-01-01T18:09:01.773Z"
  },
  "lastSearchAt": "2027-01-01T16:38:12.878Z",
  "usageWeeks": {
@@ -904,12 +906,12 @@
    "costEquivUsd": 5.785
   },
   "2026-S53": {
-   "runs": 29,
-   "calls": 67,
-   "input": 2991557,
-   "output": 181998,
+   "runs": 30,
+   "calls": 68,
+   "input": 2998178,
+   "output": 182169,
    "searches": 99,
-   "costEquivUsd": 2.589
+   "costEquivUsd": 2.617
   }
  },
  "usageDays": {
@@ -1018,15 +1020,15 @@
    "costEquivUsd": 0.849
   },
   "2027-01-01": {
-   "runs": 7,
-   "calls": 19,
-   "input": 823425,
-   "output": 46982,
+   "runs": 8,
+   "calls": 20,
+   "input": 830046,
+   "output": 47153,
    "searches": 26,
-   "costEquivUsd": 0.622
+   "costEquivUsd": 0.65
   }
  },
- "lastSlot": "2027-01-01T18",
+ "lastSlot": "2027-01-01T19",
  "pageLinks": {
   "https://elevenlabs.io/blog": [
    "https://elevenlabs.io/blog/elevenai",
@@ -1177,5 +1179,5 @@
    "https://ai.meta.com/blog/alta-daily-fashion-app-segment-anything"
   ]
  },
- "lastFullAt": "2027-01-01T16:37:46.898Z"
+ "lastFullAt": "2027-01-01T18:08:56.920Z"
 }

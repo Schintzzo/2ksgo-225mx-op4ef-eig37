@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-01T16:38:12.882Z",
+ "generatedAt": "2027-01-01T18:09:01.782Z",
  "themes": [
   {
    "id": "assistants",
@@ -507,7 +507,7 @@
    "name": "Android Authority",
    "ok": true,
    "items": 80,
-   "kept": 6
+   "kept": 5
   },
   {
    "name": "Anthropic (page)",
@@ -557,7 +557,7 @@
    "name": "Frandroid",
    "ok": true,
    "items": 15,
-   "kept": 1
+   "kept": 0
   },
   {
    "name": "Google – Blog IA",
@@ -692,7 +692,7 @@
    "name": "The Verge – IA",
    "ok": true,
    "items": 10,
-   "kept": 7
+   "kept": 8
   },
   {
    "name": "Wired – IA",
@@ -705,12 +705,12 @@
  "pause": null,
  "usageThisWeek": {
   "week": "2026-S53",
-  "runs": 29,
-  "calls": 67,
-  "input": 2991557,
-  "output": 181998,
+  "runs": 30,
+  "calls": 68,
+  "input": 2998178,
+  "output": 182169,
   "searches": 99,
-  "costEquivUsd": 2.589,
+  "costEquivUsd": 2.617,
   "rankingsUsd": 0,
   "capUsd": 12
  },
@@ -735,12 +735,12 @@
     "rankingsUsd": 0
    },
    "2026-S53": {
-    "runs": 29,
-    "calls": 67,
-    "input": 2991557,
-    "output": 181998,
+    "runs": 30,
+    "calls": 68,
+    "input": 2998178,
+    "output": 182169,
     "searches": 99,
-    "costEquivUsd": 2.589,
+    "costEquivUsd": 2.617,
     "rankingsUsd": 0
    }
   },
@@ -850,12 +850,12 @@
     "costEquivUsd": 0.849
    },
    "2027-01-01": {
-    "runs": 7,
-    "calls": 19,
-    "input": 823425,
-    "output": 46982,
+    "runs": 8,
+    "calls": 20,
+    "input": 830046,
+    "output": 47153,
     "searches": 26,
-    "costEquivUsd": 0.622
+    "costEquivUsd": 0.65
    }
   },
   "capUsd": 12
@@ -978,9 +978,15 @@
      "url": "https://the-decoder.com/anthropic-discloses-a-second-claude-data-leak-involving-fraud-detection-vendor-sift/",
      "type": "media",
      "origin": "rss"
+    },
+    {
+     "name": "The Verge – IA",
+     "url": "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift",
+     "type": "media",
+     "origin": "rss"
     }
    ],
-   "updatedAt": "2027-01-01T09:27:42.977Z",
+   "updatedAt": "2027-01-01T18:09:01.773Z",
    "checked": true
   },
   {
