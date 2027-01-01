@@ -877,9 +877,10 @@
   "https://simonwillison.net/2026/Dec/31/unkernel": "2027-01-01T06:54:16.081Z",
   "https://simonwillison.net/2026/Dec/31/grok-5-river-1": "2027-01-01T06:54:16.081Z",
   "https://the-decoder.com/openais-desktop-app-kept-sending-local-code-to-its-servers-despite-privacy-opt-outs": "2027-01-01T09:27:42.977Z",
-  "https://the-decoder.com/anthropic-discloses-a-second-claude-data-leak-involving-fraud-detection-vendor-sift": "2027-01-01T09:27:42.977Z"
+  "https://the-decoder.com/anthropic-discloses-a-second-claude-data-leak-involving-fraud-detection-vendor-sift": "2027-01-01T09:27:42.977Z",
+  "https://frandroid.com/culture-tech/intelligence-artificielle/3382639_grok-5-est-lance-elon-musk-revient-enfin-dans-la-course-a-lia": "2027-01-01T11:23:05.329Z"
  },
- "lastSearchAt": "2027-01-01T06:54:01.404Z",
+ "lastSearchAt": "2027-01-01T11:23:02.063Z",
  "usageWeeks": {
   "2026-S51": {
    "runs": 31,
@@ -898,12 +899,12 @@
    "costEquivUsd": 5.785
   },
   "2026-S53": {
-   "runs": 25,
-   "calls": 58,
-   "input": 2600300,
-   "output": 160720,
-   "searches": 85,
-   "costEquivUsd": 2.293
+   "runs": 26,
+   "calls": 61,
+   "input": 2821878,
+   "output": 171467,
+   "searches": 92,
+   "costEquivUsd": 2.419
   }
  },
  "usageDays": {
@@ -1012,15 +1013,15 @@
    "costEquivUsd": 0.849
   },
   "2027-01-01": {
-   "runs": 3,
-   "calls": 10,
-   "input": 432168,
-   "output": 25704,
-   "searches": 12,
-   "costEquivUsd": 0.326
+   "runs": 4,
+   "calls": 13,
+   "input": 653746,
+   "output": 36451,
+   "searches": 19,
+   "costEquivUsd": 0.452
   }
  },
- "lastSlot": "2027-01-01T10",
+ "lastSlot": "2027-01-01T12",
  "pageLinks": {
   "https://elevenlabs.io/blog": [
    "https://elevenlabs.io/blog/elevenai",
@@ -1171,5 +1172,5 @@
    "https://ai.meta.com/blog/alta-daily-fashion-app-segment-anything"
   ]
  },
- "lastFullAt": "2027-01-01T09:27:10.234Z"
+ "lastFullAt": "2027-01-01T11:22:16.398Z"
 }
