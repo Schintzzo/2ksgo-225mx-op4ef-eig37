@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-01T18:09:01.782Z",
+ "generatedAt": "2027-01-01T19:24:22.056Z",
  "themes": [
   {
    "id": "assistants",
@@ -674,7 +674,7 @@
    "name": "TechCrunch – IA",
    "ok": true,
    "items": 20,
-   "kept": 6
+   "kept": 7
   },
   {
    "name": "TestingCatalog",
@@ -705,12 +705,12 @@
  "pause": null,
  "usageThisWeek": {
   "week": "2026-S53",
-  "runs": 30,
-  "calls": 68,
-  "input": 2998178,
-  "output": 182169,
+  "runs": 31,
+  "calls": 69,
+  "input": 3011169,
+  "output": 182399,
   "searches": 99,
-  "costEquivUsd": 2.617,
+  "costEquivUsd": 2.647,
   "rankingsUsd": 0,
   "capUsd": 12
  },
@@ -735,12 +735,12 @@
     "rankingsUsd": 0
    },
    "2026-S53": {
-    "runs": 30,
-    "calls": 68,
-    "input": 2998178,
-    "output": 182169,
+    "runs": 31,
+    "calls": 69,
+    "input": 3011169,
+    "output": 182399,
     "searches": 99,
-    "costEquivUsd": 2.617,
+    "costEquivUsd": 2.647,
     "rankingsUsd": 0
    }
   },
@@ -850,12 +850,12 @@
     "costEquivUsd": 0.849
    },
    "2027-01-01": {
-    "runs": 8,
-    "calls": 20,
-    "input": 830046,
-    "output": 47153,
+    "runs": 9,
+    "calls": 21,
+    "input": 843037,
+    "output": 47383,
     "searches": 26,
-    "costEquivUsd": 0.65
+    "costEquivUsd": 0.68
    }
   },
   "capUsd": 12
