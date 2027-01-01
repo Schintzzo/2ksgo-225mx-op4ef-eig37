@@ -885,7 +885,7 @@
   "https://testingcatalog.com/icymi-alibaba-launched-qwen-image-3-5-image-editing-model": "2027-01-01T14:41:42.234Z",
   "https://the-decoder.com/four-people-a-few-weeks-and-under-8-million-in-hardware-river-1-marks-river-ais-first-push-for-more-efficient-ai-training": "2027-01-01T15:39:43.346Z"
  },
- "lastSearchAt": "2027-01-01T11:23:02.063Z",
+ "lastSearchAt": "2027-01-01T16:38:12.878Z",
  "usageWeeks": {
   "2026-S51": {
    "runs": 31,
@@ -904,12 +904,12 @@
    "costEquivUsd": 5.785
   },
   "2026-S53": {
-   "runs": 28,
-   "calls": 65,
-   "input": 2848580,
-   "output": 174230,
-   "searches": 92,
-   "costEquivUsd": 2.501
+   "runs": 29,
+   "calls": 67,
+   "input": 2991557,
+   "output": 181998,
+   "searches": 99,
+   "costEquivUsd": 2.589
   }
  },
  "usageDays": {
@@ -1018,15 +1018,15 @@
    "costEquivUsd": 0.849
   },
   "2027-01-01": {
-   "runs": 6,
-   "calls": 17,
-   "input": 680448,
-   "output": 39214,
-   "searches": 19,
-   "costEquivUsd": 0.534
+   "runs": 7,
+   "calls": 19,
+   "input": 823425,
+   "output": 46982,
+   "searches": 26,
+   "costEquivUsd": 0.622
   }
  },
- "lastSlot": "2027-01-01T17",
+ "lastSlot": "2027-01-01T18",
  "pageLinks": {
   "https://elevenlabs.io/blog": [
    "https://elevenlabs.io/blog/elevenai",
@@ -1177,5 +1177,5 @@
    "https://ai.meta.com/blog/alta-daily-fashion-app-segment-anything"
   ]
  },
- "lastFullAt": "2027-01-01T15:39:37.765Z"
+ "lastFullAt": "2027-01-01T16:37:46.898Z"
 }

@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-01T15:39:43.375Z",
+ "generatedAt": "2027-01-01T16:38:12.882Z",
  "themes": [
   {
    "id": "assistants",
@@ -489,7 +489,7 @@
    "name": "9to5Google",
    "ok": true,
    "items": 100,
-   "kept": 1
+   "kept": 0
   },
   {
    "name": "9to5Mac",
@@ -674,7 +674,7 @@
    "name": "TechCrunch – IA",
    "ok": true,
    "items": 20,
-   "kept": 8
+   "kept": 6
   },
   {
    "name": "TestingCatalog",
@@ -701,16 +701,16 @@
    "kept": 3
   }
  ],
- "lastSearchAt": "2027-01-01T11:23:02.063Z",
+ "lastSearchAt": "2027-01-01T16:38:12.878Z",
  "pause": null,
  "usageThisWeek": {
   "week": "2026-S53",
-  "runs": 28,
-  "calls": 65,
-  "input": 2848580,
-  "output": 174230,
-  "searches": 92,
-  "costEquivUsd": 2.501,
+  "runs": 29,
+  "calls": 67,
+  "input": 2991557,
+  "output": 181998,
+  "searches": 99,
+  "costEquivUsd": 2.589,
   "rankingsUsd": 0,
   "capUsd": 12
  },
@@ -735,12 +735,12 @@
     "rankingsUsd": 0
    },
    "2026-S53": {
-    "runs": 28,
-    "calls": 65,
-    "input": 2848580,
-    "output": 174230,
-    "searches": 92,
-    "costEquivUsd": 2.501,
+    "runs": 29,
+    "calls": 67,
+    "input": 2991557,
+    "output": 181998,
+    "searches": 99,
+    "costEquivUsd": 2.589,
     "rankingsUsd": 0
    }
   },
@@ -850,12 +850,12 @@
     "costEquivUsd": 0.849
    },
    "2027-01-01": {
-    "runs": 6,
-    "calls": 17,
-    "input": 680448,
-    "output": 39214,
-    "searches": 19,
-    "costEquivUsd": 0.534
+    "runs": 7,
+    "calls": 19,
+    "input": 823425,
+    "output": 46982,
+    "searches": 26,
+    "costEquivUsd": 0.622
    }
   },
   "capUsd": 12
