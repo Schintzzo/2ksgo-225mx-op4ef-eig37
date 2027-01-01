@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-01T21:13:36.860Z",
+ "generatedAt": "2027-01-01T23:09:42.002Z",
  "themes": [
   {
    "id": "assistants",
@@ -551,7 +551,7 @@
    "name": "Engadget – IA",
    "ok": true,
    "items": 20,
-   "kept": 1
+   "kept": 2
   },
   {
    "name": "Frandroid",
@@ -611,7 +611,7 @@
    "name": "MacRumors",
    "ok": true,
    "items": 20,
-   "kept": 4
+   "kept": 3
   },
   {
    "name": "Meta AI (page)",
@@ -680,7 +680,7 @@
    "name": "TestingCatalog",
    "ok": true,
    "items": 100,
-   "kept": 7
+   "kept": 3
   },
   {
    "name": "The Decoder",
@@ -705,12 +705,12 @@
  "pause": null,
  "usageThisWeek": {
   "week": "2026-S53",
-  "runs": 32,
-  "calls": 69,
-  "input": 3011169,
-  "output": 182399,
+  "runs": 33,
+  "calls": 72,
+  "input": 3030372,
+  "output": 184805,
   "searches": 99,
-  "costEquivUsd": 2.647,
+  "costEquivUsd": 2.706,
   "rankingsUsd": 0,
   "capUsd": 12
  },
@@ -735,24 +735,16 @@
     "rankingsUsd": 0
    },
    "2026-S53": {
-    "runs": 32,
-    "calls": 69,
-    "input": 3011169,
-    "output": 182399,
+    "runs": 33,
+    "calls": 72,
+    "input": 3030372,
+    "output": 184805,
     "searches": 99,
-    "costEquivUsd": 2.647,
+    "costEquivUsd": 2.706,
     "rankingsUsd": 0
    }
   },
   "days": {
-   "2026-12-17": {
-    "runs": 11,
-    "calls": 70,
-    "input": 1651344,
-    "output": 172928,
-    "searches": 46,
-    "costEquivUsd": 1.629
-   },
    "2026-12-18": {
     "runs": 7,
     "calls": 44,
@@ -856,6 +848,14 @@
     "output": 47383,
     "searches": 26,
     "costEquivUsd": 0.68
+   },
+   "2027-01-02": {
+    "runs": 1,
+    "calls": 3,
+    "input": 19203,
+    "output": 2406,
+    "searches": 0,
+    "costEquivUsd": 0.059
    }
   },
   "capUsd": 12
@@ -881,6 +881,40 @@
   ]
  },
  "stories": [
+  {
+   "id": "8091b7a6b484",
+   "title": "Plaud signale qu'un pirate a pu accéder à certains enregistrements de clients",
+   "theme": "voix",
+   "ais": [
+    "autre"
+   ],
+   "status": "disponible",
+   "importance": 2,
+   "summary": {
+    "quoi": "Plaud, une marque de petits enregistreurs vocaux dotés d'IA, annonce une fuite de données : un pirate a pu consulter certains enregistrements, transcriptions et résumés IA appartenant à une partie de ses clients. L'entreprise dit avoir repéré l'incident le 15 décembre et affirme que l'accès a été coupé, que la police a été prévenue et que ses appareils restent sûrs. Elle n'indique ni le nombre de clients touchés, ni la durée de l'accès, ni ce qui a été fait des fichiers.",
+    "change": "Si tu utilises un Plaud pour enregistrer des réunions, la fuite concerne aussi les contenus de ce type : une conversation avec un client peut se retrouver entre les mains d'un tiers. Si tu fais partie des clients touchés, Plaud dit qu'il te contactera directement, avec la liste des fichiers concernés, et qu'il t'offrira 90 jours de service supplémentaires. L'article rappelle aussi qu'on ne peut pas refuser d'être enregistré par ce type d'appareil, donc la personne en face de toi peut elle aussi avoir un enregistreur : c'est un bon moment pour revoir ce que tu enregistres au bureau et où ces fichiers sont stockés.",
+    "dispo": "Non précisé : il ne s'agit pas d'une nouveauté à utiliser, mais d'un incident de sécurité. Plaud vend ses appareils à l'international, sans précision de pays dans l'article.",
+    "essayer": "Non précisé : ce n'est pas une fonction à essayer ; si tu es concerné, Plaud dit qu'il te contactera directement.",
+    "intro": {
+     "ai": "Plaud",
+     "text": "Plaud est une marque d'enregistreurs vocaux dotés d'IA, sous forme de petits boîtiers, de badges ou d'écouteurs, qui enregistrent, retranscrivent et résument les conversations. L'entreprise dit avoir plus de 3 millions d'utilisateurs dans le monde."
+    }
+   },
+   "date": "2027-01-01T21:08:31.000Z",
+   "addedAt": "2027-01-01T23:09:40.141Z",
+   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/08/plaud-note-pro.png?quality=90&strip=all&crop=0,0,100,100",
+   "video": null,
+   "sources": [
+    {
+     "name": "The Verge – IA",
+     "url": "https://www.theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder",
+     "type": "media",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2027-01-01T23:09:40.141Z",
+   "checked": true
+  },
   {
    "id": "00811332edd6",
    "title": "SeedWorld de ByteDance : une IA qui génère des mondes virtuels explorables",
@@ -984,9 +1018,15 @@
      "url": "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift",
      "type": "media",
      "origin": "rss"
+    },
+    {
+     "name": "Engadget – IA",
+     "url": "https://www.engadget.com/2361715/anthropic-claude-user-data-unintentionally-sent-to-a-fraud-detection-vendor/",
+     "type": "media",
+     "origin": "rss"
     }
    ],
-   "updatedAt": "2027-01-01T18:09:01.773Z",
+   "updatedAt": "2027-01-01T23:09:29.361Z",
    "checked": true
   },
   {

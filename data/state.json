@@ -886,7 +886,9 @@
   "https://the-decoder.com/four-people-a-few-weeks-and-under-8-million-in-hardware-river-1-marks-river-ais-first-push-for-more-efficient-ai-training": "2027-01-01T15:39:43.346Z",
   "https://the-decoder.com/hackers-had-a-busy-holiday-season-as-ai-made-cyberattacks-cheaper-and-easier-to-automate": "2027-01-01T18:09:01.773Z",
   "https://theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift": "2027-01-01T18:09:01.773Z",
-  "https://techcrunch.com/2027/01/01/social-medias-next-evolution-user-controlled-algorithms": "2027-01-01T19:24:22.041Z"
+  "https://techcrunch.com/2027/01/01/social-medias-next-evolution-user-controlled-algorithms": "2027-01-01T19:24:22.041Z",
+  "https://engadget.com/2361715/anthropic-claude-user-data-unintentionally-sent-to-a-fraud-detection-vendor": "2027-01-01T23:09:40.141Z",
+  "https://theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder": "2027-01-01T23:09:40.141Z"
  },
  "lastSearchAt": "2027-01-01T16:38:12.878Z",
  "usageWeeks": {
@@ -907,23 +909,15 @@
    "costEquivUsd": 5.785
   },
   "2026-S53": {
-   "runs": 32,
-   "calls": 69,
-   "input": 3011169,
-   "output": 182399,
+   "runs": 33,
+   "calls": 72,
+   "input": 3030372,
+   "output": 184805,
    "searches": 99,
-   "costEquivUsd": 2.647
+   "costEquivUsd": 2.706
   }
  },
  "usageDays": {
-  "2026-12-17": {
-   "runs": 11,
-   "calls": 70,
-   "input": 1651344,
-   "output": 172928,
-   "searches": 46,
-   "costEquivUsd": 1.629
-  },
   "2026-12-18": {
    "runs": 7,
    "calls": 44,
@@ -1027,9 +1021,17 @@
    "output": 47383,
    "searches": 26,
    "costEquivUsd": 0.68
+  },
+  "2027-01-02": {
+   "runs": 1,
+   "calls": 3,
+   "input": 19203,
+   "output": 2406,
+   "searches": 0,
+   "costEquivUsd": 0.059
   }
  },
- "lastSlot": "2027-01-01T22",
+ "lastSlot": "2027-01-02T00",
  "pageLinks": {
   "https://elevenlabs.io/blog": [
    "https://elevenlabs.io/blog/elevenai",
@@ -1180,5 +1182,5 @@
    "https://ai.meta.com/blog/alta-daily-fashion-app-segment-anything"
   ]
  },
- "lastFullAt": "2027-01-01T21:13:33.576Z"
+ "lastFullAt": "2027-01-01T23:09:23.873Z"
 }
