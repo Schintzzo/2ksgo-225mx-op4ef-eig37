@@ -898,7 +898,11 @@
   "https://testingcatalog.com/best-grok-5-outputs-from-the-limited-beta-so-far": "2027-01-02T11:09:39.474Z",
   "https://actuia.com/actualite/claude-a-transmis-pendant-deux-ans-et-demi-des-titres-de-conversations-a-un-prestataire-antifraude": "2027-01-02T11:09:39.474Z",
   "https://androidauthority.com/pixel-gemini-call-screen-testing-3746951": "2027-01-02T11:09:39.474Z",
-  "https://the-decoder.com/why-ai-isnt-out-to-take-over-the-world-according-to-a-google-deepmind-researcher": "2027-01-02T11:09:39.474Z"
+  "https://the-decoder.com/why-ai-isnt-out-to-take-over-the-world-according-to-a-google-deepmind-researcher": "2027-01-02T11:09:39.474Z",
+  "https://engadget.com/2357370/unique-claude-ai-features-should-be-using": "2027-01-02T13:26:15.722Z",
+  "https://the-decoder.com/developers-keep-rubber-stamping-requests-from-ai-agents-so-google-is-automating-the-checks": "2027-01-02T13:26:15.722Z",
+  "https://numerama.com/sciences/2409625-nous-savons-desormais-quelle-est-vraie-lia-a-aide-a-prouver-lhypothese-de-riemann-le-graal-des-maths-mais-il-faut-encore-reussir-a-lexpliquer.html": "2027-01-02T13:26:15.722Z",
+  "https://the-decoder.com/chinas-proposed-ai-law-would-protect-open-source-developers-from-liability": "2027-01-02T13:26:15.722Z"
  },
  "lastSearchAt": "2027-01-02T11:09:28.182Z",
  "usageWeeks": {
@@ -919,12 +923,12 @@
    "costEquivUsd": 5.785
   },
   "2026-S53": {
-   "runs": 35,
-   "calls": 80,
-   "input": 3440493,
-   "output": 207895,
+   "runs": 36,
+   "calls": 83,
+   "input": 3461080,
+   "output": 214007,
    "searches": 113,
-   "costEquivUsd": 3.012
+   "costEquivUsd": 3.076
   }
  },
  "usageDays": {
@@ -1033,15 +1037,15 @@
    "costEquivUsd": 0.68
   },
   "2027-01-02": {
-   "runs": 3,
-   "calls": 11,
-   "input": 429324,
-   "output": 25496,
+   "runs": 4,
+   "calls": 14,
+   "input": 449911,
+   "output": 31608,
    "searches": 14,
-   "costEquivUsd": 0.365
+   "costEquivUsd": 0.429
   }
  },
- "lastSlot": "2027-01-02T12",
+ "lastSlot": "2027-01-02T14",
  "pageLinks": {
   "https://elevenlabs.io/blog": [
    "https://elevenlabs.io/blog/elevenai",
@@ -1192,5 +1196,5 @@
    "https://ai.meta.com/blog/alta-daily-fashion-app-segment-anything"
   ]
  },
- "lastFullAt": "2027-01-02T11:08:31.483Z"
+ "lastFullAt": "2027-01-02T13:25:46.117Z"
 }

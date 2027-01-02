@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-02T11:09:41.128Z",
+ "generatedAt": "2027-01-02T13:26:17.702Z",
  "themes": [
   {
    "id": "assistants",
@@ -495,7 +495,7 @@
    "name": "9to5Mac",
    "ok": true,
    "items": 100,
-   "kept": 6
+   "kept": 5
   },
   {
    "name": "ActuIA",
@@ -551,7 +551,7 @@
    "name": "Engadget – IA",
    "ok": true,
    "items": 20,
-   "kept": 2
+   "kept": 3
   },
   {
    "name": "Frandroid",
@@ -637,7 +637,7 @@
    "name": "Numerama",
    "ok": true,
    "items": 15,
-   "kept": 0
+   "kept": 1
   },
   {
    "name": "OpenAI",
@@ -668,7 +668,7 @@
    "name": "Simon Willison",
    "ok": true,
    "items": 30,
-   "kept": 6
+   "kept": 5
   },
   {
    "name": "TechCrunch – IA",
@@ -692,7 +692,7 @@
    "name": "The Verge – IA",
    "ok": true,
    "items": 10,
-   "kept": 7
+   "kept": 5
   },
   {
    "name": "Wired – IA",
@@ -705,12 +705,12 @@
  "pause": null,
  "usageThisWeek": {
   "week": "2026-S53",
-  "runs": 35,
-  "calls": 80,
-  "input": 3440493,
-  "output": 207895,
+  "runs": 36,
+  "calls": 83,
+  "input": 3461080,
+  "output": 214007,
   "searches": 113,
-  "costEquivUsd": 3.012,
+  "costEquivUsd": 3.076,
   "rankingsUsd": 0,
   "capUsd": 12
  },
@@ -735,12 +735,12 @@
     "rankingsUsd": 0
    },
    "2026-S53": {
-    "runs": 35,
-    "calls": 80,
-    "input": 3440493,
-    "output": 207895,
+    "runs": 36,
+    "calls": 83,
+    "input": 3461080,
+    "output": 214007,
     "searches": 113,
-    "costEquivUsd": 3.012,
+    "costEquivUsd": 3.076,
     "rankingsUsd": 0
    }
   },
@@ -850,12 +850,12 @@
     "costEquivUsd": 0.68
    },
    "2027-01-02": {
-    "runs": 3,
-    "calls": 11,
-    "input": 429324,
-    "output": 25496,
+    "runs": 4,
+    "calls": 14,
+    "input": 449911,
+    "output": 31608,
     "searches": 14,
-    "costEquivUsd": 0.365
+    "costEquivUsd": 0.429
    }
   },
   "capUsd": 12
@@ -881,6 +881,37 @@
   ]
  },
  "stories": [
+  {
+   "id": "5b5349fd5c27",
+   "title": "Quick Write : dicte ton texte dans presque toutes les applications de ton ordinateur avec Claude",
+   "theme": "quotidien",
+   "ais": [
+    "claude"
+   ],
+   "status": "en_test",
+   "importance": 2,
+   "summary": {
+    "quoi": "Tu maintiens une touche, tu parles, et ton texte s'écrit à l'endroit où se trouve le curseur, nettoyé par défaut : si tu dis « rendez-vous à 16h, en fait 15h », seul « 15h » est écrit. Une autre touche, maintenue en même temps, demande à Claude de rédiger ou reformuler le texte au lieu de le transcrire mot à mot.",
+    "change": "Tu peux écrire un courriel ou une note en parlant au lieu de taper au clavier. Il ne fonctionne pas dans les terminaux, les champs de mot de passe ni les zones sécurisées. Selon l'article, l'audio n'est pas conservé et la dictée n'est pas utilisée pour entraîner l'IA, sauf si elle est signalée pour un contrôle de sécurité.",
+    "dispo": "Bêta pour les offres Gratuit, Pro, Max et Ultra, pas encore pour Team ni Enterprise. Mac (macOS 14 ou plus récent), Windows et Linux (Linux nécessite X11, Wayland n'est pas pris en charge). Pays : non précisé.",
+    "essayer": "Non précisé ; selon l'article, on maintient la touche Command droite sur Mac, ou Ctrl droite sous Windows et Linux, puis on parle.",
+    "intro": null
+   },
+   "date": "2027-01-02T13:15:00.000Z",
+   "addedAt": "2027-01-02T13:26:15.722Z",
+   "image": "https://www.engadget.com/img/gallery/4-unique-claude-ai-features-you-should-be-using/l-intro-1798466863.jpg",
+   "video": null,
+   "sources": [
+    {
+     "name": "Engadget – IA",
+     "url": "https://www.engadget.com/2357370/unique-claude-ai-features-should-be-using/",
+     "type": "media",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2027-01-02T13:26:15.722Z",
+   "checked": true
+  },
   {
    "id": "4bcc4de6e12e",
    "title": "Sur Pixel, le filtre d'appels de Gemini a bloqué la plupart des spams testés",
