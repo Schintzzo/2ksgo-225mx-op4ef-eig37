@@ -910,9 +910,11 @@
   "https://frandroid.com/produits-android/accessoires-objets-connectes/home-trainers/3382859_jai-cree-mon-propre-systeme-dexploitation-pour-mon-velo-apres-les-televiseurs-lia-sattaque-a-nos-velos-dappartement": "2027-01-02T15:10:09.612Z",
   "https://numerama.com/tech/2409097-siri-ai-jensen-huang-et-reseaux-sociaux-voici-les-7-plus-gros-flops-tech-de-2026.html": "2027-01-02T16:08:27.371Z",
   "https://engadget.com/2357690/groundbreaking-mit-study-using-chatgpt-does-brain": "2027-01-02T16:08:27.371Z",
-  "https://the-decoder.com/letting-ai-suggest-research-topics-could-narrow-the-scope-of-science": "2027-01-02T16:08:27.371Z"
+  "https://the-decoder.com/letting-ai-suggest-research-topics-could-narrow-the-scope-of-science": "2027-01-02T16:08:27.371Z",
+  "https://frandroid.com/produits-android/hardware/cartes-graphiques/3382875_il-a-branche-une-enorme-carte-graphique-nvidia-a-son-macbook-air-et-le-resultat-est-assez-fou": "2027-01-02T17:12:22.486Z",
+  "https://01net.com/actualites/en-une-semaine-mistral-google-et-anthropic-avouent-avoir-ete-attaques-par-des-pirates-deux-ont-ete-compromis.html": "2027-01-02T17:12:22.486Z"
  },
- "lastSearchAt": "2027-01-02T11:09:28.182Z",
+ "lastSearchAt": "2027-01-02T17:12:20.210Z",
  "usageWeeks": {
   "2026-S51": {
    "runs": 31,
@@ -931,12 +933,12 @@
    "costEquivUsd": 5.785
   },
   "2026-S53": {
-   "runs": 38,
-   "calls": 85,
-   "input": 3489265,
-   "output": 215004,
-   "searches": 113,
-   "costEquivUsd": 3.135
+   "runs": 39,
+   "calls": 88,
+   "input": 3923034,
+   "output": 237738,
+   "searches": 126,
+   "costEquivUsd": 3.34
   }
  },
  "usageDays": {
@@ -1045,15 +1047,15 @@
    "costEquivUsd": 0.68
   },
   "2027-01-02": {
-   "runs": 6,
-   "calls": 16,
-   "input": 478096,
-   "output": 32605,
-   "searches": 14,
-   "costEquivUsd": 0.488
+   "runs": 7,
+   "calls": 19,
+   "input": 911865,
+   "output": 55339,
+   "searches": 27,
+   "costEquivUsd": 0.693
   }
  },
- "lastSlot": "2027-01-02T17",
+ "lastSlot": "2027-01-02T18",
  "pageLinks": {
   "https://elevenlabs.io/blog": [
    "https://elevenlabs.io/blog/elevenai",
@@ -1204,5 +1206,5 @@
    "https://ai.meta.com/blog/alta-daily-fashion-app-segment-anything"
   ]
  },
- "lastFullAt": "2027-01-02T16:08:19.447Z"
+ "lastFullAt": "2027-01-02T17:11:05.910Z"
 }

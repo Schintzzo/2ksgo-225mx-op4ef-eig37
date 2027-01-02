@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-02T16:08:27.380Z",
+ "generatedAt": "2027-01-02T17:12:22.491Z",
  "themes": [
   {
    "id": "assistants",
@@ -483,7 +483,7 @@
    "name": "01net",
    "ok": true,
    "items": 30,
-   "kept": 2
+   "kept": 3
   },
   {
    "name": "9to5Google",
@@ -495,7 +495,7 @@
    "name": "9to5Mac",
    "ok": true,
    "items": 100,
-   "kept": 5
+   "kept": 4
   },
   {
    "name": "ActuIA",
@@ -551,13 +551,13 @@
    "name": "Engadget – IA",
    "ok": true,
    "items": 20,
-   "kept": 4
+   "kept": 3
   },
   {
    "name": "Frandroid",
    "ok": true,
    "items": 15,
-   "kept": 4
+   "kept": 3
   },
   {
    "name": "Google – Blog IA",
@@ -611,7 +611,7 @@
    "name": "MacRumors",
    "ok": true,
    "items": 20,
-   "kept": 3
+   "kept": 2
   },
   {
    "name": "Meta AI (page)",
@@ -701,16 +701,16 @@
    "kept": 2
   }
  ],
- "lastSearchAt": "2027-01-02T11:09:28.182Z",
+ "lastSearchAt": "2027-01-02T17:12:20.210Z",
  "pause": null,
  "usageThisWeek": {
   "week": "2026-S53",
-  "runs": 38,
-  "calls": 85,
-  "input": 3489265,
-  "output": 215004,
-  "searches": 113,
-  "costEquivUsd": 3.135,
+  "runs": 39,
+  "calls": 88,
+  "input": 3923034,
+  "output": 237738,
+  "searches": 126,
+  "costEquivUsd": 3.34,
   "rankingsUsd": 0,
   "capUsd": 12
  },
@@ -735,12 +735,12 @@
     "rankingsUsd": 0
    },
    "2026-S53": {
-    "runs": 38,
-    "calls": 85,
-    "input": 3489265,
-    "output": 215004,
-    "searches": 113,
-    "costEquivUsd": 3.135,
+    "runs": 39,
+    "calls": 88,
+    "input": 3923034,
+    "output": 237738,
+    "searches": 126,
+    "costEquivUsd": 3.34,
     "rankingsUsd": 0
    }
   },
@@ -850,12 +850,12 @@
     "costEquivUsd": 0.68
    },
    "2027-01-02": {
-    "runs": 6,
-    "calls": 16,
-    "input": 478096,
-    "output": 32605,
-    "searches": 14,
-    "costEquivUsd": 0.488
+    "runs": 7,
+    "calls": 19,
+    "input": 911865,
+    "output": 55339,
+    "searches": 27,
+    "costEquivUsd": 0.693
    }
   },
   "capUsd": 12
@@ -1748,9 +1748,15 @@
      "url": "https://www.01net.com/actualites/mistral-victime-dune-cyberattaque-quelles-mesures-doivent-prendre-les-utilisateurs.html",
      "type": "media",
      "origin": "rss"
+    },
+    {
+     "name": "01net",
+     "url": "https://www.01net.com/actualites/en-une-semaine-mistral-google-et-anthropic-avouent-avoir-ete-attaques-par-des-pirates-deux-ont-ete-compromis.html",
+     "type": "media",
+     "origin": "rss"
     }
    ],
-   "updatedAt": "2026-12-28T12:42:42.060Z",
+   "updatedAt": "2027-01-02T17:12:22.486Z",
    "checked": true
   },
   {
