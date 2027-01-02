@@ -902,7 +902,12 @@
   "https://engadget.com/2357370/unique-claude-ai-features-should-be-using": "2027-01-02T13:26:15.722Z",
   "https://the-decoder.com/developers-keep-rubber-stamping-requests-from-ai-agents-so-google-is-automating-the-checks": "2027-01-02T13:26:15.722Z",
   "https://numerama.com/sciences/2409625-nous-savons-desormais-quelle-est-vraie-lia-a-aide-a-prouver-lhypothese-de-riemann-le-graal-des-maths-mais-il-faut-encore-reussir-a-lexpliquer.html": "2027-01-02T13:26:15.722Z",
-  "https://the-decoder.com/chinas-proposed-ai-law-would-protect-open-source-developers-from-liability": "2027-01-02T13:26:15.722Z"
+  "https://the-decoder.com/chinas-proposed-ai-law-would-protect-open-source-developers-from-liability": "2027-01-02T13:26:15.722Z",
+  "https://frandroid.com/produits-android/accessoires-objets-connectes/montres-connectees-2/3378727_strava-coros-garmin-google-comment-lia-a-transforme-le-suivi-sportif-en-2026": "2027-01-02T15:10:09.612Z",
+  "https://the-decoder.com/new-us-limits-on-chinas-access-to-advanced-ai-chip-technology-take-effect": "2027-01-02T15:10:09.612Z",
+  "https://engadget.com/2357670/how-to-turn-off-siri-on-apple-watch": "2027-01-02T15:10:09.612Z",
+  "https://the-decoder.com/openai-reportedly-lets-ai-agents-research-math-and-computer-science-without-fixed-goals": "2027-01-02T15:10:09.612Z",
+  "https://frandroid.com/produits-android/accessoires-objets-connectes/home-trainers/3382859_jai-cree-mon-propre-systeme-dexploitation-pour-mon-velo-apres-les-televiseurs-lia-sattaque-a-nos-velos-dappartement": "2027-01-02T15:10:09.612Z"
  },
  "lastSearchAt": "2027-01-02T11:09:28.182Z",
  "usageWeeks": {
@@ -923,12 +928,12 @@
    "costEquivUsd": 5.785
   },
   "2026-S53": {
-   "runs": 36,
-   "calls": 83,
-   "input": 3461080,
-   "output": 214007,
+   "runs": 37,
+   "calls": 84,
+   "input": 3475574,
+   "output": 214606,
    "searches": 113,
-   "costEquivUsd": 3.076
+   "costEquivUsd": 3.113
   }
  },
  "usageDays": {
@@ -1037,15 +1042,15 @@
    "costEquivUsd": 0.68
   },
   "2027-01-02": {
-   "runs": 4,
-   "calls": 14,
-   "input": 449911,
-   "output": 31608,
+   "runs": 5,
+   "calls": 15,
+   "input": 464405,
+   "output": 32207,
    "searches": 14,
-   "costEquivUsd": 0.429
+   "costEquivUsd": 0.466
   }
  },
- "lastSlot": "2027-01-02T14",
+ "lastSlot": "2027-01-02T16",
  "pageLinks": {
   "https://elevenlabs.io/blog": [
    "https://elevenlabs.io/blog/elevenai",
@@ -1196,5 +1201,5 @@
    "https://ai.meta.com/blog/alta-daily-fashion-app-segment-anything"
   ]
  },
- "lastFullAt": "2027-01-02T13:25:46.117Z"
+ "lastFullAt": "2027-01-02T15:10:01.063Z"
 }
