@@ -893,9 +893,14 @@
   "https://simonwillison.net/2027/Jan/2/trivial": "2027-01-02T09:16:48.444Z",
   "https://frandroid.com/culture-tech/intelligence-artificielle/3382817_vous-avez-en-partie-raison-elon-musk-reconnait-une-limite-des-grandes-ia-que-yann-lecun-denonce-depuis-des-annees": "2027-01-02T09:16:48.444Z",
   "https://simonwillison.net/2027/Jan/1/2026-in-llms": "2027-01-02T09:16:48.444Z",
-  "https://9to5google.com/2027/01/01/google-antigravity-2027-quota-reset": "2027-01-02T09:16:48.444Z"
+  "https://9to5google.com/2027/01/01/google-antigravity-2027-quota-reset": "2027-01-02T09:16:48.444Z",
+  "https://testingcatalog.com/github-records-show-gemini-4-neon-2-tested-at-xhigh-level": "2027-01-02T11:09:39.474Z",
+  "https://testingcatalog.com/best-grok-5-outputs-from-the-limited-beta-so-far": "2027-01-02T11:09:39.474Z",
+  "https://actuia.com/actualite/claude-a-transmis-pendant-deux-ans-et-demi-des-titres-de-conversations-a-un-prestataire-antifraude": "2027-01-02T11:09:39.474Z",
+  "https://androidauthority.com/pixel-gemini-call-screen-testing-3746951": "2027-01-02T11:09:39.474Z",
+  "https://the-decoder.com/why-ai-isnt-out-to-take-over-the-world-according-to-a-google-deepmind-researcher": "2027-01-02T11:09:39.474Z"
  },
- "lastSearchAt": "2027-01-01T16:38:12.878Z",
+ "lastSearchAt": "2027-01-02T11:09:28.182Z",
  "usageWeeks": {
   "2026-S51": {
    "runs": 31,
@@ -914,12 +919,12 @@
    "costEquivUsd": 5.785
   },
   "2026-S53": {
-   "runs": 34,
-   "calls": 75,
-   "input": 3055056,
-   "output": 187969,
-   "searches": 99,
-   "costEquivUsd": 2.769
+   "runs": 35,
+   "calls": 80,
+   "input": 3440493,
+   "output": 207895,
+   "searches": 113,
+   "costEquivUsd": 3.012
   }
  },
  "usageDays": {
@@ -1028,15 +1033,15 @@
    "costEquivUsd": 0.68
   },
   "2027-01-02": {
-   "runs": 2,
-   "calls": 6,
-   "input": 43887,
-   "output": 5570,
-   "searches": 0,
-   "costEquivUsd": 0.122
+   "runs": 3,
+   "calls": 11,
+   "input": 429324,
+   "output": 25496,
+   "searches": 14,
+   "costEquivUsd": 0.365
   }
  },
- "lastSlot": "2027-01-02T10",
+ "lastSlot": "2027-01-02T12",
  "pageLinks": {
   "https://elevenlabs.io/blog": [
    "https://elevenlabs.io/blog/elevenai",
@@ -1187,5 +1192,5 @@
    "https://ai.meta.com/blog/alta-daily-fashion-app-segment-anything"
   ]
  },
- "lastFullAt": "2027-01-02T09:16:28.544Z"
+ "lastFullAt": "2027-01-02T11:08:31.483Z"
 }
