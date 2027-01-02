@@ -888,7 +888,12 @@
   "https://theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift": "2027-01-01T18:09:01.773Z",
   "https://techcrunch.com/2027/01/01/social-medias-next-evolution-user-controlled-algorithms": "2027-01-01T19:24:22.041Z",
   "https://engadget.com/2361715/anthropic-claude-user-data-unintentionally-sent-to-a-fraud-detection-vendor": "2027-01-01T23:09:40.141Z",
-  "https://theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder": "2027-01-01T23:09:40.141Z"
+  "https://theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder": "2027-01-01T23:09:40.141Z",
+  "https://frandroid.com/culture-tech/intelligence-artificielle/3382815_on-a-teste-ajax-lia-de-pewdiepie-a-quoi-sert-elle-vraiment": "2027-01-02T09:16:48.444Z",
+  "https://simonwillison.net/2027/Jan/2/trivial": "2027-01-02T09:16:48.444Z",
+  "https://frandroid.com/culture-tech/intelligence-artificielle/3382817_vous-avez-en-partie-raison-elon-musk-reconnait-une-limite-des-grandes-ia-que-yann-lecun-denonce-depuis-des-annees": "2027-01-02T09:16:48.444Z",
+  "https://simonwillison.net/2027/Jan/1/2026-in-llms": "2027-01-02T09:16:48.444Z",
+  "https://9to5google.com/2027/01/01/google-antigravity-2027-quota-reset": "2027-01-02T09:16:48.444Z"
  },
  "lastSearchAt": "2027-01-01T16:38:12.878Z",
  "usageWeeks": {
@@ -909,12 +914,12 @@
    "costEquivUsd": 5.785
   },
   "2026-S53": {
-   "runs": 33,
-   "calls": 72,
-   "input": 3030372,
-   "output": 184805,
+   "runs": 34,
+   "calls": 75,
+   "input": 3055056,
+   "output": 187969,
    "searches": 99,
-   "costEquivUsd": 2.706
+   "costEquivUsd": 2.769
   }
  },
  "usageDays": {
@@ -1023,15 +1028,15 @@
    "costEquivUsd": 0.68
   },
   "2027-01-02": {
-   "runs": 1,
-   "calls": 3,
-   "input": 19203,
-   "output": 2406,
+   "runs": 2,
+   "calls": 6,
+   "input": 43887,
+   "output": 5570,
    "searches": 0,
-   "costEquivUsd": 0.059
+   "costEquivUsd": 0.122
   }
  },
- "lastSlot": "2027-01-02T00",
+ "lastSlot": "2027-01-02T10",
  "pageLinks": {
   "https://elevenlabs.io/blog": [
    "https://elevenlabs.io/blog/elevenai",
@@ -1182,5 +1187,5 @@
    "https://ai.meta.com/blog/alta-daily-fashion-app-segment-anything"
   ]
  },
- "lastFullAt": "2027-01-01T23:09:23.873Z"
+ "lastFullAt": "2027-01-02T09:16:28.544Z"
 }

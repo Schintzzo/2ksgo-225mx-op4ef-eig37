@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-01T23:09:42.002Z",
+ "generatedAt": "2027-01-02T09:16:50.131Z",
  "themes": [
   {
    "id": "assistants",
@@ -489,7 +489,7 @@
    "name": "9to5Google",
    "ok": true,
    "items": 100,
-   "kept": 0
+   "kept": 1
   },
   {
    "name": "9to5Mac",
@@ -507,7 +507,7 @@
    "name": "Android Authority",
    "ok": true,
    "items": 80,
-   "kept": 5
+   "kept": 3
   },
   {
    "name": "Anthropic (page)",
@@ -557,7 +557,7 @@
    "name": "Frandroid",
    "ok": true,
    "items": 15,
-   "kept": 0
+   "kept": 2
   },
   {
    "name": "Google – Blog IA",
@@ -605,7 +605,7 @@
    "name": "Les Numériques",
    "ok": true,
    "items": 40,
-   "kept": 2
+   "kept": 1
   },
   {
    "name": "MacRumors",
@@ -674,7 +674,7 @@
    "name": "TechCrunch – IA",
    "ok": true,
    "items": 20,
-   "kept": 6
+   "kept": 4
   },
   {
    "name": "TestingCatalog",
@@ -705,12 +705,12 @@
  "pause": null,
  "usageThisWeek": {
   "week": "2026-S53",
-  "runs": 33,
-  "calls": 72,
-  "input": 3030372,
-  "output": 184805,
+  "runs": 34,
+  "calls": 75,
+  "input": 3055056,
+  "output": 187969,
   "searches": 99,
-  "costEquivUsd": 2.706,
+  "costEquivUsd": 2.769,
   "rankingsUsd": 0,
   "capUsd": 12
  },
@@ -735,12 +735,12 @@
     "rankingsUsd": 0
    },
    "2026-S53": {
-    "runs": 33,
-    "calls": 72,
-    "input": 3030372,
-    "output": 184805,
+    "runs": 34,
+    "calls": 75,
+    "input": 3055056,
+    "output": 187969,
     "searches": 99,
-    "costEquivUsd": 2.706,
+    "costEquivUsd": 2.769,
     "rankingsUsd": 0
    }
   },
@@ -850,12 +850,12 @@
     "costEquivUsd": 0.68
    },
    "2027-01-02": {
-    "runs": 1,
-    "calls": 3,
-    "input": 19203,
-    "output": 2406,
+    "runs": 2,
+    "calls": 6,
+    "input": 43887,
+    "output": 5570,
     "searches": 0,
-    "costEquivUsd": 0.059
+    "costEquivUsd": 0.122
    }
   },
   "capUsd": 12
@@ -881,6 +881,45 @@
   ]
  },
  "stories": [
+  {
+   "id": "cc70791fac33",
+   "title": "Ajax, l'IA de PewDiePie qui tourne sur ton PC sans passer par le cloud",
+   "theme": "assistants",
+   "ais": [
+    "qwen",
+    "autre"
+   ],
+   "status": "disponible",
+   "importance": 1,
+   "summary": {
+    "quoi": "Ajax est un petit modèle d'IA publié le 31 décembre par le youtubeur PewDiePie. Il est conçu pour son application Odysseus, qui regroupe une messagerie avec l'IA, un agenda, des notes, des e-mails et un moteur de recherche. Au lieu de simplement discuter, il peut exécuter des actions, comme créer un rendez-vous ou retrouver une information dans tes notes. Dans le test de Frandroid, il a retrouvé un code noté dans les notes cinq fois sur cinq.",
+    "change": "Le gros avantage est que tout tourne sur ton ordinateur : tes notes et ton agenda ne partent pas vers les serveurs d'OpenAI ou de Google. Mais dans le test, le modèle de départ (Qwen, d'Alibaba) réussissait presque aussi bien, et Ajax se trompe encore : il a inventé des réponses et a affirmé une fois avoir créé un rendez-vous qu'il n'avait pas créé. Pour le cabinet, il ne faut pas le laisser toucher à des dossiers clients sans vérifier ce qu'il fait. Il peut surtout servir, à titre personnel, à trier des notes si tu as une machine puissante et l'envie de bricoler.",
+    "dispo": "Gratuit et diffusé sous licence Apache 2.0 (libre, usage commercial autorisé). Il s'utilise sur ordinateur (PC, ou Mac avec au moins 16 Go de mémoire selon la documentation), pas sur téléphone. Disponibilité en France ou en Europe : non précisé.",
+    "essayer": "Non précisé : il faut installer le modèle Ajax et l'application Odysseus sur un ordinateur, en suivant la documentation ; l'article conseille d'isoler l'installation du reste de la machine.",
+    "intro": {
+     "ai": "Ajax",
+     "text": "Ajax est un modèle d'IA de la même famille que ChatGPT, mais en version réduite, qui tient dans la mémoire d'un ordinateur personnel. Il a été créé par le youtubeur PewDiePie à partir d'un modèle gratuit d'Alibaba (Qwen), et sert à gérer des notes, des e-mails et un agenda dans l'application Odysseus."
+    }
+   },
+   "date": "2027-01-02T09:03:16.000Z",
+   "addedAt": "2027-01-02T09:16:48.444Z",
+   "image": "https://img.frandroid.com/images.frandroid.com/wp-content/uploads/2027/01/une-collage-couleur.jpg?resize=1200,675&key=a7b187ec",
+   "video": {
+    "type": "youtube",
+    "id": "49tQU4oochw",
+    "url": "https://www.youtube.com/watch?v=49tQU4oochw"
+   },
+   "sources": [
+    {
+     "name": "Frandroid",
+     "url": "https://www.frandroid.com/culture-tech/intelligence-artificielle/3382815_on-a-teste-ajax-lia-de-pewdiepie-a-quoi-sert-elle-vraiment",
+     "type": "media",
+     "origin": "rss"
+    }
+   ],
+   "updatedAt": "2027-01-02T09:16:48.444Z",
+   "checked": true
+  },
   {
    "id": "8091b7a6b484",
    "title": "Plaud signale qu'un pirate a pu accéder à certains enregistrements de clients",
