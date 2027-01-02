@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-02T17:12:22.491Z",
+ "generatedAt": "2027-01-02T18:04:58.359Z",
  "themes": [
   {
    "id": "assistants",
@@ -705,12 +705,12 @@
  "pause": null,
  "usageThisWeek": {
   "week": "2026-S53",
-  "runs": 39,
-  "calls": 88,
-  "input": 3923034,
-  "output": 237738,
+  "runs": 40,
+  "calls": 89,
+  "input": 3929205,
+  "output": 237853,
   "searches": 126,
-  "costEquivUsd": 3.34,
+  "costEquivUsd": 3.355,
   "rankingsUsd": 0,
   "capUsd": 12
  },
@@ -735,12 +735,12 @@
     "rankingsUsd": 0
    },
    "2026-S53": {
-    "runs": 39,
-    "calls": 88,
-    "input": 3923034,
-    "output": 237738,
+    "runs": 40,
+    "calls": 89,
+    "input": 3929205,
+    "output": 237853,
     "searches": 126,
-    "costEquivUsd": 3.34,
+    "costEquivUsd": 3.355,
     "rankingsUsd": 0
    }
   },
@@ -850,12 +850,12 @@
     "costEquivUsd": 0.68
    },
    "2027-01-02": {
-    "runs": 7,
-    "calls": 19,
-    "input": 911865,
-    "output": 55339,
+    "runs": 8,
+    "calls": 20,
+    "input": 918036,
+    "output": 55454,
     "searches": 27,
-    "costEquivUsd": 0.693
+    "costEquivUsd": 0.708
    }
   },
   "capUsd": 12
