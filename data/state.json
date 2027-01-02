@@ -907,7 +907,10 @@
   "https://the-decoder.com/new-us-limits-on-chinas-access-to-advanced-ai-chip-technology-take-effect": "2027-01-02T15:10:09.612Z",
   "https://engadget.com/2357670/how-to-turn-off-siri-on-apple-watch": "2027-01-02T15:10:09.612Z",
   "https://the-decoder.com/openai-reportedly-lets-ai-agents-research-math-and-computer-science-without-fixed-goals": "2027-01-02T15:10:09.612Z",
-  "https://frandroid.com/produits-android/accessoires-objets-connectes/home-trainers/3382859_jai-cree-mon-propre-systeme-dexploitation-pour-mon-velo-apres-les-televiseurs-lia-sattaque-a-nos-velos-dappartement": "2027-01-02T15:10:09.612Z"
+  "https://frandroid.com/produits-android/accessoires-objets-connectes/home-trainers/3382859_jai-cree-mon-propre-systeme-dexploitation-pour-mon-velo-apres-les-televiseurs-lia-sattaque-a-nos-velos-dappartement": "2027-01-02T15:10:09.612Z",
+  "https://numerama.com/tech/2409097-siri-ai-jensen-huang-et-reseaux-sociaux-voici-les-7-plus-gros-flops-tech-de-2026.html": "2027-01-02T16:08:27.371Z",
+  "https://engadget.com/2357690/groundbreaking-mit-study-using-chatgpt-does-brain": "2027-01-02T16:08:27.371Z",
+  "https://the-decoder.com/letting-ai-suggest-research-topics-could-narrow-the-scope-of-science": "2027-01-02T16:08:27.371Z"
  },
  "lastSearchAt": "2027-01-02T11:09:28.182Z",
  "usageWeeks": {
@@ -928,12 +931,12 @@
    "costEquivUsd": 5.785
   },
   "2026-S53": {
-   "runs": 37,
-   "calls": 84,
-   "input": 3475574,
-   "output": 214606,
+   "runs": 38,
+   "calls": 85,
+   "input": 3489265,
+   "output": 215004,
    "searches": 113,
-   "costEquivUsd": 3.113
+   "costEquivUsd": 3.135
   }
  },
  "usageDays": {
@@ -1042,15 +1045,15 @@
    "costEquivUsd": 0.68
   },
   "2027-01-02": {
-   "runs": 5,
-   "calls": 15,
-   "input": 464405,
-   "output": 32207,
+   "runs": 6,
+   "calls": 16,
+   "input": 478096,
+   "output": 32605,
    "searches": 14,
-   "costEquivUsd": 0.466
+   "costEquivUsd": 0.488
   }
  },
- "lastSlot": "2027-01-02T16",
+ "lastSlot": "2027-01-02T17",
  "pageLinks": {
   "https://elevenlabs.io/blog": [
    "https://elevenlabs.io/blog/elevenai",
@@ -1201,5 +1204,5 @@
    "https://ai.meta.com/blog/alta-daily-fashion-app-segment-anything"
   ]
  },
- "lastFullAt": "2027-01-02T15:10:01.063Z"
+ "lastFullAt": "2027-01-02T16:08:19.447Z"
 }

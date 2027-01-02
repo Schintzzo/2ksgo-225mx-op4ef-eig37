@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-02T15:10:09.649Z",
+ "generatedAt": "2027-01-02T16:08:27.380Z",
  "themes": [
   {
    "id": "assistants",
@@ -551,7 +551,7 @@
    "name": "Engadget – IA",
    "ok": true,
    "items": 20,
-   "kept": 3
+   "kept": 4
   },
   {
    "name": "Frandroid",
@@ -598,7 +598,7 @@
   {
    "name": "Korben",
    "ok": true,
-   "items": 39,
+   "items": 38,
    "kept": 0
   },
   {
@@ -637,7 +637,7 @@
    "name": "Numerama",
    "ok": true,
    "items": 15,
-   "kept": 1
+   "kept": 2
   },
   {
    "name": "OpenAI",
@@ -674,7 +674,7 @@
    "name": "TechCrunch – IA",
    "ok": true,
    "items": 20,
-   "kept": 4
+   "kept": 3
   },
   {
    "name": "TestingCatalog",
@@ -705,12 +705,12 @@
  "pause": null,
  "usageThisWeek": {
   "week": "2026-S53",
-  "runs": 37,
-  "calls": 84,
-  "input": 3475574,
-  "output": 214606,
+  "runs": 38,
+  "calls": 85,
+  "input": 3489265,
+  "output": 215004,
   "searches": 113,
-  "costEquivUsd": 3.113,
+  "costEquivUsd": 3.135,
   "rankingsUsd": 0,
   "capUsd": 12
  },
@@ -735,12 +735,12 @@
     "rankingsUsd": 0
    },
    "2026-S53": {
-    "runs": 37,
-    "calls": 84,
-    "input": 3475574,
-    "output": 214606,
+    "runs": 38,
+    "calls": 85,
+    "input": 3489265,
+    "output": 215004,
     "searches": 113,
-    "costEquivUsd": 3.113,
+    "costEquivUsd": 3.135,
     "rankingsUsd": 0
    }
   },
@@ -850,12 +850,12 @@
     "costEquivUsd": 0.68
    },
    "2027-01-02": {
-    "runs": 5,
-    "calls": 15,
-    "input": 464405,
-    "output": 32207,
+    "runs": 6,
+    "calls": 16,
+    "input": 478096,
+    "output": 32605,
     "searches": 14,
-    "costEquivUsd": 0.466
+    "costEquivUsd": 0.488
    }
   },
   "capUsd": 12
